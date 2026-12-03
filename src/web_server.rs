@@ -32,7 +32,7 @@ use qualia_mcp::authoring::AuthoringBackend;
 use serde::Deserialize;
 use serde_json::{json, Value};
 use std::{
-    io::{Read, Write},
+    io::{self, Read, Seek, SeekFrom, Write},
     net::{SocketAddr, TcpListener, TcpStream},
     path::{Component, Path, PathBuf},
     process::Command,
@@ -213,7 +213,7 @@ fn write_http_response_with(
 }
 
 /// Single RFC 7233 `bytes=` range (inclusive start/end). Anything else is unsatisfiable.
-fn parse_single_byte_range(header: &str, total: usize) -> Option<(usize, usize)> {
+fn parse_single_byte_range_u64(header: &str, total: u64) -> Option<(u64, u64)> {
     let spec = header.trim();
     let eq = spec.find('=')?;
     if !spec[..eq].trim().eq_ignore_ascii_case("bytes") {
@@ -230,27 +230,119 @@ fn parse_single_byte_range(header: &str, total: usize) -> Option<(usize, usize)>
         return None;
     }
     if start_s.is_empty() {
-        let n: usize = end_s.parse().ok()?;
+        let n: u64 = end_s.parse().ok()?;
         if n == 0 {
             return None;
         }
         let start = total.saturating_sub(n);
         return Some((start, total - 1));
     }
-    let start: usize = start_s.parse().ok()?;
+    let start: u64 = start_s.parse().ok()?;
     if start >= total {
         return None;
     }
     let end = if end_s.is_empty() {
         total - 1
     } else {
-        let end: usize = end_s.parse().ok()?;
+        let end: u64 = end_s.parse().ok()?;
         if end < start {
             return None;
         }
         end.min(total - 1)
     };
     Some((start, end))
+}
+
+fn parse_single_byte_range(header: &str, total: usize) -> Option<(usize, usize)> {
+    parse_single_byte_range_u64(header, total as u64).map(|(s, e)| (s as usize, e as usize))
+}
+
+fn write_http_stream_with(
+    mut stream: TcpStream,
+    status: &str,
+    content_type: &str,
+    content_len: u64,
+    extra_headers: &[(&str, &str)],
+    body: &mut dyn Read,
+) -> Result<(), String> {
+    let mut header = format!(
+        "HTTP/1.1 {status}\r\nContent-Type: {content_type}\r\nContent-Length: {content_len}\r\nAccess-Control-Allow-Origin: http://127.0.0.1\r\nConnection: close\r\n",
+    );
+    for (name, value) in extra_headers {
+        header.push_str(name);
+        header.push_str(": ");
+        header.push_str(value);
+        header.push_str("\r\n");
+    }
+    header.push_str("\r\n");
+    stream
+        .write_all(header.as_bytes())
+        .and_then(|_| io::copy(&mut body.take(content_len), &mut stream).map(|_| ()))
+        .and_then(|_| stream.flush())
+        .map_err(|e| e.to_string())
+}
+
+fn write_ranged_file(
+    stream: TcpStream,
+    content_type: &str,
+    path: &Path,
+    range_header: Option<&str>,
+) -> Result<(), String> {
+    let mut file = std::fs::File::open(path).map_err(|e| e.to_string())?;
+    let total = file.metadata().map_err(|e| e.to_string())?.len();
+    let coi = ["text/html", "application/javascript", "text/javascript", "application/wasm"]
+        .iter()
+        .any(|mime| content_type.starts_with(mime));
+    match range_header {
+        None => {
+            let mut extra = vec![
+                ("Accept-Ranges", "bytes"),
+                ("Cross-Origin-Resource-Policy", "same-origin"),
+            ];
+            if coi {
+                extra.push(("Cross-Origin-Opener-Policy", "same-origin"));
+                extra.push(("Cross-Origin-Embedder-Policy", "require-corp"));
+            }
+            write_http_stream_with(stream, "200 OK", content_type, total, &extra, &mut file)
+        }
+        Some(header) => match parse_single_byte_range_u64(header, total) {
+            Some((start, end)) => {
+                let len = end - start + 1;
+                file.seek(SeekFrom::Start(start)).map_err(|e| e.to_string())?;
+                let content_range = format!("bytes {start}-{end}/{total}");
+                let mut extra = vec![
+                    ("Accept-Ranges", "bytes"),
+                    ("Content-Range", content_range.as_str()),
+                    ("Cross-Origin-Resource-Policy", "same-origin"),
+                ];
+                if coi {
+                    extra.push(("Cross-Origin-Opener-Policy", "same-origin"));
+                    extra.push(("Cross-Origin-Embedder-Policy", "require-corp"));
+                }
+                write_http_stream_with(
+                    stream,
+                    "206 Partial Content",
+                    content_type,
+                    len,
+                    &extra,
+                    &mut file,
+                )
+            }
+            None => {
+                let content_range = format!("bytes */{total}");
+                write_http_response_with(
+                    stream,
+                    "416 Range Not Satisfiable",
+                    "application/octet-stream",
+                    b"",
+                    &[
+                        ("Accept-Ranges", "bytes"),
+                        ("Content-Range", &content_range),
+                    ],
+                )
+            }
+        },
+    }
 }
 
 fn write_ranged_bytes(
@@ -1132,9 +1224,8 @@ fn serve_project_file(
     let rel = percent_decode(rel_enc);
     match project.resolve_file(lane, &rel) {
         Ok(file) => {
-            let bytes = std::fs::read(&file).map_err(|e| e.to_string())?;
             let kind = project::file_kind(&rel);
-            write_ranged_bytes(stream, project::mime_for(kind), &bytes, range_header)
+            write_ranged_file(stream, project::mime_for(kind), &file, range_header)
         }
         Err(err) => {
             let body = serde_json::to_vec(&json!({ "ok": false, "error": err }))

@@ -616,7 +616,12 @@ fn colab_status(arg: ColabArg) -> Result<Value, String> {
     if let Some(url) = endpoint {
         if let Ok(valid_url) = validate_worker_endpoint_url(url) {
             let health_url = format!("{valid_url}/health");
-            let mut req = ureq::get(&health_url).timeout(Duration::from_secs(5));
+            let pq_agent = crate::pq_tls::agent(
+                Duration::from_secs(5),
+                5,
+                "Webizen-AI-Synth/0.1 (+https://github.com/mediaprophet/synth)",
+            );
+            let mut req = pq_agent.get(&health_url);
             if let Some(tok) = resolve_colab_api_token() {
                 req = req.set("Authorization", &format!("Bearer {tok}"));
             }
@@ -1177,8 +1182,13 @@ fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
             }
         }
         let post_url = format!("{base_url}/jobs");
-        let mut req = ureq::post(&post_url)
-            .timeout(Duration::from_secs(60))
+        let pq_agent = crate::pq_tls::agent(
+            Duration::from_secs(60),
+            5,
+            "Webizen-AI-Synth/0.1 (+https://github.com/mediaprophet/synth)",
+        );
+        let mut req = pq_agent
+            .post(&post_url)
             .set("Content-Type", "application/json");
         if let Some(tok) = resolve_colab_api_token() {
             req = req.set("Authorization", &format!("Bearer {tok}"));
@@ -1303,7 +1313,12 @@ fn poll_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<Val
     if let Some(raw_url) = endpoint {
         let base_url = validate_worker_endpoint_url(raw_url)?;
         let status_url = format!("{base_url}/jobs/{job_id}");
-        let mut req = ureq::get(&status_url).timeout(Duration::from_secs(15));
+        let pq_agent = crate::pq_tls::agent(
+            Duration::from_secs(15),
+            5,
+            "Webizen-AI-Synth/0.1 (+https://github.com/mediaprophet/synth)",
+        );
+        let mut req = pq_agent.get(&status_url);
         if let Some(tok) = resolve_colab_api_token() {
             req = req.set("Authorization", &format!("Bearer {tok}"));
         }
@@ -1401,7 +1416,12 @@ fn ingest_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
     } else if let Some(raw_url) = endpoint {
         let base_url = validate_worker_endpoint_url(raw_url)?;
         let status_url = format!("{base_url}/jobs/{job_id}");
-        let mut req = ureq::get(&status_url).timeout(Duration::from_secs(30));
+        let pq_status_agent = crate::pq_tls::agent(
+            Duration::from_secs(30),
+            5,
+            "Webizen-AI-Synth/0.1 (+https://github.com/mediaprophet/synth)",
+        );
+        let mut req = pq_status_agent.get(&status_url);
         if let Some(tok) = resolve_colab_api_token() {
             req = req.set("Authorization", &format!("Bearer {tok}"));
         }
@@ -1420,7 +1440,12 @@ fn ingest_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
                     return Err(format!("Remote artifact `{safe_fname}` exceeds budget"));
                 }
                 let art_url = format!("{base_url}/jobs/{job_id}/artifacts/{safe_fname}");
-                let mut art_req = ureq::get(&art_url).timeout(Duration::from_secs(120));
+                let pq_art_agent = crate::pq_tls::agent(
+                    Duration::from_secs(120),
+                    5,
+                    "Webizen-AI-Synth/0.1 (+https://github.com/mediaprophet/synth)",
+                );
+                let mut art_req = pq_art_agent.get(&art_url);
                 if let Some(tok) = resolve_colab_api_token() {
                     art_req = art_req.set("Authorization", &format!("Bearer {tok}"));
                 }

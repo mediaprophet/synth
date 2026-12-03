@@ -840,11 +840,7 @@ fn download(url: &str, query: Option<&str>, secret: Option<&str>) -> Result<Fetc
         return Err("Job URL must be http:// or https://".into());
     }
     deny_non_loopback_in_tests(url)?;
-    let agent = ureq::AgentBuilder::new()
-        .timeout(FETCH_TIMEOUT)
-        .redirects(5)
-        .user_agent(USER_AGENT)
-        .build();
+    let agent = crate::pq_tls::agent(FETCH_TIMEOUT, 5, USER_AGENT);
     let accept = if query.is_some() {
         "text/turtle, application/n-triples, application/rdf+xml, application/sparql-results+json;q=0.8, */*;q=0.1"
     } else {

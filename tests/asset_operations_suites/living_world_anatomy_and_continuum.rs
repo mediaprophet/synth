@@ -1,7 +1,7 @@
 use super::*;
 
 #[test]
-fn wave12_living_world_botanical_vertebrate_anatomy_fauna_rig_ontology_pin_continuum_and_frustum() {
+fn living_world_botanical_vertebrate_anatomy_fauna_rig_ontology_pin_continuum_and_frustum() {
     assert_eq!(synth::production::assets::OPERATIONS.len(), 150);
     assert_eq!(synth::production::assets::ontology::MORPHISMS.len(), 150);
     let catalogue = synth::production::assets::catalogue();
@@ -124,7 +124,7 @@ fn wave12_living_world_botanical_vertebrate_anatomy_fauna_rig_ontology_pin_conti
 }
 
 #[test]
-fn wave13_categorical_domain_crates_end_to_end() {
+fn categorical_domain_crates_end_to_end() {
     let registry = ProducerRegistry::with_builtins();
     let cancel = AtomicBool::new(false);
     let mut session = registry

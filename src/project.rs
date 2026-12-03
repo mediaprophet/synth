@@ -11,7 +11,8 @@ use std::{
 const SCHEMA: &str = "synth.project/v1";
 const ANNOTATION_SCHEMA: &str = "synth.project.annotations/v1";
 const MAX_LISTED_FILES: usize = 400;
-const MAX_FILE_BYTES: u64 = 32 * 1024 * 1024;
+/// Matches the `production16` package budget (2,304 MiB); `/project/file/` streams directly from disk.
+pub const MAX_FILE_BYTES: u64 = 2304 * 1024 * 1024;
 
 static PROJECT: OnceLock<Project> = OnceLock::new();
 
@@ -251,7 +252,7 @@ impl Project {
         }
         let meta = fs::metadata(&canon).map_err(|e| e.to_string())?;
         if meta.len() > MAX_FILE_BYTES {
-            return Err("file exceeds 32 MiB preview bound".into());
+            return Err("file exceeds 2304 MiB project file bound".into());
         }
         Ok(canon)
     }

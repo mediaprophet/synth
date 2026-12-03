@@ -13,6 +13,9 @@ use std::fmt::Write as _;
 pub mod integrity;
 pub use integrity::{inspect, inspect_with_emf, verify_emf, BundleIntegrity};
 
+const MAX_DEGRADED_2D_VERTS: usize = 24_000;
+const MAX_DEGRADED_2D_TRIS: usize = 16_000;
+
 fn escape_3d_html(text: &str) -> String {
     text.replace('&', "&amp;")
         .replace('<', "&lt;")
@@ -117,6 +120,29 @@ pub fn render_10d_interactive_card_body(
 
     let colors = colors.unwrap_or_else(|| vec![[0.64, 0.72, 0.68, 1.0]; v_count]);
 
+    let badges_html: String = section_badges
+        .iter()
+        .map(|b| {
+            format!(
+                r#"<span class="px-1.5 py-0.5 rounded bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-[10px] font-mono">{b}</span>"#
+            )
+        })
+        .collect::<Vec<_>>()
+        .join(" ");
+
+    let kb_base = (bytes.len() as f64) / 1024.0;
+    if v_count > MAX_DEGRADED_2D_VERTS || t_count > MAX_DEGRADED_2D_TRIS {
+        return format!(
+            r#"<div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5 text-xs font-mono">
+  <div class="flex flex-wrap items-center gap-1.5">
+    <span class="text-amber-300 font-semibold">High-density mesh ({v_count} verts · {t_count} tris · {kb_base:.1} KB)</span>
+    {badges_html}
+  </div>
+  <div class="text-[11px] text-[var(--muted-foreground)]">Degraded 2D JS array embed omitted above {MAX_DEGRADED_2D_TRIS} tris to keep Present HTML compact. Inspect via QualiaPortal GPU above or the PNG contact sheet.</div>
+</div>"#
+        );
+    }
+
     // Serialize compact flat arrays for the embedded 3D canvas viewer
     let mut pos_js = String::with_capacity(v_count * 18);
     pos_js.push('[');
@@ -162,17 +188,6 @@ pub fn render_10d_interactive_card_body(
     }
     tri_js.push(']');
 
-    let badges_html: String = section_badges
-        .iter()
-        .map(|b| {
-            format!(
-                r#"<span class="px-1.5 py-0.5 rounded bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-[10px] font-mono">{b}</span>"#
-            )
-        })
-        .collect::<Vec<_>>()
-        .join(" ");
-
-    let kb_base = (bytes.len() as f64) / 1024.0;
     let lod0_tris = t_count * 4;
     let lower_key = safe_key.to_ascii_lowercase();
     let is_flora = lower_key.contains("eucalyptus")

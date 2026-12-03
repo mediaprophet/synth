@@ -70,6 +70,37 @@ impl SynthHost {
         self.output_generation = generation;
         Ok(())
     }
+    /// Opt-in Directory-gated candidate save enforcing the Turn 1D Social/Relational
+    /// Directory readiness gate and Turn 8A `"My Agents"` provenance validation before
+    /// delegating to [`Self::save_candidate`].
+    pub fn save_candidate_with_directory_provenance(
+        &mut self,
+        expected: &NativeContext,
+        name: &str,
+        directory_ctx: Option<&DirectoryAssetReadinessContext>,
+        require_directory_gate: bool,
+        provenance: Option<&MyAgentsAssetProvenanceEnvelope>,
+    ) -> Result<SavedCandidate, String> {
+        crate::my_agents_provenance::validate_directory_asset_readiness(
+            directory_ctx,
+            require_directory_gate,
+        )?;
+        if let Some(envelope) = provenance {
+            envelope.validate()?;
+            if let Some(dir) = directory_ctx.filter(|d| !d.is_ephemeral_scratch) {
+                if envelope.principal_natural_person_did.trim()
+                    != dir.principal_natural_person_did.trim()
+                {
+                    return Err(
+                        "Provenance Principal DID does not match active Directory readiness Principal"
+                            .into(),
+                    );
+                }
+            }
+        }
+        self.save_candidate(expected, name)
+    }
+
     /// Create-only candidate save through Core's existing atomic writer and
     /// native package audit. Existing masters and media are never overwritten.
     pub fn save_candidate(

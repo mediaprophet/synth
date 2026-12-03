@@ -1,5 +1,7 @@
 /target/
 /target-studio/
+/target-*/
+/dist/
 /.venv-antigravity/
 **/__pycache__/
 /vendor/antigravity-sdk-python/
@@ -15,4 +17,6 @@
 **/.synth/*.pem
 **/.synth/update-seed.hex
 **/.synth/*-seed.hex
+**/.synth/gpu-config.json
+**/.synth/operator-events.jsonl
 **/.synth/inbox/

@@ -12,6 +12,9 @@ use std::sync::{
 };
 #[path = "host_package.rs"]
 mod package_host;
+pub use crate::my_agents_provenance::{
+    DirectoryAssetReadinessContext, MyAgentsAssetProvenanceEnvelope,
+};
 pub use package_host::{NativeOutputRoot, SavedCandidate};
 
 static NEXT_GENERATION: AtomicU64 = AtomicU64::new(1);

@@ -362,11 +362,11 @@ fn bioportal_get(url: &str, accept: &str) -> Result<ureq::Response, String> {
     let api_key = resolve_bioportal_api_key().ok_or_else(|| {
         "BioPortal API key not configured. Call synth_bioportal action=set_api_key or set BIOPORTAL_API_KEY.".to_string()
     })?;
-    let agent = ureq::AgentBuilder::new()
-        .timeout(Duration::from_secs(120))
-        .redirects(5)
-        .user_agent("Webizen-AI-Synth/0.1 (+https://github.com/mediaprophet/synth)")
-        .build();
+    let agent = crate::pq_tls::agent(
+        Duration::from_secs(120),
+        5,
+        "Webizen-AI-Synth/0.1 (+https://github.com/mediaprophet/synth)",
+    );
     agent
         .get(url)
         .set("Authorization", &format!("apikey token={api_key}"))

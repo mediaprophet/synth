@@ -6,6 +6,9 @@ use sha2::{Digest, Sha256};
 use std::{fmt::Write as _, fs::OpenOptions, io::Write, path::Path};
 
 pub const PRESENTATION_SCHEMA: &str = "synth.presentation-html/v1";
+/// Above 4 MiB, leave `.10d` / `.emf` / `.qac` as sibling URLs so Present HTML stays compact
+/// and `QualiaPortal` streams them over HTTP instead of bloating `.html` with huge base64 blobs.
+const MAX_INLINE_PORTAL_B64_BYTES: usize = 4 * 1024 * 1024;
 
 fn hex(bytes: &[u8]) -> String {
     const DIGITS: &[u8; 16] = b"0123456789abcdef";
@@ -163,15 +166,25 @@ pub fn render_resource_card_in_set(index: usize, resource: &Resource, all: &[Res
                     .find(|r| r.key.eq_ignore_ascii_case(&m64_url))
                     .map(|r| r.bytes.as_slice());
                 let qac_res = all.iter().find(|r| r.key.eq_ignore_ascii_case(&qac_sibling));
-                let mesh_b64 = base64_encode(&resource.bytes);
+                let mesh_b64 = if resource.bytes.len() <= MAX_INLINE_PORTAL_B64_BYTES {
+                    base64_encode(&resource.bytes)
+                } else {
+                    String::new()
+                };
                 let emf_bytes = emf_res.map(|r| r.bytes.as_slice());
-                let emf_b64 = emf_res.map(|r| base64_encode(&r.bytes)).unwrap_or_default();
+                let emf_b64 = emf_res
+                    .filter(|r| r.bytes.len() <= MAX_INLINE_PORTAL_B64_BYTES)
+                    .map(|r| base64_encode(&r.bytes))
+                    .unwrap_or_default();
                 let qac_url = if qac_res.is_some() {
                     qac_sibling.as_str()
                 } else {
                     ""
                 };
-                let qac_b64 = qac_res.map(|r| base64_encode(&r.bytes)).unwrap_or_default();
+                let qac_b64 = qac_res
+                    .filter(|r| r.bytes.len() <= MAX_INLINE_PORTAL_B64_BYTES)
+                    .map(|r| base64_encode(&r.bytes))
+                    .unwrap_or_default();
                 crate::present_3d::render_3d_host(
                     index,
                     &safe_key,
@@ -600,5 +613,42 @@ mod tests {
         assert!(html.contains("Container verification refused"));
         assert!(!html.contains("data-synth-portal=\"1\""));
         assert!(!html.contains("data-emf-b64="));
+    }
+
+    #[test]
+    fn oversized_emf_skips_inline_base64_and_keeps_sibling_url() {
+        use qualia_core_db::q42::field_envelope::{EntryInput, EnvelopeInput, Family, Limits};
+        let bytes = sample_valid_10d();
+        let big_payload = vec![0u8; super::MAX_INLINE_PORTAL_B64_BYTES + 1024];
+        let entry = EntryInput {
+            mode: 0,
+            revision: 1,
+            flags: 0,
+            stream_id: 0,
+            frame_id: 1,
+            start_tick: 0,
+            time_count: 0,
+            spatial_key: 0,
+            record_count: 1,
+            stride: big_payload.len() as u32,
+            codec: 0,
+            descriptor_id: 1,
+            payload: &big_payload,
+        };
+        let input = EnvelopeInput {
+            family: Family::EmfV4Candidate,
+            flags: 0,
+            metadata: &[],
+            entries: &[entry],
+        };
+        let mut big_emf = vec![0u8; input.encoded_len(Limits::default()).unwrap()];
+        input.encode_into(&mut big_emf, Limits::default()).unwrap();
+        let mesh = Resource { key: "heart.10d".into(), kind: "10d".into(), bytes };
+        let emf = Resource { key: "heart.emf".into(), kind: "emf".into(), bytes: big_emf };
+        let html = super::render_resource_card_in_set(1, &mesh, &[mesh.clone(), emf]);
+        assert!(html.contains("data-synth-portal=\"1\""));
+        assert!(html.contains("data-emf-url=\"heart.emf\""));
+        assert!(html.contains("data-emf-b64=\"\""));
+        assert!(html.len() < 1024 * 1024, "HTML should stay compact without 4+ MiB base64");
     }
 }

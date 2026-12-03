@@ -1,13 +1,16 @@
-//! Signed GitHub-release updates.
+//! Signed GitHub-release updates (CNSA 2.0 QECP `Ed25519 + ML-DSA-87`).
 //!
-//! QualiaDB Ed25519 `sign_with_context` binds a 512-byte buffer, so the signed
-//! message is the SHA-256 of the artifact, not the file body. Context label:
-//! `synth.release.sha256.v1`. The 32-byte seed stays in gitignored
-//! `.synth/update-seed.hex` / `SYNTH_UPDATE_SEED`; the public key is compiled in.
-use qualia_core_db::crypto::network::ed25519::{
-    public_from_seed, sign_with_context, verify_with_context,
-};
+//! Binds the SHA-256 of the artifact with a hybrid post-quantum QECP (`Ed25519 + ML-DSA-87`)
+//! `7,321`-byte `QECP\x01\x87` bundle under context label `synth.release.sha256.v1`.
+//! The 32-byte master seed stays in gitignored `.synth/update-seed.hex` / `SYNTH_UPDATE_SEED`;
+//! the Ed25519 public key (`update-public.hex`) and 32-byte QECP hybrid fingerprint
+//! (`update-qecp-fingerprint.hex`) are compiled into the binary.
+use qualia_core_db::crypto::network::ed25519::public_from_seed;
 use qualia_core_db::crypto::network::entropy::fill_os;
+use qualia_core_db::crypto::network::qecp::{
+    encode_signed_bundle87, sign_qecp87_deterministic, verify_signed_bundle87, QecpProof87,
+    QecpPublicKey87, QecpSecretKey87, QECP_BUNDLE87_WIRE_LEN,
+};
 use serde::Deserialize;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
@@ -20,6 +23,8 @@ use std::{
 
 pub const RELEASE_SIGN_CONTEXT: &[u8] = b"synth.release.sha256.v1";
 pub const RELEASE_PUBLIC_KEY_HEX: &str = include_str!("../../.synth/update-public.hex");
+pub const RELEASE_QECP_FINGERPRINT_HEX: &str =
+    include_str!("../../.synth/update-qecp-fingerprint.hex");
 pub const RELEASES_URL: &str = "https://github.com/mediaprophet/synth/releases";
 pub const GITHUB_API_LATEST: &str =
     "https://api.github.com/repos/mediaprophet/synth/releases/latest";
@@ -41,10 +46,11 @@ pub struct UpdateArg {
 
 pub fn signing_info() -> Value {
     json!({
-        "algorithm": "ed25519",
+        "algorithm": "qecp-ed25519+ml-dsa-87",
         "context": std::str::from_utf8(RELEASE_SIGN_CONTEXT).unwrap_or("synth.release.sha256.v1"),
         "public_key_hex": RELEASE_PUBLIC_KEY_HEX.trim(),
-        "binds": "SHA-256 of the artifact bytes (QualiaDB sign_with_context)",
+        "qecp_fingerprint_hex": RELEASE_QECP_FINGERPRINT_HEX.trim(),
+        "binds": "SHA-256 of the artifact bytes (QualiaDB QECP Ed25519 + ML-DSA-87)",
         "github_secret": GITHUB_SECRET_NAME,
         "releases_url": RELEASES_URL
     })
@@ -52,6 +58,20 @@ pub fn signing_info() -> Value {
 
 pub fn release_public_key() -> Result<[u8; 32], String> {
     parse_hex32(RELEASE_PUBLIC_KEY_HEX)
+}
+
+pub fn release_qecp_fingerprint() -> Result<[u8; 32], String> {
+    parse_hex32(RELEASE_QECP_FINGERPRINT_HEX)
+}
+
+/// Derive the CNSA 2.0 `Ed25519 + ML-DSA-87` release keypair from the 32-byte `SYNTH_UPDATE_SEED`
+/// preserving `ed25519_pk == public_from_seed(seed)` while deriving `mldsa87` from a domain-separated SHA-256 KDF.
+pub fn derive_release_qecp_keypair(seed: &[u8; 32]) -> (QecpSecretKey87, QecpPublicKey87) {
+    let mut h = Sha256::new();
+    h.update(b"synth.release.qecp.mldsa87.v1\0");
+    h.update(seed);
+    let mldsa87_seed: [u8; 32] = h.finalize().into();
+    QecpSecretKey87::from_seeds(seed, &mldsa87_seed)
 }
 
 pub fn to_hex(bytes: &[u8]) -> String {
@@ -71,15 +91,19 @@ pub fn parse_hex32(raw: &str) -> Result<[u8; 32], String> {
     Ok(out)
 }
 
-fn parse_hex64(raw: &str) -> Result<[u8; 64], String> {
+fn parse_qecp_bundle_hex(raw: &str) -> Result<[u8; QECP_BUNDLE87_WIRE_LEN], String> {
     let s: String = raw.chars().filter(|c| !c.is_whitespace()).collect();
-    if s.len() != 128 {
-        return Err(format!("expected 128 hex chars for signature, got {}", s.len()));
+    let expected_chars = QECP_BUNDLE87_WIRE_LEN * 2;
+    if s.len() != expected_chars {
+        return Err(format!(
+            "expected {expected_chars} hex chars for QECP (Ed25519+ML-DSA-87) signature bundle, got {}",
+            s.len()
+        ));
     }
-    let mut out = [0u8; 64];
-    for i in 0..64 {
+    let mut out = [0u8; QECP_BUNDLE87_WIRE_LEN];
+    for i in 0..QECP_BUNDLE87_WIRE_LEN {
         out[i] = u8::from_str_radix(&s[i * 2..i * 2 + 2], 16)
-            .map_err(|_| "invalid hex in signature".to_string())?;
+            .map_err(|_| "invalid hex in QECP signature bundle".to_string())?;
     }
     Ok(out)
 }
@@ -89,17 +113,36 @@ pub fn sha256_file(path: &Path) -> Result<[u8; 32], String> {
     Ok(Sha256::digest(&bytes).into())
 }
 
-pub fn sign_digest(seed: &[u8; 32], digest: &[u8; 32]) -> Result<[u8; 64], String> {
-    let mut sig = [0u8; 64];
-    sign_with_context(seed, digest, RELEASE_SIGN_CONTEXT, &mut sig)
-        .map_err(|e| format!("ed25519 sign failed: {e:?}"))?;
-    Ok(sig)
+pub fn sign_digest(
+    seed: &[u8; 32],
+    digest: &[u8; 32],
+) -> Result<[u8; QECP_BUNDLE87_WIRE_LEN], String> {
+    let (sk, pk) = derive_release_qecp_keypair(seed);
+    let mut proof = QecpProof87::zeroed();
+    sign_qecp87_deterministic(&sk, digest, RELEASE_SIGN_CONTEXT, &mut proof)
+        .map_err(|e| format!("QECP (Ed25519+ML-DSA-87) sign failed: {e:?}"))?;
+    let mut bundle = [0u8; QECP_BUNDLE87_WIRE_LEN];
+    encode_signed_bundle87(&pk, &proof, &mut bundle);
+    Ok(bundle)
 }
 
-pub fn verify_digest(digest: &[u8; 32], signature: &[u8; 64]) -> Result<(), String> {
-    let pk = release_public_key()?;
-    verify_with_context(&pk, digest, RELEASE_SIGN_CONTEXT, signature)
-        .map_err(|_| "signature does not match the embedded Synth release public key".to_string())
+pub fn verify_digest(
+    digest: &[u8; 32],
+    bundle: &[u8; QECP_BUNDLE87_WIRE_LEN],
+) -> Result<(), String> {
+    let ed_pk = release_public_key()?;
+    let qecp_fp = release_qecp_fingerprint()?;
+    let verified_pk =
+        verify_signed_bundle87(bundle, digest, RELEASE_SIGN_CONTEXT, Some(&qecp_fp)).map_err(
+            |_| {
+                "QECP (Ed25519+ML-DSA-87) signature does not match the embedded Synth release keys"
+                    .to_string()
+            },
+        )?;
+    if verified_pk.ed25519_pk != ed_pk {
+        return Err("QECP bundle Ed25519 public key does not match embedded update-public.hex".into());
+    }
+    Ok(())
 }
 
 fn default_key_dir() -> PathBuf {
@@ -150,15 +193,23 @@ pub fn keygen(out_dir: Option<&Path>, force: bool) -> Result<Value, String> {
     }
     let mut seed = [0u8; 32];
     fill_os(&mut seed).map_err(|e| format!("OS CSPRNG failed: {e:?}"))?;
-    let pk = public_from_seed(&seed);
+    let (_qecp_sk, qecp_pk) = derive_release_qecp_keypair(&seed);
+    let pk = qecp_pk.ed25519_pk;
+    let qecp_fp = qecp_pk.fingerprint32();
     fs::write(&seed_file, to_hex(&seed)).map_err(|e| format!("write seed: {e}"))?;
     let pk_file = dir.join("update-public.hex");
     fs::write(&pk_file, format!("{}\n", to_hex(&pk))).map_err(|e| format!("write public: {e}"))?;
+    let fp_file = dir.join("update-qecp-fingerprint.hex");
+    fs::write(&fp_file, format!("{}\n", to_hex(&qecp_fp)))
+        .map_err(|e| format!("write qecp fingerprint: {e}"))?;
     Ok(json!({
-        "schema": "synth.update-keygen/v1",
+        "schema": "synth.update-keygen/v2-qecp",
+        "algorithm": "qecp-ed25519+ml-dsa-87",
         "seed_path": seed_file.display().to_string(),
         "public_key_path": pk_file.display().to_string(),
+        "qecp_fingerprint_path": fp_file.display().to_string(),
         "public_key_hex": to_hex(&pk),
+        "qecp_fingerprint_hex": to_hex(&qecp_fp),
         "github_secret": GITHUB_SECRET_NAME,
         "note": "Paste the 64 hex chars from the seed file into the GitHub Actions secret. Do not commit the seed."
     }))
@@ -169,11 +220,13 @@ pub fn sign_artifact(artifact: &Path, seed_file: Option<&Path>) -> Result<Value,
         return Err(format!("artifact not found: {}", artifact.display()));
     }
     let seed = load_seed(seed_file)?;
-    let pk = public_from_seed(&seed);
+    let (_qecp_sk, qecp_pk) = derive_release_qecp_keypair(&seed);
+    let pk = qecp_pk.ed25519_pk;
     let embedded = release_public_key()?;
-    if pk != embedded {
+    let embedded_fp = release_qecp_fingerprint()?;
+    if pk != embedded || qecp_pk.fingerprint32() != embedded_fp {
         return Err(
-            "seed does not match the public key compiled into this binary; re-embed update-public.hex"
+            "seed does not match the QECP keys compiled into this binary; re-embed update-public.hex and update-qecp-fingerprint.hex"
                 .into(),
         );
     }
@@ -219,9 +272,9 @@ pub fn verify_artifact(artifact: &Path, sig: Option<&Path>) -> Result<Value, Str
     let sig_path = sig.map(Path::to_path_buf).unwrap_or_else(|| sig_path_for(artifact));
     let raw = fs::read_to_string(&sig_path)
         .map_err(|e| format!("read signature {}: {e}", sig_path.display()))?;
-    let signature = parse_hex64(&raw)?;
+    let bundle = parse_qecp_bundle_hex(&raw)?;
     let digest = sha256_file(artifact)?;
-    verify_digest(&digest, &signature)?;
+    verify_digest(&digest, &bundle)?;
     Ok(json!({
         "schema": "synth.update-verify/v1",
         "ok": true,
@@ -382,11 +435,7 @@ pub fn parse_github_release(body: &Value) -> Result<Value, String> {
 }
 
 fn fetch_github_latest() -> Result<Value, String> {
-    let agent = ureq::AgentBuilder::new()
-        .timeout(GITHUB_TIMEOUT)
-        .redirects(5)
-        .user_agent(USER_AGENT)
-        .build();
+    let agent = crate::pq_tls::agent(GITHUB_TIMEOUT, 5, USER_AGENT);
     let response = agent
         .get(GITHUB_API_LATEST)
         .set("User-Agent", USER_AGENT)
@@ -461,11 +510,7 @@ fn download_to_file(url: &str, dest: &Path, max_bytes: u64) -> Result<u64, Strin
     if let Some(parent) = dest.parent() {
         fs::create_dir_all(parent).map_err(|e| format!("create {}: {e}", parent.display()))?;
     }
-    let agent = ureq::AgentBuilder::new()
-        .timeout(DOWNLOAD_TIMEOUT)
-        .redirects(8)
-        .user_agent(USER_AGENT)
-        .build();
+    let agent = crate::pq_tls::agent(DOWNLOAD_TIMEOUT, 8, USER_AGENT);
     let response = agent
         .get(url)
         .set("User-Agent", USER_AGENT)
@@ -612,7 +657,7 @@ pub fn upgrade_latest_in(dest_dir: Option<&Path>) -> Result<Value, String> {
     let artifact = cache.join(portable_name);
     let sig = cache.join(sig_name);
     let downloaded = download_to_file(portable_url, &artifact, UPGRADE_MAX_BYTES)?;
-    download_to_file(sig_url, &sig, 4096)?;
+    download_to_file(sig_url, &sig, 32 * 1024)?;
     let verified = verify_artifact(&artifact, Some(&sig))?;
     let new_sha = verified
         .get("sha256")
@@ -838,17 +883,26 @@ mod tests {
     }
 
     #[test]
-    fn sign_verify_roundtrip_over_sha256() {
+    fn qecp87_sign_verify_roundtrip_and_tamper_rejection_over_sha256() {
         let mut seed = [0u8; 32];
         fill_os(&mut seed).unwrap();
-        let pk = public_from_seed(&seed);
-        let digest: [u8; 32] = Sha256::digest(b"synth-release-fixture").into();
-        let mut sig = [0u8; 64];
-        sign_with_context(&seed, &digest, RELEASE_SIGN_CONTEXT, &mut sig).unwrap();
-        verify_with_context(&pk, &digest, RELEASE_SIGN_CONTEXT, &sig).unwrap();
-        let mut bad = digest;
-        bad[0] ^= 1;
-        assert!(verify_with_context(&pk, &bad, RELEASE_SIGN_CONTEXT, &sig).is_err());
+        let (_sk, pk) = derive_release_qecp_keypair(&seed);
+        let fp = pk.fingerprint32();
+        let digest: [u8; 32] = Sha256::digest(b"synth-qecp-release-fixture").into();
+        let bundle = sign_digest(&seed, &digest).unwrap();
+        let verified_pk =
+            verify_signed_bundle87(&bundle, &digest, RELEASE_SIGN_CONTEXT, Some(&fp)).unwrap();
+        assert_eq!(verified_pk, pk);
+
+        // Tampering 1 bit in ML-DSA-87 half fails closed
+        let mut bad_pq = bundle;
+        bad_pq[3000] ^= 0x01;
+        assert!(verify_signed_bundle87(&bad_pq, &digest, RELEASE_SIGN_CONTEXT, Some(&fp)).is_err());
+
+        // Tampering 1 bit in Ed25519 half fails closed
+        let mut bad_ed = bundle;
+        bad_ed[QECP_BUNDLE87_WIRE_LEN - 4] ^= 0x01;
+        assert!(verify_signed_bundle87(&bad_ed, &digest, RELEASE_SIGN_CONTEXT, Some(&fp)).is_err());
     }
 
     #[test]
@@ -891,7 +945,9 @@ mod tests {
         let Ok(seed) = load_seed(None) else {
             return;
         };
-        assert_eq!(public_from_seed(&seed), release_public_key().unwrap());
+        let (_sk, qecp_pk) = derive_release_qecp_keypair(&seed);
+        assert_eq!(qecp_pk.ed25519_pk, release_public_key().unwrap());
+        assert_eq!(qecp_pk.fingerprint32(), release_qecp_fingerprint().unwrap());
     }
 
     #[test]

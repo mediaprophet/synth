@@ -496,11 +496,11 @@ pub fn query_remote_sparql_endpoint(
         _ => "application/sparql-results+json, application/json;q=0.9, text/turtle;q=0.8, application/n-triples;q=0.8, */*;q=0.1",
     };
 
-    let agent = ureq::AgentBuilder::new()
-        .timeout(Duration::from_secs(30))
-        .redirects(5)
-        .user_agent("Webizen-AI-Synth/0.1 (+https://github.com/mediaprophet/synth)")
-        .build();
+    let agent = crate::pq_tls::agent(
+        Duration::from_secs(30),
+        5,
+        "Webizen-AI-Synth/0.1 (+https://github.com/mediaprophet/synth)",
+    );
     let mut req = agent
         .post(&url)
         .set("Content-Type", "application/sparql-query; charset=utf-8")

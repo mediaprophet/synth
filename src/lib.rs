@@ -9,8 +9,11 @@ pub mod cli;
 mod host;
 pub mod mcp_full;
 pub mod model_validation;
+pub mod my_agents_provenance;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod operator;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod pq_tls;
 #[cfg(feature = "native-ui")]
 pub mod native_ui;
 pub mod present;
@@ -28,3 +31,8 @@ pub mod vibe_runtime;
 pub mod wasm_lite;
 pub mod web_server;
 pub use host::{HostSnapshot, NativeContext, NativeOutputRoot, SavedCandidate, SynthHost};
+pub use my_agents_provenance::{
+    validate_directory_asset_readiness, ContractedAgentInstrumentReceipt, CooperativeWorkScopeKind,
+    DirectoryAssetReadinessContext, MyAgentsAssetProvenanceEnvelope, ProvenanceLicensingRegime,
+    QarConstructAttemptCost,
+};

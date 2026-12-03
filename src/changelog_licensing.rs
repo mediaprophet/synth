@@ -8,10 +8,12 @@
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
-use std::{
-    fs,
-    path::{Path, PathBuf},
-    time::{SystemTime, UNIX_EPOCH},
+use std::{fs, path::{Path, PathBuf}, time::{SystemTime, UNIX_EPOCH}};
+
+pub use crate::my_agents_provenance::{
+    validate_directory_asset_readiness, ContractedAgentInstrumentReceipt, CooperativeWorkScopeKind,
+    DirectoryAssetReadinessContext, MyAgentsAssetProvenanceEnvelope, ProvenanceLicensingRegime,
+    QarConstructAttemptCost,
 };
 
 pub const CHANGELOG_SCHEMA: &str = "synth.asset.changelog/v1";
@@ -246,61 +248,83 @@ impl DualRegimeLicenseContract {
         }
     }
 
+    /// Build a [`DualRegimeLicenseContract`] from a validated [`MyAgentsAssetProvenanceEnvelope`],
+    /// preserving sole natural-person attribution and integer `div_round_bankers` obligation cap.
+    pub fn from_my_agents_provenance(
+        envelope: &MyAgentsAssetProvenanceEnvelope,
+        currency: &str,
+    ) -> Result<Self, String> {
+        envelope.validate()?;
+        let (regime, target_pool_t_cents, roi_multiplier, ongoing_royalty_bps, exempt, stage) =
+            match envelope.licensing_regime {
+                ProvenanceLicensingRegime::SelfExtinguishingCommonsProfile {
+                    roi_multiplier_bps,
+                    transitioned_to_commons,
+                } => (
+                    LicensingRegimeKind::PermissiveCommonsPaydown,
+                    envelope.regime_obligation_pool_cap_cents()?.max(0) as u64,
+                    (roi_multiplier_bps as f64) / 10_000.0,
+                    0,
+                    true,
+                    if transitioned_to_commons { "discharged_commons" } else { "valued_obligation" },
+                ),
+                ProvenanceLicensingRegime::OngoingCommercialRoyaltyProfile {
+                    royalty_rate_bps,
+                    natural_person_humanitarian_exempt,
+                    ..
+                } => (
+                    LicensingRegimeKind::PerpetualCreativeRoyalty,
+                    0,
+                    1.0,
+                    royalty_rate_bps as u16,
+                    natural_person_humanitarian_exempt,
+                    "human_adopted_release",
+                ),
+            };
+        let mut contract = Self::for_regime(&envelope.asset_id, regime);
+        contract.attributed_to = envelope.attributed_to_dids.clone();
+        contract.contract_stage = stage.into();
+        contract.target_pool_t_cents = target_pool_t_cents;
+        contract.roi_multiplier = roi_multiplier;
+        contract.currency = currency.into();
+        contract.human_rights_no_charge_permitted = exempt;
+        contract.ongoing_royalty_bps = ongoing_royalty_bps;
+        contract.validate()?;
+        Ok(contract)
+    }
+
     /// Enforce inalienable moral rights (`UDHR Art. 27(2) / ICESCR Art. 15(1)(c)`),
     /// `pc:RoiMultiplierCapShape` (`1.0 <= roi_multiplier <= 10.0`), and `S + W + H <= T`.
     pub fn validate(&self) -> Result<(), String> {
         if !self.inalienable_moral_rights {
-            return Err(
-                "Human-rights violation (UDHR Art. 27(2) / ICESCR Art. 15(1)(c)): moral rights are inalienable and cannot be waived or abandoned"
-                    .into(),
-            );
+            return Err("Human-rights violation (UDHR Art. 27(2) / ICESCR Art. 15(1)(c)): moral rights are inalienable and cannot be waived or abandoned".into());
         }
-        if !self.roi_multiplier.is_finite()
-            || self.roi_multiplier < 1.0
-            || self.roi_multiplier > 10.0
-        {
-            return Err(format!(
-                "SHACL violation (pc:RoiMultiplierCapShape): roi_multiplier {} outside [1.0, 10.0]",
-                self.roi_multiplier
-            ));
+        if !self.roi_multiplier.is_finite() || self.roi_multiplier < 1.0 || self.roi_multiplier > 10.0 {
+            return Err(format!("SHACL violation (pc:RoiMultiplierCapShape): roi_multiplier {} outside [1.0, 10.0]", self.roi_multiplier));
         }
         if !self.travels_with_artifact {
-            return Err(
-                "SHACL violation (spc:StickyProhibitionShape): travels_with_artifact must be true"
-                    .into(),
-            );
+            return Err("SHACL violation (spc:StickyProhibitionShape): travels_with_artifact must be true".into());
         }
         if self.attributed_to.is_empty() {
             return Err("SHACL violation: pc:attributedTo must name at least one creator".into());
         }
-        let committed = self
-            .settled_s_cents
-            .saturating_add(self.discharged_w_cents)
-            .saturating_add(self.holds_h_cents);
+        let committed = self.settled_s_cents.saturating_add(self.discharged_w_cents).saturating_add(self.holds_h_cents);
         if self.target_pool_t_cents > 0 && committed > self.target_pool_t_cents {
-            return Err(format!(
-                "Obligation pool invariant violated: S + W + H ({committed}) > T ({})",
-                self.target_pool_t_cents
-            ));
+            return Err(format!("Obligation pool invariant violated: S + W + H ({committed}) > T ({})", self.target_pool_t_cents));
         }
         Ok(())
     }
 
     pub fn remaining_recovery_cents(&self) -> u64 {
         self.target_pool_t_cents.saturating_sub(
-            self.settled_s_cents
-                .saturating_add(self.discharged_w_cents)
-                .saturating_add(self.holds_h_cents),
+            self.settled_s_cents.saturating_add(self.discharged_w_cents).saturating_add(self.holds_h_cents),
         )
     }
 
     pub fn is_commons_discharged(&self) -> bool {
         self.extinguishes_on_cost_recovery
             && self.target_pool_t_cents > 0
-            && self
-                .settled_s_cents
-                .saturating_add(self.discharged_w_cents)
-                >= self.target_pool_t_cents
+            && self.settled_s_cents.saturating_add(self.discharged_w_cents) >= self.target_pool_t_cents
     }
 
     pub fn digest_sha256(&self) -> String {
@@ -342,10 +366,7 @@ pub fn append_revision_and_license(
     contract.validate()?;
     let synth_dir = export_or_project_dir.join(".synth");
     fs::create_dir_all(&synth_dir).map_err(|e| format!(".synth dir: {e}"))?;
-
-    let changelog_path = synth_dir.join("changelog.json");
-    let license_path = synth_dir.join("license-contract.json");
-
+    let (changelog_path, license_path) = (synth_dir.join("changelog.json"), synth_dir.join("license-contract.json"));
     let mut changelog: AssetChangelog = if changelog_path.is_file() {
         let raw = fs::read_to_string(&changelog_path).map_err(|e| e.to_string())?;
         serde_json::from_str(&raw).map_err(|e| format!("changelog.json: {e}"))?
@@ -358,28 +379,15 @@ pub fn append_revision_and_license(
             revisions: Vec::new(),
         }
     };
-
     let next_rev = changelog.head_rev + 1;
-    let predecessor_ids = changelog
-        .revisions
-        .last()
-        .map(|r| vec![r.revision_id.clone()])
-        .unwrap_or_default();
-
+    let predecessor_ids = changelog.revisions.last().map(|r| vec![r.revision_id.clone()]).unwrap_or_default();
     let mut merkle = Sha256::new();
     for res in &changed_resources {
         merkle.update(res.key.as_bytes());
-        if let Some(ref h) = res.new_sha256 {
-            merkle.update(h.as_bytes());
-        }
+        if let Some(ref h) = res.new_sha256 { merkle.update(h.as_bytes()); }
     }
     let outputs_merkle_root = format!("{:x}", merkle.finalize());
-    let now = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_secs())
-        .unwrap_or(0);
-    let license_digest = contract.digest_sha256();
-
+    let now = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
     let mut entry = ChangelogRevisionEntry {
         rev_number: next_rev,
         revision_id: format!("r{next_rev}"),
@@ -395,74 +403,49 @@ pub fn append_revision_and_license(
         epistemic_horizon_q42_sha256: None,
         changed_resources,
         economics,
-        license_contract_digest: license_digest,
+        license_contract_digest: contract.digest_sha256(),
         revision_commitment_sha256: String::new(),
         attestation_kind: "host_build_attestation".into(),
         summary: summary.into(),
     };
     entry.revision_commitment_sha256 = compute_revision_commitment(&entry);
-
     changelog.head_rev = next_rev;
     changelog.total_effort_minutes += entry.economics.human_effort_minutes as u64;
     changelog.revisions.push(entry);
-
-    fs::write(
-        &changelog_path,
-        serde_json::to_vec_pretty(&changelog).map_err(|e| e.to_string())?,
-    )
-    .map_err(|e| e.to_string())?;
-    fs::write(
-        &license_path,
-        serde_json::to_vec_pretty(contract).map_err(|e| e.to_string())?,
-    )
-    .map_err(|e| e.to_string())?;
-
+    fs::write(&changelog_path, serde_json::to_vec_pretty(&changelog).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
+    fs::write(&license_path, serde_json::to_vec_pretty(contract).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
     Ok((changelog, contract.clone()))
 }
 
 /// Inspect or update an asset's changelog and dual-regime license contract via MCP (`synth_changelog_license`).
 pub fn dispatch_changelog_license_mcp(args: Value) -> Result<Value, String> {
-    let action = args
-        .get("action")
-        .and_then(Value::as_str)
-        .unwrap_or("inspect");
+    let action = args.get("action").and_then(Value::as_str).unwrap_or("inspect");
     let target_dir = args
         .get("project_dir")
         .and_then(Value::as_str)
         .map(PathBuf::from)
         .or_else(|| crate::project::current().map(|p| p.root.clone()))
-        .or_else(|| {
-            std::env::var("SYNTH_OUTPUT_ROOT")
-                .ok()
-                .map(|s| PathBuf::from(s.trim()))
-        })
+        .or_else(|| std::env::var("SYNTH_OUTPUT_ROOT").ok().map(|s| PathBuf::from(s.trim())))
         .ok_or("Specify project_dir or configure SYNTH_OUTPUT_ROOT")?;
-
     let synth_dir = target_dir.join(".synth");
-    let changelog_path = synth_dir.join("changelog.json");
-    let license_path = synth_dir.join("license-contract.json");
-
+    let (changelog_path, license_path) = (synth_dir.join("changelog.json"), synth_dir.join("license-contract.json"));
     match action {
         "inspect" => {
             let changelog: Value = if changelog_path.is_file() {
-                serde_json::from_str(&fs::read_to_string(&changelog_path).map_err(|e| e.to_string())?)
-                    .unwrap_or(Value::Null)
+                serde_json::from_str(&fs::read_to_string(&changelog_path).map_err(|e| e.to_string())?).unwrap_or(Value::Null)
             } else {
                 Value::Null
             };
             let contract: Option<DualRegimeLicenseContract> = if license_path.is_file() {
-                serde_json::from_str(&fs::read_to_string(&license_path).map_err(|e| e.to_string())?)
-                    .ok()
+                serde_json::from_str(&fs::read_to_string(&license_path).map_err(|e| e.to_string())?).ok()
             } else {
                 None
             };
-            let pool_status = contract.as_ref().map(|c| {
-                json!({
-                    "remaining_recovery_cents": c.remaining_recovery_cents(),
-                    "is_commons_discharged": c.is_commons_discharged(),
-                    "shacl_valid": c.validate().is_ok(),
-                })
-            });
+            let pool_status = contract.as_ref().map(|c| json!({
+                "remaining_recovery_cents": c.remaining_recovery_cents(),
+                "is_commons_discharged": c.is_commons_discharged(),
+                "shacl_valid": c.validate().is_ok(),
+            }));
             Ok(json!({
                 "schema": "synth.changelog-license-report/v1",
                 "project_dir": target_dir,
@@ -472,10 +455,7 @@ pub fn dispatch_changelog_license_mcp(args: Value) -> Result<Value, String> {
             }))
         }
         "set_license" => {
-            let asset_id = args
-                .get("asset_id")
-                .and_then(Value::as_str)
-                .unwrap_or("urn:qualia:asset:work");
+            let asset_id = args.get("asset_id").and_then(Value::as_str).unwrap_or("urn:qualia:asset:work");
             let regime = match args.get("regime").and_then(Value::as_str).unwrap_or("commons_paydown") {
                 "perpetual_royalty" => LicensingRegimeKind::PerpetualCreativeRoyalty,
                 "cc_by_nc_nd" | "qualia_cc_by_nc_nd" => LicensingRegimeKind::QualiaCcByNcNd4,
@@ -483,25 +463,13 @@ pub fn dispatch_changelog_license_mcp(args: Value) -> Result<Value, String> {
                 _ => LicensingRegimeKind::PermissiveCommonsPaydown,
             };
             let mut contract = DualRegimeLicenseContract::for_regime(asset_id, regime);
-            if let Some(t) = args.get("target_pool_t_cents").and_then(Value::as_u64) {
-                contract.target_pool_t_cents = t;
-            }
-            if let Some(roi) = args.get("roi_multiplier").and_then(Value::as_f64) {
-                contract.roi_multiplier = roi;
-            }
-            if let Some(s) = args.get("settled_s_cents").and_then(Value::as_u64) {
-                contract.settled_s_cents = s;
-            }
-            if let Some(up) = args.get("upstream_source_license").and_then(Value::as_str) {
-                contract.upstream_source_license = Some(up.to_owned());
-            }
+            if let Some(t) = args.get("target_pool_t_cents").and_then(Value::as_u64) { contract.target_pool_t_cents = t; }
+            if let Some(roi) = args.get("roi_multiplier").and_then(Value::as_f64) { contract.roi_multiplier = roi; }
+            if let Some(s) = args.get("settled_s_cents").and_then(Value::as_u64) { contract.settled_s_cents = s; }
+            if let Some(up) = args.get("upstream_source_license").and_then(Value::as_str) { contract.upstream_source_license = Some(up.to_owned()); }
             contract.validate()?;
             fs::create_dir_all(&synth_dir).map_err(|e| e.to_string())?;
-            fs::write(
-                &license_path,
-                serde_json::to_vec_pretty(&contract).map_err(|e| e.to_string())?,
-            )
-            .map_err(|e| e.to_string())?;
+            fs::write(&license_path, serde_json::to_vec_pretty(&contract).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
             Ok(json!({
                 "status": "ok",
                 "license_contract": contract,
