@@ -78,7 +78,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/etalon
-          ref: 27a3f2a68a847bc4c3dcb811a19019ba361920bf
+          ref: fbc48a3f9d6d183dbff5b727f866136ae37ed507
           path: etalon
 
       - name: Install Rust toolchain
@@ -233,7 +233,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/etalon
-          ref: 27a3f2a68a847bc4c3dcb811a19019ba361920bf
+          ref: fbc48a3f9d6d183dbff5b727f866136ae37ed507
           path: etalon
 
       - name: Install Rust toolchain
