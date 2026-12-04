@@ -133,6 +133,12 @@ fn production16_profile_is_explicit_bounded_and_invalid_profiles_refuse() {
     assert_eq!(resources[0]["bytes"],7);
     let authoring=backend.call("synth_produce_present",json!({"source":source,"quality_profile":"authoring"})).unwrap();
     assert_eq!(authoring["receipt"]["limits"]["total_resource_bytes"],2u64*1024*1024*1024);
+    let exhibit=backend.call("synth_produce_present",json!({"source":source,"quality_profile":"exhibit"})).unwrap();
+    assert_eq!(exhibit["receipt"]["quality_profile"],"exhibit");
+    assert_eq!(exhibit["receipt"]["limits"]["resource_bytes"],512*1024*1024);
+    assert_eq!(exhibit["receipt"]["limits"]["total_resource_bytes"],4u64*1024*1024*1024);
+    assert_eq!(exhibit["receipt"]["limits"]["package_bytes"],4u64*1024*1024*1024+512*1024*1024);
+    assert_eq!(exhibit["receipt"]["limits"]["asset_work_units"],8_000_000_000u64);
     let defaulted=backend.call("synth_produce_present",json!({"source":source})).unwrap();
     assert_eq!(defaulted["receipt"]["limits"]["total_resource_bytes"],2u64*1024*1024*1024);
     assert_eq!(defaulted["receipt"]["quality_profile"],"production16");
@@ -148,7 +154,7 @@ fn full_operation_catalogue_fits_real_stdio_transport_and_smaller_budget_refuses
             "\n",
             r#"{"jsonrpc":"2.0","method":"notifications/initialized"}"#,
             "\n",
-            r#"{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"synth_operations","arguments":{"detail":"full","limit":400}}}"#,
+            r#"{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"synth_operations","arguments":{"detail":"full","limit":512}}}"#,
             "\n"
         );
         let mut wire=Vec::new();

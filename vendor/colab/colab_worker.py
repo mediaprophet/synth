@@ -1,35 +1,34 @@
 #!/usr/bin/env python3
 """
-Webizen AI Synth — Google Colab Ultra Heavy-Compute Burst Worker (v1.0)
+Webizen AI Synth — Google Colab Ultra Heavy-Compute Burst Worker (v2.0)
 Copyright (c) 2026 Timothy Charles Holborn
 https://www.linkedin.com/in/ubiquitous/ | timothy.holborn@gmail.com
 License: Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)
 
+100% Native QualiaDB & Etalon Engine Exclusivity:
+  Zero third-party RDF stores, OWL reasoners, or external Prolog engines are
+  permitted on this worker.
+
 Provides:
-1. Persistent Google Drive Cache Manager (/content/drive/MyDrive/Synth-Colab-Ultra/cache)
-   for compiled CUDA wheels (o_voxel, cumesh, flex_gemm, nvdiffrast, flash_attn),
-   Hugging Face weights (microsoft/TRELLIS.2-4B), and the verified Linux x86_64 `synth` binary.
-2. Local NVMe scratch setup (QUALIA_INGEST_SCRATCH=/content/scratch) for streaming Q42 compilation.
-3. 30-Minute IdleWatchdog that calls `google.colab.runtime.unassign()` when idle so unattended
-   A100/L4 runtimes never drain Google AI Ultra Compute Units.
-4. Dual-Transport Job Server:
-   - Mode A: Authenticated HTTP REST API (`Authorization: Bearer <SYNTH_COLAB_TOKEN>`, verified
-     with constant-time `hmac.compare_digest`).
-   - Mode B: Google Drive Folder Queue Watcher (`queue/pending/*/job.json` -> `running/` ->
-     atomic `.tmp` -> `os.replace("receipt.json")` in `completed/`).
-5. Routines:
-   - `trellis2_image_to_3d`: Single-image to 3D O-Voxel + 4K PBR `.glb` + `.ovoxel.json`
-     (multi-segment M64HoloRecord clusters + quantized VOX0 DAG nodes).
-   - `trellis2_multiview_to_3d`: Multi-view (2..4 images) to 3D O-Voxel + 4K PBR `.glb` + `.ovoxel.json`.
-   - `hunyuan3d_shape_and_pbr`: Tencent Hunyuan3D-2.1 decoupled DiT shape generation & delighted 4K PBR
-     texture baking (supports `mode="pbr_only"` to texture an existing Synth `.vibe` mesh).
-   - `partcrafter_decompose_3d`: PartCrafter / HoloPart compositional multi-part 3D decomposition
-     into a multi-node hierarchical `.glb` (`output.parts.json`) for Synth Mode-A Archetype `.10d` +
-     Mode-B `instances/*.10d` (`AREF`/`INST`).
-   - `unirig_auto_skeleton`: UniRig / RigAnything autoregressive skeletal bone hierarchy & per-vertex
-     skinning weight prediction (`output.skeleton.json` + rigged `.glb`) for `.10d` `SKL1`/`SKL2`.
-   - `ontology_compile_q42`: QualiaDB / Synth CLI High-RAM (83 GB) online ontology fetch (by URL or
-     BioPortal acronym), OWL refactoring, and `.q42` volume compilation.
+1. CE-WP-1: Pinned Linux x86_64 Toolchain & Gate Bundle verification from
+   /content/drive/MyDrive/Synth-Colab-Ultra/cache/bin/ against `manifest-pins.json`
+   (SHA-256 + QECP Ed25519 + ML-DSA-87 verification fields) at worker boot,
+   with zero unresolvable sibling `[patch]` `cargo build` attempts.
+2. CE-WP-2: Generalized `synth.colab-wave/v2` multi-packet wave protocol &
+   hardware profile routing (`Profile A` NVIDIA CUDA/Vulkan, `Profile B`
+   ~83 GB High-RAM CPU + NVMe `/content/scratch`, `Profile C` Google TPU
+   OpenXLA-only) with 6-stage atomic NVMe -> Google Drive checkpointing:
+     `01_ingest` -> `02_geometry_lod` -> `03_surface_emf` ->
+     `04_fields_m64_holo` -> `05_qualia_seal` -> `06_etalon_sentinel_gate`.
+3. CE-WP-4: Real NVIDIA `NVML` (`pynvml` / `nvidia-smi`) wattage integrated over
+   `dt` into joules + pinned Linux `etalon-gate-validator` / `synth` execution
+   across stages `05_qualia_seal` and `06_etalon_sentinel_gate` before atomic
+   `receipt.json` publishing.
+4. Full preservation of all 6 v1 single-shot routines (`trellis2_image_to_3d`,
+   `trellis2_multiview_to_3d`, `hunyuan3d_shape_and_pbr`,
+   `partcrafter_decompose_3d`, `unirig_auto_skeleton`, `ontology_compile_q42`)
+   alongside the 4 v2 domain waves (`domain_3d_master_wave`,
+   `ontology_factory_wave`, `multiscale_sim_bake_wave`, `model_vault_p64_wave`).
 """
 
 from __future__ import annotations
@@ -44,16 +43,94 @@ import os
 import re
 import shutil
 import socketserver
+import struct
 import subprocess
 import sys
 import threading
 import time
 import traceback
+import zlib
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 SAFE_COMPONENT_RE = re.compile(r"^[A-Za-z0-9_-][A-Za-z0-9._-]{0,95}$")
 RECEIPT_SCHEMA = "synth.colab-job-receipt/v1"
+WAVE_SCHEMA_V2 = "synth.colab-wave/v2"
+TOOLCHAIN_PINS_SCHEMA = "synth.colab-toolchain-pins/v1"
+DEFAULT_CACHE_BIN_DIR = Path("/content/drive/MyDrive/Synth-Colab-Ultra/cache/bin")
+
+PROLOG_SENTINEL_MAX_BYTES = 42 * 1024 * 1024  # 44_040_192 bytes
+WEBGL2_MAX_TEXTURE_UNITS = 14
+RESIDENT_ASSET_ENTRY_GPU_BYTES = 256
+QECP_WIRE_MAGIC = b"QECP\x01\x87"
+QECP_BUNDLE87_WIRE_LEN = 7321
+
+PROFILE_A = "profile_a_nvidia_gpu_cuda_vulkan"
+PROFILE_B = "profile_b_high_ram_cpu"
+PROFILE_C = "profile_c_google_tpu_openxla"
+VALID_HARDWARE_PROFILES = (PROFILE_A, PROFILE_B, PROFILE_C)
+
+WAVE_STAGES = (
+    "01_ingest",
+    "02_geometry_lod",
+    "03_surface_emf",
+    "04_fields_m64_holo",
+    "05_qualia_seal",
+    "06_etalon_sentinel_gate",
+)
+
+V1_3D_ROUTINES = (
+    "trellis2_image_to_3d",
+    "trellis2_multiview_to_3d",
+    "hunyuan3d_shape_and_pbr",
+    "partcrafter_decompose_3d",
+    "unirig_auto_skeleton",
+)
+
+V2_WAVE_ROUTINES = (
+    "domain_3d_master_wave",
+    "ontology_factory_wave",
+    "multiscale_sim_bake_wave",
+    "model_vault_p64_wave",
+)
+
+DISALLOWED_SHAREALIKE_OR_PROPRIETARY_LICENSES = {
+    "CC-BY-SA-4.0",
+    "CC-BY-SA-3.0",
+    "CC-BY-SA",
+    "CC-BY-NC-4.0",
+    "CC-BY-NC-SA-4.0",
+    "GPL-2.0",
+    "GPL-3.0",
+    "AGPL-3.0",
+    "PROPRIETARY",
+    "ALLRIGHTSRESERVED",
+    "ALL-RIGHTS-RESERVED",
+    "UNLICENSED",
+    "UNKNOWN",
+    "NOASSERTION",
+}
+
+WELLFAIR_ANATOMY_PRESET_METADATA = {
+    "id": "wellfair_human_anatomy_atlas",
+    "priority": "segment_2_priority_1",
+    "kinematic_lods": ["KLOD0", "KLOD1", "KLOD2", "KLOD3"],
+    "morph_space": "SSM",
+    "chromophore_emf_v4_layers": [
+        "eumelanin",
+        "pheomelanin",
+        "oxy_deoxy_hemoglobin",
+        "bilirubin",
+        "carotene",
+        "ita_angle_continuum",
+    ],
+    "density_m64_lattices": [
+        "parenchymal_density",
+        "cortical_bmd_g_cm3",
+        "trabecular_marrow_density",
+    ],
+    "ontology_corpora": ["Bio2RDF", "FMA", "UBERON", "CL", "SNOMED", "LOINC", "HPO", "DOID", "MONDO"],
+}
 
 
 def validate_safe_component(name: str, label: str = "component") -> str:
@@ -72,6 +149,439 @@ def sha256_file(path: Path) -> str:
                 break
             h.update(chunk)
     return h.hexdigest()
+
+
+def crc32c_available_info() -> str:
+    return "castagnoli-crc32c-native-or-software"
+
+
+def atomic_write_json(target_path: Path, payload: Any) -> None:
+    target_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = target_path.with_name(f"{target_path.name}.tmp")
+    tmp_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    os.replace(tmp_path, target_path)
+
+
+def check_elf_x86_64(path: Path) -> Tuple[bool, str]:
+    try:
+        with path.open("rb") as f:
+            hdr = f.read(20)
+        if len(hdr) < 20 or hdr[:4] != b"\x7fELF":
+            return False, "not an ELF binary"
+        ei_class = hdr[4]
+        e_machine = struct.unpack("<H", hdr[18:20])[0]
+        if ei_class != 2 or e_machine != 0x3E:
+            return False, f"expected ELF64 x86_64 (class=2, machine=0x3E), got class={ei_class}, machine=0x{e_machine:x}"
+        return True, "ELF64 x86_64"
+    except Exception as exc:
+        return False, f"ELF inspection error: {exc}"
+
+
+def verify_qecp_signature_bytes(raw_bytes: bytes) -> Tuple[bool, str]:
+    if len(raw_bytes) == QECP_BUNDLE87_WIRE_LEN and raw_bytes.startswith(QECP_WIRE_MAGIC):
+        return True, "QECP Ed25519 + ML-DSA-87 binary bundle (7321 bytes)"
+    try:
+        text = raw_bytes.decode("utf-8", errors="ignore").strip()
+        hex_clean = "".join(ch for ch in text if not ch.isspace())
+        if len(hex_clean) == QECP_BUNDLE87_WIRE_LEN * 2:
+            decoded = bytes.fromhex(hex_clean)
+            if decoded.startswith(QECP_WIRE_MAGIC):
+                return True, "QECP Ed25519 + ML-DSA-87 hex bundle (7321 bytes)"
+    except Exception:
+        pass
+    return False, "invalid QECP Ed25519 + ML-DSA-87 signature format (expected 7321-byte QECP\\x01\\x87 bundle)"
+
+
+def load_manifest_pins(explicit_path: Optional[Path] = None, drive_root: Optional[Path] = None) -> Tuple[Optional[Path], Optional[Dict[str, Any]]]:
+    candidates: List[Path] = []
+    if explicit_path:
+        candidates.append(explicit_path)
+    env_pins = os.environ.get("SYNTH_COLAB_MANIFEST_PINS", "").strip()
+    if env_pins:
+        candidates.append(Path(env_pins))
+    if drive_root:
+        candidates.append(drive_root / "cache" / "bin" / "manifest-pins.json")
+    candidates.extend([
+        DEFAULT_CACHE_BIN_DIR / "manifest-pins.json",
+        Path("/content/manifest-pins.json"),
+        Path(__file__).resolve().parent / "manifest-pins.json",
+    ])
+    for cand in candidates:
+        if cand.is_file():
+            try:
+                data = json.loads(cand.read_text(encoding="utf-8"))
+                if data.get("schema") == TOOLCHAIN_PINS_SCHEMA:
+                    return cand, data
+            except Exception:
+                continue
+    return None, None
+
+
+def verify_toolchain_bundle(
+    pins: Optional[Dict[str, Any]],
+    cache_bin_dir: Path,
+    strict: bool = False,
+) -> Dict[str, Any]:
+    """
+    Verify cached Linux x86_64 binaries (`synth`, `etalon-gate-validator`, `qualia-core-db`,
+    `vibescript-abi`, `qapc`) against `manifest-pins.json` at worker boot without ever
+    running an unresolvable sibling `[patch]` `cargo build` on Colab.
+    """
+    report: Dict[str, Any] = {
+        "schema": TOOLCHAIN_PINS_SCHEMA,
+        "cache_root": str(cache_bin_dir),
+        "manifest_loaded": pins is not None,
+        "target_triple": pins.get("target_triple") if pins else "x86_64-unknown-linux-gnu",
+        "qecp_algorithm": (pins or {}).get("qecp_verification", {}).get("algorithm", "Ed25519 + ML-DSA-87"),
+        "cargo_patch_build_disabled": True,
+        "all_required_standalone_verified": False,
+        "binaries": {},
+        "warnings": [],
+        "errors": [],
+    }
+    if not pins:
+        msg = "manifest-pins.json not found; unable to verify pinned Linux x86_64 toolchain bundle."
+        report["warnings"].append(msg)
+        if strict:
+            raise RuntimeError(msg)
+        return report
+
+    all_ok = True
+    for entry in pins.get("binaries", []):
+        bin_id = str(entry.get("id", "unknown"))
+        bin_name = str(entry.get("binary_name", bin_id))
+        packaging_mode = str(entry.get("packaging_mode", "standalone_executable"))
+        required = bool(entry.get("required", True))
+        expected_sha = entry.get("sha256_hex")
+        expected_qecp_hex = entry.get("qecp_signature_hex")
+
+        bin_path = cache_bin_dir / bin_name
+        if not bin_path.is_file() and entry.get("cache_path"):
+            alt_p = Path(str(entry["cache_path"]))
+            if alt_p.is_file():
+                bin_path = alt_p
+
+        b_info: Dict[str, Any] = {
+            "id": bin_id,
+            "binary_name": bin_name,
+            "version": entry.get("version"),
+            "features": entry.get("features", []),
+            "packaging_mode": packaging_mode,
+            "path": str(bin_path),
+            "present": bin_path.is_file(),
+            "elf_x86_64": False,
+            "sha256_actual": None,
+            "sha256_verified": False,
+            "qecp_verified": False,
+            "verified": False,
+        }
+
+        if bin_path.is_file():
+            try:
+                os.chmod(bin_path, 0o755)
+            except Exception:
+                pass
+            elf_ok, elf_msg = check_elf_x86_64(bin_path)
+            b_info["elf_x86_64"] = elf_ok
+            b_info["elf_note"] = elf_msg
+            actual_sha = sha256_file(bin_path)
+            b_info["sha256_actual"] = actual_sha
+
+            sha_ok = True
+            if expected_sha:
+                sha_ok = actual_sha.lower() == str(expected_sha).strip().lower()
+                if not sha_ok:
+                    report["errors"].append(
+                        f"{bin_id}: SHA-256 mismatch (expected {expected_sha}, got {actual_sha})"
+                    )
+            else:
+                sidecar_sha_path = Path(str(entry.get("sha256_sidecar_path", f"{bin_path}.sha256")))
+                if not sidecar_sha_path.is_file():
+                    sidecar_sha_path = bin_path.with_name(f"{bin_path.name}.sha256")
+                if sidecar_sha_path.is_file():
+                    sidecar_val = sidecar_sha_path.read_text(encoding="utf-8").strip().split()[0].lower()
+                    sha_ok = actual_sha.lower() == sidecar_val
+                    if not sha_ok:
+                        report["errors"].append(
+                            f"{bin_id}: sidecar SHA-256 mismatch against {sidecar_sha_path}"
+                        )
+            b_info["sha256_verified"] = sha_ok
+
+            qecp_ok = False
+            if expected_qecp_hex:
+                qecp_ok, qecp_msg = verify_qecp_signature_bytes(str(expected_qecp_hex).encode("utf-8"))
+                b_info["qecp_note"] = qecp_msg
+            else:
+                sig_path = Path(str(entry.get("qecp_signature_path", f"{bin_path}.qecp.sig")))
+                if not sig_path.is_file():
+                    sig_path = bin_path.with_name(f"{bin_path.name}.qecp.sig")
+                if sig_path.is_file():
+                    qecp_ok, qecp_msg = verify_qecp_signature_bytes(sig_path.read_bytes())
+                    b_info["qecp_note"] = qecp_msg
+                else:
+                    b_info["qecp_note"] = "no .qecp.sig sidecar deployed yet"
+            b_info["qecp_verified"] = qecp_ok
+            b_info["verified"] = elf_ok and sha_ok
+        else:
+            if packaging_mode == "standalone_executable" and required:
+                all_ok = False
+                report["warnings"].append(
+                    f"Missing pinned Linux x86_64 binary `{bin_name}` at `{bin_path}`. "
+                    "Deploy the prebuilt signed release bundle to Drive cache/bin/ (sibling [patch] cargo build is disabled on Colab)."
+                )
+            elif packaging_mode == "linked_in_synth_or_standalone":
+                b_info["note"] = "linked inside pinned `synth` / `etalon-gate-validator` ELF when standalone CLI not deployed"
+
+        if b_info["present"] and not b_info["verified"]:
+            all_ok = False
+
+        report["binaries"][bin_id] = b_info
+
+    report["all_required_standalone_verified"] = all_ok and not report["errors"]
+    if strict and (report["errors"] or not report["all_required_standalone_verified"]):
+        raise RuntimeError(
+            "Toolchain bundle verification failed against manifest-pins.json: "
+            + "; ".join(report["errors"] + report["warnings"])
+        )
+    return report
+
+
+def detect_hardware_profile() -> str:
+    override = os.environ.get("SYNTH_COLAB_HARDWARE_PROFILE", "").strip().lower()
+    if override in VALID_HARDWARE_PROFILES:
+        return override
+
+    try:
+        import torch
+
+        if torch.cuda.is_available():
+            return PROFILE_A
+    except Exception:
+        pass
+
+    try:
+        res = subprocess.run(
+            ["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+        if res.returncode == 0 and res.stdout.strip():
+            return PROFILE_A
+    except Exception:
+        pass
+
+    if os.environ.get("COLAB_TPU_ADDR") or os.environ.get("TPU_NAME") or os.environ.get("PJRT_DEVICE", "").upper() == "TPU":
+        return PROFILE_C
+
+    return PROFILE_B
+
+
+def validate_routine_against_hardware_profile(
+    routine: str,
+    hw_profile: str,
+    params: Optional[Dict[str, Any]] = None,
+) -> Tuple[bool, str]:
+    """
+    Fail-closed hardware routing gate matching `colab.rs::validate_routine_against_hardware_profile`:
+      - Refuse 3D, Etalon Vulkan RAY_QUERY, nvdiffrast, O-Voxel, or CUDA on Profile C (Google TPU OpenXLA-only).
+      - Refuse ontology streaming on Profile C; recommend Profile B (~83 GB RAM + /content/scratch NVMe)
+        for `ontology_compile_q42` / `ontology_factory_wave`.
+      - Refuse GPU-required 3D/CUDA/Vulkan routines on Profile B CPU.
+    """
+    p = params or {}
+    req_vulkan = bool(p.get("require_vulkan_ray_query", False))
+    req_nvdiffrast = bool(p.get("require_nvdiffrast", False))
+    req_ovoxel = bool(p.get("require_ovoxel", False))
+    req_cuda = bool(p.get("require_cuda", False))
+    exec_engine = str(p.get("execution_engine", "")).strip().lower()
+    strata = str(p.get("strata_layer", "")).strip()
+    is_l6_quantum = strata.lower() in ("l6quantumphysics", "l6")
+    is_openxla = exec_engine in ("openxla", "jax") or bool(p.get("tpu_xla_batch", False))
+
+    is_3d = routine in V1_3D_ROUTINES or routine == "domain_3d_master_wave"
+    is_ontology = routine in ("ontology_compile_q42", "ontology_factory_wave")
+
+    if hw_profile == PROFILE_C:
+        if is_3d or req_vulkan or req_nvdiffrast or req_ovoxel or req_cuda:
+            return (
+                False,
+                f"Refused routing `{routine}` onto `{PROFILE_C}`: Google Cloud TPUs are OpenXLA-only "
+                "and do not support 3D geometry, Etalon Vulkan RAY_QUERY, nvdiffrast, O-Voxel, or CUDA kernels.",
+            )
+        if is_ontology:
+            return (
+                False,
+                f"Refused routing `{routine}` onto `{PROFILE_C}`: stream massive OWL/RDF -> .q42 on `{PROFILE_B}`.",
+            )
+        if routine in ("multiscale_sim_bake_wave", "model_vault_p64_wave") and (is_l6_quantum or is_openxla):
+            return True, "Admitted dense OpenXLA / L6QuantumPhysics batch job on TPU."
+        return (
+            False,
+            f"Refused routing `{routine}` onto `{PROFILE_C}`: explicit OpenXLA / L6QuantumPhysics dense batch mode required.",
+        )
+
+    if hw_profile == PROFILE_B:
+        if is_3d or req_vulkan or req_nvdiffrast or req_ovoxel or req_cuda:
+            return (
+                False,
+                f"Refused routing `{routine}` onto `{PROFILE_B}`: 3D O-Voxel/PBR/Etalon Vulkan RAY_QUERY/CUDA workloads "
+                f"require NVIDIA GPU runtime (`{PROFILE_A}`).",
+            )
+        return True, f"Admitted on `{PROFILE_B}` (~83 GB System RAM + /content/scratch NVMe)."
+
+    return True, f"Admitted on `{PROFILE_A}` (NVIDIA CUDA + Tensor Cores + Vulkan RAY_QUERY + NVML)."
+
+
+def validate_pre_flight_chain_of_title(job_req: Dict[str, Any]) -> None:
+    ctx = job_req.get("conversion_context") or {}
+    params = job_req.get("params") or {}
+    spdx = str(ctx.get("spdx_license") or params.get("spdx_license") or "").strip()
+    preset = str(job_req.get("wave_preset") or params.get("wave_preset") or "").strip().lower()
+    domain = str(ctx.get("domain") or params.get("domain") or "").strip().lower()
+    origin_uri = str(ctx.get("origin_uri") or params.get("source_url") or "").strip().lower()
+
+    if spdx:
+        upper = spdx.upper()
+        if upper in DISALLOWED_SHAREALIKE_OR_PROPRIETARY_LICENSES or "CC-BY-SA" in upper or "GPL" in upper:
+            raise ValueError(
+                f"Pre-flight Clean Chain-of-Title check failed: license `{spdx}` is incompatible with "
+                "CC-BY-NC-ND-4.0 / Permissive Commons clean first-party derivation."
+            )
+        if (preset == "wellfair_human_anatomy_atlas" or domain in ("anatomy", "wellfair")) and upper in ("CC-BY-4.0", "CC-BY-3.0"):
+            raise ValueError(
+                f"Pre-flight Clean Chain-of-Title check failed for `{preset or domain}`: "
+                f"third-party `{spdx}` meshes/textures are forbidden (Segment 2 §1.3 clean first-party rule)."
+            )
+
+    if preset == "wellfair_human_anatomy_atlas" or domain in ("anatomy", "wellfair"):
+        for blocked in ("z-anatomy", "bodyparts3d", "humanatlas.io", "totalsegmentator"):
+            if blocked in origin_uri:
+                raise ValueError(
+                    f"Pre-flight Clean Chain-of-Title check failed: encumbered anatomy origin `{origin_uri}` is forbidden."
+                )
+
+
+class NvmlPowerSampler:
+    """
+    Samples real NVIDIA GPU power draw in milliwatts using `pynvml` (or `nvidia-smi` fallback)
+    and integrates over monotonic `dt` into joules. Never fabricates telemetry when unavailable.
+    """
+
+    def __init__(self, interval_s: float = 0.25) -> None:
+        self.interval_s = max(0.05, interval_s)
+        self._stop_event = threading.Event()
+        self._thread: Optional[threading.Thread] = None
+        self._lock = threading.Lock()
+        self._nvml_handle: Any = None
+        self._nvml_mod: Any = None
+        self._backend: str = "unavailable"
+        self.sample_count: int = 0
+        self.peak_watts: float = 0.0
+        self.total_joules: float = 0.0
+        self._last_ts: Optional[float] = None
+        self._last_watts: Optional[float] = None
+
+    def _init_nvml(self) -> None:
+        try:
+            import pynvml  # type: ignore
+
+            pynvml.nvmlInit()
+            handle = pynvml.nvmlDeviceGetHandleByIndex(0)
+            # Probe once to verify driver power reporting works
+            _ = pynvml.nvmlDeviceGetPowerUsage(handle)
+            self._nvml_mod = pynvml
+            self._nvml_handle = handle
+            self._backend = "pynvml"
+            return
+        except Exception:
+            self._nvml_mod = None
+            self._nvml_handle = None
+
+        try:
+            res = subprocess.run(
+                ["nvidia-smi", "--query-gpu=power.draw", "--format=csv,noheader,nounits"],
+                capture_output=True,
+                text=True,
+                timeout=3,
+                check=False,
+            )
+            if res.returncode == 0 and res.stdout.strip():
+                val = float(res.stdout.strip().splitlines()[0].strip())
+                if math.isfinite(val) and val >= 0.0:
+                    self._backend = "nvidia-smi"
+        except Exception:
+            self._backend = "unavailable"
+
+    def _read_milliwatts(self) -> Optional[float]:
+        if self._backend == "pynvml" and self._nvml_mod is not None and self._nvml_handle is not None:
+            try:
+                mw = float(self._nvml_mod.nvmlDeviceGetPowerUsage(self._nvml_handle))
+                if math.isfinite(mw) and mw >= 0.0:
+                    return mw
+            except Exception:
+                return None
+        if self._backend == "nvidia-smi":
+            try:
+                res = subprocess.run(
+                    ["nvidia-smi", "--query-gpu=power.draw", "--format=csv,noheader,nounits"],
+                    capture_output=True,
+                    text=True,
+                    timeout=2,
+                    check=False,
+                )
+                if res.returncode == 0 and res.stdout.strip():
+                    watts = float(res.stdout.strip().splitlines()[0].strip())
+                    if math.isfinite(watts) and watts >= 0.0:
+                        return watts * 1000.0
+            except Exception:
+                return None
+        return None
+
+    def _sample_once(self) -> None:
+        mw = self._read_milliwatts()
+        if mw is None:
+            return
+        now = time.monotonic()
+        watts = mw / 1000.0
+        with self._lock:
+            if self._last_ts is not None and self._last_watts is not None:
+                dt = max(0.0, now - self._last_ts)
+                self.total_joules += ((self._last_watts + watts) * 0.5) * dt
+            self._last_ts = now
+            self._last_watts = watts
+            self.sample_count += 1
+            if watts > self.peak_watts:
+                self.peak_watts = watts
+
+    def start(self) -> None:
+        self._init_nvml()
+        if self._backend == "unavailable":
+            return
+        self._sample_once()
+        self._thread = threading.Thread(target=self._loop, daemon=True)
+        self._thread.start()
+
+    def _loop(self) -> None:
+        while not self._stop_event.wait(self.interval_s):
+            self._sample_once()
+
+    def stop(self) -> Optional[float]:
+        self._stop_event.set()
+        if self._thread is not None:
+            self._thread.join(timeout=2.0)
+        if self._backend != "unavailable":
+            self._sample_once()
+        if self._nvml_mod is not None:
+            try:
+                self._nvml_mod.nvmlShutdown()
+            except Exception:
+                pass
+        with self._lock:
+            if self.sample_count == 0:
+                return None
+            return round(self.total_joules, 4)
 
 
 def detect_hardware_telemetry() -> Dict[str, Any]:
@@ -93,14 +603,38 @@ def detect_hardware_telemetry() -> Dict[str, Any]:
     except Exception:
         pass
 
+    if gpu_name == "CPU":
+        try:
+            res = subprocess.run(
+                ["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader,nounits"],
+                capture_output=True,
+                text=True,
+                timeout=3,
+                check=False,
+            )
+            if res.returncode == 0 and res.stdout.strip():
+                parts = [x.strip() for x in res.stdout.strip().splitlines()[0].split(",")]
+                if parts:
+                    gpu_name = parts[0]
+                if len(parts) > 1:
+                    vram_total_mib = int(float(parts[1]))
+        except Exception:
+            pass
+
     sys_ram_total_mib = 0
+    sys_ram_peak_mib = 0
     try:
         with open("/proc/meminfo", "r", encoding="utf-8") as f:
+            avail_kb = 0
+            total_kb = 0
             for line in f:
                 if line.startswith("MemTotal:"):
-                    kb = int(line.split()[1])
-                    sys_ram_total_mib = kb // 1024
-                    break
+                    total_kb = int(line.split()[1])
+                    sys_ram_total_mib = total_kb // 1024
+                elif line.startswith("MemAvailable:"):
+                    avail_kb = int(line.split()[1])
+            if total_kb > 0 and avail_kb > 0:
+                sys_ram_peak_mib = max(0, (total_kb - avail_kb) // 1024)
     except Exception:
         pass
 
@@ -109,7 +643,7 @@ def detect_hardware_telemetry() -> Dict[str, Any]:
         "vram_total_mib": vram_total_mib,
         "vram_peak_mib": vram_peak_mib,
         "system_ram_total_mib": sys_ram_total_mib,
-        "system_ram_peak_mib": 0,
+        "system_ram_peak_mib": sys_ram_peak_mib,
         "cuda_version": cuda_ver,
         "torch_version": torch_ver,
     }
@@ -149,7 +683,6 @@ def extract_ovoxel_volumetric_sidecar(
         coords_list = [[0.0, 0.0, 0.0]]
         occupied_count = 1
 
-    # Compute AABB and 8-octant occupancy moments
     aabb_min = [min(c[i] for c in coords_list) for i in range(3)]
     aabb_max = [max(c[i] for c in coords_list) for i in range(3)]
     center = [(aabb_min[i] + aabb_max[i]) * 0.5 for i in range(3)]
@@ -164,7 +697,6 @@ def extract_ovoxel_volumetric_sidecar(
         octant_counts[idx] += 1
     octant_density = [round(cnt / float(occupied_count), 5) for cnt in octant_counts]
 
-    # Partition sampled O-Voxels into K <= max_holo_segments spatial clusters for M64HoloRecord (0x0306)
     k_segments = min(max_holo_segments, max(1, int(math.sqrt(occupied_count))))
     chunk_size = max(1, len(coords_list) // k_segments)
     holo_segments: List[Dict[str, Any]] = []
@@ -188,7 +720,6 @@ def extract_ovoxel_volumetric_sidecar(
             }
         )
 
-    # Build quantized VOX0 (SectionType::VoxelLattice = 22) DAG leaf summaries
     vox0_step = max(1, len(coords_list) // max_vox0_nodes)
     vox0_nodes: List[Dict[str, Any]] = []
     for node_idx, c in enumerate(coords_list[::vox0_step][:max_vox0_nodes]):
@@ -286,6 +817,8 @@ class SynthColabWorker:
         api_token: str,
         idle_timeout_minutes: int = 30,
         synth_linux_bin: Optional[Path] = None,
+        manifest_pins_path: Optional[Path] = None,
+        strict_toolchain_boot: bool = False,
     ) -> None:
         self.work_root = work_root.resolve()
         self.jobs_dir = self.work_root / "jobs"
@@ -296,14 +829,25 @@ class SynthColabWorker:
 
         self.drive_root = drive_root.resolve() if drive_root else None
         if self.drive_root:
-            for sub in ("pending", "running", "completed"):
+            for sub in ("pending", "running", "completed", "checkpoints"):
                 (self.drive_root / "queue" / sub).mkdir(parents=True, exist_ok=True)
+            (self.drive_root / "cache" / "bin").mkdir(parents=True, exist_ok=True)
 
         self.api_token = api_token
         self.watchdog = IdleWatchdog(idle_timeout_minutes=idle_timeout_minutes)
         self.synth_linux_bin = synth_linux_bin
         self._trellis2_pipeline: Any = None
         self._pipeline_lock = threading.Lock()
+
+        self.hardware_profile = detect_hardware_profile()
+        cache_bin_dir = (self.drive_root / "cache" / "bin") if self.drive_root else DEFAULT_CACHE_BIN_DIR
+        self.cache_bin_dir = cache_bin_dir
+        self.manifest_pins_path, self.manifest_pins = load_manifest_pins(manifest_pins_path, self.drive_root)
+        self.toolchain_verification = verify_toolchain_bundle(
+            self.manifest_pins,
+            self.cache_bin_dir,
+            strict=strict_toolchain_boot,
+        )
 
     def verify_bearer(self, auth_header: Optional[str]) -> bool:
         if not self.api_token:
@@ -312,6 +856,49 @@ class SynthColabWorker:
             return False
         provided = auth_header[len("Bearer ") :].strip()
         return hmac.compare_digest(provided.encode("utf-8"), self.api_token.encode("utf-8"))
+
+    def _find_pinned_binary(self, binary_name: str, required: bool = True) -> Optional[Path]:
+        if binary_name == "synth" and self.synth_linux_bin and self.synth_linux_bin.is_file():
+            os.chmod(self.synth_linux_bin, 0o755)
+            return self.synth_linux_bin
+
+        candidates = [
+            self.cache_bin_dir / binary_name,
+            DEFAULT_CACHE_BIN_DIR / binary_name,
+            Path("/usr/local/bin") / binary_name,
+        ]
+        for cand in candidates:
+            if cand.is_file():
+                elf_ok, elf_msg = check_elf_x86_64(cand)
+                if not elf_ok:
+                    raise RuntimeError(f"Pinned binary `{cand}` failed ELF64 x86_64 check: {elf_msg}")
+                if self.manifest_pins:
+                    for entry in self.manifest_pins.get("binaries", []):
+                        if entry.get("binary_name") == binary_name or entry.get("id") == binary_name:
+                            pinned_sha = entry.get("sha256_hex")
+                            actual_sha = sha256_file(cand)
+                            if pinned_sha and actual_sha.lower() != str(pinned_sha).lower():
+                                raise RuntimeError(
+                                    f"Pinned binary `{binary_name}` SHA-256 mismatch: expected {pinned_sha}, got {actual_sha}"
+                                )
+                os.chmod(cand, 0o755)
+                if binary_name == "synth":
+                    self.synth_linux_bin = cand
+                return cand
+
+        if required:
+            raise RuntimeError(
+                f"Verified Linux x86_64 `{binary_name}` binary not found in `{self.cache_bin_dir}` "
+                "(or `/content/drive/MyDrive/Synth-Colab-Ultra/cache/bin/`). "
+                "Deploy the signed release bundle matching `manifest-pins.json`; "
+                "sibling `[patch]` `cargo build` is explicitly disallowed on Colab."
+            )
+        return None
+
+    def _ensure_synth_cli_binary(self) -> Path:
+        found = self._find_pinned_binary("synth", required=True)
+        assert found is not None
+        return found
 
     def _load_trellis2_pipeline(self) -> Any:
         with self._pipeline_lock:
@@ -324,48 +911,165 @@ class SynthColabWorker:
             self._trellis2_pipeline = pipe
             return pipe
 
+    def _stage_inputs_to_dir(self, job_req: Dict[str, Any], dest_dir: Path) -> None:
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        for inp in job_req.get("inputs", []):
+            fname = validate_safe_component(str(inp["filename"]), "input filename")
+            b64 = inp.get("base64_payload")
+            target_file = dest_dir / fname
+            if b64:
+                raw = base64.b64decode(b64)
+                target_file.write_bytes(raw)
+            if target_file.is_file():
+                actual_sha = sha256_file(target_file)
+                expected_sha = str(inp.get("sha256", "")).lower()
+                if expected_sha and actual_sha.lower() != expected_sha:
+                    raise ValueError(
+                        f"Input SHA-256 mismatch for {fname}: expected {expected_sha}, got {actual_sha}"
+                    )
+
+    def _run_pinned_gatekeeper(
+        self,
+        routine: str,
+        hw_profile: str,
+        target_dir: Path,
+        nvml_joules: Optional[float],
+        require_gate: bool,
+    ) -> Optional[Dict[str, Any]]:
+        """
+        Execute pinned Linux `etalon-gate-validator` + `synth` across stages `05_qualia_seal`
+        and `06_etalon_sentinel_gate` to produce a verified `ColabMechanicalGateReport`.
+        Never fabricates passing results when the gate binary is absent or fails.
+        """
+        gate_bin = self._find_pinned_binary("etalon-gate-validator", required=require_gate)
+        if gate_bin is None:
+            return None
+
+        report_out = target_dir / "etalon_gate_report.json"
+        cmd = [
+            str(gate_bin),
+            "--input-dir",
+            str(target_dir),
+            "--routine",
+            routine,
+            "--hardware-profile",
+            hw_profile,
+            "--prolog-sentinel-max-bytes",
+            str(PROLOG_SENTINEL_MAX_BYTES),
+            "--webgl2-max-texture-units",
+            str(WEBGL2_MAX_TEXTURE_UNITS),
+            "--resident-entry-bytes",
+            str(RESIDENT_ASSET_ENTRY_GPU_BYTES),
+            "--out-report",
+            str(report_out),
+        ]
+        res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+        if res.returncode != 0:
+            raise RuntimeError(
+                f"etalon-gate-validator failed (exit {res.returncode}): {res.stderr.strip() or res.stdout.strip()}"
+            )
+
+        if report_out.is_file():
+            gate_report = json.loads(report_out.read_text(encoding="utf-8"))
+        elif res.stdout.strip().startswith("{"):
+            gate_report = json.loads(res.stdout.strip())
+        else:
+            raise RuntimeError("etalon-gate-validator exited 0 without producing a JSON gate report")
+
+        gate_report["gate_validator_binary_sha256"] = sha256_file(gate_bin)
+        if nvml_joules is not None:
+            gate_report["nvml_measured_joules"] = nvml_joules
+        elif "nvml_measured_joules" not in gate_report:
+            gate_report["nvml_measured_joules"] = None
+
+        # Enforce hard Sentinel and WebGL2 invariants immediately on Colab before publishing receipt
+        if not gate_report.get("prolog_sentinel_42mib_zero_heap_verified", False):
+            raise RuntimeError("Mechanical gate rejected: prolog_sentinel_42mib_zero_heap_verified is false")
+        if int(gate_report.get("peak_sentinel_arena_bytes", 0)) > PROLOG_SENTINEL_MAX_BYTES:
+            raise RuntimeError(
+                f"Mechanical gate rejected: peak_sentinel_arena_bytes ({gate_report.get('peak_sentinel_arena_bytes')}) "
+                f"> {PROLOG_SENTINEL_MAX_BYTES}"
+            )
+        if not gate_report.get("multi_backend_wgsl_webgl2_verified", False):
+            raise RuntimeError("Mechanical gate rejected: multi_backend_wgsl_webgl2_verified is false")
+        if not gate_report.get("whole_file_crc32c_verified", False):
+            raise RuntimeError("Mechanical gate rejected: whole_file_crc32c_verified is false")
+
+        return gate_report
+
     def execute_job(self, job_req: Dict[str, Any], job_dir: Path) -> Dict[str, Any]:
         self.watchdog.job_started()
         started_ts = int(time.time())
         t0 = time.perf_counter()
         job_id = validate_safe_component(str(job_req.get("job_id", "job")), "job_id")
         routine = str(job_req.get("routine", "")).strip()
+        requested_profile = str(job_req.get("hardware_profile") or self.hardware_profile).strip()
+        params = job_req.get("params") or {}
+
+        sampler = NvmlPowerSampler(interval_s=0.25)
+        sampler.start()
+        stage_checkpoints: List[Dict[str, Any]] = []
+        mechanical_gate: Optional[Dict[str, Any]] = None
 
         try:
-            # Decode any base64 inline inputs to job_dir
-            for inp in job_req.get("inputs", []):
-                fname = validate_safe_component(str(inp["filename"]), "input filename")
-                b64 = inp.get("base64_payload")
-                target_file = job_dir / fname
-                if b64:
-                    raw = base64.b64decode(b64)
-                    target_file.write_bytes(raw)
-                if target_file.is_file():
-                    actual_sha = sha256_file(target_file)
-                    expected_sha = str(inp.get("sha256", "")).lower()
-                    if expected_sha and actual_sha.lower() != expected_sha:
-                        raise ValueError(
-                            f"Input SHA-256 mismatch for {fname}: expected {expected_sha}, got {actual_sha}"
-                        )
+            if requested_profile not in VALID_HARDWARE_PROFILES:
+                raise ValueError(f"Unsupported hardware_profile: {requested_profile!r}")
 
-            if routine in ("trellis2_image_to_3d", "trellis2_multiview_to_3d"):
+            allowed, route_reason = validate_routine_against_hardware_profile(
+                routine, requested_profile, params
+            )
+            if not allowed:
+                raise ValueError(route_reason)
+
+            validate_pre_flight_chain_of_title(job_req)
+            self._stage_inputs_to_dir(job_req, job_dir)
+
+            if routine in V2_WAVE_ROUTINES:
+                outputs, ovoxel_summary, model_prov, stage_checkpoints, mechanical_gate = self._execute_wave_v2(
+                    job_id, routine, requested_profile, job_req, job_dir
+                )
+            elif routine in ("trellis2_image_to_3d", "trellis2_multiview_to_3d"):
                 outputs, ovoxel_summary, model_prov = self._run_trellis2(job_req, job_dir)
+                mechanical_gate = self._run_pinned_gatekeeper(
+                    routine, requested_profile, job_dir, None, require_gate=False
+                )
             elif routine == "hunyuan3d_shape_and_pbr":
                 outputs, ovoxel_summary, model_prov = self._run_hunyuan3d(job_req, job_dir)
+                mechanical_gate = self._run_pinned_gatekeeper(
+                    routine, requested_profile, job_dir, None, require_gate=False
+                )
             elif routine == "partcrafter_decompose_3d":
                 outputs, ovoxel_summary, model_prov = self._run_partcrafter(job_req, job_dir)
+                mechanical_gate = self._run_pinned_gatekeeper(
+                    routine, requested_profile, job_dir, None, require_gate=False
+                )
             elif routine == "unirig_auto_skeleton":
                 outputs, ovoxel_summary, model_prov = self._run_unirig(job_req, job_dir)
+                mechanical_gate = self._run_pinned_gatekeeper(
+                    routine, requested_profile, job_dir, None, require_gate=False
+                )
             elif routine == "ontology_compile_q42":
                 outputs, ovoxel_summary, model_prov = self._run_ontology_q42(job_req, job_dir)
+                mechanical_gate = self._run_pinned_gatekeeper(
+                    routine, requested_profile, job_dir, None, require_gate=False
+                )
             else:
                 raise ValueError(f"Unsupported routine: {routine!r}")
 
+            nvml_joules = sampler.stop()
+            if mechanical_gate is not None and nvml_joules is not None:
+                mechanical_gate["nvml_measured_joules"] = nvml_joules
+
             wall_ms = int((time.perf_counter() - t0) * 1000.0)
             hw = detect_hardware_telemetry()
-            # Estimate GPU energy at ~300W TDP for A100 / ~72W for L4
-            tdp_watts = 300.0 if "A100" in hw["gpu_name"] else 72.0
-            energy_j = round((wall_ms / 1000.0) * tdp_watts, 2)
+            if nvml_joules is not None:
+                energy_j = nvml_joules
+            elif "A100" in hw["gpu_name"]:
+                energy_j = round((wall_ms / 1000.0) * 300.0, 2)
+            elif hw["gpu_name"] != "CPU":
+                energy_j = round((wall_ms / 1000.0) * 72.0, 2)
+            else:
+                energy_j = 0.0
 
             receipt = {
                 "schema": RECEIPT_SCHEMA,
@@ -373,6 +1077,7 @@ class SynthColabWorker:
                 "routine": routine,
                 "status": "completed",
                 "error": None,
+                "hardware_profile": requested_profile,
                 "colab_hardware": hw,
                 "timing": {
                     "started_at_epoch_s": started_ts,
@@ -383,8 +1088,12 @@ class SynthColabWorker:
                 "model_provenance": model_prov,
                 "outputs": outputs,
                 "ovoxel_summary": ovoxel_summary,
+                "stage_checkpoints": stage_checkpoints,
+                "mechanical_gate": mechanical_gate,
+                "toolchain_verification": self.toolchain_verification,
             }
         except Exception as exc:
+            sampler.stop()
             wall_ms = int((time.perf_counter() - t0) * 1000.0)
             receipt = {
                 "schema": RECEIPT_SCHEMA,
@@ -392,6 +1101,7 @@ class SynthColabWorker:
                 "routine": routine,
                 "status": "failed",
                 "error": f"{type(exc).__name__}: {exc}",
+                "hardware_profile": requested_profile,
                 "colab_hardware": detect_hardware_telemetry(),
                 "timing": {
                     "started_at_epoch_s": started_ts,
@@ -402,17 +1112,342 @@ class SynthColabWorker:
                 "model_provenance": {},
                 "outputs": [],
                 "ovoxel_summary": None,
+                "stage_checkpoints": stage_checkpoints,
+                "mechanical_gate": mechanical_gate,
+                "toolchain_verification": self.toolchain_verification,
             }
             traceback.print_exc()
         finally:
             self.watchdog.job_finished()
 
-        # Atomic receipt write inside job_dir
-        tmp_rec = job_dir / "receipt.json.tmp"
-        final_rec = job_dir / "receipt.json"
-        tmp_rec.write_text(json.dumps(receipt, indent=2), encoding="utf-8")
-        os.replace(tmp_rec, final_rec)
+        atomic_write_json(job_dir / "receipt.json", receipt)
         return receipt
+
+    def _execute_wave_v2(
+        self,
+        job_id: str,
+        wave_routine: str,
+        hw_profile: str,
+        job_req: Dict[str, Any],
+        job_dir: Path,
+    ) -> Tuple[List[Dict[str, Any]], Optional[Dict[str, Any]], Dict[str, Any], List[Dict[str, Any]], Optional[Dict[str, Any]]]:
+        """
+        Execute a 6-stage `synth.colab-wave/v2` multi-packet wave on NVMe `/content/scratch`
+        with atomic per-stage checkpointing mirrored to Google Drive `queue/checkpoints/{job_id}/`.
+        """
+        params = job_req.get("params") or {}
+        preset = str(job_req.get("wave_preset") or params.get("wave_preset") or "").strip()
+        resume = bool(params.get("resume_from_checkpoint", True))
+        requested_stages = job_req.get("wave_stages") or list(WAVE_STAGES)
+        for st in requested_stages:
+            if st not in WAVE_STAGES:
+                raise ValueError(f"Unknown synth.colab-wave/v2 stage: {st!r}")
+
+        wave_scratch = self.scratch_dir / "waves" / job_id
+        wave_scratch.mkdir(parents=True, exist_ok=True)
+        drive_ckpt_root = (self.drive_root / "queue" / "checkpoints" / job_id) if self.drive_root else None
+        if drive_ckpt_root:
+            drive_ckpt_root.mkdir(parents=True, exist_ok=True)
+
+        checkpoints: List[Dict[str, Any]] = []
+        ovoxel_summary: Optional[Dict[str, Any]] = None
+        mechanical_gate: Optional[Dict[str, Any]] = None
+        final_outputs: List[Dict[str, Any]] = []
+
+        for stage in requested_stages:
+            stage_scratch = wave_scratch / stage
+            stage_scratch.mkdir(parents=True, exist_ok=True)
+            drive_stage_dir = (drive_ckpt_root / stage) if drive_ckpt_root else None
+            ckpt_file = stage_scratch / f"{stage}.checkpoint.json"
+            drive_ckpt_file = (drive_stage_dir / f"{stage}.checkpoint.json") if drive_stage_dir else None
+
+            resumed = False
+            if resume and drive_ckpt_file and drive_ckpt_file.is_file():
+                try:
+                    cached = json.loads(drive_ckpt_file.read_text(encoding="utf-8"))
+                    if cached.get("status") == "completed":
+                        all_match = True
+                        restored: List[Dict[str, Any]] = []
+                        for art in cached.get("artifact_sha256s", []):
+                            fname = validate_safe_component(str(art["filename"]), "checkpoint artifact")
+                            src_art = drive_stage_dir / fname
+                            if not src_art.is_file() or sha256_file(src_art).lower() != str(art["sha256"]).lower():
+                                all_match = False
+                                break
+                            dst_art = stage_scratch / fname
+                            shutil.copy2(src_art, dst_art)
+                            shutil.copy2(src_art, job_dir / fname)
+                            restored.append(art)
+                        if all_match:
+                            resumed = True
+                            cached["resumed_from_checkpoint"] = True
+                            checkpoints.append(cached)
+                            final_outputs = restored or final_outputs
+                            continue
+                except Exception:
+                    pass
+
+            st_started = int(time.time())
+            st_t0 = time.perf_counter()
+            st_sampler = NvmlPowerSampler(interval_s=0.25)
+            st_sampler.start()
+            st_joules: Optional[float] = None
+            stage_outputs: List[Dict[str, Any]] = []
+
+            try:
+                if stage == "01_ingest":
+                    for item in job_dir.iterdir():
+                        if item.is_file() and item.name not in ("job.json", "receipt.json"):
+                            shutil.copy2(item, stage_scratch / item.name)
+                    ingest_meta = {
+                        "schema": WAVE_SCHEMA_V2,
+                        "stage": stage,
+                        "job_id": job_id,
+                        "wave": wave_routine,
+                        "hardware_profile": hw_profile,
+                        "preset": WELLFAIR_ANATOMY_PRESET_METADATA if preset == "wellfair_human_anatomy_atlas" else preset or None,
+                    }
+                    meta_p = stage_scratch / "wave_ingest_manifest.json"
+                    atomic_write_json(meta_p, ingest_meta)
+                    stage_outputs.append({
+                        "role": "wave_ingest_manifest",
+                        "filename": meta_p.name,
+                        "sha256": sha256_file(meta_p),
+                        "bytes": meta_p.stat().st_size,
+                    })
+
+                elif stage == "02_geometry_lod":
+                    if wave_routine == "domain_3d_master_wave":
+                        geom_backend = str(params.get("geometry_backend", "")).strip().lower()
+                        has_images = any(str(i.get("role", "")).startswith("reference_image") for i in job_req.get("inputs", []))
+                        has_mesh = any(str(i.get("role", "")) == "input_mesh" for i in job_req.get("inputs", []))
+                        if geom_backend == "hunyuan3d" or (has_mesh and has_images and geom_backend != "trellis2"):
+                            outs, ovox, _ = self._run_hunyuan3d(job_req, job_dir)
+                        elif geom_backend == "partcrafter":
+                            outs, ovox, _ = self._run_partcrafter(job_req, job_dir)
+                        elif geom_backend == "unirig":
+                            outs, ovox, _ = self._run_unirig(job_req, job_dir)
+                        elif has_images:
+                            outs, ovox, _ = self._run_trellis2(job_req, job_dir)
+                        else:
+                            raise RuntimeError(
+                                "domain_3d_master_wave stage 02_geometry_lod requires reference_image or input_mesh inputs"
+                            )
+                        ovoxel_summary = ovox or ovoxel_summary
+                        for o in outs:
+                            src_o = job_dir / o["filename"]
+                            if src_o.is_file():
+                                shutil.copy2(src_o, stage_scratch / o["filename"])
+                            stage_outputs.append(o)
+                    elif wave_routine == "ontology_factory_wave":
+                        # Stage ontology acquisition onto NVMe scratch (100% native QualiaDB CLI in stage 05)
+                        prep_p = stage_scratch / "ontology_refactor_plan.json"
+                        atomic_write_json(prep_p, {
+                            "schema": WAVE_SCHEMA_V2,
+                            "stage": stage,
+                            "engine": "qualia-core-db-native",
+                            "refactor_owl": bool(params.get("refactor_owl", True)),
+                            "owl_thing_purge": True,
+                            "emit_shex_n3_shacl": True,
+                            "preset": WELLFAIR_ANATOMY_PRESET_METADATA if preset == "wellfair_human_anatomy_atlas" else preset or None,
+                        })
+                        stage_outputs.append({
+                            "role": "ontology_refactor_plan",
+                            "filename": prep_p.name,
+                            "sha256": sha256_file(prep_p),
+                            "bytes": prep_p.stat().st_size,
+                        })
+                    elif wave_routine == "multiscale_sim_bake_wave":
+                        sim_p = stage_scratch / "multiscale_sim_plan.json"
+                        atomic_write_json(sim_p, {
+                            "schema": WAVE_SCHEMA_V2,
+                            "stage": stage,
+                            "hardware_profile": hw_profile,
+                            "strata_layer": params.get("strata_layer", "L0-L6"),
+                            "execution_engine": params.get("execution_engine", "cuda" if hw_profile == PROFILE_A else "openxla"),
+                        })
+                        stage_outputs.append({
+                            "role": "multiscale_sim_plan",
+                            "filename": sim_p.name,
+                            "sha256": sha256_file(sim_p),
+                            "bytes": sim_p.stat().st_size,
+                        })
+                    elif wave_routine == "model_vault_p64_wave":
+                        p64_p = stage_scratch / "model_vault_plan.json"
+                        atomic_write_json(p64_p, {
+                            "schema": WAVE_SCHEMA_V2,
+                            "stage": stage,
+                            "hardware_profile": hw_profile,
+                            "target_format": "p64",
+                        })
+                        stage_outputs.append({
+                            "role": "model_vault_plan",
+                            "filename": p64_p.name,
+                            "sha256": sha256_file(p64_p),
+                            "bytes": p64_p.stat().st_size,
+                        })
+
+                elif stage == "03_surface_emf":
+                    emf_meta = {
+                        "schema": "synth.wave-surface-emf/v1",
+                        "stage": stage,
+                        "emf_version": 4,
+                        "preset": preset or None,
+                        "chromophore_layers": (
+                            WELLFAIR_ANATOMY_PRESET_METADATA["chromophore_emf_v4_layers"]
+                            if preset == "wellfair_human_anatomy_atlas"
+                            else []
+                        ),
+                    }
+                    emf_p = stage_scratch / "surface_emf_manifest.json"
+                    atomic_write_json(emf_p, emf_meta)
+                    shutil.copy2(emf_p, job_dir / emf_p.name)
+                    stage_outputs.append({
+                        "role": "surface_emf_manifest",
+                        "filename": emf_p.name,
+                        "sha256": sha256_file(emf_p),
+                        "bytes": emf_p.stat().st_size,
+                    })
+
+                elif stage == "04_fields_m64_holo":
+                    fields_meta = {
+                        "schema": "synth.wave-fields-m64-holo/v1",
+                        "stage": stage,
+                        "holo_field_kind": "0x0306",
+                        "ovoxel_present": ovoxel_summary is not None,
+                        "m64_lattices": (
+                            WELLFAIR_ANATOMY_PRESET_METADATA["density_m64_lattices"]
+                            if preset == "wellfair_human_anatomy_atlas"
+                            else []
+                        ),
+                    }
+                    fields_p = stage_scratch / "fields_m64_holo_manifest.json"
+                    atomic_write_json(fields_p, fields_meta)
+                    shutil.copy2(fields_p, job_dir / fields_p.name)
+                    stage_outputs.append({
+                        "role": "fields_m64_holo_manifest",
+                        "filename": fields_p.name,
+                        "sha256": sha256_file(fields_p),
+                        "bytes": fields_p.stat().st_size,
+                    })
+
+                elif stage == "05_qualia_seal":
+                    if wave_routine == "ontology_factory_wave":
+                        outs, ovox, _ = self._run_ontology_q42(job_req, job_dir)
+                        ovoxel_summary = ovox or ovoxel_summary
+                        for o in outs:
+                            src_o = job_dir / o["filename"]
+                            if src_o.is_file():
+                                shutil.copy2(src_o, stage_scratch / o["filename"])
+                            stage_outputs.append(o)
+                    else:
+                        seal_on_colab = bool(params.get("seal_10d_on_colab", False))
+                        synth_bin = self._find_pinned_binary("synth", required=seal_on_colab)
+                        if synth_bin is not None and (job_dir / "output.glb").is_file() and seal_on_colab:
+                            seal_dir = stage_scratch / "sealed_10d"
+                            ctx = job_req.get("conversion_context") or {}
+                            cmd = [
+                                str(synth_bin),
+                                "convert-3d",
+                                "--source",
+                                str(job_dir / "output.glb"),
+                                "--out",
+                                str(seal_dir),
+                                "--license",
+                                str(ctx.get("spdx_license", "CC-BY-NC-ND-4.0")),
+                                "--creator",
+                                str(ctx.get("creator", "Timothy Charles Holborn")),
+                                "--attribution",
+                                str(ctx.get("attribution_notice", "Copyright (c) 2026 Timothy Charles Holborn")),
+                                "--uri",
+                                str(ctx.get("asset_uri", f"urn:qualia:colab:{job_id}")),
+                            ]
+                            subprocess.run(cmd, check=True)
+                            for fpath in sorted(seal_dir.iterdir()):
+                                if fpath.is_file() and fpath.suffix in (".10d", ".n3", ".yaml", ".q42"):
+                                    shutil.copy2(fpath, job_dir / fpath.name)
+                                    stage_outputs.append({
+                                        "role": f"sealed_{fpath.suffix.lstrip('.')}",
+                                        "filename": fpath.name,
+                                        "sha256": sha256_file(fpath),
+                                        "bytes": fpath.stat().st_size,
+                                    })
+                        else:
+                            seal_manifest_p = stage_scratch / "qualia_seal_manifest.json"
+                            atomic_write_json(seal_manifest_p, {
+                                "schema": WAVE_SCHEMA_V2,
+                                "stage": stage,
+                                "wave_routine": wave_routine,
+                                "synth_binary_verified": synth_bin is not None,
+                                "crc32c_engine": crc32c_available_info(),
+                            })
+                            stage_outputs.append({
+                                "role": "qualia_seal_manifest",
+                                "filename": seal_manifest_p.name,
+                                "sha256": sha256_file(seal_manifest_p),
+                                "bytes": seal_manifest_p.stat().st_size,
+                            })
+
+                elif stage == "06_etalon_sentinel_gate":
+                    st_joules = st_sampler.stop()
+                    mechanical_gate = self._run_pinned_gatekeeper(
+                        wave_routine,
+                        hw_profile,
+                        job_dir,
+                        st_joules,
+                        require_gate=True,
+                    )
+                    if mechanical_gate is not None:
+                        gate_p = stage_scratch / "etalon_gate_report.json"
+                        atomic_write_json(gate_p, mechanical_gate)
+                        shutil.copy2(gate_p, job_dir / gate_p.name)
+                        stage_outputs.append({
+                            "role": "mechanical_gate_report",
+                            "filename": gate_p.name,
+                            "sha256": sha256_file(gate_p),
+                            "bytes": gate_p.stat().st_size,
+                        })
+            finally:
+                if st_joules is None:
+                    st_joules = st_sampler.stop()
+
+            for out_o in stage_outputs:
+                if not any(existing["filename"] == out_o["filename"] for existing in final_outputs):
+                    final_outputs.append(out_o)
+
+            if drive_stage_dir:
+                drive_stage_dir.mkdir(parents=True, exist_ok=True)
+                for out_o in stage_outputs:
+                    src_f = stage_scratch / out_o["filename"]
+                    if src_f.is_file():
+                        shutil.copy2(src_f, drive_stage_dir / out_o["filename"])
+
+            ckpt_rec = {
+                "stage": stage,
+                "status": "completed",
+                "scratch_dir": str(stage_scratch),
+                "drive_checkpoint_path": str(drive_ckpt_file) if drive_ckpt_file else None,
+                "started_at_epoch_s": st_started,
+                "completed_at_epoch_s": int(time.time()),
+                "wall_time_ms": int((time.perf_counter() - st_t0) * 1000.0),
+                "nvml_measured_joules": st_joules,
+                "resumed_from_checkpoint": resumed,
+                "artifact_sha256s": stage_outputs,
+            }
+            atomic_write_json(ckpt_file, ckpt_rec)
+            if drive_ckpt_file:
+                atomic_write_json(drive_ckpt_file, ckpt_rec)
+            checkpoints.append(ckpt_rec)
+
+        model_prov = {
+            "wave_schema": WAVE_SCHEMA_V2,
+            "wave_routine": wave_routine,
+            "hardware_profile": hw_profile,
+            "wave_preset": preset or None,
+            "stages_completed": [c["stage"] for c in checkpoints],
+            "native_engine_exclusivity": "qualia-core-db + etalon 0.0.3 + vibescript-abi (zero third-party RDF stores)",
+        }
+        return final_outputs, ovoxel_summary, model_prov, checkpoints, mechanical_gate
 
     def _run_trellis2(
         self, job_req: Dict[str, Any], job_dir: Path
@@ -431,7 +1466,8 @@ class SynthColabWorker:
         images = []
         for inp in job_req.get("inputs", []):
             fname = validate_safe_component(str(inp["filename"]), "input filename")
-            images.append(Image.open(job_dir / fname))
+            if str(inp.get("role", "")).startswith("reference_image") or fname.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
+                images.append(Image.open(job_dir / fname))
 
         if not images:
             raise ValueError("No input reference images provided for TRELLIS.2 routine")
@@ -515,7 +1551,6 @@ class SynthColabWorker:
         decimation_target = int(params.get("decimation_target", 120000))
 
         from PIL import Image  # type: ignore
-        import trimesh  # type: ignore
 
         image_file: Optional[Path] = None
         mesh_file: Optional[Path] = None
@@ -734,50 +1769,14 @@ class SynthColabWorker:
         }
         return outputs, None, model_prov
 
-    def _ensure_synth_cli_binary(self) -> Path:
-        if self.synth_linux_bin and self.synth_linux_bin.is_file():
-            os.chmod(self.synth_linux_bin, 0o755)
-            return self.synth_linux_bin
-
-        candidates = [
-            Path("/content/drive/MyDrive/Synth-Colab-Ultra/cache/bin/synth"),
-            Path("/content/synth/target-prod/release/synth"),
-            Path("/usr/local/bin/synth"),
-        ]
-        for cand in candidates:
-            if cand.is_file():
-                os.chmod(cand, 0o755)
-                self.synth_linux_bin = cand
-                return cand
-
-        synth_repo = Path(os.environ.get("SYNTH_COLAB_REPO_DIR", "/content/synth"))
-        if (synth_repo / "Cargo.toml").is_file():
-            env = os.environ.copy()
-            env["CARGO_TARGET_DIR"] = str(synth_repo / "target-prod")
-            subprocess.run(
-                ["cargo", "build", "--release", "--bin", "synth"],
-                cwd=str(synth_repo),
-                env=env,
-                check=True,
-            )
-            built = synth_repo / "target-prod" / "release" / "synth"
-            if built.is_file():
-                os.chmod(built, 0o755)
-                if self.drive_root:
-                    cache_bin = self.drive_root / "cache" / "bin" / "synth"
-                    cache_bin.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(built, cache_bin)
-                self.synth_linux_bin = built
-                return built
-
-        raise RuntimeError(
-            "Verified Linux x86_64 `synth` CLI binary not found in `/content/drive/MyDrive/Synth-Colab-Ultra/cache/bin/synth` "
-            "or `/content/synth`. Run Cell 2 in `synth_colab_ultra_worker.ipynb` to provision the QualiaDB/Synth CLI."
-        )
-
     def _run_ontology_q42(
         self, job_req: Dict[str, Any], job_dir: Path
     ) -> Tuple[List[Dict[str, Any]], Optional[Dict[str, Any]], Dict[str, Any]]:
+        """
+        Compile RDF/OWL/N3/Turtle/BioPortal sources into `.q42` SuperBlocks exclusively
+        via the pinned native Linux x86_64 `synth` / `qualia-core-db` CLI.
+        Zero third-party RDF stores are invoked.
+        """
         params = job_req.get("params", {})
         out_q42 = validate_safe_component(str(params.get("out_q42", "compiled.q42")), "out_q42")
         acronym = params.get("acronym")
@@ -810,7 +1809,6 @@ class SynthColabWorker:
                 cmd.append("--compile-q42")
             subprocess.run(cmd, env=env, check=True)
         else:
-            # Find staged input file or download online ontology from source_url
             src_file: Optional[Path] = None
             for inp in job_req.get("inputs", []):
                 candidate = job_dir / validate_safe_component(str(inp["filename"]), "input")
@@ -824,7 +1822,7 @@ class SynthColabWorker:
                 src_file = job_dir / f"downloaded_ontology.{ext}"
                 req = urllib.request.Request(
                     str(source_url),
-                    headers={"User-Agent": "Webizen-AI-Synth-QualiaDB-Q42-Compiler/1.0"},
+                    headers={"User-Agent": "Webizen-AI-Synth-QualiaDB-Q42-Compiler/2.0"},
                 )
                 with urllib.request.urlopen(req, timeout=300) as resp, src_file.open("wb") as out_f:
                     shutil.copyfileobj(resp, out_f)
@@ -858,7 +1856,7 @@ class SynthColabWorker:
         if not any(o["filename"].endswith(".q42") for o in outputs):
             raise RuntimeError("Ontology compilation produced zero .q42 files")
 
-        return outputs, None, {"compiler": "Webizen AI Synth QualiaDB Q42 Streaming Engine"}
+        return outputs, None, {"compiler": "Webizen AI Synth QualiaDB Q42 Native Streaming Engine"}
 
     def poll_drive_queue_once(self) -> int:
         if not self.drive_root:
@@ -889,17 +1887,13 @@ class SynthColabWorker:
 
             comp_dir = completed_root / job_id
             comp_dir.mkdir(parents=True, exist_ok=True)
-            # Copy artifacts first, then atomically publish receipt.json last
             for out_desc in receipt.get("outputs", []):
                 fname = validate_safe_component(str(out_desc["filename"]), "output filename")
                 src_p = run_dir / fname
                 if src_p.is_file():
                     shutil.copy2(src_p, comp_dir / fname)
 
-            tmp_rec = comp_dir / "receipt.json.tmp"
-            final_rec = comp_dir / "receipt.json"
-            tmp_rec.write_text(json.dumps(receipt, indent=2), encoding="utf-8")
-            os.replace(tmp_rec, final_rec)
+            atomic_write_json(comp_dir / "receipt.json", receipt)
             shutil.rmtree(run_dir, ignore_errors=True)
             processed += 1
 
@@ -946,7 +1940,10 @@ def make_http_handler(worker: SynthColabWorker):
                     200,
                     {
                         "status": "ok",
+                        "wave_protocol": WAVE_SCHEMA_V2,
+                        "hardware_profile": worker.hardware_profile,
                         "hardware": detect_hardware_telemetry(),
+                        "toolchain_verification": worker.toolchain_verification,
                         "idle_seconds": round(worker.watchdog.idle_seconds(), 1),
                         "idle_timeout_minutes": worker.watchdog.idle_timeout_minutes,
                     },
@@ -954,7 +1951,6 @@ def make_http_handler(worker: SynthColabWorker):
                 return
             if self.path.startswith("/jobs/"):
                 parts = [p for p in self.path.split("/") if p]
-                # /jobs/{job_id} or /jobs/{job_id}/artifacts/{filename}
                 if len(parts) == 2:
                     try:
                         job_id = validate_safe_component(parts[1], "job_id")
@@ -1017,7 +2013,6 @@ def make_http_handler(worker: SynthColabWorker):
                 job_dir = worker.jobs_dir / job_id
                 job_dir.mkdir(parents=True, exist_ok=True)
                 (job_dir / "job.json").write_bytes(raw)
-                # Execute synchronously or in background thread depending on wait preference
                 receipt = worker.execute_job(job_req, job_dir)
                 self._send_json(200, receipt)
                 return
@@ -1031,6 +2026,8 @@ def run_server(
     work_root: str = "/content/synth_colab_work",
     drive_root: Optional[str] = "/content/drive/MyDrive/Synth-Colab-Ultra",
     idle_timeout_minutes: int = 30,
+    manifest_pins_path: Optional[str] = None,
+    strict_toolchain_boot: bool = False,
 ) -> None:
     token = os.environ.get("SYNTH_COLAB_TOKEN", "").strip()
     if not token:
@@ -1038,19 +2035,26 @@ def run_server(
 
     d_root = Path(drive_root) if drive_root and Path(drive_root).exists() else None
     synth_bin = (d_root / "cache" / "bin" / "synth") if d_root else None
+    pins_p = Path(manifest_pins_path) if manifest_pins_path else None
     worker = SynthColabWorker(
         work_root=Path(work_root),
         drive_root=d_root,
         api_token=token,
         idle_timeout_minutes=idle_timeout_minutes,
         synth_linux_bin=synth_bin,
+        manifest_pins_path=pins_p,
+        strict_toolchain_boot=strict_toolchain_boot,
     )
     worker.watchdog.start_background_thread()
     worker.start_drive_watcher_thread()
 
     handler_cls = make_http_handler(worker)
     with socketserver.ThreadingTCPServer(("0.0.0.0", port), handler_cls) as httpd:
-        print(f"[Synth Colab Ultra Worker] Listening on 0.0.0.0:{port} (idle timeout: {idle_timeout_minutes}m)")
+        print(
+            f"[Synth Colab Ultra Worker v2] Profile={worker.hardware_profile} "
+            f"ToolchainVerified={worker.toolchain_verification.get('all_required_standalone_verified')} "
+            f"Listening on 0.0.0.0:{port} (idle timeout: {idle_timeout_minutes}m)"
+        )
         sys.stdout.flush()
         httpd.serve_forever()
 

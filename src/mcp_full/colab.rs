@@ -29,13 +29,41 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 pub const COLAB_BOOKMARK_ID: &str = "colab-ultra";
 pub const COLAB_TOKEN_ENV: &str = "SYNTH_COLAB_TOKEN";
 pub const COLAB_JOB_REQUEST_SCHEMA: &str = "synth.colab-job-request/v1";
+pub const COLAB_WAVE_SCHEMA_V2: &str = "synth.colab-wave/v2";
 pub const COLAB_JOB_RECEIPT_SCHEMA: &str = "synth.colab-job-receipt/v1";
+pub const COLAB_TOOLCHAIN_PINS_SCHEMA: &str = "synth.colab-toolchain-pins/v1";
+pub const COLAB_TOOLCHAIN_CACHE_ROOT: &str = "/content/drive/MyDrive/Synth-Colab-Ultra/cache/bin/";
 pub const COLAB_CONFIG_FILE: &str = "colab-config.json";
+pub const PROLOG_SENTINEL_MAX_BYTES: u64 = 42 * 1024 * 1024; // 44_040_192 bytes
+pub const WEBGL2_MAX_TEXTURE_UNITS: u32 = 14;
+pub const RESIDENT_ASSET_ENTRY_GPU_BYTES: u32 = 256;
+
+pub const COLAB_WAVE_STAGES: [&str; 6] = [
+    "01_ingest",
+    "02_geometry_lod",
+    "03_surface_emf",
+    "04_fields_m64_holo",
+    "05_qualia_seal",
+    "06_etalon_sentinel_gate",
+];
 
 pub fn colab_arg_schema_properties() -> Value {
     let raw = r#"{
-        "action": {"type":"string","enum":["status","configure","routines","submit","poll","ingest","list_jobs","cancel","export_notebook","colab_mcp_cells"]},
-        "routine": {"type":"string","enum":["trellis2_image_to_3d","trellis2_multiview_to_3d","hunyuan3d_shape_and_pbr","partcrafter_decompose_3d","unirig_auto_skeleton","ontology_compile_q42"]},
+        "action": {"type":"string","enum":["status","configure","routines","toolchain_pins","submit","poll","ingest","promote_staged","list_jobs","cancel","export_notebook","colab_mcp_cells"]},
+        "routine": {"type":"string","enum":["trellis2_image_to_3d","trellis2_multiview_to_3d","hunyuan3d_shape_and_pbr","partcrafter_decompose_3d","unirig_auto_skeleton","ontology_compile_q42","domain_3d_master_wave","ontology_factory_wave","multiscale_sim_bake_wave","model_vault_p64_wave"]},
+        "hardware_profile": {"type":"string","enum":["profile_a_nvidia_gpu_cuda_vulkan","profile_b_high_ram_cpu","profile_c_google_tpu_openxla"]},
+        "wave_preset": {"type":"string","maxLength":96,"description":"Optional workload preset (e.g. wellfair_human_anatomy_atlas for Segment 2 Priority #1)"},
+        "strata_layer": {"type":"string","maxLength":64,"description":"Optional 7-layer hierarchy target (L0..L6, L6QuantumPhysics)"},
+        "execution_engine": {"type":"string","enum":["cuda","vulkan","cpu","openxla","jax"]},
+        "require_vulkan_ray_query": {"type":"boolean"},
+        "require_nvdiffrast": {"type":"boolean"},
+        "require_ovoxel": {"type":"boolean"},
+        "require_cuda": {"type":"boolean"},
+        "wave_stages": {"type":"array","maxItems":6,"items":{"type":"string","enum":["01_ingest","02_geometry_lod","03_surface_emf","04_fields_m64_holo","05_qualia_seal","06_etalon_sentinel_gate"]}},
+        "resume_from_checkpoint": {"type":"boolean"},
+        "packets": {"type":"array","maxItems":64,"items":{"type":"object"}},
+        "quality_profile": {"type":"string","enum":["preview","production16","exhibit"]},
+        "approved_by_did": {"type":"string","maxLength":256,"description":"Natural-person steward/reviewer DID for action=promote_staged"},
         "transport": {"type":"string","enum":["auto","http","drive_queue"]},
         "endpoint_url": {"type":"string","maxLength":2048,"description":"HTTPS base URL for Colab worker (or http://127.0.0.1 for local tests)"},
         "api_token": {"type":"string","maxLength":512,"description":"Only with action=configure; saved to gitignored .synth/secrets.json"},
@@ -43,9 +71,9 @@ pub fn colab_arg_schema_properties() -> Value {
         "idle_timeout_minutes": {"type":"integer","minimum":1,"maximum":1440,"description":"Colab runtime.unassign() idle watchdog timeout in minutes (default 30)"},
         "job_id": {"type":"string","maxLength":96},
         "wait_secs": {"type":"integer","minimum":0,"maximum":3600},
-        "image_path": {"type":"string","maxLength":4096,"description":"Reference image under SYNTH_INPUT_ROOT for trellis2_image_to_3d, hunyuan3d_shape_and_pbr, or partcrafter_decompose_3d"},
-        "image_paths": {"type":"array","minItems":2,"maxItems":4,"items":{"type":"string","maxLength":4096},"description":"2..4 reference images under SYNTH_INPUT_ROOT for trellis2_multiview_to_3d"},
-        "mesh_path": {"type":"string","maxLength":4096,"description":"Input 3D mesh (.glb/.obj) under SYNTH_INPUT_ROOT for hunyuan3d_shape_and_pbr (texture-only mode), partcrafter_decompose_3d, or unirig_auto_skeleton"},
+        "image_path": {"type":"string","maxLength":4096,"description":"Reference image under SYNTH_INPUT_ROOT for trellis2_image_to_3d, hunyuan3d_shape_and_pbr, partcrafter_decompose_3d, or domain_3d_master_wave"},
+        "image_paths": {"type":"array","minItems":2,"maxItems":4,"items":{"type":"string","maxLength":4096},"description":"2..4 reference images under SYNTH_INPUT_ROOT for trellis2_multiview_to_3d or domain_3d_master_wave"},
+        "mesh_path": {"type":"string","maxLength":4096,"description":"Input 3D mesh (.glb/.obj) under SYNTH_INPUT_ROOT for hunyuan3d_shape_and_pbr (texture-only mode), partcrafter_decompose_3d, unirig_auto_skeleton, or domain_3d_master_wave"},
         "mode": {"type":"string","enum":["shape_and_pbr","pbr_only","decompose","rig"],"description":"Sub-mode for hunyuan3d_shape_and_pbr (shape_and_pbr | pbr_only), partcrafter_decompose_3d, or unirig_auto_skeleton"},
         "target_parts": {"type":"integer","minimum":2,"maximum":64,"description":"Target articulated/semantic part count for partcrafter_decompose_3d"},
         "max_joints": {"type":"integer","minimum":2,"maximum":256,"description":"Maximum skeletal joints for unirig_auto_skeleton (produces SKL1/SKL2 + KLOD0..KLOD3)"},
@@ -95,14 +123,176 @@ const MAX_DECIMATION_TRIS: u32 = 350_000;
 const EMBEDDED_COLAB_WORKER_PY: &str = include_str!("../../vendor/colab/colab_worker.py");
 const EMBEDDED_COLAB_NOTEBOOK_IPYNB: &str =
     include_str!("../../vendor/colab/synth_colab_ultra_worker.ipynb");
+pub const EMBEDDED_COLAB_MANIFEST_PINS_JSON: &str =
+    include_str!("../../vendor/colab/manifest-pins.json");
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum ColabHardwareProfile {
+    #[default]
+    #[serde(rename = "profile_a_nvidia_gpu_cuda_vulkan")]
+    ProfileANvidiaGpuCudaVulkan,
+    #[serde(rename = "profile_b_high_ram_cpu")]
+    ProfileBHighRamCpu,
+    #[serde(rename = "profile_c_google_tpu_openxla")]
+    ProfileCGoogleTpuOpenxla,
+}
+
+impl ColabHardwareProfile {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::ProfileANvidiaGpuCudaVulkan => "profile_a_nvidia_gpu_cuda_vulkan",
+            Self::ProfileBHighRamCpu => "profile_b_high_ram_cpu",
+            Self::ProfileCGoogleTpuOpenxla => "profile_c_google_tpu_openxla",
+        }
+    }
+
+    pub const fn display_title(self) -> &'static str {
+        match self {
+            Self::ProfileANvidiaGpuCudaVulkan => {
+                "Profile A: NVIDIA GPU (A100/L4 CUDA + Tensor Cores + Vulkan RAY_QUERY + NVML)"
+            }
+            Self::ProfileBHighRamCpu => {
+                "Profile B: High-RAM CPU (~83 GB System RAM + /content/scratch NVMe)"
+            }
+            Self::ProfileCGoogleTpuOpenxla => {
+                "Profile C: Google Cloud TPU (v5e/v6e Trillium — OpenXLA-Only, No CUDA/Vulkan)"
+            }
+        }
+    }
+
+    pub fn parse(raw: &str) -> Result<Self, String> {
+        match raw.trim().to_ascii_lowercase().as_str() {
+            "profile_a_nvidia_gpu_cuda_vulkan" | "profile_a" | "a" | "nvidia" | "cuda" => {
+                Ok(Self::ProfileANvidiaGpuCudaVulkan)
+            }
+            "profile_b_high_ram_cpu" | "profile_b" | "b" | "high_ram_cpu" | "cpu" => {
+                Ok(Self::ProfileBHighRamCpu)
+            }
+            "profile_c_google_tpu_openxla" | "profile_c" | "c" | "tpu" | "openxla" => {
+                Ok(Self::ProfileCGoogleTpuOpenxla)
+            }
+            other => Err(format!(
+                "Unknown hardware_profile `{other}`; expected profile_a_nvidia_gpu_cuda_vulkan | profile_b_high_ram_cpu | profile_c_google_tpu_openxla"
+            )),
+        }
+    }
+}
+
+impl std::str::FromStr for ColabHardwareProfile {
+    type Err = String;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        Self::parse(s)
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[serde(default)]
+pub struct ColabQecpVerificationSpec {
+    pub algorithm: String,
+    pub wire_magic: String,
+    pub wire_length_bytes: usize,
+    pub context: String,
+    pub release_ed25519_public_key_hex: String,
+    pub release_qecp_fingerprint_hex: String,
+    pub require_sha256: bool,
+    pub require_qecp_signature: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[serde(default)]
+pub struct ColabToolchainBinaryPin {
+    pub id: String,
+    pub binary_name: String,
+    pub crate_name: String,
+    pub version: String,
+    pub target_triple: String,
+    pub cache_path: String,
+    pub sha256_sidecar_path: Option<String>,
+    pub qecp_signature_path: Option<String>,
+    pub sha256_hex: Option<String>,
+    pub qecp_signature_hex: Option<String>,
+    pub qecp_algorithm: String,
+    pub qecp_fingerprint_hex: String,
+    pub features: Vec<String>,
+    pub git_commit: String,
+    pub packaging_mode: String,
+    pub required: bool,
+    pub profiles: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[serde(default)]
+pub struct ColabToolchainPins {
+    pub schema: String,
+    pub copyright: String,
+    pub license: String,
+    pub target_triple: String,
+    pub cache_root: String,
+    pub native_exclusivity: Value,
+    pub qecp_verification: ColabQecpVerificationSpec,
+    pub workspace_pins: Value,
+    pub binaries: Vec<ColabToolchainBinaryPin>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[serde(default)]
+pub struct ColabMechanicalGateReport {
+    pub vulkan_holo_raymarch_verified: bool,
+    pub multi_backend_wgsl_webgl2_verified: bool,
+    pub epistemic_vis_only_gate_verified: bool,
+    pub domain_invariant_sweeps_verified: bool,
+    pub prolog_sentinel_42mib_zero_heap_verified: bool,
+    pub whole_file_crc32c_verified: bool,
+    pub nvml_measured_joules: Option<f64>,
+    pub peak_sentinel_arena_bytes: u64,
+    pub webgl2_texture_units_used: Option<u32>,
+    pub resident_asset_entry_gpu_bytes: Option<u32>,
+    pub ieee_strict_no_contraction_verified: Option<bool>,
+    pub impostor_silhouette_psnr_db: Option<f64>,
+    pub gate_validator_binary_sha256: Option<String>,
+    pub notes: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[serde(default)]
+pub struct ColabStageCheckpoint {
+    pub stage: String,
+    pub status: String,
+    pub scratch_dir: Option<String>,
+    pub drive_checkpoint_path: Option<String>,
+    pub started_at_epoch_s: u64,
+    pub completed_at_epoch_s: u64,
+    pub wall_time_ms: u64,
+    pub nvml_measured_joules: Option<f64>,
+    pub resumed_from_checkpoint: bool,
+    pub artifact_sha256s: Vec<ColabOutputDescriptor>,
+}
 
 #[derive(Debug, Clone, Deserialize, Default)]
 #[serde(default, deny_unknown_fields)]
 pub struct ColabArg {
-    /// "status" | "configure" | "routines" | "submit" | "poll" | "ingest" | "list_jobs" | "cancel" | "export_notebook"
+    /// "status" | "configure" | "routines" | "toolchain_pins" | "submit" | "poll" | "ingest" | "promote_staged" | "list_jobs" | "cancel" | "export_notebook" | "colab_mcp_cells"
     pub action: Option<String>,
-    /// Routine ID: "trellis2_image_to_3d" | "trellis2_multiview_to_3d" | "ontology_compile_q42"
+    /// Routine ID or v2 wave ID
     pub routine: Option<String>,
+    /// Hardware profile: "profile_a_nvidia_gpu_cuda_vulkan" | "profile_b_high_ram_cpu" | "profile_c_google_tpu_openxla"
+    pub hardware_profile: Option<String>,
+    /// Optional workload preset (e.g. "wellfair_human_anatomy_atlas")
+    pub wave_preset: Option<String>,
+    /// Optional 7-layer hierarchy target (L0..L6, L6QuantumPhysics)
+    pub strata_layer: Option<String>,
+    /// Optional execution engine ("cuda" | "vulkan" | "cpu" | "openxla" | "jax")
+    pub execution_engine: Option<String>,
+    pub require_vulkan_ray_query: Option<bool>,
+    pub require_nvdiffrast: Option<bool>,
+    pub require_ovoxel: Option<bool>,
+    pub require_cuda: Option<bool>,
+    pub wave_stages: Option<Vec<String>>,
+    pub resume_from_checkpoint: Option<bool>,
+    pub packets: Option<Vec<Value>>,
+    pub quality_profile: Option<String>,
+    pub approved_by_did: Option<String>,
     /// Transport mode: "auto" | "http" | "drive_queue"
     pub transport: Option<String>,
     /// Remote Colab worker HTTPS base URL (stored in .synth/bookmarks.json id="colab-ultra")
@@ -148,7 +338,7 @@ pub struct ColabArg {
     pub origin_uri: Option<String>,
     pub embed_full_source_bytes: Option<bool>,
 
-    // Routine 3 (Ontology / Q42) arguments
+    // Routine 3 / Ontology / Q42 arguments
     pub acronym: Option<String>,
     pub source_url: Option<String>,
     pub source_path: Option<String>,
@@ -204,6 +394,12 @@ pub struct ColabJobRequest {
     pub created_at_epoch_s: u64,
     pub steward_did: String,
     pub idle_timeout_minutes: u32,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hardware_profile: Option<ColabHardwareProfile>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub wave_preset: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub wave_stages: Option<Vec<String>>,
     pub inputs: Vec<ColabInputDescriptor>,
     pub params: Value,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -227,6 +423,10 @@ pub struct ColabConversionContext {
     pub attribution_notice: String,
     pub origin_uri: Option<String>,
     pub embed_full_source_bytes: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hardware_profile: Option<ColabHardwareProfile>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub wave_preset: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -258,7 +458,7 @@ pub struct ColabOutputDescriptor {
     pub bytes: u64,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct ColabJobReceipt {
     pub schema: String,
     pub job_id: String,
@@ -267,6 +467,8 @@ pub struct ColabJobReceipt {
     pub status: String,
     #[serde(default)]
     pub error: Option<String>,
+    #[serde(default)]
+    pub hardware_profile: Option<ColabHardwareProfile>,
     #[serde(default)]
     pub colab_hardware: ColabHardwareTelemetry,
     #[serde(default)]
@@ -277,6 +479,12 @@ pub struct ColabJobReceipt {
     pub outputs: Vec<ColabOutputDescriptor>,
     #[serde(default)]
     pub ovoxel_summary: Option<Value>,
+    #[serde(default)]
+    pub stage_checkpoints: Vec<ColabStageCheckpoint>,
+    #[serde(default)]
+    pub mechanical_gate: Option<ColabMechanicalGateReport>,
+    #[serde(default)]
+    pub toolchain_verification: Option<Value>,
 }
 
 fn now_secs() -> u64 {
@@ -435,16 +643,486 @@ pub fn store_colab_bookmark_and_secret(
     Ok(())
 }
 
+/// Parse and verify the embedded pinned Linux `x86_64` toolchain bundle (`manifest-pins.json`).
+pub fn load_and_verify_toolchain_pins() -> Result<ColabToolchainPins, String> {
+    let pins: ColabToolchainPins = serde_json::from_str(EMBEDDED_COLAB_MANIFEST_PINS_JSON)
+        .map_err(|e| format!("Invalid embedded vendor/colab/manifest-pins.json: {e}"))?;
+    if pins.schema != COLAB_TOOLCHAIN_PINS_SCHEMA {
+        return Err(format!(
+            "Unexpected toolchain pins schema `{}` (expected `{COLAB_TOOLCHAIN_PINS_SCHEMA}`)",
+            pins.schema
+        ));
+    }
+    if pins.target_triple != "x86_64-unknown-linux-gnu" {
+        return Err(format!(
+            "Unsupported toolchain target_triple `{}` (expected `x86_64-unknown-linux-gnu`)",
+            pins.target_triple
+        ));
+    }
+    if pins.cache_root != COLAB_TOOLCHAIN_CACHE_ROOT {
+        return Err(format!(
+            "Unexpected toolchain cache_root `{}` (expected `{COLAB_TOOLCHAIN_CACHE_ROOT}`)",
+            pins.cache_root
+        ));
+    }
+    if !pins.qecp_verification.require_sha256
+        || !pins.qecp_verification.require_qecp_signature
+        || !pins.qecp_verification.algorithm.contains("Ed25519")
+        || !pins.qecp_verification.algorithm.contains("ML-DSA-87")
+    {
+        return Err(
+            "Toolchain pins must require SHA-256 + QECP hybrid (Ed25519 + ML-DSA-87) verification"
+                .into(),
+        );
+    }
+    for required_id in [
+        "synth",
+        "etalon-gate-validator",
+        "qualia-core-db",
+        "vibescript-abi",
+        "qapc",
+    ] {
+        if !pins.binaries.iter().any(|b| b.id == required_id) {
+            return Err(format!(
+                "manifest-pins.json is missing required pinned component `{required_id}`"
+            ));
+        }
+    }
+    let etalon_pin = pins
+        .binaries
+        .iter()
+        .find(|b| b.id == "etalon-gate-validator")
+        .ok_or("Missing etalon-gate-validator pin")?;
+    if etalon_pin.version != "0.0.3" {
+        return Err(format!(
+            "etalon-gate-validator pin version must be `0.0.3`, got `{}`",
+            etalon_pin.version
+        ));
+    }
+    for req_feat in ["cuda", "wgsl-forge-cuda", "coopmat", "vulkan", "RAY_QUERY", "nvml"] {
+        if !etalon_pin.features.iter().any(|f| f == req_feat) {
+            return Err(format!(
+                "etalon-gate-validator pin is missing required feature `{req_feat}`"
+            ));
+        }
+    }
+    Ok(pins)
+}
+
+fn toolchain_pins_report_json() -> Result<Value, String> {
+    let pins = load_and_verify_toolchain_pins()?;
+    Ok(json!({
+        "schema": "synth.colab-toolchain-pins-report/v1",
+        "status": "ok",
+        "valid": true,
+        "manifest_sha256": sha256_hex(EMBEDDED_COLAB_MANIFEST_PINS_JSON.as_bytes()),
+        "cache_root": pins.cache_root,
+        "target_triple": pins.target_triple,
+        "pins": pins,
+    }))
+}
+
+pub fn wellfair_human_anatomy_atlas_preset_json() -> Value {
+    json!({
+        "id": "wellfair_human_anatomy_atlas",
+        "priority": "segment_2_priority_1",
+        "title": "Wellfair Master Human Anatomy Atlas & Personal Dyad Overhaul",
+        "target_repos": [r"C:\github\wellfair", r"C:\github\eco-intent\homo-sapiens"],
+        "waves": ["domain_3d_master_wave", "ontology_factory_wave", "multiscale_sim_bake_wave"],
+        "kinematic_lods": ["KLOD0", "KLOD1", "KLOD2", "KLOD3"],
+        "morph_space": "SSM",
+        "anti_white_out_chromophore_emf_v4": {
+            "format": "Q42EMF64 v4",
+            "layers": ["eumelanin", "pheomelanin", "oxy_deoxy_hemoglobin", "bilirubin", "carotene", "ita_angle_continuum"],
+            "pigment_neutral_micro_surface": true
+        },
+        "fields_m64": {
+            "lattices": ["parenchymal_density", "cortical_bmd_g_cm3", "trabecular_marrow_density"]
+        },
+        "ontology_corpora": ["Bio2RDF", "FMA", "UBERON", "CL", "SNOMED", "LOINC", "HPO", "DOID", "MONDO"],
+        "clean_chain_of_title": {
+            "permitted_sources": ["NIH Visible Human Project (0.33mm CT/MRI/Cryosection)", "1918 Gray/Lewis Public Domain", "ISO 7250-1", "Bio2RDF", "MIT/Apache-2.0 first-party compute"],
+            "forbidden_sources": ["CC-BY-SA meshes (Z-Anatomy, BodyParts3D)", "third-party CC-BY-4.0 organ meshes (HuBMAP CCF/HRA, TotalSegmentator)"]
+        },
+        "offline_sanctuary_package": "Uniform signed air-gap .hmc + .q42 + .qar volume sets with zero on-demand organ network fetches"
+    })
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct HardwareRoutingDecision {
+    pub routine_or_wave: String,
+    pub hardware_profile: ColabHardwareProfile,
+    pub recommended_profile: ColabHardwareProfile,
+    pub allowed: bool,
+    pub warning: Option<String>,
+    pub reason: String,
+}
+
+pub fn recommended_profile_for_routine(
+    routine: &str,
+    strata_layer: Option<&str>,
+    execution_engine: Option<&str>,
+) -> ColabHardwareProfile {
+    match routine {
+        "ontology_compile_q42" | "ontology_factory_wave" => {
+            ColabHardwareProfile::ProfileBHighRamCpu
+        }
+        "multiscale_sim_bake_wave" | "model_vault_p64_wave" => {
+            let is_l6 = strata_layer
+                .map(|s| s.eq_ignore_ascii_case("L6QuantumPhysics") || s.eq_ignore_ascii_case("L6"))
+                .unwrap_or(false);
+            let is_xla = execution_engine
+                .map(|s| s.eq_ignore_ascii_case("openxla") || s.eq_ignore_ascii_case("jax"))
+                .unwrap_or(false);
+            if is_l6 || is_xla {
+                ColabHardwareProfile::ProfileCGoogleTpuOpenxla
+            } else {
+                ColabHardwareProfile::ProfileANvidiaGpuCudaVulkan
+            }
+        }
+        _ => ColabHardwareProfile::ProfileANvidiaGpuCudaVulkan,
+    }
+}
+
+/// Fail-closed hardware routing gate across Profile A (NVIDIA CUDA/Vulkan),
+/// Profile B (~83 GB High-RAM CPU + NVMe), and Profile C (Google TPU OpenXLA-only).
+pub fn validate_routine_against_hardware_profile(
+    routine_or_wave: &str,
+    profile: ColabHardwareProfile,
+    params: Option<&Value>,
+) -> Result<HardwareRoutingDecision, String> {
+    let p = params;
+    let req_vulkan = p
+        .and_then(|v| v.get("require_vulkan_ray_query"))
+        .and_then(Value::as_bool)
+        .unwrap_or(false);
+    let req_nvdiffrast = p
+        .and_then(|v| v.get("require_nvdiffrast"))
+        .and_then(Value::as_bool)
+        .unwrap_or(false);
+    let req_ovoxel = p
+        .and_then(|v| v.get("require_ovoxel"))
+        .and_then(Value::as_bool)
+        .unwrap_or(false);
+    let req_cuda = p
+        .and_then(|v| v.get("require_cuda"))
+        .and_then(Value::as_bool)
+        .unwrap_or(false);
+    let exec_engine = p
+        .and_then(|v| v.get("execution_engine"))
+        .and_then(Value::as_str)
+        .unwrap_or("")
+        .trim()
+        .to_ascii_lowercase();
+    let strata = p
+        .and_then(|v| v.get("strata_layer"))
+        .and_then(Value::as_str)
+        .unwrap_or("")
+        .trim();
+    let is_l6_quantum =
+        strata.eq_ignore_ascii_case("L6QuantumPhysics") || strata.eq_ignore_ascii_case("L6");
+    let is_openxla_batch = exec_engine == "openxla"
+        || exec_engine == "jax"
+        || p.and_then(|v| v.get("tpu_xla_batch"))
+            .and_then(Value::as_bool)
+            .unwrap_or(false);
+
+    let is_3d = is_3d_routine(routine_or_wave) || routine_or_wave == "domain_3d_master_wave";
+    let is_ontology =
+        routine_or_wave == "ontology_compile_q42" || routine_or_wave == "ontology_factory_wave";
+    let recommended = recommended_profile_for_routine(
+        routine_or_wave,
+        if strata.is_empty() { None } else { Some(strata) },
+        if exec_engine.is_empty() {
+            None
+        } else {
+            Some(&exec_engine)
+        },
+    );
+
+    match profile {
+        ColabHardwareProfile::ProfileCGoogleTpuOpenxla => {
+            if is_3d || req_vulkan || req_nvdiffrast || req_ovoxel || req_cuda {
+                return Err(format!(
+                    "Refused routing `{routine_or_wave}` onto `{}`: Google Cloud TPUs are OpenXLA-only and do not support 3D meshes, Etalon Vulkan RAY_QUERY, nvdiffrast, O-Voxel, or CUDA kernels. Route to `profile_a_nvidia_gpu_cuda_vulkan` (NVIDIA A100/L4).",
+                    profile.as_str()
+                ));
+            }
+            if is_ontology {
+                return Err(format!(
+                    "Refused routing `{routine_or_wave}` onto `{}`: streaming massive OWL/RDF -> .q42 requires native Rust ~83 GB High-RAM + NVMe `/content/scratch` (`profile_b_high_ram_cpu`), not OpenXLA TPUs.",
+                    profile.as_str()
+                ));
+            }
+            if matches!(
+                routine_or_wave,
+                "multiscale_sim_bake_wave" | "model_vault_p64_wave"
+            ) && (is_l6_quantum || is_openxla_batch)
+            {
+                return Ok(HardwareRoutingDecision {
+                    routine_or_wave: routine_or_wave.to_owned(),
+                    hardware_profile: profile,
+                    recommended_profile: recommended,
+                    allowed: true,
+                    warning: None,
+                    reason: "Admitted dense OpenXLA / L6QuantumPhysics tensor batch workload on Google TPU (zero CUDA/Vulkan/RAY_QUERY dependencies).".into(),
+                });
+            }
+            Err(format!(
+                "Refused routing `{routine_or_wave}` onto `{}`: Google TPU admits only dense OpenXLA / L6QuantumPhysics batch jobs (`strata_layer=\"L6QuantumPhysics\"` or `execution_engine=\"openxla\"`).",
+                profile.as_str()
+            ))
+        }
+        ColabHardwareProfile::ProfileBHighRamCpu => {
+            if is_3d || req_vulkan || req_nvdiffrast || req_ovoxel || req_cuda {
+                return Err(format!(
+                    "Refused routing `{routine_or_wave}` onto `{}`: 3D O-Voxel/PBR/Etalon Vulkan RAY_QUERY/CUDA workloads require NVIDIA GPU VRAM (`profile_a_nvidia_gpu_cuda_vulkan`).",
+                    profile.as_str()
+                ));
+            }
+            if is_ontology {
+                return Ok(HardwareRoutingDecision {
+                    routine_or_wave: routine_or_wave.to_owned(),
+                    hardware_profile: profile,
+                    recommended_profile: ColabHardwareProfile::ProfileBHighRamCpu,
+                    allowed: true,
+                    warning: None,
+                    reason: "Optimal routing: `profile_b_high_ram_cpu` (~83 GB System RAM + /content/scratch NVMe) compiles .q42/.qar volumes without wasting A100 GPU Compute Units.".into(),
+                });
+            }
+            Ok(HardwareRoutingDecision {
+                routine_or_wave: routine_or_wave.to_owned(),
+                hardware_profile: profile,
+                recommended_profile: recommended,
+                allowed: true,
+                warning: None,
+                reason: "Admitted CPU/NVMe streaming workload on Profile B (~83 GB System RAM).".into(),
+            })
+        }
+        ColabHardwareProfile::ProfileANvidiaGpuCudaVulkan => {
+            if is_openxla_batch && exec_engine == "openxla" && !req_cuda {
+                return Err(format!(
+                    "Refused OpenXLA-only job `{routine_or_wave}` on `{}`: route explicit OpenXLA TPU jobs to `profile_c_google_tpu_openxla`.",
+                    profile.as_str()
+                ));
+            }
+            let warning = if is_ontology {
+                Some(
+                    "Compute-Unit Advisory: `profile_b_high_ram_cpu` (~83 GB RAM + /content/scratch NVMe) is recommended for `ontology_compile_q42` / `ontology_factory_wave` so NVIDIA A100 Compute Units are never wasted."
+                        .to_owned(),
+                )
+            } else {
+                None
+            };
+            Ok(HardwareRoutingDecision {
+                routine_or_wave: routine_or_wave.to_owned(),
+                hardware_profile: profile,
+                recommended_profile: recommended,
+                allowed: true,
+                warning,
+                reason: "Admitted on NVIDIA A100/L4 (`cuda`, `wgsl-forge-cuda`, `coopmat`, Vulkan `RAY_QUERY`, `nvml`).".into(),
+            })
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ChainOfTitleDecision {
+    pub valid: bool,
+    pub spdx_license: String,
+    pub license_tier: String,
+    pub anatomy_clean_title_enforced: bool,
+}
+
+/// Pre-flight Clean Chain-of-Title check against `source-asset-licensing.n3`,
+/// `CONTRACT-AND-IP-ARCHITECTURE.md`, Permissive Commons, and CC-BY-NC-ND-4.0 rules
+/// before spending Google Colab Compute Units.
+pub fn validate_pre_flight_chain_of_title(
+    spdx_license: Option<&str>,
+    attribution_notice: Option<&str>,
+    origin_uri: Option<&str>,
+    domain: Option<&str>,
+    wave_preset: Option<&str>,
+    require_explicit: bool,
+) -> Result<ChainOfTitleDecision, String> {
+    let spdx_trimmed = spdx_license.map(str::trim).filter(|s| !s.is_empty());
+    let attr_trimmed = attribution_notice.map(str::trim).filter(|s| !s.is_empty());
+
+    if require_explicit && (spdx_trimmed.is_none() || attr_trimmed.is_none()) {
+        return Err(
+            "Pre-flight Clean Chain-of-Title check failed: explicit `spdx_license` and `attribution_notice` are required before spending Compute Units (source-asset-licensing.n3)."
+                .into(),
+        );
+    }
+
+    if let Some(notice) = attr_trimmed {
+        let lower = notice.to_ascii_lowercase();
+        if lower.contains("sovereign") {
+            return Err(
+                "Pre-flight vocabulary gate failed: replace \"sovereign\" / \"self-sovereign\" with human-rights agreement vocabulary (human dignity, human agency, natural person, moral rights, Permissive Commons)."
+                    .into(),
+            );
+        }
+    }
+
+    let is_anatomy_clean_title = wave_preset
+        .map(|p| p.eq_ignore_ascii_case("wellfair_human_anatomy_atlas"))
+        .unwrap_or(false)
+        || domain
+            .map(|d| d.eq_ignore_ascii_case("anatomy") || d.eq_ignore_ascii_case("wellfair"))
+            .unwrap_or(false);
+
+    if is_anatomy_clean_title {
+        if let Some(origin) = origin_uri.map(|o| o.trim().to_ascii_lowercase()) {
+            for blocked in [
+                "z-anatomy",
+                "bodyparts3d",
+                "humanatlas.io",
+                "lod.humanatlas.io",
+                "totalsegmentator",
+            ] {
+                if origin.contains(blocked) {
+                    return Err(format!(
+                        "Pre-flight Clean Chain-of-Title check failed: third-party anatomy source `{origin}` is forbidden under Segment 2 §1.3 clean first-party derivation rules."
+                    ));
+                }
+            }
+        }
+    }
+
+    let effective_spdx = spdx_trimmed.unwrap_or("CC-BY-NC-ND-4.0");
+    let upper = effective_spdx.to_ascii_uppercase();
+
+    if upper.contains("CC-BY-SA")
+        || upper.contains("CC-BY-NC-SA")
+        || upper == "CC-BY-NC-4.0"
+        || upper.starts_with("GPL")
+        || upper.starts_with("AGPL")
+        || matches!(
+            upper.as_str(),
+            "PROPRIETARY" | "ALLRIGHTSRESERVED" | "ALL-RIGHTS-RESERVED" | "UNLICENSED" | "UNKNOWN" | "NOASSERTION"
+        )
+    {
+        return Err(format!(
+            "Pre-flight Clean Chain-of-Title check failed: license `{effective_spdx}` cannot cleanly enter CC-BY-NC-ND-4.0 / Permissive Commons derivation."
+        ));
+    }
+
+    if is_anatomy_clean_title && (upper == "CC-BY-4.0" || upper == "CC-BY-3.0") {
+        return Err(format!(
+            "Pre-flight Clean Chain-of-Title check failed for Human Anatomy Atlas: third-party `{effective_spdx}` meshes/textures are prohibited (use Public Domain, CC0-1.0, CC-BY-NC-ND-4.0, PC-PAYDOWN-1.0, or MIT/Apache-2.0)."
+        ));
+    }
+
+    let tier = match upper.as_str() {
+        "CC-BY-NC-ND-4.0" => "AuthorMoralRightsQualiaCcByNcNd",
+        "PC-PAYDOWN-1.0" | "PERMISSIVECOMMONSPAYDOWN" => "PermissiveCommonsPaydown",
+        "PERPETUAL-ROYALTY-1.0" | "PERPETUALCREATIVEROYALTY" => "PerpetualCreativeRoyalty",
+        "SPC" | "SPC-SANCTUARY-1.0" | "SANCTUARYPROTECTED" => "SanctuaryProtected",
+        "CC0-1.0" | "CC0" | "PDM-1.0" | "PUBLICDOMAIN" | "17-USC-105" | "MIT" | "APACHE-2.0"
+        | "BSD-3-CLAUSE" | "BSD-2-CLAUSE" | "CC-BY-4.0" => "UpstreamPermissiveOpen",
+        other => {
+            return Err(format!(
+                "Pre-flight Clean Chain-of-Title check failed: unrecognized or unverified license identifier `{other}`."
+            ));
+        }
+    };
+
+    Ok(ChainOfTitleDecision {
+        valid: true,
+        spdx_license: effective_spdx.to_owned(),
+        license_tier: tier.to_owned(),
+        anatomy_clean_title_enforced: is_anatomy_clean_title,
+    })
+}
+
+/// Validate a reported `ColabMechanicalGateReport` fail-closed at `ingest` time.
+pub fn validate_mechanical_gate_report(
+    routine: &str,
+    hardware_profile: Option<ColabHardwareProfile>,
+    gate: &ColabMechanicalGateReport,
+) -> Result<(), String> {
+    if !gate.prolog_sentinel_42mib_zero_heap_verified {
+        return Err(
+            "Mechanical gate failed: 42 MiB Prolog Sentinel zero-heap check (`prolog_sentinel_42mib_zero_heap_verified`) reported false"
+                .into(),
+        );
+    }
+    if gate.peak_sentinel_arena_bytes > PROLOG_SENTINEL_MAX_BYTES {
+        return Err(format!(
+            "Mechanical gate failed: peak_sentinel_arena_bytes ({}) exceeds 42 MiB Prolog Sentinel ceiling ({PROLOG_SENTINEL_MAX_BYTES} bytes)",
+            gate.peak_sentinel_arena_bytes
+        ));
+    }
+    if !gate.multi_backend_wgsl_webgl2_verified {
+        return Err(
+            "Mechanical gate failed: multi-backend WGSL/WebGL2 verification (`<= 14` texture units, 256B `ResidentAssetEntryGpu`, `NoContraction`) reported false"
+                .into(),
+        );
+    }
+    if let Some(units) = gate.webgl2_texture_units_used {
+        if units > WEBGL2_MAX_TEXTURE_UNITS {
+            return Err(format!(
+                "Mechanical gate failed: webgl2_texture_units_used ({units}) exceeds limit ({WEBGL2_MAX_TEXTURE_UNITS})"
+            ));
+        }
+    }
+    if let Some(stride) = gate.resident_asset_entry_gpu_bytes {
+        if stride != RESIDENT_ASSET_ENTRY_GPU_BYTES {
+            return Err(format!(
+                "Mechanical gate failed: resident_asset_entry_gpu_bytes ({stride}) must equal {RESIDENT_ASSET_ENTRY_GPU_BYTES} bytes"
+            ));
+        }
+    }
+    if gate.ieee_strict_no_contraction_verified == Some(false) {
+        return Err("Mechanical gate failed: `NoContraction` / ieee_strict_math check failed".into());
+    }
+    if !gate.epistemic_vis_only_gate_verified {
+        return Err(
+            "Mechanical gate failed: Schema 134 epistemic `VIS_ONLY` gate check reported false"
+                .into(),
+        );
+    }
+    if !gate.domain_invariant_sweeps_verified {
+        return Err(
+            "Mechanical gate failed: domain invariant sweeps (cavity enclosure / QuadBvh64 clearance / dead-load equilibrium / CRS seam) reported false"
+                .into(),
+        );
+    }
+    if !gate.whole_file_crc32c_verified {
+        return Err("Mechanical gate failed: whole-file CRC-32C check reported false".into());
+    }
+    let requires_vulkan_raymarch = is_3d_routine(routine)
+        || routine == "domain_3d_master_wave"
+        || hardware_profile == Some(ColabHardwareProfile::ProfileANvidiaGpuCudaVulkan);
+    if requires_vulkan_raymarch && !gate.vulkan_holo_raymarch_verified {
+        return Err(
+            "Mechanical gate failed: Etalon Vulkan HOLO `<32`-step raymarch check reported false"
+                .into(),
+        );
+    }
+    Ok(())
+}
+
 /// Catalog of supported Google Colab Ultra heavy-compute burst routines with decision guidance.
 pub fn routines_catalog_json() -> Value {
+    let pins_val = load_and_verify_toolchain_pins()
+        .map(|p| serde_json::to_value(p).unwrap_or(Value::Null))
+        .unwrap_or(Value::Null);
+
     json!({
         "schema": "synth.colab-routines/v1",
+        "wave_protocol": COLAB_WAVE_SCHEMA_V2,
         "decision_matrix": {
             "complex_topology_cavities_and_open_surfaces": "trellis2_image_to_3d (or trellis2_multiview_to_3d when 2..4 views exist)",
             "retexture_existing_synth_vibe_mesh_or_clean_cad_surface": "hunyuan3d_shape_and_pbr (pass mesh_path + image_path with mode='pbr_only' to bake delighted 4K PBR maps onto an existing Synth mesh, or mode='shape_and_pbr' for full DiT generation)",
             "articulated_or_multi_part_scene_assembly_aref_inst": "partcrafter_decompose_3d (decomposes a concept image or mesh into distinct semantic part nodes -> Synth Mode-A Archetype .10d + Mode-B instances/*.10d AREF/INST)",
             "automatic_skeletal_rigging_and_skinning_skl1_klod": "unirig_auto_skeleton (predicts kinematic bone tree + per-vertex skinning weights -> .10d SKL1/SKL2 + KLOD0..KLOD3)",
-            "online_or_massive_ontology_to_q42_derivative": "ontology_compile_q42 (runs QualiaDB/Synth CLI on 83 GB High-RAM + NVMe /content/scratch to fetch online OWL/RDF/N3 or BioPortal acronym, refactor, and compile into verified .q42 + _refs.ttl + _shapes.shacl.ttl + _rules.n3)"
+            "online_or_massive_ontology_to_q42_derivative": "ontology_compile_q42 (runs QualiaDB/Synth CLI on 83 GB High-RAM + NVMe /content/scratch to fetch online OWL/RDF/N3 or BioPortal acronym, refactor, and compile into verified .q42 + _refs.ttl + _shapes.shacl.ttl + _rules.n3)",
+            "domain_3d_master_wave": "6-stage NVMe->Drive checkpointed wave on Profile A (NVIDIA CUDA/Vulkan) for Biosphere, Made-World, Cosmos, and Priority #1 Wellfair Human Anatomy Atlas (`KLOD0..KLOD3`, `SSM`, chromophore `.emf` v4, `.m64`)",
+            "ontology_factory_wave": "6-stage NVMe->Drive checkpointed wave on Profile B (~83 GB High-RAM CPU) for Bio2RDF/BioPortal/legislation/GIS -> sharded .q42 + .qar (never wastes A100 Compute Units)",
+            "multiscale_sim_bake_wave": "6-stage L0-L6 continuum bake (Profile A) or pure dense OpenXLA L6QuantumPhysics tensor batch (Profile C Google TPU)",
+            "model_vault_p64_wave": "6-stage .p64 model vault quantization and integrity sealing"
         },
         "routines": [
             {
@@ -513,13 +1191,81 @@ pub fn routines_catalog_json() -> Value {
                 "model_id": "qualia-core-db/q42-compiler",
                 "model_license": "CC-BY-NC-ND-4.0",
                 "when_to_use": "Best for fetching large online ontologies (via `source_url` or BioPortal `acronym` such as FMA, CHEBI, GO, ENVO, SNOMED) or local multi-GB RDF/OWL/N3 dumps and running the Linux `synth` / QualiaDB CLI on Colab's 83 GB System RAM + NVMe `/content/scratch` to produce the canonical `.q42` derivative (`{out_q42}`, `_refs.ttl`, `_shapes.shacl.ttl`, `_rules.n3`).",
-                "recommended_gpu": "Colab High-RAM CPU or GPU Runtime (~83 GB System RAM + NVMe /content/scratch)",
+                "recommended_gpu": "Colab High-RAM CPU Runtime (~83 GB System RAM + NVMe /content/scratch)",
+                "recommended_hardware_profile": "profile_b_high_ram_cpu",
                 "min_vram_gib": 0,
                 "inputs": ["acronym (BioPortal), source_url (online OWL/RDF/TTL/N3 URL), or source_path (under SYNTH_INPUT_ROOT)"],
                 "outputs": ["{out_q42} (or {stem}-root.q42 + {stem}-0000.q42 shard set)", "_refs.ttl", "_shapes.shacl.ttl", "_rules.n3", "receipt.json"],
                 "local_handoff": "verify_volume_set_from_root / Q42 header & SHA-256 verification -> SYNTH_OUTPUT_ROOT + optional daemon_graph ingestion"
             }
-        ]
+        ],
+        "waves": [
+            {
+                "id": "domain_3d_master_wave",
+                "protocol": COLAB_WAVE_SCHEMA_V2,
+                "title": "6-Stage Multi-Resolution 3D Open Master + Holographic .10d v2 / .hmc Wave",
+                "recommended_hardware_profile": "profile_a_nvidia_gpu_cuda_vulkan",
+                "supported_hardware_profiles": ["profile_a_nvidia_gpu_cuda_vulkan"],
+                "stages": COLAB_WAVE_STAGES,
+                "checkpoint_mode": "atomic_nvme_scratch_to_drive",
+                "presets": ["wellfair_human_anatomy_atlas"]
+            },
+            {
+                "id": "ontology_factory_wave",
+                "protocol": COLAB_WAVE_SCHEMA_V2,
+                "title": "6-Stage Native QualiaDB 83 GB High-RAM Ontology Factory (.q42 / .qar)",
+                "recommended_hardware_profile": "profile_b_high_ram_cpu",
+                "supported_hardware_profiles": ["profile_b_high_ram_cpu", "profile_a_nvidia_gpu_cuda_vulkan"],
+                "stages": COLAB_WAVE_STAGES,
+                "checkpoint_mode": "atomic_nvme_scratch_to_drive",
+                "presets": ["wellfair_human_anatomy_atlas"]
+            },
+            {
+                "id": "multiscale_sim_bake_wave",
+                "protocol": COLAB_WAVE_SCHEMA_V2,
+                "title": "6-Stage Multi-Scale Physics (L0-L6) & Chromophore/Density Bake Wave",
+                "recommended_hardware_profile": "profile_a_nvidia_gpu_cuda_vulkan",
+                "supported_hardware_profiles": ["profile_a_nvidia_gpu_cuda_vulkan", "profile_b_high_ram_cpu", "profile_c_google_tpu_openxla"],
+                "tpu_profile_c_constraint": "Admits pure dense OpenXLA / L6QuantumPhysics tensor contractions only (no CUDA/Vulkan/RAY_QUERY)",
+                "stages": COLAB_WAVE_STAGES,
+                "checkpoint_mode": "atomic_nvme_scratch_to_drive",
+                "presets": ["wellfair_human_anatomy_atlas"]
+            },
+            {
+                "id": "model_vault_p64_wave",
+                "protocol": COLAB_WAVE_SCHEMA_V2,
+                "title": "6-Stage Local AI Vault (.p64) Quantization & Integrity Sealing Wave",
+                "recommended_hardware_profile": "profile_a_nvidia_gpu_cuda_vulkan",
+                "supported_hardware_profiles": ["profile_a_nvidia_gpu_cuda_vulkan", "profile_b_high_ram_cpu", "profile_c_google_tpu_openxla"],
+                "stages": COLAB_WAVE_STAGES,
+                "checkpoint_mode": "atomic_nvme_scratch_to_drive"
+            }
+        ],
+        "presets": {
+            "wellfair_human_anatomy_atlas": wellfair_human_anatomy_atlas_preset_json()
+        },
+        "hardware_profiles": {
+            "profile_a_nvidia_gpu_cuda_vulkan": {
+                "title": ColabHardwareProfile::ProfileANvidiaGpuCudaVulkan.display_title(),
+                "accelerators": ["NVIDIA A100 40GB/80GB (Tensor Cores)", "NVIDIA L4 24GB (Tensor + RT Cores)"],
+                "features": ["cuda", "wgsl-forge-cuda", "coopmat", "vulkan RAY_QUERY", "nvml"],
+                "admitted": ["trellis2_*", "hunyuan3d_shape_and_pbr", "partcrafter_decompose_3d", "unirig_auto_skeleton", "domain_3d_master_wave", "multiscale_sim_bake_wave", "model_vault_p64_wave"]
+            },
+            "profile_b_high_ram_cpu": {
+                "title": ColabHardwareProfile::ProfileBHighRamCpu.display_title(),
+                "resources": "~83 GB System RAM + NVMe /content/scratch",
+                "admitted": ["ontology_compile_q42", "ontology_factory_wave", "model_vault_p64_wave"],
+                "refused": ["trellis2_*", "hunyuan3d_shape_and_pbr", "partcrafter_decompose_3d", "unirig_auto_skeleton", "domain_3d_master_wave", "CUDA/Vulkan/RAY_QUERY"],
+                "note": "Recommended for multi-GB Bio2RDF/BioPortal/legislation/GIS .q42 compilation so A100 GPU Compute Units are never wasted."
+            },
+            "profile_c_google_tpu_openxla": {
+                "title": ColabHardwareProfile::ProfileCGoogleTpuOpenxla.display_title(),
+                "resources": "Google TPU v5e / v6e Trillium (OpenXLA-Only)",
+                "admitted": ["multiscale_sim_bake_wave (L6QuantumPhysics / OpenXLA dense batch only)", "model_vault_p64_wave (OpenXLA pre-compute only)"],
+                "refused": ["All 3D generation", "domain_3d_master_wave", "Etalon Vulkan RAY_QUERY", "nvdiffrast", "O-Voxel", "CUDA", "ontology_compile_q42", "ontology_factory_wave"]
+            }
+        },
+        "toolchain_bundle": pins_val,
     })
 }
 
@@ -538,6 +1284,7 @@ pub fn dispatch(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<Value
         .to_ascii_lowercase();
     match action.as_str() {
         "routines" | "catalog" => Ok(routines_catalog_json()),
+        "toolchain_pins" | "pins" => toolchain_pins_report_json(),
         "configure" | "config" => configure_colab(arg),
         "status" => colab_status(arg),
         "export_notebook" | "notebook" => export_colab_notebook(arg),
@@ -545,10 +1292,11 @@ pub fn dispatch(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<Value
         "submit" | "run" => submit_colab_job(mcp, arg),
         "poll" | "get" => poll_colab_job(mcp, arg),
         "ingest" | "fetch" => ingest_colab_job(mcp, arg),
+        "promote_staged" | "promote" => promote_staged_colab_job(mcp, arg),
         "list_jobs" | "list" => list_colab_jobs(),
         "cancel" => cancel_colab_job(arg),
         other => Err(format!(
-            "Unknown synth_colab action `{other}`; expected status|configure|routines|submit|poll|ingest|list_jobs|cancel|export_notebook|colab_mcp_cells"
+            "Unknown synth_colab action `{other}`; expected status|configure|routines|toolchain_pins|submit|poll|ingest|promote_staged|list_jobs|cancel|export_notebook|colab_mcp_cells"
         )),
     }
 }
@@ -582,6 +1330,7 @@ fn configure_colab(arg: ColabArg) -> Result<Value, String> {
             fs::create_dir_all(p.join("queue").join("pending"))
                 .and_then(|_| fs::create_dir_all(p.join("queue").join("running")))
                 .and_then(|_| fs::create_dir_all(p.join("queue").join("completed")))
+                .and_then(|_| fs::create_dir_all(p.join("queue").join("checkpoints")))
                 .map_err(|e| format!("Failed to initialize Drive queue folders under {trimmed}: {e}"))?;
             cfg.drive_queue_dir = Some(trimmed.to_owned());
         }
@@ -644,19 +1393,28 @@ fn colab_status(arg: ColabArg) -> Result<Value, String> {
         let completed_count = fs::read_dir(p.join("queue").join("completed"))
             .map(|rd| rd.flatten().count())
             .unwrap_or(0);
+        let checkpoint_count = fs::read_dir(p.join("queue").join("checkpoints"))
+            .map(|rd| rd.flatten().count())
+            .unwrap_or(0);
         json!({
             "configured": true,
             "root": dq,
             "exists": p.is_dir(),
             "pending_jobs": pending_count,
             "completed_jobs": completed_count,
+            "checkpointed_waves": checkpoint_count,
         })
     } else {
         json!({"configured": false})
     };
 
+    let toolchain_pins = load_and_verify_toolchain_pins()
+        .map(|p| serde_json::to_value(p).unwrap_or(Value::Null))
+        .unwrap_or(Value::Null);
+
     Ok(json!({
         "schema": "synth.colab-status/v1",
+        "wave_protocol": COLAB_WAVE_SCHEMA_V2,
         "bookmark_id": COLAB_BOOKMARK_ID,
         "transport": cfg.transport,
         "endpoint_url": cfg.endpoint_url,
@@ -666,10 +1424,14 @@ fn colab_status(arg: ColabArg) -> Result<Value, String> {
         "remote_health": remote_health,
         "notebook_path": r"C:\github\synth\vendor\colab\synth_colab_ultra_worker.ipynb",
         "worker_script_path": r"C:\github\synth\vendor\colab\colab_worker.py",
+        "manifest_pins_path": r"C:\github\synth\vendor\colab\manifest-pins.json",
+        "manifest_pins_sha256": sha256_hex(EMBEDDED_COLAB_MANIFEST_PINS_JSON.as_bytes()),
+        "toolchain_pins": toolchain_pins,
     }))
 }
 
 fn export_colab_notebook(arg: ColabArg) -> Result<Value, String> {
+    let _ = load_and_verify_toolchain_pins()?;
     let target_dir = if let Some(custom) = arg.notebook_out_path.as_deref() {
         if custom.contains("..") {
             return Err("notebook_out_path must not contain '..'".into());
@@ -681,48 +1443,184 @@ fn export_colab_notebook(arg: ColabArg) -> Result<Value, String> {
     fs::create_dir_all(&target_dir).map_err(|e| format!("Failed to create notebook export dir: {e}"))?;
     let nb_path = target_dir.join("synth_colab_ultra_worker.ipynb");
     let py_path = target_dir.join("colab_worker.py");
+    let pins_path = target_dir.join("manifest-pins.json");
     fs::write(&nb_path, EMBEDDED_COLAB_NOTEBOOK_IPYNB.as_bytes())
         .map_err(|e| format!("Failed to write notebook: {e}"))?;
     fs::write(&py_path, EMBEDDED_COLAB_WORKER_PY.as_bytes())
         .map_err(|e| format!("Failed to write colab_worker.py: {e}"))?;
+    fs::write(&pins_path, EMBEDDED_COLAB_MANIFEST_PINS_JSON.as_bytes())
+        .map_err(|e| format!("Failed to write manifest-pins.json: {e}"))?;
 
     Ok(json!({
         "schema": "synth.colab-notebook-export/v1",
         "status": "ok",
         "notebook_path": nb_path,
         "worker_script_path": py_path,
+        "manifest_pins_path": pins_path,
         "notebook_sha256": sha256_hex(EMBEDDED_COLAB_NOTEBOOK_IPYNB.as_bytes()),
         "worker_script_sha256": sha256_hex(EMBEDDED_COLAB_WORKER_PY.as_bytes()),
+        "manifest_pins_sha256": sha256_hex(EMBEDDED_COLAB_MANIFEST_PINS_JSON.as_bytes()),
     }))
 }
 
-/// Emit the ready-to-execute Python code cells and embedded `colab_worker.py` source so
-/// an agent connected to `googlecolab/colab-mcp` (`colab-mcp`) can provision and run
-/// the Google Colab Ultra A100/L4 worker directly via MCP cell execution without manual upload.
+/// Emit the ready-to-execute Python code cells, `manifest-pins.json`, and `colab_worker.py` source
+/// so Antigravity / `Poet` / `googlecolab/colab-mcp` (`colab-mcp`) can provision `manifest-pins.json`,
+/// mount `/content/scratch` NVMe + Drive atomic checkpointing, detect `Profile A / B / C`, enable
+/// `NVML` joule sampling, and run the 6-stage `synth.colab-wave/v2` worker via live kernel execution.
 fn export_colab_mcp_cells() -> Result<Value, String> {
-    let nb_val: Value =
-        serde_json::from_str(EMBEDDED_COLAB_NOTEBOOK_IPYNB).map_err(|e| e.to_string())?;
-    let mut code_cells = Vec::new();
-    if let Some(cells) = nb_val.get("cells").and_then(Value::as_array) {
-        for (idx, cell) in cells.iter().enumerate() {
-            let cell_type = cell.get("cell_type").and_then(Value::as_str).unwrap_or("code");
-            let source_lines: Vec<&str> = cell
-                .get("source")
-                .and_then(Value::as_array)
-                .map(|arr| arr.iter().filter_map(Value::as_str).collect())
-                .unwrap_or_default();
-            code_cells.push(json!({
-                "index": idx,
-                "cell_type": cell_type,
-                "source": source_lines.join(""),
-            }));
-        }
-    }
+    let _ = load_and_verify_toolchain_pins()?;
+    let pins_py_literal =
+        serde_json::to_string(EMBEDDED_COLAB_MANIFEST_PINS_JSON).map_err(|e| e.to_string())?;
+
+    let cell0_md = concat!(
+        "# Webizen AI Synth — `synth.colab-wave/v2` Multi-Profile Burst Worker\n",
+        "**Copyright (c) 2026 Timothy Charles Holborn** | **CC BY-NC-ND 4.0**\n\n",
+        "- **100% Native QualiaDB & Etalon Exclusivity:** Zero third-party RDF stores.\n",
+        "- **Hardware Profiles:** `Profile A` (NVIDIA A100/L4 CUDA + Vulkan RAY_QUERY + NVML), ",
+        "`Profile B` (~83 GB High-RAM CPU + NVMe `/content/scratch`), ",
+        "`Profile C` (Google TPU OpenXLA-Only for `L6QuantumPhysics` dense contractions).\n",
+        "- **6-Stage Checkpointed Wave Protocol (`synth.colab-wave/v2`):** ",
+        "`01_ingest` -> `02_geometry_lod` -> `03_surface_emf` -> `04_fields_m64_holo` -> `05_qualia_seal` -> `06_etalon_sentinel_gate`."
+    );
+
+    let cell1_mount_and_detect = r#"# CELL 1: Mount Drive, Provision NVMe /content/scratch & Drive Checkpoints, and Detect Profile A / B / C
+import os, shutil, subprocess
+from pathlib import Path
+from google.colab import drive
+
+drive.mount('/content/drive')
+DRIVE_ROOT = Path('/content/drive/MyDrive/Synth-Colab-Ultra')
+CACHE_ROOT = DRIVE_ROOT / 'cache'
+WHEELS_CACHE = CACHE_ROOT / 'wheels'
+HF_CACHE = CACHE_ROOT / 'huggingface'
+BIN_CACHE = CACHE_ROOT / 'bin'
+SCRATCH_DIR = Path('/content/scratch')
+
+for d in (
+    WHEELS_CACHE,
+    HF_CACHE,
+    BIN_CACHE,
+    DRIVE_ROOT / 'queue' / 'pending',
+    DRIVE_ROOT / 'queue' / 'running',
+    DRIVE_ROOT / 'queue' / 'completed',
+    DRIVE_ROOT / 'queue' / 'checkpoints',
+    SCRATCH_DIR,
+):
+    d.mkdir(parents=True, exist_ok=True)
+
+os.environ['HF_HOME'] = str(HF_CACHE)
+os.environ['TORCH_HOME'] = str(CACHE_ROOT / 'torch')
+os.environ['QUALIA_INGEST_SCRATCH'] = str(SCRATCH_DIR)
+
+# Detect Profile A (NVIDIA CUDA/Vulkan) vs Profile B (High-RAM CPU) vs Profile C (Google TPU OpenXLA)
+gpu_info = ''
+try:
+    gpu_info = subprocess.check_output(
+        ['nvidia-smi', '--query-gpu=name,memory.total', '--format=csv,noheader'],
+        stderr=subprocess.DEVNULL,
+    ).decode().strip()
+except Exception:
+    gpu_info = ''
+
+if gpu_info:
+    HARDWARE_PROFILE = 'profile_a_nvidia_gpu_cuda_vulkan'
+elif os.environ.get('COLAB_TPU_ADDR') or os.environ.get('TPU_NAME'):
+    HARDWARE_PROFILE = 'profile_c_google_tpu_openxla'
+else:
+    HARDWARE_PROFILE = 'profile_b_high_ram_cpu'
+
+os.environ['SYNTH_COLAB_HARDWARE_PROFILE'] = HARDWARE_PROFILE
+scratch_usage = shutil.disk_usage(SCRATCH_DIR)
+print(f'[Synth Colab v2] Hardware Profile: {HARDWARE_PROFILE}')
+print(f'[Synth Colab v2] NVMe Scratch: {SCRATCH_DIR} ({scratch_usage.free // (1024**3)} GiB free)')
+if gpu_info:
+    print(f'[Synth Colab v2] NVIDIA GPU: {gpu_info}')"#;
+
+    let cell2_pins_and_nvml = format!(
+        r#"# CELL 2: Provision manifest-pins.json, Enable NVML Joule Sampling & Verify Pinned Linux x86_64 Toolchain
+import json, os, subprocess, sys
+from pathlib import Path
+
+PINS_TEXT = {pins_py_literal}
+for target in (Path('/content/manifest-pins.json'), Path('/content/drive/MyDrive/Synth-Colab-Ultra/cache/bin/manifest-pins.json')):
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(PINS_TEXT, encoding='utf-8')
+
+pins = json.loads(PINS_TEXT)
+print('Provisioned manifest-pins.json:', pins['schema'], 'cache_root=', pins['cache_root'])
+
+# Install cached CUDA wheels if present (Profile A) and ensure pynvml for hardware NVML joule telemetry
+cached_wheels = list(Path('/content/drive/MyDrive/Synth-Colab-Ultra/cache/wheels').glob('*.whl'))
+if cached_wheels and os.environ.get('SYNTH_COLAB_HARDWARE_PROFILE') == 'profile_a_nvidia_gpu_cuda_vulkan':
+    subprocess.run([sys.executable, '-m', 'pip', 'install', '--no-deps'] + [str(w) for w in cached_wheels], check=False)
+
+try:
+    import pynvml
+    pynvml.nvmlInit()
+    h = pynvml.nvmlDeviceGetHandleByIndex(0)
+    mw = pynvml.nvmlDeviceGetPowerUsage(h)
+    print(f'[Synth Colab NVML] Hardware power telemetry active: {{mw / 1000.0:.2f}} W')
+    pynvml.nvmlShutdown()
+except Exception:
+    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'nvidia-ml-py'], check=False)
+
+import colab_worker
+toolchain_report = colab_worker.verify_toolchain_bundle(
+    pins,
+    Path('/content/drive/MyDrive/Synth-Colab-Ultra/cache/bin'),
+    strict=False,
+)
+print('Toolchain verification report:', json.dumps(toolchain_report, indent=2))"#
+    );
+
+    let cell3_auth_and_watchdog = r#"# CELL 3: Configure Bearer Token & 30-Minute Idle Auto-Disconnect Watchdog
+import os, secrets
+from google.colab import userdata
+
+try:
+    token = userdata.get('SYNTH_COLAB_TOKEN')
+except Exception:
+    token = None
+
+if not token:
+    token = secrets.token_urlsafe(32)
+    print('Generated ephemeral SYNTH_COLAB_TOKEN (save in Colab Secrets as SYNTH_COLAB_TOKEN for persistence).')
+
+os.environ['SYNTH_COLAB_TOKEN'] = token
+IDLE_TIMEOUT_MINUTES = 30
+print(f'Bearer auth active. IdleWatchdog set to {IDLE_TIMEOUT_MINUTES} minutes.')
+print('NVML joule sampling & 6-stage synth.colab-wave/v2 checkpointing enabled.')"#;
+
+    let cell4_start_worker = r#"# CELL 4: Start the synth.colab-wave/v2 Dual-Transport Worker (HTTP + Drive Queue + NVMe Checkpoints + Gatekeeper)
+import colab_worker
+
+colab_worker.run_server(
+    port=8099,
+    work_root='/content/synth_colab_work',
+    drive_root='/content/drive/MyDrive/Synth-Colab-Ultra',
+    idle_timeout_minutes=IDLE_TIMEOUT_MINUTES,
+    manifest_pins_path='/content/manifest-pins.json',
+    strict_toolchain_boot=False,
+)"#;
+
+    let cells = vec![
+        json!({"index": 0, "cell_type": "markdown", "source": cell0_md}),
+        json!({"index": 1, "cell_type": "code", "source": cell1_mount_and_detect}),
+        json!({"index": 2, "cell_type": "code", "source": cell2_pins_and_nvml}),
+        json!({"index": 3, "cell_type": "code", "source": cell3_auth_and_watchdog}),
+        json!({"index": 4, "cell_type": "code", "source": cell4_start_worker}),
+    ];
+
     Ok(json!({
-        "schema": "synth.colab-mcp-cells/v1",
+        "schema": "synth.colab-mcp-cells/v2",
+        "wave_protocol": COLAB_WAVE_SCHEMA_V2,
+        "toolchain_pins_schema": COLAB_TOOLCHAIN_PINS_SCHEMA,
         "colab_mcp_server": "uvx git+https://github.com/googlecolab/colab-mcp",
-        "usage": "Use `colab-mcp` tools to write `/content/colab_worker.py` (from `worker_script_py`) and execute `cells` in sequence on the Google Colab Ultra A100/L4 kernel.",
-        "cells": code_cells,
+        "usage": "Use `colab-mcp` tools to write `/content/colab_worker.py` (from `worker_script_py`) and `/content/manifest-pins.json` (from `manifest_pins_json`), then execute `cells` in sequence on the Colab kernel to detect Profile A/B/C, mount `/content/scratch` NVMe + Drive checkpoints, enable NVML joule sampling, verify the pinned Linux x86_64 toolchain, and launch the 6-stage `synth.colab-wave/v2` worker.",
+        "cells": cells,
+        "manifest_pins_sha256": sha256_hex(EMBEDDED_COLAB_MANIFEST_PINS_JSON.as_bytes()),
+        "manifest_pins_json": EMBEDDED_COLAB_MANIFEST_PINS_JSON,
+        "worker_script_sha256": sha256_hex(EMBEDDED_COLAB_WORKER_PY.as_bytes()),
         "worker_script_py": EMBEDDED_COLAB_WORKER_PY,
     }))
 }
@@ -792,7 +1690,7 @@ fn enforce_biosphere_gate_for_routine(
         resolved_evidence_path = Some(canonical.to_string_lossy().into_owned());
     }
 
-    let rule_action = if routine == "ontology_compile_q42" {
+    let rule_action = if matches!(routine, "ontology_compile_q42" | "ontology_factory_wave") {
         "compile_q42"
     } else {
         "produce"
@@ -844,6 +1742,16 @@ fn is_3d_routine(routine: &str) -> bool {
     )
 }
 
+fn is_v2_wave(routine: &str) -> bool {
+    matches!(
+        routine,
+        "domain_3d_master_wave"
+            | "ontology_factory_wave"
+            | "multiscale_sim_bake_wave"
+            | "model_vault_p64_wave"
+    )
+}
+
 fn model_metadata_for_routine(routine: &str) -> (&'static str, &'static str, &'static str) {
     match routine {
         "trellis2_image_to_3d" | "trellis2_multiview_to_3d" => (
@@ -866,6 +1774,26 @@ fn model_metadata_for_routine(routine: &str) -> (&'static str, &'static str, &'s
             "UniRig Autoregressive Skeletal Hierarchy & Skinning Predictor",
             "1.0",
         ),
+        "domain_3d_master_wave" => (
+            "synth.colab-wave/v2:domain_3d_master_wave",
+            "Webizen AI Synth 6-Stage Domain 3D Open Master & Holographic .10d v2 Wave",
+            crate::agent_index::RELEASE_VERSION,
+        ),
+        "ontology_factory_wave" => (
+            "qualia-core-db/ontology_factory_wave",
+            "QualiaDB 83 GB High-RAM Native .q42 / .qar Ontology Factory Wave",
+            crate::agent_index::RELEASE_VERSION,
+        ),
+        "multiscale_sim_bake_wave" => (
+            "qualia-sim/multiscale_sim_bake_wave",
+            "QualiaDB Multi-Scale L0-L6 Simulation & Chromophore/Density Bake Wave",
+            crate::agent_index::RELEASE_VERSION,
+        ),
+        "model_vault_p64_wave" => (
+            "etalon-inference/model_vault_p64_wave",
+            "Etalon & QualiaDB Local .p64 Vault Quantization & Integrity Wave",
+            crate::agent_index::RELEASE_VERSION,
+        ),
         _ => (
             "qualia-core-db/q42-compiler",
             "Webizen AI Synth QualiaDB Q42 Streaming Compiler",
@@ -878,15 +1806,39 @@ fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
     let routine = arg
         .routine
         .as_deref()
-        .ok_or("submit requires routine: trellis2_image_to_3d | trellis2_multiview_to_3d | hunyuan3d_shape_and_pbr | partcrafter_decompose_3d | unirig_auto_skeleton | ontology_compile_q42")?
+        .ok_or("submit requires routine (v1: trellis2_image_to_3d | trellis2_multiview_to_3d | hunyuan3d_shape_and_pbr | partcrafter_decompose_3d | unirig_auto_skeleton | ontology_compile_q42; or v2 wave: domain_3d_master_wave | ontology_factory_wave | multiscale_sim_bake_wave | model_vault_p64_wave)")?
         .trim()
         .to_ascii_lowercase();
 
-    if !is_3d_routine(&routine) && routine != "ontology_compile_q42" {
+    if !is_3d_routine(&routine) && routine != "ontology_compile_q42" && !is_v2_wave(&routine) {
         return Err(format!(
-            "Unsupported routine `{routine}`; supported: trellis2_image_to_3d, trellis2_multiview_to_3d, hunyuan3d_shape_and_pbr, partcrafter_decompose_3d, unirig_auto_skeleton, ontology_compile_q42"
+            "Unsupported routine `{routine}`; supported v1 routines: trellis2_image_to_3d, trellis2_multiview_to_3d, hunyuan3d_shape_and_pbr, partcrafter_decompose_3d, unirig_auto_skeleton, ontology_compile_q42; supported v2 waves: domain_3d_master_wave, ontology_factory_wave, multiscale_sim_bake_wave, model_vault_p64_wave"
         ));
     }
+
+    let hardware_profile = if let Some(raw_prof) = arg.hardware_profile.as_deref() {
+        ColabHardwareProfile::parse(raw_prof)?
+    } else {
+        recommended_profile_for_routine(
+            &routine,
+            arg.strata_layer.as_deref(),
+            arg.execution_engine.as_deref(),
+        )
+    };
+
+    let routing_probe_params = json!({
+        "require_vulkan_ray_query": arg.require_vulkan_ray_query.unwrap_or(false),
+        "require_nvdiffrast": arg.require_nvdiffrast.unwrap_or(false),
+        "require_ovoxel": arg.require_ovoxel.unwrap_or(false),
+        "require_cuda": arg.require_cuda.unwrap_or(false),
+        "execution_engine": arg.execution_engine,
+        "strata_layer": arg.strata_layer,
+    });
+    let routing_decision = validate_routine_against_hardware_profile(
+        &routine,
+        hardware_profile,
+        Some(&routing_probe_params),
+    )?;
 
     let evidence_sha = enforce_biosphere_gate_for_routine(
         mcp,
@@ -895,6 +1847,33 @@ fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
         arg.taxon.as_deref(),
         arg.fiction,
         arg.evidence_q42.as_deref(),
+    )?;
+
+    let wave_stages: Option<Vec<String>> = if is_v2_wave(&routine) {
+        if let Some(ref custom_stages) = arg.wave_stages {
+            for st in custom_stages {
+                if !COLAB_WAVE_STAGES.contains(&st.as_str()) {
+                    return Err(format!("Invalid synth.colab-wave/v2 stage `{st}`"));
+                }
+            }
+            Some(custom_stages.clone())
+        } else {
+            Some(COLAB_WAVE_STAGES.iter().map(|s| (*s).to_owned()).collect())
+        }
+    } else {
+        None
+    };
+
+    let auto_convert_default = arg.auto_convert_10d.unwrap_or(true);
+    let require_explicit_license =
+        (is_3d_routine(&routine) || routine == "domain_3d_master_wave") && auto_convert_default;
+    let chain_of_title = validate_pre_flight_chain_of_title(
+        arg.spdx_license.as_deref(),
+        arg.attribution_notice.as_deref(),
+        arg.origin_uri.as_deref().or(arg.source_url.as_deref()),
+        arg.domain.as_deref(),
+        arg.wave_preset.as_deref(),
+        require_explicit_license,
     )?;
 
     let cfg = load_colab_config();
@@ -915,7 +1894,7 @@ fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
     let params: Value;
     let mut conversion_context: Option<ColabConversionContext> = None;
 
-    if is_3d_routine(&routine) {
+    if is_3d_routine(&routine) || routine == "domain_3d_master_wave" {
         let resolution = arg.resolution.unwrap_or(1024);
         if !matches!(resolution, 512 | 1024 | 1536) {
             return Err("resolution must be 512, 1024, or 1536".into());
@@ -931,7 +1910,7 @@ fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
             return Err("texture_size must be 1024, 2048, or 4096".into());
         }
 
-        let auto_convert = arg.auto_convert_10d.unwrap_or(true);
+        let auto_convert = auto_convert_default;
         let spdx = arg
             .spdx_license
             .as_deref()
@@ -967,8 +1946,15 @@ fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
                 return Err("trellis2_multiview_to_3d requires between 2 and 4 image_paths".into());
             }
             requested_images = list;
-        } else if let Some(img) = arg.image_path.as_deref() {
-            requested_images.push(img.to_owned());
+        } else {
+            if let Some(list) = arg.image_paths.clone() {
+                if !(2..=4).contains(&list.len()) {
+                    return Err("image_paths must contain 2..=4 paths".into());
+                }
+                requested_images = list;
+            } else if let Some(img) = arg.image_path.as_deref() {
+                requested_images.push(img.to_owned());
+            }
         }
 
         for (idx, req_p) in requested_images.iter().enumerate() {
@@ -994,7 +1980,7 @@ fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
             raw_input_files.push((fname, bytes));
         }
 
-        // Stage optional input 3D mesh (.glb/.obj/.stl) for hunyuan3d_shape_and_pbr (pbr_only), partcrafter_decompose_3d, or unirig_auto_skeleton
+        // Stage optional input 3D mesh (.glb/.obj/.stl)
         if let Some(req_mesh) = arg.mesh_path.as_deref() {
             let (canonical, bytes) =
                 resolve_confined_input_file(mcp, req_mesh, 128 * 1024 * 1024)?;
@@ -1028,8 +2014,16 @@ fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
         if routine == "unirig_auto_skeleton" && arg.mesh_path.is_none() {
             return Err("unirig_auto_skeleton requires mesh_path (.glb/.obj under SYNTH_INPUT_ROOT)".into());
         }
+        if routine == "domain_3d_master_wave" && requested_images.is_empty() && arg.mesh_path.is_none() {
+            return Err("domain_3d_master_wave requires image_path, image_paths, or mesh_path under SYNTH_INPUT_ROOT".into());
+        }
 
         let (model_id, _, _) = model_metadata_for_routine(&routine);
+        let preset_meta = if arg.wave_preset.as_deref() == Some("wellfair_human_anatomy_atlas") {
+            Some(wellfair_human_anatomy_atlas_preset_json())
+        } else {
+            None
+        };
         params = json!({
             "model_id": model_id,
             "mode": arg.mode.as_deref().unwrap_or(match routine.as_str() {
@@ -1045,7 +2039,18 @@ fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
             "decimation_target": decimation_target,
             "texture_size": texture_size,
             "remesh": arg.remesh.unwrap_or(true),
-            "export_ovoxel_summary": arg.export_ovoxel_summary.unwrap_or(routine.starts_with("trellis2_")),
+            "export_ovoxel_summary": arg.export_ovoxel_summary.unwrap_or(routine.starts_with("trellis2_") || routine == "domain_3d_master_wave"),
+            "wave_preset": arg.wave_preset,
+            "preset_metadata": preset_meta,
+            "quality_profile": arg.quality_profile.as_deref().unwrap_or("production16"),
+            "resume_from_checkpoint": arg.resume_from_checkpoint.unwrap_or(true),
+            "packets": arg.packets,
+            "require_vulkan_ray_query": arg.require_vulkan_ray_query.unwrap_or(routine == "domain_3d_master_wave"),
+            "require_nvdiffrast": arg.require_nvdiffrast.unwrap_or(false),
+            "require_ovoxel": arg.require_ovoxel.unwrap_or(routine.starts_with("trellis2_") || routine == "domain_3d_master_wave"),
+            "require_cuda": arg.require_cuda.unwrap_or(true),
+            "execution_engine": arg.execution_engine.as_deref().unwrap_or("cuda"),
+            "strata_layer": arg.strata_layer,
         });
 
         conversion_context = Some(ColabConversionContext {
@@ -1072,13 +2077,17 @@ fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
                 .to_owned(),
             origin_uri: arg.origin_uri.clone(),
             embed_full_source_bytes: arg.embed_full_source_bytes.unwrap_or(false),
+            hardware_profile: Some(hardware_profile),
+            wave_preset: arg.wave_preset.clone(),
         });
-    } else {
-        // ontology_compile_q42
-        let out_q42 = arg
-            .out_q42
-            .as_deref()
-            .ok_or("ontology_compile_q42 requires out_q42 (e.g. fma_refactored.q42)")?;
+    } else if matches!(routine.as_str(), "ontology_compile_q42" | "ontology_factory_wave") {
+        let out_q42 = if routine == "ontology_compile_q42" {
+            arg.out_q42
+                .as_deref()
+                .ok_or("ontology_compile_q42 requires out_q42 (e.g. fma_refactored.q42)")?
+        } else {
+            arg.out_q42.as_deref().unwrap_or("ontology_factory.q42")
+        };
         let valid_out_q42 = validate_safe_component(out_q42, "out_q42")?;
         if !valid_out_q42.ends_with(".q42") {
             return Err("out_q42 must end with .q42".into());
@@ -1106,10 +2115,9 @@ fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
                 raw_input_files.push((valid_fname, bytes));
             }
         } else if arg.acronym.is_none() && arg.source_url.is_none() {
-            return Err(
-                "ontology_compile_q42 requires at least one of: acronym (BioPortal), source_url, or source_path"
-                    .into(),
-            );
+            return Err(format!(
+                "{routine} requires at least one of: acronym (BioPortal), source_url, or source_path"
+            ));
         }
 
         if let Some(url) = arg.source_url.as_deref() {
@@ -1128,16 +2136,93 @@ fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
             "segment_mib": arg.segment_mib,
             "ingest_to_graph": arg.ingest_to_graph.unwrap_or(false),
             "qualia_ingest_scratch": "/content/scratch",
+            "wave_preset": arg.wave_preset,
+            "resume_from_checkpoint": arg.resume_from_checkpoint.unwrap_or(true),
+            "packets": arg.packets,
+            "spdx_license": chain_of_title.spdx_license,
+            "domain": arg.domain,
+        });
+    } else {
+        // multiscale_sim_bake_wave | model_vault_p64_wave
+        if let Some(local_src) = arg.source_path.as_deref() {
+            let (canonical, bytes) =
+                resolve_confined_input_file(mcp, local_src, 128 * 1024 * 1024)?;
+            let fname = canonical
+                .file_name()
+                .and_then(|s| s.to_str())
+                .unwrap_or("wave_input.bin")
+                .to_owned();
+            let valid_fname = validate_safe_component(&fname, "source_path filename")?;
+            let sha = sha256_hex(&bytes);
+            inputs.push(ColabInputDescriptor {
+                role: "wave_source".into(),
+                filename: valid_fname.clone(),
+                sha256: sha,
+                bytes: bytes.len(),
+                base64_payload: None,
+            });
+            raw_input_files.push((valid_fname, bytes));
+        }
+        if let Some(req_mesh) = arg.mesh_path.as_deref() {
+            let (canonical, bytes) =
+                resolve_confined_input_file(mcp, req_mesh, 128 * 1024 * 1024)?;
+            let ext = canonical
+                .extension()
+                .and_then(|s| s.to_str())
+                .unwrap_or("glb")
+                .to_ascii_lowercase();
+            let fname = format!("input_mesh.{ext}");
+            let sha = sha256_hex(&bytes);
+            inputs.push(ColabInputDescriptor {
+                role: "input_mesh".into(),
+                filename: fname.clone(),
+                sha256: sha,
+                bytes: bytes.len(),
+                base64_payload: None,
+            });
+            raw_input_files.push((fname, bytes));
+        }
+
+        let exec_engine = arg.execution_engine.as_deref().unwrap_or(
+            if hardware_profile == ColabHardwareProfile::ProfileCGoogleTpuOpenxla {
+                "openxla"
+            } else if hardware_profile == ColabHardwareProfile::ProfileBHighRamCpu {
+                "cpu"
+            } else {
+                "cuda"
+            },
+        );
+
+        params = json!({
+            "wave_preset": arg.wave_preset,
+            "strata_layer": arg.strata_layer.as_deref().unwrap_or("L0-L6"),
+            "execution_engine": exec_engine,
+            "require_vulkan_ray_query": arg.require_vulkan_ray_query.unwrap_or(false),
+            "require_nvdiffrast": arg.require_nvdiffrast.unwrap_or(false),
+            "require_ovoxel": arg.require_ovoxel.unwrap_or(false),
+            "require_cuda": arg.require_cuda.unwrap_or(false),
+            "quality_profile": arg.quality_profile.as_deref().unwrap_or("production16"),
+            "resume_from_checkpoint": arg.resume_from_checkpoint.unwrap_or(true),
+            "packets": arg.packets,
+            "spdx_license": chain_of_title.spdx_license,
+            "domain": arg.domain,
         });
     }
 
     let job_req = ColabJobRequest {
-        schema: COLAB_JOB_REQUEST_SCHEMA.into(),
+        schema: if is_v2_wave(&routine) {
+            COLAB_WAVE_SCHEMA_V2.into()
+        } else {
+            COLAB_JOB_REQUEST_SCHEMA.into()
+        },
         job_id: job_id.clone(),
         routine: routine.clone(),
         created_at_epoch_s: ts,
         steward_did: "did:q42:person:timothy-charles-holborn".into(),
         idle_timeout_minutes: arg.idle_timeout_minutes.unwrap_or(cfg.idle_timeout_minutes),
+        hardware_profile: Some(hardware_profile),
+        wave_preset: arg.wave_preset.clone(),
+        wave_stages,
         inputs,
         params,
         conversion_context,
@@ -1205,10 +2290,15 @@ fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
 
         return Ok(json!({
             "schema": "synth.colab-submit-receipt/v1",
+            "wave_protocol": job_req.schema,
             "status": "submitted",
             "transport": "http",
             "job_id": job_id,
             "routine": routine,
+            "hardware_profile": hardware_profile,
+            "wave_preset": arg.wave_preset,
+            "routing_decision": routing_decision,
+            "chain_of_title": chain_of_title,
             "local_staging_dir": local_job_dir,
             "remote_response": remote_reply,
         }));
@@ -1239,10 +2329,15 @@ fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
 
     Ok(json!({
         "schema": "synth.colab-submit-receipt/v1",
+        "wave_protocol": job_req.schema,
         "status": "queued_on_drive",
         "transport": "drive_queue",
         "job_id": job_id,
         "routine": routine,
+        "hardware_profile": hardware_profile,
+        "wave_preset": arg.wave_preset,
+        "routing_decision": routing_decision,
+        "chain_of_title": chain_of_title,
         "drive_pending_dir": pending_job_dir,
         "local_staging_dir": local_job_dir,
     }))
@@ -1502,18 +2597,68 @@ fn ingest_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
         }
     }
 
-    // Route post-processing by routine
-    if is_3d_routine(&receipt.routine) {
-        return ingest_trellis2_3d_outputs(mcp, &job_id, &local_job_dir, &receipt, stored_req.as_ref(), &arg);
-    } else if receipt.routine == "ontology_compile_q42" {
-        return ingest_ontology_q42_outputs(mcp, &job_id, &local_job_dir, &receipt, stored_req.as_ref(), &arg);
+    // CE-WP-4 Fail-closed Mechanical Gatekeeper verification before admission/conversion
+    if let Some(ref gate) = receipt.mechanical_gate {
+        validate_mechanical_gate_report(&receipt.routine, receipt.hardware_profile, gate)?;
+    }
+
+    // CE-WP-2 Sanctuary Staging Quarantine (`collect != activate`)
+    let mut quarantine_meta = json!({
+        "schema": "synth.colab-sanctuary-quarantine/v1",
+        "job_id": job_id,
+        "quarantine_state": "collected_staged_quarantine",
+        "collect_not_activate": true,
+        "sanctuary_uri": format!("sanctuary://qap/staging/collected/colab/{job_id}"),
+        "staging_dir": local_job_dir,
+        "staged_at_epoch_s": now_secs(),
+        "promoted_at_epoch_s": Value::Null,
+        "gate_present": receipt.mechanical_gate.is_some(),
+        "gate_verified": receipt.mechanical_gate.is_some(),
+        "promotion_action": "promote_staged",
+    });
+    let quarantine_path = local_job_dir.join("quarantine-state.json");
+    fs::write(
+        &quarantine_path,
+        serde_json::to_vec_pretty(&quarantine_meta).map_err(|e| e.to_string())?,
+    )
+    .map_err(|e| format!("Failed to persist quarantine-state.json: {e}"))?;
+
+    // Route post-processing by routine / v2 wave
+    if is_3d_routine(&receipt.routine) || receipt.routine == "domain_3d_master_wave" {
+        return ingest_trellis2_3d_outputs(
+            mcp,
+            &job_id,
+            &local_job_dir,
+            &receipt,
+            stored_req.as_ref(),
+            &arg,
+            &mut quarantine_meta,
+        );
+    } else if matches!(
+        receipt.routine.as_str(),
+        "ontology_compile_q42" | "ontology_factory_wave"
+    ) {
+        return ingest_ontology_q42_outputs(
+            mcp,
+            &job_id,
+            &local_job_dir,
+            &receipt,
+            stored_req.as_ref(),
+            &arg,
+            &quarantine_meta,
+        );
     }
 
     Ok(json!({
         "schema": "synth.colab-ingest-receipt/v1",
-        "status": "ingested",
+        "status": "ingested_staged_quarantine",
+        "quarantine_state": "collected_staged_quarantine",
+        "sanctuary_quarantine": quarantine_meta,
         "job_id": job_id,
         "routine": receipt.routine,
+        "hardware_profile": receipt.hardware_profile,
+        "mechanical_gate": receipt.mechanical_gate,
+        "stage_checkpoints": receipt.stage_checkpoints,
         "local_staging_dir": local_job_dir,
         "receipt": receipt,
     }))
@@ -1526,6 +2671,7 @@ fn ingest_trellis2_3d_outputs(
     receipt: &ColabJobReceipt,
     stored_req: Option<&ColabJobRequest>,
     arg: &ColabArg,
+    quarantine_meta: &mut Value,
 ) -> Result<Value, String> {
     let ctx = stored_req.and_then(|r| r.conversion_context.as_ref());
     let domain = arg
@@ -1556,10 +2702,7 @@ fn ingest_trellis2_3d_outputs(
     let glb_desc = receipt
         .outputs
         .iter()
-        .find(|o| o.filename.ends_with(".glb") || o.role == "mesh_glb")
-        .ok_or("Completed TRELLIS.2 job receipt does not contain a .glb output")?;
-    let safe_glb_name = validate_safe_component(&glb_desc.filename, "glb filename")?;
-    let glb_path = local_job_dir.join(&safe_glb_name);
+        .find(|o| o.filename.ends_with(".glb") || o.role == "mesh_glb");
 
     // Load optional .ovoxel.json sidecar (containing M64HoloRecord clusters + VOX0 DAG nodes)
     let ovoxel_json: Option<Value> = receipt
@@ -1576,16 +2719,46 @@ fn ingest_trellis2_3d_outputs(
         .or_else(|| ctx.map(|c| c.auto_convert_10d))
         .unwrap_or(true);
 
-    if !auto_convert {
+    if !auto_convert || (glb_desc.is_none() && receipt.routine == "domain_3d_master_wave") {
+        let glb_path = glb_desc
+            .and_then(|d| validate_safe_component(&d.filename, "glb filename").ok())
+            .map(|n| local_job_dir.join(n));
+        if let Some(pre_sealed_10d) = receipt
+            .outputs
+            .iter()
+            .find(|o| o.filename.ends_with(".10d"))
+            .and_then(|d| validate_safe_component(&d.filename, "10d filename").ok())
+            .map(|n| local_job_dir.join(n))
+        {
+            if let Some(map) = quarantine_meta.as_object_mut() {
+                map.insert(
+                    "archetype_10d_path".into(),
+                    json!(pre_sealed_10d.to_string_lossy()),
+                );
+            }
+            let _ = fs::write(
+                local_job_dir.join("quarantine-state.json"),
+                serde_json::to_vec_pretty(quarantine_meta).unwrap_or_default(),
+            );
+        }
         return Ok(json!({
             "schema": "synth.colab-ingest-receipt/v1",
             "status": "staged_without_conversion",
+            "quarantine_state": "collected_staged_quarantine",
+            "sanctuary_quarantine": quarantine_meta,
             "job_id": job_id,
             "glb_path": glb_path,
             "ovoxel_present": ovoxel_json.is_some(),
+            "mechanical_gate": receipt.mechanical_gate,
+            "stage_checkpoints": receipt.stage_checkpoints,
             "receipt": receipt,
         }));
     }
+
+    let glb_desc =
+        glb_desc.ok_or("Completed 3D job receipt does not contain a .glb output")?;
+    let safe_glb_name = validate_safe_component(&glb_desc.filename, "glb filename")?;
+    let glb_path = local_job_dir.join(&safe_glb_name);
 
     // Resolve target out_dir: explicit out_dir, or domain-routed poiesis/<slug> / eco-intent/<slug>, or SYNTH_OUTPUT_ROOT/<job_id>-10d
     let target_out_dir: PathBuf = if let Some(explicit_out) = arg
@@ -1660,6 +2833,21 @@ fn ingest_trellis2_3d_outputs(
         .get("model_id")
         .and_then(Value::as_str)
         .unwrap_or(default_agent_id);
+    let measured_energy_joules = receipt
+        .mechanical_gate
+        .as_ref()
+        .and_then(|g| g.nvml_measured_joules)
+        .or(receipt.timing.estimated_energy_joules);
+    let quality_profile = arg
+        .quality_profile
+        .as_deref()
+        .or_else(|| {
+            stored_req
+                .and_then(|r| r.params.get("quality_profile"))
+                .and_then(Value::as_str)
+        })
+        .unwrap_or("production16")
+        .to_owned();
 
     let overrides = Convert3dProvenanceOverrides {
         human_actor: Some(HumanActorRecord {
@@ -1682,7 +2870,7 @@ fn ingest_trellis2_3d_outputs(
             synth_version: crate::agent_index::RELEASE_VERSION.into(),
             synth_binary_sha256: None,
             gpu_backend: gpu_label,
-            quality_profile: "production16".into(),
+            quality_profile: quality_profile.clone(),
         }),
         economics: Some(RevisionEconomicsTelemetry {
             currency: "AUD".into(),
@@ -1695,7 +2883,7 @@ fn ingest_trellis2_3d_outputs(
                 .max(receipt.colab_hardware.system_ram_peak_mib)
                 * 1024
                 * 1024,
-            estimated_energy_joules: receipt.timing.estimated_energy_joules,
+            estimated_energy_joules: measured_energy_joules,
             ..Default::default()
         }),
         epistemic_horizon_q42_sha256: evidence_sha,
@@ -1712,6 +2900,7 @@ fn ingest_trellis2_3d_outputs(
         "format": "glb",
         "asset_uri": asset_uri,
         "domain_id": domain_id,
+        "quality_profile": quality_profile,
         "spdx_license": spdx,
         "creator": creator,
         "attribution_notice": attribution,
@@ -1721,13 +2910,33 @@ fn ingest_trellis2_3d_outputs(
 
     let convert_receipt = convert_3d_with_provenance(convert_args, overrides)?;
 
+    if let Some(map) = quarantine_meta.as_object_mut() {
+        map.insert(
+            "archetype_10d_path".into(),
+            convert_receipt["archetype_10d_path"].clone(),
+        );
+        map.insert(
+            "converted_target_dir".into(),
+            json!(target_out_dir.to_string_lossy()),
+        );
+    }
+    let _ = fs::write(
+        local_job_dir.join("quarantine-state.json"),
+        serde_json::to_vec_pretty(quarantine_meta).unwrap_or_default(),
+    );
+
     Ok(json!({
         "schema": "synth.colab-ingest-receipt/v1",
         "status": "converted_10d_v2",
+        "quarantine_state": "collected_staged_quarantine",
+        "sanctuary_quarantine": quarantine_meta,
         "job_id": job_id,
         "routine": receipt.routine,
+        "hardware_profile": receipt.hardware_profile,
         "colab_hardware": receipt.colab_hardware,
         "timing": receipt.timing,
+        "mechanical_gate": receipt.mechanical_gate,
+        "stage_checkpoints": receipt.stage_checkpoints,
         "convert_3d_receipt": convert_receipt,
     }))
 }
@@ -1739,6 +2948,7 @@ fn ingest_ontology_q42_outputs(
     receipt: &ColabJobReceipt,
     stored_req: Option<&ColabJobRequest>,
     arg: &ColabArg,
+    quarantine_meta: &Value,
 ) -> Result<Value, String> {
     let q42_outputs: Vec<&ColabOutputDescriptor> = receipt
         .outputs
@@ -1746,7 +2956,10 @@ fn ingest_ontology_q42_outputs(
         .filter(|o| o.filename.ends_with(".q42"))
         .collect();
     if q42_outputs.is_empty() {
-        return Err("Completed ontology_compile_q42 receipt contains no .q42 output files".into());
+        return Err(format!(
+            "Completed {} receipt contains no .q42 output files",
+            receipt.routine
+        ));
     }
 
     // Verify Q42\0 magic header on every .q42 shard/file
@@ -1780,7 +2993,7 @@ fn ingest_ontology_q42_outputs(
     // Copy verified .q42 files (and any companion _refs.ttl, _shapes.shacl.ttl, _rules.n3) into SYNTH_OUTPUT_ROOT
     let out_root: PathBuf = if let Some(server) = mcp {
         if let Some(out) = &server.output_root {
-            out. destination_with_ext("colab-probe.q42", ".q42", "probe")
+            out.destination_with_ext("colab-probe.q42", ".q42", "probe")
                 .ok()
                 .and_then(|p| p.parent().map(Path::to_path_buf))
                 .unwrap_or_else(|| local_job_dir.to_path_buf())
@@ -1832,13 +3045,108 @@ fn ingest_ontology_q42_outputs(
     Ok(json!({
         "schema": "synth.colab-ingest-receipt/v1",
         "status": "verified_q42",
+        "quarantine_state": "collected_staged_quarantine",
+        "sanctuary_quarantine": quarantine_meta,
         "job_id": job_id,
         "routine": receipt.routine,
+        "hardware_profile": receipt.hardware_profile,
         "multi_shard_volume_set_verified": volume_set_verified,
         "ingested_to_graph": ingest_graph,
         "installed_files": installed_files,
         "colab_hardware": receipt.colab_hardware,
         "timing": receipt.timing,
+        "mechanical_gate": receipt.mechanical_gate,
+        "stage_checkpoints": receipt.stage_checkpoints,
+    }))
+}
+
+/// Sanctuary Staging Quarantine promotion gate (`collect != activate`):
+/// transitions a staged Colab job from `collected_staged_quarantine` to `promoted_activated`
+/// ONLY after verifying that a complete `ColabMechanicalGateReport` passed all gates,
+/// artifact SHA-256 digests match, and any converted `.10d` passes whole-file CRC-32C.
+fn promote_staged_colab_job(_mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<Value, String> {
+    let raw_id = arg.job_id.as_deref().ok_or("promote_staged requires job_id")?;
+    let job_id = validate_safe_component(raw_id, "job_id")?;
+    let local_job_dir = colab_inbox_root()?.join(&job_id);
+    let quarantine_path = local_job_dir.join("quarantine-state.json");
+    if !quarantine_path.is_file() {
+        return Err(format!(
+            "Job `{job_id}` has not been ingested into Sanctuary Staging Quarantine yet (missing quarantine-state.json); run `ingest` first"
+        ));
+    }
+
+    let receipt_bytes = fs::read(local_job_dir.join("receipt.json"))
+        .map_err(|e| format!("Missing staged receipt.json for `{job_id}`: {e}"))?;
+    let receipt: ColabJobReceipt = serde_json::from_slice(&receipt_bytes)
+        .map_err(|e| format!("Invalid staged receipt.json: {e}"))?;
+    if receipt.status != "completed" {
+        return Err(format!(
+            "Cannot promote staged job `{job_id}`: status is `{}` (expected `completed`)",
+            receipt.status
+        ));
+    }
+
+    let gate = receipt.mechanical_gate.as_ref().ok_or_else(|| {
+        format!(
+            "Cannot promote staged job `{job_id}`: verified ColabMechanicalGateReport is required before activation (`collect != activate`)"
+        )
+    })?;
+    validate_mechanical_gate_report(&receipt.routine, receipt.hardware_profile, gate)?;
+
+    for out_desc in &receipt.outputs {
+        let safe_fname = validate_safe_component(&out_desc.filename, "output filename")?;
+        let data = fs::read(local_job_dir.join(&safe_fname))
+            .map_err(|e| format!("Missing staged output `{safe_fname}` during promotion: {e}"))?;
+        let actual_sha = sha256_hex(&data);
+        if !actual_sha.eq_ignore_ascii_case(&out_desc.sha256) {
+            return Err(format!(
+                "Promotion refused: SHA-256 mismatch on `{safe_fname}` (expected {}, got {actual_sha})",
+                out_desc.sha256
+            ));
+        }
+    }
+
+    let mut q_state: Value = serde_json::from_slice(
+        &fs::read(&quarantine_path).map_err(|e| format!("Failed reading quarantine-state.json: {e}"))?,
+    )
+    .map_err(|e| format!("Invalid quarantine-state.json: {e}"))?;
+
+    if let Some(arch_path_str) = q_state.get("archetype_10d_path").and_then(Value::as_str) {
+        let arch_bytes = fs::read(arch_path_str)
+            .map_err(|e| format!("Promotion refused: missing converted .10d `{arch_path_str}`: {e}"))?;
+        qualia_core_db::container_10d::integrity::check_whole_file_crc32c(&arch_bytes)
+            .map_err(|e| format!("Promotion refused: converted .10d CRC-32C check failed: {e}"))?;
+    }
+
+    let approved_by = arg
+        .approved_by_did
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .unwrap_or("did:q42:person:timothy-charles-holborn");
+
+    if let Some(map) = q_state.as_object_mut() {
+        map.insert("quarantine_state".into(), json!("promoted_activated"));
+        map.insert("collect_not_activate".into(), json!(false));
+        map.insert("promoted_at_epoch_s".into(), json!(now_secs()));
+        map.insert("promoted_by_did".into(), json!(approved_by));
+        map.insert("gate_verified".into(), json!(true));
+    }
+    fs::write(
+        &quarantine_path,
+        serde_json::to_vec_pretty(&q_state).map_err(|e| e.to_string())?,
+    )
+    .map_err(|e| format!("Failed updating quarantine-state.json: {e}"))?;
+
+    Ok(json!({
+        "schema": "synth.colab-promote-receipt/v1",
+        "status": "promoted_activated",
+        "quarantine_state": "promoted_activated",
+        "job_id": job_id,
+        "routine": receipt.routine,
+        "mechanical_gate_verified": true,
+        "nvml_measured_joules": gate.nvml_measured_joules,
+        "sanctuary_quarantine": q_state,
     }))
 }
 
@@ -1911,17 +3219,23 @@ pub fn run_cli(args: &[String]) -> Result<(), String> {
             "Usage: synth colab <subcommand> [options]\n\
              Subcommands:\n\
                status              Check Colab Ultra worker configuration, Drive queue, and HTTP health\n\
-               routines            List supported Colab Ultra heavy-compute burst routines\n\
+               routines            List supported Colab Ultra v1 routines and synth.colab-wave/v2 waves\n\
+               toolchain-pins      Verify and print the pinned Linux x86_64 toolchain manifest-pins.json\n\
                configure           Configure endpoint URL, Drive queue dir, idle timeout, and Bearer token\n\
                                    Options: [--url HTTPS_URL] [--drive-dir DIR] [--transport auto|http|drive_queue]\n\
                                             [--idle-timeout MINUTES] [--token-stdin]\n\
                                    (Note: Pass Bearer token via --token-stdin or SYNTH_COLAB_TOKEN env var)\n\
-               export-notebook     Export synth_colab_ultra_worker.ipynb and colab_worker.py [--out DIR]\n\
-               submit              Submit a job: --routine trellis2_image_to_3d|trellis2_multiview_to_3d|ontology_compile_q42\n\
+               export-notebook     Export synth_colab_ultra_worker.ipynb, colab_worker.py, and manifest-pins.json [--out DIR]\n\
+               colab-mcp-cells     Emit live kernel execution cells for colab-mcp\n\
+               submit              Submit a v1 routine or v2 wave:\n\
+                                   --routine trellis2_image_to_3d|trellis2_multiview_to_3d|ontology_compile_q42|domain_3d_master_wave|ontology_factory_wave|multiscale_sim_bake_wave|model_vault_p64_wave\n\
+                                   [--hardware-profile profile_a_nvidia_gpu_cuda_vulkan|profile_b_high_ram_cpu|profile_c_google_tpu_openxla]\n\
+                                   [--wave-preset wellfair_human_anatomy_atlas] [--strata-layer L6QuantumPhysics] [--execution-engine cuda|cpu|openxla]\n\
                                    [--image PATH] [--resolution 512|1024|1536] [--license SPDX] [--attribution TEXT]\n\
                                    [--acronym FMA] [--source-url URL] [--out-q42 FILE.q42]\n\
                poll                Poll job status: --job-id ID\n\
-               ingest              Verify and ingest completed job outputs into .10d v2 / .q42: --job-id ID [--out-dir DIR]\n\
+               ingest              Verify, run fail-closed gate check, and stage job outputs in Sanctuary Quarantine: --job-id ID [--out-dir DIR]\n\
+               promote-staged      Promote a staged job from Sanctuary Quarantine after verifying ColabMechanicalGateReport: --job-id ID [--approved-by-did DID]\n\
                list                List staged Colab jobs in .synth/inbox/colab/"
         );
         return Ok(());
@@ -1931,6 +3245,9 @@ pub fn run_cli(args: &[String]) -> Result<(), String> {
     let mut colab_arg = ColabArg {
         action: Some(match sub {
             "export-notebook" => "export_notebook".into(),
+            "toolchain-pins" => "toolchain_pins".into(),
+            "promote-staged" => "promote_staged".into(),
+            "colab-mcp-cells" => "colab_mcp_cells".into(),
             "list" => "list_jobs".into(),
             other => other.to_owned(),
         }),
@@ -1971,8 +3288,32 @@ pub fn run_cli(args: &[String]) -> Result<(), String> {
                 );
                 i += 2;
             }
-            "--routine" if i + 1 < args.len() => {
+            "--routine" | "--wave" if i + 1 < args.len() => {
                 colab_arg.routine = Some(args[i + 1].clone());
+                i += 2;
+            }
+            "--hardware-profile" | "--profile" if i + 1 < args.len() => {
+                colab_arg.hardware_profile = Some(args[i + 1].clone());
+                i += 2;
+            }
+            "--wave-preset" | "--preset" if i + 1 < args.len() => {
+                colab_arg.wave_preset = Some(args[i + 1].clone());
+                i += 2;
+            }
+            "--strata-layer" if i + 1 < args.len() => {
+                colab_arg.strata_layer = Some(args[i + 1].clone());
+                i += 2;
+            }
+            "--execution-engine" if i + 1 < args.len() => {
+                colab_arg.execution_engine = Some(args[i + 1].clone());
+                i += 2;
+            }
+            "--quality-profile" if i + 1 < args.len() => {
+                colab_arg.quality_profile = Some(args[i + 1].clone());
+                i += 2;
+            }
+            "--approved-by-did" if i + 1 < args.len() => {
+                colab_arg.approved_by_did = Some(args[i + 1].clone());
                 i += 2;
             }
             "--job-id" | "--id" if i + 1 < args.len() => {
@@ -2115,6 +3456,90 @@ pub fn run_cli(args: &[String]) -> Result<(), String> {
 mod tests {
     use super::*;
 
+    fn build_minimal_test_glb() -> Vec<u8> {
+        let positions: [f32; 9] = [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0];
+        let indices: [u16; 3] = [0, 1, 2];
+        let mut bin_chunk = Vec::new();
+        for f in positions {
+            bin_chunk.extend_from_slice(&f.to_le_bytes());
+        }
+        for idx in indices {
+            bin_chunk.extend_from_slice(&idx.to_le_bytes());
+        }
+        while bin_chunk.len() % 4 != 0 {
+            bin_chunk.push(0);
+        }
+        let gltf_json = json!({
+            "asset": { "version": "2.0" },
+            "scene": 0,
+            "scenes": [{ "nodes": [0] }],
+            "nodes": [{ "name": "TrellisRoot", "mesh": 0 }],
+            "meshes": [{
+                "name": "TrellisMesh",
+                "primitives": [{
+                    "attributes": { "POSITION": 0 },
+                    "indices": 1
+                }]
+            }],
+            "buffers": [{ "byteLength": bin_chunk.len() }],
+            "bufferViews": [
+                { "buffer": 0, "byteOffset": 0, "byteLength": 36 },
+                { "buffer": 0, "byteOffset": 36, "byteLength": 6 }
+            ],
+            "accessors": [
+                {
+                    "bufferView": 0,
+                    "componentType": 5126,
+                    "count": 3,
+                    "type": "VEC3",
+                    "min": [0.0, 0.0, 0.0],
+                    "max": [1.0, 1.0, 0.0]
+                },
+                {
+                    "bufferView": 1,
+                    "componentType": 5123,
+                    "count": 3,
+                    "type": "SCALAR"
+                }
+            ]
+        });
+        let mut json_bytes = serde_json::to_vec(&gltf_json).unwrap();
+        while json_bytes.len() % 4 != 0 {
+            json_bytes.push(b' ');
+        }
+        let total_len = 12 + 8 + json_bytes.len() + 8 + bin_chunk.len();
+        let mut glb_bytes = Vec::with_capacity(total_len);
+        glb_bytes.extend_from_slice(b"glTF");
+        glb_bytes.extend_from_slice(&2u32.to_le_bytes());
+        glb_bytes.extend_from_slice(&(total_len as u32).to_le_bytes());
+        glb_bytes.extend_from_slice(&(json_bytes.len() as u32).to_le_bytes());
+        glb_bytes.extend_from_slice(&0x4E4F534Au32.to_le_bytes());
+        glb_bytes.extend_from_slice(&json_bytes);
+        glb_bytes.extend_from_slice(&(bin_chunk.len() as u32).to_le_bytes());
+        glb_bytes.extend_from_slice(&0x004E4942u32.to_le_bytes());
+        glb_bytes.extend_from_slice(&bin_chunk);
+        glb_bytes
+    }
+
+    fn passing_mechanical_gate(nvml_joules: Option<f64>) -> ColabMechanicalGateReport {
+        ColabMechanicalGateReport {
+            vulkan_holo_raymarch_verified: true,
+            multi_backend_wgsl_webgl2_verified: true,
+            epistemic_vis_only_gate_verified: true,
+            domain_invariant_sweeps_verified: true,
+            prolog_sentinel_42mib_zero_heap_verified: true,
+            whole_file_crc32c_verified: true,
+            nvml_measured_joules: nvml_joules,
+            peak_sentinel_arena_bytes: 12 * 1024 * 1024,
+            webgl2_texture_units_used: Some(8),
+            resident_asset_entry_gpu_bytes: Some(256),
+            ieee_strict_no_contraction_verified: Some(true),
+            impostor_silhouette_psnr_db: Some(38.4),
+            gate_validator_binary_sha256: Some("0".repeat(64)),
+            notes: Some("Verified on Colab A100".into()),
+        }
+    }
+
     #[test]
     fn safe_component_blocks_traversal_and_separators() {
         assert!(validate_safe_component("colab-17000000-deadbeef", "job_id").is_ok());
@@ -2196,80 +3621,22 @@ mod tests {
             FIELD_KIND_HOLOGRAPHIC_PHASE_SPACE,
         };
 
+        let _env_lock = crate::operator::TEST_ENV_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let prev_bookmark_root = std::env::var("SYNTH_BOOKMARK_ROOT").ok();
+
         let stamp = format!("test-colab-dq-{}-{}", std::process::id(), now_secs());
         let temp_base = std::env::temp_dir().join(&stamp);
         let drive_root = temp_base.join("drive");
         let out_10d_dir = temp_base.join("converted-10d");
         fs::create_dir_all(drive_root.join("queue").join("completed")).unwrap();
 
-        // Build a minimal valid ASCII STL mesh saved with .stl extension (or minimal OBJ) so convert_3d_with_provenance parses triangles
         let job_id = format!("colab-test-{}", std::process::id());
         let completed_job_dir = drive_root.join("queue").join("completed").join(&job_id);
         fs::create_dir_all(&completed_job_dir).unwrap();
 
-        // Minimal valid glTF 2.0 binary (.glb) or OBJ/STL; let's build a minimal valid binary GLB with 1 triangle!
-        let positions: [f32; 9] = [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0];
-        let indices: [u16; 3] = [0, 1, 2];
-        let mut bin_chunk = Vec::new();
-        for f in positions {
-            bin_chunk.extend_from_slice(&f.to_le_bytes());
-        }
-        for idx in indices {
-            bin_chunk.extend_from_slice(&idx.to_le_bytes());
-        }
-        while bin_chunk.len() % 4 != 0 {
-            bin_chunk.push(0);
-        }
-        let gltf_json = json!({
-            "asset": { "version": "2.0" },
-            "scene": 0,
-            "scenes": [{ "nodes": [0] }],
-            "nodes": [{ "name": "TrellisRoot", "mesh": 0 }],
-            "meshes": [{
-                "name": "TrellisMesh",
-                "primitives": [{
-                    "attributes": { "POSITION": 0 },
-                    "indices": 1
-                }]
-            }],
-            "buffers": [{ "byteLength": bin_chunk.len() }],
-            "bufferViews": [
-                { "buffer": 0, "byteOffset": 0, "byteLength": 36 },
-                { "buffer": 0, "byteOffset": 36, "byteLength": 6 }
-            ],
-            "accessors": [
-                {
-                    "bufferView": 0,
-                    "componentType": 5126,
-                    "count": 3,
-                    "type": "VEC3",
-                    "min": [0.0, 0.0, 0.0],
-                    "max": [1.0, 1.0, 0.0]
-                },
-                {
-                    "bufferView": 1,
-                    "componentType": 5123,
-                    "count": 3,
-                    "type": "SCALAR"
-                }
-            ]
-        });
-        let mut json_bytes = serde_json::to_vec(&gltf_json).unwrap();
-        while json_bytes.len() % 4 != 0 {
-            json_bytes.push(b' ');
-        }
-        let total_len = 12 + 8 + json_bytes.len() + 8 + bin_chunk.len();
-        let mut glb_bytes = Vec::with_capacity(total_len);
-        glb_bytes.extend_from_slice(b"glTF");
-        glb_bytes.extend_from_slice(&2u32.to_le_bytes());
-        glb_bytes.extend_from_slice(&(total_len as u32).to_le_bytes());
-        glb_bytes.extend_from_slice(&(json_bytes.len() as u32).to_le_bytes());
-        glb_bytes.extend_from_slice(&0x4E4F534Au32.to_le_bytes()); // JSON
-        glb_bytes.extend_from_slice(&json_bytes);
-        glb_bytes.extend_from_slice(&(bin_chunk.len() as u32).to_le_bytes());
-        glb_bytes.extend_from_slice(&0x004E4942u32.to_le_bytes()); // BIN\0
-        glb_bytes.extend_from_slice(&bin_chunk);
-
+        let glb_bytes = build_minimal_test_glb();
         let glb_sha = sha256_hex(&glb_bytes);
         fs::write(completed_job_dir.join("output.glb"), &glb_bytes).unwrap();
 
@@ -2309,6 +3676,7 @@ mod tests {
             routine: "trellis2_image_to_3d".into(),
             status: "completed".into(),
             error: None,
+            hardware_profile: Some(ColabHardwareProfile::ProfileANvidiaGpuCudaVulkan),
             colab_hardware: ColabHardwareTelemetry {
                 gpu_name: "NVIDIA A100-SXM4-40GB".into(),
                 vram_total_mib: 40960,
@@ -2345,6 +3713,7 @@ mod tests {
                 },
             ],
             ovoxel_summary: Some(ovoxel_sidecar),
+            ..Default::default()
         };
         fs::write(
             completed_job_dir.join("receipt.json"),
@@ -2371,6 +3740,9 @@ mod tests {
         .expect("ingest_colab_job must succeed");
 
         assert_eq!(res["status"], "converted_10d_v2");
+        assert_eq!(res["quarantine_state"], "collected_staged_quarantine");
+        assert_eq!(res["sanctuary_quarantine"]["collect_not_activate"], true);
+
         let arch_path = PathBuf::from(
             res["convert_3d_receipt"]["archetype_10d_path"]
                 .as_str()
@@ -2405,6 +3777,411 @@ mod tests {
             .contains("NVIDIA A100-SXM4-40GB"));
         assert_eq!(rev0["economics"]["wall_time_ms"], 22000);
 
+        if let Some(prev) = prev_bookmark_root {
+            std::env::set_var("SYNTH_BOOKMARK_ROOT", prev);
+        } else {
+            std::env::remove_var("SYNTH_BOOKMARK_ROOT");
+        }
         let _ = fs::remove_dir_all(&temp_base);
+    }
+
+    #[test]
+    fn manifest_pins_parses_and_pins_etalon_003_and_qapc() {
+        let pins = load_and_verify_toolchain_pins().expect("manifest-pins.json must parse cleanly");
+        assert_eq!(pins.schema, "synth.colab-toolchain-pins/v1");
+        assert_eq!(pins.cache_root, "/content/drive/MyDrive/Synth-Colab-Ultra/cache/bin/");
+        assert_eq!(pins.target_triple, "x86_64-unknown-linux-gnu");
+        assert!(pins.qecp_verification.require_sha256);
+        assert!(pins.qecp_verification.require_qecp_signature);
+        assert!(pins.qecp_verification.algorithm.contains("Ed25519"));
+        assert!(pins.qecp_verification.algorithm.contains("ML-DSA-87"));
+
+        let etalon_pin = pins
+            .binaries
+            .iter()
+            .find(|b| b.id == "etalon-gate-validator")
+            .expect("etalon-gate-validator pin");
+        assert_eq!(etalon_pin.version, "0.0.3");
+        for feat in ["cuda", "wgsl-forge-cuda", "coopmat", "vulkan", "RAY_QUERY", "nvml"] {
+            assert!(
+                etalon_pin.features.iter().any(|f| f == feat),
+                "missing feature {feat}"
+            );
+        }
+
+        for id in ["synth", "qualia-core-db", "vibescript-abi", "qapc"] {
+            assert!(
+                pins.binaries.iter().any(|b| b.id == id),
+                "missing pinned component {id}"
+            );
+        }
+
+        let report = dispatch(
+            None,
+            ColabArg {
+                action: Some("toolchain_pins".into()),
+                ..Default::default()
+            },
+        )
+        .expect("action=toolchain_pins must succeed");
+        assert_eq!(report["valid"], true);
+        assert_eq!(report["schema"], "synth.colab-toolchain-pins-report/v1");
+    }
+
+    #[test]
+    fn hardware_profile_routing_enforces_tpu_and_high_ram_cpu_boundaries() {
+        // Profile C (Google TPU OpenXLA-only) MUST reject 3D / CUDA / Vulkan / O-Voxel
+        assert!(validate_routine_against_hardware_profile(
+            "domain_3d_master_wave",
+            ColabHardwareProfile::ProfileCGoogleTpuOpenxla,
+            None,
+        )
+        .is_err());
+
+        assert!(validate_routine_against_hardware_profile(
+            "trellis2_image_to_3d",
+            ColabHardwareProfile::ProfileCGoogleTpuOpenxla,
+            None,
+        )
+        .is_err());
+
+        assert!(validate_routine_against_hardware_profile(
+            "multiscale_sim_bake_wave",
+            ColabHardwareProfile::ProfileCGoogleTpuOpenxla,
+            Some(&json!({
+                "strata_layer": "L6QuantumPhysics",
+                "execution_engine": "openxla",
+                "require_vulkan_ray_query": true
+            })),
+        )
+        .is_err());
+
+        // Profile C ADMITS pure dense OpenXLA L6QuantumPhysics batch jobs
+        let tpu_ok = validate_routine_against_hardware_profile(
+            "multiscale_sim_bake_wave",
+            ColabHardwareProfile::ProfileCGoogleTpuOpenxla,
+            Some(&json!({
+                "strata_layer": "L6QuantumPhysics",
+                "execution_engine": "openxla",
+                "require_vulkan_ray_query": false,
+                "require_cuda": false
+            })),
+        )
+        .expect("Profile C must admit pure dense OpenXLA L6QuantumPhysics batch jobs");
+        assert!(tpu_ok.allowed);
+
+        // Profile B (High-RAM CPU) ADMITS ontology_factory_wave and rejects 3D GPU waves
+        let cpu_ok = validate_routine_against_hardware_profile(
+            "ontology_factory_wave",
+            ColabHardwareProfile::ProfileBHighRamCpu,
+            None,
+        )
+        .expect("Profile B must admit ontology_factory_wave");
+        assert!(cpu_ok.allowed);
+        assert_eq!(
+            cpu_ok.recommended_profile,
+            ColabHardwareProfile::ProfileBHighRamCpu
+        );
+        assert!(validate_routine_against_hardware_profile(
+            "domain_3d_master_wave",
+            ColabHardwareProfile::ProfileBHighRamCpu,
+            None,
+        )
+        .is_err());
+
+        // Pre-flight Clean Chain-of-Title gate rejects ShareAlike / Proprietary / encumbered anatomy CC-BY-4.0
+        assert!(validate_pre_flight_chain_of_title(
+            Some("CC-BY-SA-4.0"),
+            Some("Third Party"),
+            None,
+            None,
+            None,
+            true,
+        )
+        .is_err());
+        assert!(validate_pre_flight_chain_of_title(
+            Some("CC-BY-4.0"),
+            Some("Third Party"),
+            None,
+            Some("anatomy"),
+            Some("wellfair_human_anatomy_atlas"),
+            true,
+        )
+        .is_err());
+        assert!(validate_pre_flight_chain_of_title(
+            Some("CC-BY-NC-ND-4.0"),
+            Some("Copyright (c) 2026 Timothy Charles Holborn"),
+            None,
+            Some("anatomy"),
+            Some("wellfair_human_anatomy_atlas"),
+            true,
+        )
+        .is_ok());
+    }
+
+    #[test]
+    fn ingest_colab_job_fails_closed_on_mechanical_gate_violations_and_promotes_when_verified() {
+        let _env_lock = crate::operator::TEST_ENV_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let prev_bookmark_root = std::env::var("SYNTH_BOOKMARK_ROOT").ok();
+
+        let stamp = format!("test-colab-gate-{}-{}", std::process::id(), now_secs());
+        let temp_base = std::env::temp_dir().join(&stamp);
+        let drive_root = temp_base.join("drive");
+        fs::create_dir_all(drive_root.join("queue").join("completed")).unwrap();
+        std::env::set_var("SYNTH_BOOKMARK_ROOT", &temp_base);
+
+        let glb_bytes = build_minimal_test_glb();
+        let glb_sha = sha256_hex(&glb_bytes);
+
+        let write_job = |suffix: &str, gate: Option<ColabMechanicalGateReport>| -> String {
+            let job_id = format!("colab-gate-{suffix}-{}", std::process::id());
+            let dir = drive_root.join("queue").join("completed").join(&job_id);
+            fs::create_dir_all(&dir).unwrap();
+            fs::write(dir.join("output.glb"), &glb_bytes).unwrap();
+            let rec = ColabJobReceipt {
+                schema: COLAB_JOB_RECEIPT_SCHEMA.into(),
+                job_id: job_id.clone(),
+                routine: "domain_3d_master_wave".into(),
+                status: "completed".into(),
+                error: None,
+                hardware_profile: Some(ColabHardwareProfile::ProfileANvidiaGpuCudaVulkan),
+                colab_hardware: ColabHardwareTelemetry {
+                    gpu_name: "NVIDIA A100-SXM4-80GB".into(),
+                    vram_total_mib: 81920,
+                    vram_peak_mib: 28000,
+                    system_ram_total_mib: 85000,
+                    system_ram_peak_mib: 16000,
+                    cuda_version: "12.4".into(),
+                    torch_version: "2.5.1+cu124".into(),
+                },
+                timing: ColabTimingTelemetry {
+                    started_at_epoch_s: 1700000000,
+                    completed_at_epoch_s: 1700000015,
+                    wall_time_ms: 15000,
+                    estimated_energy_joules: Some(4125.5),
+                },
+                model_provenance: json!({
+                    "model_id": "synth.colab-wave/v2:domain_3d_master_wave",
+                    "wave_schema": COLAB_WAVE_SCHEMA_V2
+                }),
+                outputs: vec![ColabOutputDescriptor {
+                    role: "mesh_glb".into(),
+                    filename: "output.glb".into(),
+                    sha256: glb_sha.clone(),
+                    bytes: glb_bytes.len() as u64,
+                }],
+                ovoxel_summary: None,
+                stage_checkpoints: vec![ColabStageCheckpoint {
+                    stage: "06_etalon_sentinel_gate".into(),
+                    status: "completed".into(),
+                    nvml_measured_joules: gate.as_ref().and_then(|g| g.nvml_measured_joules),
+                    ..Default::default()
+                }],
+                mechanical_gate: gate,
+                toolchain_verification: None,
+            };
+            fs::write(
+                dir.join("receipt.json"),
+                serde_json::to_vec_pretty(&rec).unwrap(),
+            )
+            .unwrap();
+            job_id
+        };
+
+        // Case A: 42 MiB Prolog Sentinel violation (boolean false) MUST fail closed
+        let mut bad_sentinel = passing_mechanical_gate(Some(1000.0));
+        bad_sentinel.prolog_sentinel_42mib_zero_heap_verified = false;
+        let bad_id_1 = write_job("sentinel-false", Some(bad_sentinel));
+        let err1 = ingest_colab_job(
+            None,
+            ColabArg {
+                action: Some("ingest".into()),
+                job_id: Some(bad_id_1),
+                drive_queue_dir: Some(drive_root.to_string_lossy().into_owned()),
+                out_dir: Some(temp_base.join("out1").to_string_lossy().into_owned()),
+                spdx_license: Some("CC-BY-NC-ND-4.0".into()),
+                attribution_notice: Some("Copyright (c) 2026 Timothy Charles Holborn".into()),
+                auto_convert_10d: Some(true),
+                ..Default::default()
+            },
+        )
+        .expect_err("must fail closed when prolog_sentinel_42mib_zero_heap_verified == false");
+        assert!(err1.contains("42 MiB Prolog Sentinel"));
+
+        // Case B: peak_sentinel_arena_bytes > 42 * 1024 * 1024 MUST fail closed
+        let mut bad_bytes = passing_mechanical_gate(Some(1000.0));
+        bad_bytes.peak_sentinel_arena_bytes = 42 * 1024 * 1024 + 1;
+        let bad_id_2 = write_job("sentinel-overflow", Some(bad_bytes));
+        let err2 = ingest_colab_job(
+            None,
+            ColabArg {
+                action: Some("ingest".into()),
+                job_id: Some(bad_id_2),
+                drive_queue_dir: Some(drive_root.to_string_lossy().into_owned()),
+                out_dir: Some(temp_base.join("out2").to_string_lossy().into_owned()),
+                spdx_license: Some("CC-BY-NC-ND-4.0".into()),
+                attribution_notice: Some("Copyright (c) 2026 Timothy Charles Holborn".into()),
+                auto_convert_10d: Some(true),
+                ..Default::default()
+            },
+        )
+        .expect_err("must fail closed when peak_sentinel_arena_bytes > 42 MiB");
+        assert!(err2.contains("42 MiB Prolog Sentinel"));
+
+        // Case C: WebGL2 multi-backend gate failure MUST fail closed
+        let mut bad_webgl2 = passing_mechanical_gate(Some(1000.0));
+        bad_webgl2.multi_backend_wgsl_webgl2_verified = false;
+        let bad_id_3 = write_job("webgl2-false", Some(bad_webgl2));
+        let err3 = ingest_colab_job(
+            None,
+            ColabArg {
+                action: Some("ingest".into()),
+                job_id: Some(bad_id_3),
+                drive_queue_dir: Some(drive_root.to_string_lossy().into_owned()),
+                out_dir: Some(temp_base.join("out3").to_string_lossy().into_owned()),
+                spdx_license: Some("CC-BY-NC-ND-4.0".into()),
+                attribution_notice: Some("Copyright (c) 2026 Timothy Charles Holborn".into()),
+                auto_convert_10d: Some(true),
+                ..Default::default()
+            },
+        )
+        .expect_err("must fail closed when multi_backend_wgsl_webgl2_verified == false");
+        assert!(err3.contains("WGSL/WebGL2"));
+
+        // Case D: Ungated job MUST NOT pass promote_staged
+        let ungated_id = write_job("ungated", None);
+        let staged_ungated = ingest_colab_job(
+            None,
+            ColabArg {
+                action: Some("ingest".into()),
+                job_id: Some(ungated_id.clone()),
+                drive_queue_dir: Some(drive_root.to_string_lossy().into_owned()),
+                out_dir: Some(temp_base.join("out-ungated").to_string_lossy().into_owned()),
+                spdx_license: Some("CC-BY-NC-ND-4.0".into()),
+                attribution_notice: Some("Copyright (c) 2026 Timothy Charles Holborn".into()),
+                auto_convert_10d: Some(true),
+                ..Default::default()
+            },
+        )
+        .expect("ungated ingest lands in staging quarantine");
+        assert_eq!(staged_ungated["quarantine_state"], "collected_staged_quarantine");
+        let promote_err = dispatch(
+            None,
+            ColabArg {
+                action: Some("promote_staged".into()),
+                job_id: Some(ungated_id),
+                ..Default::default()
+            },
+        )
+        .expect_err("promote_staged must reject ungated receipt");
+        assert!(promote_err.contains("ColabMechanicalGateReport"));
+
+        // Case E: All gates passing + NVML joules succeeds, records NVML joules in changelog, and promotes cleanly
+        let ok_id = write_job("ok-nvml", Some(passing_mechanical_gate(Some(4125.5))));
+        let out_ok = temp_base.join("out-ok");
+        let ok_res = ingest_colab_job(
+            None,
+            ColabArg {
+                action: Some("ingest".into()),
+                job_id: Some(ok_id.clone()),
+                drive_queue_dir: Some(drive_root.to_string_lossy().into_owned()),
+                out_dir: Some(out_ok.to_string_lossy().into_owned()),
+                spdx_license: Some("CC-BY-NC-ND-4.0".into()),
+                attribution_notice: Some("Copyright (c) 2026 Timothy Charles Holborn".into()),
+                auto_convert_10d: Some(true),
+                ..Default::default()
+            },
+        )
+        .expect("verified mechanical gate must ingest cleanly");
+        assert_eq!(ok_res["status"], "converted_10d_v2");
+        assert_eq!(ok_res["quarantine_state"], "collected_staged_quarantine");
+
+        let cl_bytes = fs::read(out_ok.join(".synth").join("changelog.json")).unwrap();
+        let cl_val: Value = serde_json::from_slice(&cl_bytes).unwrap();
+        assert_eq!(cl_val["revisions"][0]["economics"]["estimated_energy_joules"], 4125.5);
+
+        let promoted = dispatch(
+            None,
+            ColabArg {
+                action: Some("promote_staged".into()),
+                job_id: Some(ok_id),
+                ..Default::default()
+            },
+        )
+        .expect("promote_staged must succeed when all gates verify");
+        assert_eq!(promoted["status"], "promoted_activated");
+        assert_eq!(promoted["quarantine_state"], "promoted_activated");
+        assert_eq!(promoted["mechanical_gate_verified"], true);
+        assert_eq!(promoted["nvml_measured_joules"], 4125.5);
+
+        if let Some(prev) = prev_bookmark_root {
+            std::env::set_var("SYNTH_BOOKMARK_ROOT", prev);
+        } else {
+            std::env::remove_var("SYNTH_BOOKMARK_ROOT");
+        }
+        let _ = fs::remove_dir_all(&temp_base);
+    }
+
+    #[test]
+    fn colab_mcp_cells_covers_v2_waves_pins_nvme_profiles_and_nvml() {
+        let cells_resp = dispatch(
+            None,
+            ColabArg {
+                action: Some("colab_mcp_cells".into()),
+                ..Default::default()
+            },
+        )
+        .expect("colab_mcp_cells must succeed");
+
+        assert_eq!(cells_resp["schema"], "synth.colab-mcp-cells/v2");
+        assert_eq!(cells_resp["wave_protocol"], "synth.colab-wave/v2");
+        let cells = cells_resp["cells"].as_array().expect("cells array");
+        assert!(cells.len() >= 4);
+
+        let combined_source: String = cells
+            .iter()
+            .filter_map(|c| c.get("source").and_then(Value::as_str))
+            .collect::<Vec<_>>()
+            .join("\n");
+
+        assert!(combined_source.contains("manifest-pins.json"));
+        assert!(combined_source.contains("/content/scratch"));
+        assert!(combined_source.contains("profile_a_nvidia_gpu_cuda_vulkan"));
+        assert!(combined_source.contains("profile_b_high_ram_cpu"));
+        assert!(combined_source.contains("profile_c_google_tpu_openxla"));
+        assert!(combined_source.contains("pynvml"));
+        assert!(combined_source.contains("synth.colab-wave/v2"));
+    }
+
+    #[test]
+    fn routines_catalog_exposes_v2_waves_presets_and_hardware_profiles() {
+        let cat = routines_catalog_json();
+        let waves = cat["waves"].as_array().expect("waves array");
+        assert_eq!(waves.len(), 4);
+        assert_eq!(waves[0]["id"], "domain_3d_master_wave");
+        assert_eq!(waves[1]["id"], "ontology_factory_wave");
+        assert_eq!(waves[2]["id"], "multiscale_sim_bake_wave");
+        assert_eq!(waves[3]["id"], "model_vault_p64_wave");
+
+        let preset = &cat["presets"]["wellfair_human_anatomy_atlas"];
+        assert_eq!(preset["priority"], "segment_2_priority_1");
+        assert_eq!(preset["morph_space"], "SSM");
+        assert!(preset["kinematic_lods"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|v| v == "KLOD0"));
+        assert!(preset["ontology_corpora"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|v| v == "Bio2RDF"));
+
+        assert!(cat["hardware_profiles"]["profile_a_nvidia_gpu_cuda_vulkan"].is_object());
+        assert!(cat["hardware_profiles"]["profile_b_high_ram_cpu"].is_object());
+        assert!(cat["hardware_profiles"]["profile_c_google_tpu_openxla"].is_object());
+        assert!(cat["toolchain_bundle"].is_object());
     }
 }

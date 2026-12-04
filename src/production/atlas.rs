@@ -108,8 +108,9 @@ fn pack_master(host: &mut AssetHost<'_>, args: &Value) -> Result<Value, String> 
         "packed_keys": packed.packed_keys,
         "failed": packed.failed,
         "curated_not_found": packed.curated_not_found,
-        "licence": "CC-BY-4.0",
-        "source": "Human Reference Atlas reference organs, complete discovered body",
+        "licence": "CC-BY-NC-ND-4.0",
+        "source": "First-party WellFair & QualiaDB offline anatomical master (NIH/NLM Visible Human Public-Domain seed + FMA/UBERON/CL; zero outbound network calls)",
+        "network_fetches": 0,
         "fit": serde_json::from_slice::<serde_json::Value>(&fit_bytes).unwrap_or(serde_json::Value::Null)
     }))
     .map_err(|e| e.to_string())?;

@@ -79,6 +79,9 @@ qualia-sim = { path = "../qualiaDB/crates/qualia-sim" }
 qualia-geospatial = { path = "../qualiaDB/crates/qualia-geospatial" }
 qualia-vision = { path = "../qualiaDB/crates/qualia-vision" }
 qualia-audio = { path = "../qualiaDB/crates/qualia-audio" }
+qualia-seal-10d = { path = "../qualiaDB/crates/qualia-seal-10d" }
+wellfare-core = { path = "../qualiaDB/crates/wellfare-core" }
+work-graph = { path = "../qualiaDB/crates/work-graph" }
 vibe = { path = "../qualiaDB/crates/vibe" }
 vibescript-abi = { path = "../qualiaDB/crates/vibescript-abi" }
 webizen-render = { path = "../qualiaDB/crates/webizen-render" }
@@ -91,6 +94,15 @@ asset-production-vibe = { path = "../hypermedia-production/crates/asset-producti
 pixel-buffer-output = { path = "../hypermedia-production/crates/pixel-buffer-output" }
 pixel-window-render-adapter = { path = "../hypermedia-production/crates/pixel-window-render-adapter" }
 vector-cpu-render-adapter = { path = "../hypermedia-production/crates/vector-cpu-render-adapter" }
+gpu-command-profiler = { path = "../hypermedia-production/crates/gpu-command-profiler" }
+gpu-device-context = { path = "../hypermedia-production/crates/gpu-device-context" }
+vector-compute-renderer = { path = "../hypermedia-production/crates/vector-compute-renderer" }
+vector-compute-shaders = { path = "../hypermedia-production/crates/vector-compute-shaders" }
+vector-gpu-render-adapter = { path = "../hypermedia-production/crates/vector-gpu-render-adapter" }
+vector-hybrid-render-adapter = { path = "../hypermedia-production/crates/vector-hybrid-render-adapter" }
+vector-hybrid-renderer = { path = "../hypermedia-production/crates/vector-hybrid-renderer" }
+vector-hybrid-shaders = { path = "../hypermedia-production/crates/vector-hybrid-shaders" }
+vector-skia-render-adapter = { path = "../hypermedia-production/crates/vector-skia-render-adapter" }
 
 # Aether a6b5fe1 native-dom uses extra Blitz event types (Resize, COUNT,
 # BeforeInput, …) that crates.io blitz 0.3.0-beta.4 does not export.

@@ -3,10 +3,11 @@
 //! Multi-Format Render & Output Verification Gate (`REQ-9.1`..`9.2`), and
 //! 3D Scene & Asset Conversion Pipeline (`synth convert-3d` / MCP `synth_convert_3d`).
 use qualia_core_db::container_10d::{
-    header::Container10dHeader,
-    integrity::verify_whole_file_crc32c,
-    decode_container_manifold_identity, TypedFieldRecord, FIELD_KIND_HOLOGRAPHIC_PHASE_SPACE,
-    FIELD_KIND_MULTISCALE_STRATA, FIELD_KIND_SYMBOLIC_RDF_CBOR_LD,
+    decode_container_manifold_identity, header::Container10dHeader,
+    integrity::verify_whole_file_crc32c, parse_section_table, SectionType, TypedFieldRecord,
+    FIELD_KIND_HOLOGRAPHIC_PHASE_SPACE, FIELD_KIND_MULTISCALE_STRATA,
+    FIELD_KIND_SYMBOLIC_RDF_CBOR_LD, IMPOSTOR_SECTION_VERSION_V2, IMPOSTOR_V2_HEADER_SIZE,
+    MAGIC_IMPO, MAGIC_MEMF, PHYSIOLOGICAL_EMF_OVERRIDE_SIZE, QAP_IMPOSTOR_PLANE_ALIGN,
 };
 use qualia_core_db::render::compile_10d::{
     convert_3d_asset_or_scene_with_license, decode_10d_mesh, SourceLicenseAttribution,
@@ -1072,6 +1073,119 @@ pub fn verify_multi_format_outputs(args: Value) -> Result<Value, String> {
     }))
 }
 
+#[derive(Debug, Clone, Copy)]
+struct EmfEpistemicProfile {
+    canonical_class: &'static str,
+    schema_134_class: &'static str,
+    emf_source_class: &'static str,
+    band_validity_mask: u32,
+    band_validity_mask_hex: &'static str,
+    fail_closed_non_visible: bool,
+}
+
+fn parse_emf_epistemic_profile(raw: Option<&str>) -> Result<EmfEpistemicProfile, String> {
+    match raw.map(str::trim).filter(|s| !s.is_empty()).unwrap_or("VIS_ONLY") {
+        "VIS_ONLY" | "UpliftedRgbPrior" | "InferredMetamericVisibleOnly" => Ok(EmfEpistemicProfile {
+            canonical_class: "VIS_ONLY",
+            schema_134_class: "ModelEstimate",
+            emf_source_class: "UpliftedRgbPrior",
+            band_validity_mask: 0x0001,
+            band_validity_mask_hex: "0x0001",
+            fail_closed_non_visible: true,
+        }),
+        "BIOPHYSICAL_PROSPECT" | "ConstitutiveBiophysicalModel" | "MODEL_ESTIMATE" | "ModelEstimate" => {
+            Ok(EmfEpistemicProfile {
+                canonical_class: "BIOPHYSICAL_PROSPECT",
+                schema_134_class: "ModelEstimate",
+                emf_source_class: "ConstitutiveBiophysicalModel",
+                band_validity_mask: 0x001F,
+                band_validity_mask_hex: "0x001F",
+                fail_closed_non_visible: false,
+            })
+        }
+        "CalibratedMeasurement" | "EMPIRICAL" | "Empirical" => Ok(EmfEpistemicProfile {
+            canonical_class: "CalibratedMeasurement",
+            schema_134_class: "Empirical",
+            emf_source_class: "CalibratedMeasurement",
+            band_validity_mask: 0x001F,
+            band_validity_mask_hex: "0x001F",
+            fail_closed_non_visible: false,
+        }),
+        "HYPOTHESIS" | "Hypothesis" => Ok(EmfEpistemicProfile {
+            canonical_class: "HYPOTHESIS",
+            schema_134_class: "Hypothesis",
+            emf_source_class: "UpliftedRgbPrior",
+            band_validity_mask: 0x0001,
+            band_validity_mask_hex: "0x0001",
+            fail_closed_non_visible: true,
+        }),
+        "COUNTERFACTUAL" | "Counterfactual" => Ok(EmfEpistemicProfile {
+            canonical_class: "COUNTERFACTUAL",
+            schema_134_class: "Counterfactual",
+            emf_source_class: "UpliftedRgbPrior",
+            band_validity_mask: 0x0001,
+            band_validity_mask_hex: "0x0001",
+            fail_closed_non_visible: true,
+        }),
+        "FICTIONAL" | "Fictional" => Ok(EmfEpistemicProfile {
+            canonical_class: "FICTIONAL",
+            schema_134_class: "Fictional",
+            emf_source_class: "UpliftedRgbPrior",
+            band_validity_mask: 0x0001,
+            band_validity_mask_hex: "0x0001",
+            fail_closed_non_visible: true,
+        }),
+        other => Err(format!(
+            "Unsupported epistemic_class '{other}'; expected VIS_ONLY, BIOPHYSICAL_PROSPECT, CalibratedMeasurement, EMPIRICAL, MODEL_ESTIMATE, HYPOTHESIS, COUNTERFACTUAL, or FICTIONAL"
+        )),
+    }
+}
+
+fn validate_emf_standpoint_for_epistemic(
+    raw: Option<&str>,
+    epistemic: &EmfEpistemicProfile,
+) -> Result<&'static str, String> {
+    let req = raw.map(str::trim).filter(|s| !s.is_empty()).unwrap_or("HumanPhotopicD65");
+    let (canonical, requires_non_visible) = match req {
+        "HumanPhotopicD65" | "HumanPhotopic" | "Photopic" => ("HumanPhotopicD65", false),
+        "HumanScotopic" | "Scotopic" => ("HumanScotopic", false),
+        "PollinatorUvTrichromat" | "PollinatorUv" => ("PollinatorUvTrichromat", true),
+        "FalseColorNdvi" | "Ndvi" => ("FalseColorNdvi", true),
+        "SwirMoisture1600Nm" | "SwirMoisture" => ("SwirMoisture1600Nm", true),
+        "ThermalLwIr8To14Um" | "ThermalLwir" => ("ThermalLwIr8To14Um", true),
+        "StokesDoLP" | "StokesPolarization" => ("StokesDoLP", true),
+        other => {
+            return Err(format!(
+                "Unsupported emf_standpoint '{other}'; expected HumanPhotopicD65, HumanScotopic, PollinatorUvTrichromat, FalseColorNdvi, SwirMoisture1600Nm, ThermalLwIr8To14Um, or StokesDoLP"
+            ));
+        }
+    };
+    if epistemic.fail_closed_non_visible && requires_non_visible {
+        return Err(format!(
+            "Fail-closed epistemic gate ({}) rejected non-visible emf_standpoint '{canonical}' (band_validity_mask={})",
+            epistemic.canonical_class, epistemic.band_validity_mask_hex
+        ));
+    }
+    Ok(canonical)
+}
+
+fn resolve_convert_quality_profile(
+    explicit: Option<&str>,
+    harness_fallback: Option<&str>,
+) -> Result<String, String> {
+    let raw = explicit
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .or_else(|| harness_fallback.map(str::trim).filter(|s| !s.is_empty()))
+        .unwrap_or("production16");
+    let _ = crate::production::ProductionLimits::for_quality_profile(raw)?;
+    Ok(if raw.eq_ignore_ascii_case("exhibit") {
+        "exhibit".to_owned()
+    } else {
+        raw.to_owned()
+    })
+}
+
 /// Optional overrides when converting a 3D asset from an automated remote/local pipeline
 /// (such as `synth_colab` running `microsoft/TRELLIS.2-4B` on Google Colab Ultra).
 #[derive(Debug, Clone, Default)]
@@ -1093,7 +1207,9 @@ pub fn convert_3d_scene_or_asset_cli_or_mcp(args: Value) -> Result<Value, String
 
 /// Parameterized 3D conversion pipeline supporting full `SoftwareAgentRecord`,
 /// `HarnessEnvironmentRecord`, `RevisionEconomicsTelemetry`, O-Voxel volumetric sidecar
-/// preservation (`HOLO` `0x0306` + `VOX0`), and companion `.n3` / `manifest.q42.yaml` (`L0`–`L6`) emission.
+/// preservation (`HOLO` `0x0306` + `VOX0`), EMF-first v4 + Schema 134 epistemic metadata,
+/// `QualityProfile::Exhibit` 3-Part Open Master Archive manifest emission, and companion
+/// `.n3` / `manifest.q42.yaml` (`L0`–`L6`) emission.
 pub fn convert_3d_with_provenance(
     args: Value,
     overrides: Convert3dProvenanceOverrides,
@@ -1123,6 +1239,23 @@ pub fn convert_3d_with_provenance(
         .and_then(Value::as_str)
         .unwrap_or("urn:qualia:converted:asset");
     let domain_id = args.get("domain_id").and_then(Value::as_u64).unwrap_or(1) as u32;
+
+    let explicit_profile = args.get("quality_profile").and_then(Value::as_str);
+    let quality_profile = resolve_convert_quality_profile(
+        explicit_profile,
+        overrides.harness.as_ref().map(|h| h.quality_profile.as_str()),
+    )?;
+    let epistemic_profile =
+        parse_emf_epistemic_profile(args.get("epistemic_class").and_then(Value::as_str))?;
+    let emf_standpoint = validate_emf_standpoint_for_epistemic(
+        args.get("emf_standpoint").and_then(Value::as_str),
+        &epistemic_profile,
+    )?;
+    let emit_open_master = args
+        .get("emit_open_master_manifest")
+        .and_then(Value::as_bool)
+        .unwrap_or(false)
+        || quality_profile == "exhibit";
 
     if source_path_str.contains("..") || out_dir_str.contains("..") {
         return Err("source_path and out_dir must not contain parent traversal ('..')".into());
@@ -1172,6 +1305,42 @@ pub fn convert_3d_with_provenance(
         &license_attr,
     )
     .map_err(|e| format!("3D conversion failed: {e}"))?;
+
+    let (has_holo_0x0306, has_cbld_0x0305, has_mstr_0x0304, has_impo_section, has_mat_section, has_skl_section) =
+        if let Ok(hdr) = Container10dHeader::parse(&converted.archetype_10d) {
+            let mut scratch = [TypedFieldRecord::default(); 32];
+            let mut fields = [TypedFieldRecord::default(); 32];
+            let mid2 = decode_container_manifold_identity(
+                &converted.archetype_10d,
+                &hdr,
+                &[],
+                &mut scratch,
+                &mut fields,
+            )
+            .ok();
+            let (holo, cbld, mstr) = if let Some((_, fcount)) = mid2 {
+                (
+                    fields[..fcount].iter().any(|f| f.kind == FIELD_KIND_HOLOGRAPHIC_PHASE_SPACE),
+                    fields[..fcount].iter().any(|f| f.kind == FIELD_KIND_SYMBOLIC_RDF_CBOR_LD),
+                    fields[..fcount].iter().any(|f| f.kind == FIELD_KIND_MULTISCALE_STRATA),
+                )
+            } else {
+                (false, false, false)
+            };
+            let table = parse_section_table(&converted.archetype_10d, &hdr).ok();
+            let (impo, mat, skl) = if let Some(descs) = table {
+                (
+                    descs.iter().any(|d| d.typ() == Some(SectionType::ImpostorAtlas)),
+                    descs.iter().any(|d| d.typ() == Some(SectionType::Materials)),
+                    descs.iter().any(|d| d.typ() == Some(SectionType::SkeletalAnimation)),
+                )
+            } else {
+                (false, false, false)
+            };
+            (holo, cbld, mstr, impo, mat, skl)
+        } else {
+            (false, false, false, false, false, false)
+        };
 
     fs::create_dir_all(&out_dir).map_err(|e| format!("create out_dir: {e}"))?;
     let stem = src_path
@@ -1298,16 +1467,123 @@ pub fn convert_3d_with_provenance(
         bytes: prov_n3_content.len(),
     });
 
+    let memf_tag = std::str::from_utf8(&MAGIC_MEMF).unwrap_or("MEMF");
+    let impo_tag = std::str::from_utf8(&MAGIC_IMPO).unwrap_or("IMPO");
+    let emf_metadata = json!({
+        "container_magic": "Q42EMF64",
+        "container_version": 4,
+        "mat4_binding_tag": memf_tag,
+        "mat4_material_section_present": has_mat_section,
+        "epistemic_class": epistemic_profile.canonical_class,
+        "schema_134_epistemic_class": epistemic_profile.schema_134_class,
+        "emf_source_class": epistemic_profile.emf_source_class,
+        "band_validity_mask": epistemic_profile.band_validity_mask,
+        "band_validity_mask_hex": epistemic_profile.band_validity_mask_hex,
+        "fail_closed_non_visible": epistemic_profile.fail_closed_non_visible,
+        "default_standpoint": emf_standpoint,
+        "physiological_iovr_v2_bytes": PHYSIOLOGICAL_EMF_OVERRIDE_SIZE,
+        "impostor_v2_tag": impo_tag,
+        "impostor_v2_version": IMPOSTOR_SECTION_VERSION_V2,
+        "impostor_v2_header_bytes": IMPOSTOR_V2_HEADER_SIZE,
+        "impostor_v2_plane_align_bytes": QAP_IMPOSTOR_PLANE_ALIGN,
+        "impostor_section_present": has_impo_section,
+        "skeletal_section_present": has_skl_section,
+        "holo_0x0306_present": has_holo_0x0306,
+        "cbld_0x0305_present": has_cbld_0x0305,
+        "mstr_0x0304_present": has_mstr_0x0304,
+    });
+
+    let mut open_master_fname: Option<String> = None;
+    let mut open_master_path: Option<PathBuf> = None;
+    if emit_open_master {
+        let om_fname = format!("{stem}-open-master.json");
+        let om_path = out_dir.join(&om_fname);
+        let om_json = json!({
+            "schema": "synth.open-master-archive/v1",
+            "archive_pattern": "3-part-open-master-and-sealed-qualia",
+            "asset_uri": asset_uri,
+            "quality_profile": quality_profile,
+            "prolog_sentinel_42mib_enforced_on_q42": true,
+            "part_1_editable_open_masters": {
+                "source_path": src_path,
+                "source_format": ext_hint.as_deref().unwrap_or("glb"),
+                "source_sha256": src_sha,
+                "interchange_targets": ["glb", "openusd_usda"],
+                "klod_tiers": {
+                    "KLOD0": {"max_joints": KinematicLodTier::KLOD0.max_active_joints(), "target": "hero_cinema_native_gpu"},
+                    "KLOD1": {"max_joints": KinematicLodTier::KLOD1.max_active_joints(), "target": "interactive_native_and_webgpu"},
+                    "KLOD2": {"max_joints": KinematicLodTier::KLOD2.max_active_joints(), "target": "constrained_wasm_webgl2"},
+                    "KLOD3": {"max_joints": KinematicLodTier::KLOD3.max_active_joints(), "target": "crowd_horizon_impostor_impo_v2"},
+                },
+                "spectral_and_pbr_maps": written_textures,
+            },
+            "part_2_semantic_provenance_and_governance": {
+                "provenance_n3": prov_n3_fname,
+                "manifest_q42_yaml": "manifest.q42.yaml",
+                "shacl_and_n3_licensing_ontology": "source-asset-licensing.n3",
+                "license_tier": converted.license_tier.iri(),
+                "spdx_license": spdx_license,
+                "creator": creator,
+                "attribution_notice": attribution_notice,
+            },
+            "part_3_sealed_qualia_embodiment": {
+                "archetype_10d": arch_filename,
+                "archetype_10d_sha256": arch_sha,
+                "archetype_10d_crc32c": converted.archetype_compiled_digest,
+                "mode_b_scene_instances": written_instances,
+                "ovoxel_volumetric_sidecar": ovoxel_sidecar_path.is_some(),
+                "emf_first_v4_readiness": emf_metadata,
+            },
+        });
+        let om_bytes = serde_json::to_vec_pretty(&om_json).map_err(|e| e.to_string())?;
+        fs::write(&om_path, &om_bytes).map_err(|e| e.to_string())?;
+        changed.push(crate::changelog_licensing::ChangedResourceDelta {
+            key: om_fname.clone(),
+            op: "Added".into(),
+            old_sha256: None,
+            new_sha256: Some(format!("{:x}", Sha256::digest(&om_bytes))),
+            bytes: om_bytes.len(),
+        });
+        open_master_fname = Some(om_fname);
+        open_master_path = Some(om_path);
+    }
+
     let manifest_fname = "manifest.q42.yaml";
     let manifest_path = out_dir.join(manifest_fname);
+    let open_master_yaml_val = open_master_fname
+        .as_deref()
+        .map(|s| format!("\"{s}\""))
+        .unwrap_or_else(|| "null".into());
     let manifest_content = format!(
         "schema: yaml-ld-q42/v2\n\
          id: \"{asset_uri}\"\n\
          archetype_10d: \"{arch_filename}\"\n\
          provenance_n3: \"{prov_n3_fname}\"\n\
+         quality_profile: \"{quality_profile}\"\n\
+         open_master_manifest: {open_master_yaml_val}\n\
+         emf_first_v4:\n\
+           container_magic: \"Q42EMF64\"\n\
+           container_version: 4\n\
+           mat4_binding_tag: \"{memf_tag}\"\n\
+           mat4_material_section_present: {has_mat_section}\n\
+           epistemic_class: \"{}\"\n\
+           schema_134_epistemic_class: \"{}\"\n\
+           emf_source_class: \"{}\"\n\
+           band_validity_mask: \"{}\"\n\
+           fail_closed_non_visible: {}\n\
+           default_standpoint: \"{emf_standpoint}\"\n\
+           physiological_iovr_v2_bytes: {PHYSIOLOGICAL_EMF_OVERRIDE_SIZE}\n\
+           impostor_v2_tag: \"{impo_tag}\"\n\
+           impostor_v2_version: {IMPOSTOR_SECTION_VERSION_V2}\n\
+           impostor_v2_header_bytes: {IMPOSTOR_V2_HEADER_SIZE}\n\
+           impostor_v2_plane_align_bytes: {QAP_IMPOSTOR_PLANE_ALIGN}\n\
+           impostor_section_present: {has_impo_section}\n\
          holographic_10d_v2:\n\
            field_kind_holo: \"0x0306\"\n\
+           holo_present: {has_holo_0x0306}\n\
            field_kind_cbld: \"0x0305\"\n\
+           cbld_present: {has_cbld_0x0305}\n\
+           mstr_present: {has_mstr_0x0304}\n\
            ovoxel_volumetric_sidecar: {}\n\
          multiscale_strata:\n\
            L0: \"Continuum & Classical Field Mechanics\"\n\
@@ -1317,6 +1593,11 @@ pub fn convert_3d_with_provenance(
            L4: \"Cellular, Tissue & Biological Morphogenesis\"\n\
            L5: \"Ecological, Geomorphic & Planetary Systems\"\n\
            L6: \"L6QuantumPhysics (Quantum Dynamics, Quantum Physics & Quantum Chemistry)\"\n",
+        epistemic_profile.canonical_class,
+        epistemic_profile.schema_134_class,
+        epistemic_profile.emf_source_class,
+        epistemic_profile.band_validity_mask_hex,
+        epistemic_profile.fail_closed_non_visible,
         ovoxel_sidecar_path.is_some()
     );
     fs::write(&manifest_path, manifest_content.as_bytes()).map_err(|e| e.to_string())?;
@@ -1356,15 +1637,21 @@ pub fn convert_3d_with_provenance(
         }
     });
     let software_agent = overrides.software_agent.unwrap_or_default();
-    let harness = overrides.harness.unwrap_or_else(|| {
-        crate::changelog_licensing::HarnessEnvironmentRecord {
+    let harness = match overrides.harness {
+        Some(mut h) => {
+            if explicit_profile.is_some() {
+                h.quality_profile = quality_profile.clone();
+            }
+            h
+        }
+        None => crate::changelog_licensing::HarnessEnvironmentRecord {
             harness_name: "Webizen AI Synth 3D Converter".into(),
             synth_version: crate::agent_index::RELEASE_VERSION.into(),
             synth_binary_sha256: None,
             gpu_backend: "native".into(),
-            quality_profile: "production16".into(),
-        }
-    });
+            quality_profile: quality_profile.clone(),
+        },
+    };
     let economics = overrides.economics.unwrap_or_else(|| {
         crate::changelog_licensing::RevisionEconomicsTelemetry {
             currency: "AUD".into(),
@@ -1400,6 +1687,7 @@ pub fn convert_3d_with_provenance(
     Ok(json!({
         "schema": "synth.convert-3d-receipt/v1",
         "status": "ok",
+        "quality_profile": quality_profile,
         "source_path": src_path,
         "source_crc32c": converted.source_digest,
         "source_sha256": src_sha,
@@ -1408,7 +1696,9 @@ pub fn convert_3d_with_provenance(
         "archetype_bytes": converted.archetype_10d.len(),
         "provenance_n3_path": prov_n3_path,
         "manifest_q42_yaml_path": manifest_path,
+        "open_master_manifest_path": open_master_path,
         "ovoxel_sidecar_path": ovoxel_sidecar_path,
+        "emf_first_v4": emf_metadata,
         "vertices": decoded_mesh.as_ref().map(|m| m.vertex_count()).unwrap_or(8),
         "triangles": decoded_mesh.as_ref().map(|m| m.triangle_count()).unwrap_or(12),
         "mode_b_scene_instances": written_instances,
@@ -1418,4 +1708,87 @@ pub fn convert_3d_with_provenance(
         "license_tier": converted.license_tier.iri(),
         "changelog_head_rev": changelog.head_rev,
     }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn unique_tmp_dir(tag: &str) -> PathBuf {
+        let nanos = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map(|d| d.as_nanos())
+            .unwrap_or(0);
+        let dir = std::env::temp_dir().join(format!("synth-mv-{tag}-{}-{nanos}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    #[test]
+    fn convert_3d_exhibit_profile_emits_open_master_manifest_and_enforces_vis_only_fail_closed() {
+        let root = unique_tmp_dir("exhibit");
+        let obj_path = root.join("specimen.obj");
+        fs::write(&obj_path, b"v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n").unwrap();
+
+        // Fail-closed: VIS_ONLY rejects non-visible standpoint before creating out_dir
+        let blocked_out = root.join("blocked_out");
+        let err = convert_3d_with_provenance(
+            json!({
+                "source_path": obj_path.to_string_lossy(),
+                "out_dir": blocked_out.to_string_lossy(),
+                "spdx_license": "CC-BY-NC-ND-4.0",
+                "attribution_notice": "Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0",
+                "quality_profile": "exhibit",
+                "epistemic_class": "VIS_ONLY",
+                "emf_standpoint": "FalseColorNdvi"
+            }),
+            Convert3dProvenanceOverrides::default(),
+        )
+        .expect_err("VIS_ONLY must reject non-visible standpoint fail-closed");
+        assert!(err.contains("VIS_ONLY"));
+        assert!(!blocked_out.exists(), "fail-closed error must not create out_dir");
+
+        // Exhibit profile automatically emits 3-Part Open Master Archive + VIS_ONLY EMF metadata
+        let out_dir = root.join("exhibit_out");
+        let receipt = convert_3d_with_provenance(
+            json!({
+                "source_path": obj_path.to_string_lossy(),
+                "out_dir": out_dir.to_string_lossy(),
+                "spdx_license": "CC-BY-NC-ND-4.0",
+                "attribution_notice": "Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0",
+                "asset_uri": "urn:qualia:test:exhibit-specimen",
+                "quality_profile": "exhibit"
+            }),
+            Convert3dProvenanceOverrides::default(),
+        )
+        .expect("exhibit conversion succeeds");
+
+        assert_eq!(receipt["quality_profile"], "exhibit");
+        assert_eq!(receipt["emf_first_v4"]["epistemic_class"], "VIS_ONLY");
+        assert_eq!(receipt["emf_first_v4"]["band_validity_mask"], 1);
+        assert_eq!(receipt["emf_first_v4"]["fail_closed_non_visible"], true);
+        assert_eq!(receipt["emf_first_v4"]["physiological_iovr_v2_bytes"], 8);
+        assert_eq!(receipt["emf_first_v4"]["impostor_v2_tag"], "IMPO");
+        assert_eq!(receipt["emf_first_v4"]["impostor_v2_plane_align_bytes"], 64);
+
+        let om_path = PathBuf::from(
+            receipt["open_master_manifest_path"]
+                .as_str()
+                .expect("open_master_manifest_path"),
+        );
+        assert!(om_path.is_file());
+        let om_val: Value = serde_json::from_slice(&fs::read(&om_path).unwrap()).unwrap();
+        assert_eq!(om_val["schema"], "synth.open-master-archive/v1");
+        assert_eq!(om_val["prolog_sentinel_42mib_enforced_on_q42"], true);
+        assert_eq!(om_val["part_1_editable_open_masters"]["klod_tiers"]["KLOD0"]["max_joints"], 256);
+        assert_eq!(om_val["part_3_sealed_qualia_embodiment"]["emf_first_v4_readiness"]["mat4_binding_tag"], "MEMF");
+
+        let manifest_yaml = fs::read_to_string(out_dir.join("manifest.q42.yaml")).unwrap();
+        assert!(manifest_yaml.contains("quality_profile: \"exhibit\""));
+        assert!(manifest_yaml.contains("epistemic_class: \"VIS_ONLY\""));
+        assert!(manifest_yaml.contains("impostor_v2_plane_align_bytes: 64"));
+        assert!(manifest_yaml.contains("specimen-open-master.json"));
+
+        let _ = fs::remove_dir_all(&root);
+    }
 }

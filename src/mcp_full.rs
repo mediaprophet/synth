@@ -436,7 +436,11 @@ impl StandaloneSynthMcp {
                         "creator": {"type":"string","maxLength":512},
                         "attribution_notice": {"type":"string","maxLength":2048,"description":"Mandatory UTF-8 attribution and copyright notice"},
                         "origin_uri": {"type":"string","maxLength":2048},
-                        "embed_full_source_bytes": {"type":"boolean"}
+                        "embed_full_source_bytes": {"type":"boolean"},
+                        "quality_profile": {"type":"string","enum":["preview","production16","authoring","exhibit"],"description":"Optional container budget profile (preview | production16 | authoring | exhibit). exhibit also emits the 3-Part Open Master Archive manifest."},
+                        "epistemic_class": {"type":"string","enum":["VIS_ONLY","BIOPHYSICAL_PROSPECT","CalibratedMeasurement","EMPIRICAL","MODEL_ESTIMATE","HYPOTHESIS","COUNTERFACTUAL","FICTIONAL"],"description":"Optional EMF Schema 134 epistemic band class. Defaults to VIS_ONLY (fail-closed on non-visible standpoints)."},
+                        "emit_open_master_manifest": {"type":"boolean","description":"Emit {stem}-open-master.json linking editable KLOD0..KLOD3 open masters, PBR/spectral maps, and N3/SHACL provenance alongside the sealed .10d v2."},
+                        "emf_standpoint": {"type":"string","maxLength":64,"description":"Optional default EmfObserverStandpoint (default HumanPhotopicD65; VIS_ONLY rejects non-visible standpoints fail-closed)."}
                     }),
                     vec!["source_path","out_dir","spdx_license","attribution_notice"],
                 ),
@@ -453,7 +457,7 @@ impl StandaloneSynthMcp {
                         },
                         "source_path": {"type":"string", "maxLength":4096, "description":"UTF-8 source file under SYNTH_INPUT_ROOT; provide exactly one of source and source_path."},
                         "profile": {"type": "string", "maxLength": 64},
-                        "quality_profile": {"type":"string","enum":["preview","production16","authoring"],"description":"Default production16/authoring admits a 128 MiB packed .10d ring, 2 GiB aggregate, and 2304 MiB package so raw CAD (boolean unions) can stay complicated. The 128 MiB ring is the graphics-container exception; it is not the 42 MiB Q42 Sentinel and it is not the p64/LLM VRAM ledger (6 GiB default). preview is the conservative 16/64/80 MiB leftover. Mesh size caps stay 200k/400k. Runtime cost uses hypermedia.manifold.simplify mode=optimize; that does not replace or degrade the source solid."},
+                        "quality_profile": {"type":"string","enum":["preview","production16","authoring","exhibit"],"description":"Default production16/authoring admits a 128 MiB packed .10d ring, 2 GiB aggregate, and 2304 MiB package so raw CAD (boolean unions) can stay complicated. exhibit admits 512 MiB ring, 4 GiB aggregate, and 4608 MiB package for lossless multi-section .10d v2 / Open Master archives. Graphics container rings are separate from the 42 MiB Q42 Sentinel (which remains strictly enforced on .q42 reasoning hot-paths) and the p64/LLM VRAM ledger (6 GiB default). preview is the conservative 16/64/80 MiB leftover. Mesh size caps stay 200k/400k. Runtime cost uses hypermedia.manifold.simplify mode=optimize; that does not replace or degrade the source solid."},
                         "inputs": {"type": "array", "maxItems": ProductionLimits::default().resources,
                             "items": {"type": "object", "additionalProperties": false,
                                 "required": ["key", "kind", "path"], "properties": {
@@ -683,11 +687,12 @@ impl StandaloneSynthMcp {
 
 /// Bounded standalone transport for the combined tool and full operation catalog.
 /// Authoring admits result objects at one eighth of the wire budget before making
-/// text+structured copies. The full 400-morphism operation catalog is ~560 KiB compact,
-/// above a 512 KiB result ceiling; 6 MiB wire keeps a 768 KiB result ceiling.
+/// text+structured copies. The 432+ morphism operation catalog fits comfortably inside
+/// an 8 MiB wire budget (1 MiB single-result ceiling) while keeping smaller test budgets
+/// (such as 2 MiB) cleanly enforced.
 pub fn comprehensive_protocol_limits() -> ProtocolLimits {
     ProtocolLimits {
-        max_message_bytes: 6 * 1024 * 1024,
+        max_message_bytes: 8 * 1024 * 1024,
         max_tools: 128,
         max_id_bytes: 256,
     }

@@ -5,7 +5,7 @@ use serde::Deserialize;
 use serde_json::{json, Value};
 
 pub(super) const DEFAULT_PAGE: usize = 40;
-pub(super) const MAX_PAGE: usize = 400;
+pub(super) const MAX_PAGE: usize = 512;
 
 #[derive(Deserialize, Default)]
 #[serde(deny_unknown_fields)]

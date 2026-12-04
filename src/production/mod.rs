@@ -95,12 +95,16 @@ impl ProductionLimits {
     ///
     /// `production16` / `authoring` is the CAD envelope: 2 GiB aggregate so
     /// boolean/workspace can breathe, with a 128 MiB packed `.10d` ring.
-    /// That ring is the graphics-container exception (distinct from the 42 MiB
-    /// Q42 Sentinel). p64/LLM work is a separate exceptional profile: mmap of
-    /// the whole model under the process VRAM ledger (6 GiB default).
-    /// `preview` stays the conservative 16/64/80 MiB leftover.
-    /// Runtime tessellation cost is `hypermedia.manifold.simplify` `mode=optimize`,
-    /// which must not replace or open the source solid.
+    /// `exhibit` extends the graphics-container envelope to a 512 MiB `.10d`
+    /// ring, 4 GiB aggregate, 4,608 MiB package, and 8B work units for lossless
+    /// multi-section `.10d` v2 / `.hmc` / Open Master archives.
+    /// Those rings are graphics-container exceptions; the 42 MiB Q42 Prolog
+    /// Sentinel remains strictly enforced on `.q42` reasoning hot-paths
+    /// (`FixedArena` zero-heap evaluation). p64/LLM work is a separate
+    /// exceptional profile: mmap of the whole model under the process VRAM
+    /// ledger (6 GiB default). `preview` stays the conservative 16/64/80 MiB
+    /// leftover. Runtime tessellation cost is `hypermedia.manifold.simplify`
+    /// `mode=optimize`, which must not replace or open the source solid.
     pub fn for_quality_profile(profile: &str) -> Result<Self, String> {
         let mut limits = Self::default();
         match profile {
@@ -111,7 +115,17 @@ impl ProductionLimits {
                 limits.package_bytes = 2usize * 1024 * 1024 * 1024 + 256 * 1024 * 1024;
                 limits.asset_work_units = 2_000_000_000;
             },
-            _ => return Err("quality profile must be preview, production16, or authoring".into()),
+            "exhibit" | "Exhibit" => {
+                let agg = usize::try_from(4u64 * 1024 * 1024 * 1024)
+                    .map_err(|_| "exhibit quality profile requires 64-bit address space")?;
+                let pkg = usize::try_from(4u64 * 1024 * 1024 * 1024 + 512 * 1024 * 1024)
+                    .map_err(|_| "exhibit quality profile requires 64-bit address space")?;
+                limits.resource_bytes = 512 * 1024 * 1024;
+                limits.total_resource_bytes = agg;
+                limits.package_bytes = pkg;
+                limits.asset_work_units = 8_000_000_000;
+            },
+            _ => return Err("quality profile must be preview, production16, authoring, or exhibit".into()),
         }
         Ok(limits)
     }

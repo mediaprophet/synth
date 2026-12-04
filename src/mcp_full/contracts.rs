@@ -1049,6 +1049,191 @@ pub(super) fn catalogue() -> Value {
             "hypermedia.surface.bake_pbr_materialx" => ("record", json!([{"field":"materialx_resource","type":"encoded_resource"},{"field":"psd_resource","type":"encoded_resource"},{"field":"ao_image","type":"rgba_handle"},{"field":"normal_image","type":"rgba_handle"}]), Value::Null),
             "hypermedia.radiance.create_rgba" | "hypermedia.layout.render_ui_sheet" => ("rgba_handle", json!([]), json!({"operation":"hypermedia.radiance.encode_rgba_png","arguments":{"image":"$result"}})),
             "hypermedia.radiance.encode_rgba_png" | "hypermedia.radiance.encode_rgb_png" | "hypermedia.locus.project_svg" | "hypermedia.acoustics.encode_wav" | "hypermedia.acoustics.encode_aac" | "hypermedia.electromagnetics.compile_emf" => ("encoded_resource", json!([]), Value::Null),
+            // WP-10 EMF-first impostor, spectral standpoint, multi-backend shader, HMC embodiment & CAD TSDF/HLR morphisms (32 ops)
+            "hypermedia.electromagnetics.synthesize_prospect_leaf_emf" => ("record", json!([
+                {"field":"e0_visible_basis","type":"list","kind":"f32x4"},
+                {"field":"e1_bio_optical","type":"list","kind":"f32x4"},
+                {"field":"e2_polarimetric_rf","type":"list","kind":"f32x4"},
+                {"field":"epistemic_class","type":"scalar","kind":"string"},
+                {"field":"band_validity_mask","type":"scalar","kind":"u32"}
+            ]), Value::Null),
+            "hypermedia.electromagnetics.fit_spectral_basis_jakob" => ("record", json!([
+                {"field":"coeffs","type":"list","kind":"f64x3"},
+                {"field":"reconstructed_rgb","type":"list","kind":"f64x3"},
+                {"field":"epistemic_class","type":"scalar","kind":"string"},
+                {"field":"band_validity_mask","type":"scalar","kind":"u32"}
+            ]), Value::Null),
+            "hypermedia.electromagnetics.verify_mueller_surface_sheaf" => ("record", json!([
+                {"field":"valid","type":"scalar","kind":"bool"},
+                {"field":"passive","type":"scalar","kind":"bool"},
+                {"field":"max_dop","type":"scalar","kind":"f64"},
+                {"field":"violations","type":"list","kind":"string"}
+            ]), Value::Null),
+            "hypermedia.electromagnetics.project_observer_standpoint" => ("record", json!([
+                {"field":"image","type":"encoded_resource","kind":"rgba8"},
+                {"field":"standpoint","type":"scalar","kind":"string"},
+                {"field":"epistemic_class","type":"scalar","kind":"string"},
+                {"field":"band_validity_mask","type":"scalar","kind":"u32"}
+            ]), Value::Null),
+            "hypermedia.electromagnetics.solve_canopy_geometric_optical_emf" => ("record", json!([
+                {"field":"gap_probability","type":"scalar","kind":"f64"},
+                {"field":"canopy_par_albedo","type":"scalar","kind":"f64"},
+                {"field":"canopy_nir_albedo","type":"scalar","kind":"f64"},
+                {"field":"canopy_ndvi","type":"scalar","kind":"f64"},
+                {"field":"fpar","type":"scalar","kind":"f64"}
+            ]), Value::Null),
+            "hypermedia.electromagnetics.evaluate_rf_vegetation_attenuation" => ("record", json!([
+                {"field":"attenuation_db","type":"scalar","kind":"f64"},
+                {"field":"specific_attenuation_db_per_m","type":"scalar","kind":"f64"},
+                {"field":"linear_power_transmission","type":"scalar","kind":"f64"}
+            ]), Value::Null),
+            "hypermedia.surface.bind_emf_material_10d" => ("record", json!([
+                {"field":"binding","type":"encoded_resource","kind":"memf"},
+                {"field":"material_id","type":"scalar","kind":"u64"},
+                {"field":"emf_digest_sha256","type":"scalar","kind":"string"},
+                {"field":"epistemic_class","type":"scalar","kind":"string"},
+                {"field":"validity_mask","type":"scalar","kind":"u8"}
+            ]), Value::Null),
+            "hypermedia.surface.synthesize_sggx_microflake_field" => ("record", json!([
+                {"field":"sggx_covariance","type":"list","kind":"f64x6"},
+                {"field":"projected_area","type":"scalar","kind":"f64"},
+                {"field":"positive_definite","type":"scalar","kind":"bool"}
+            ]), Value::Null),
+            "hypermedia.surface.transcode_standpoint_compressed_atlas" => ("record", json!([
+                {"field":"bc3","type":"encoded_resource","kind":"bc3","when":"codec=bc3 or all"},
+                {"field":"etc2","type":"encoded_resource","kind":"etc2","when":"codec=etc2 or all"},
+                {"field":"bc5","type":"encoded_resource","kind":"bc5","when":"codec=bc5 or all"},
+                {"field":"eac_rg11","type":"encoded_resource","kind":"eac_rg11","when":"codec=eac_rg11 or all"}
+            ]), Value::Null),
+            "hypermedia.surface.pack_plane_split_blocks" => ("record", json!([
+                {"field":"packed","type":"encoded_resource","kind":"psplit"},
+                {"field":"compression_ratio","type":"scalar","kind":"f64"},
+                {"field":"roundtrip_verified","type":"scalar","kind":"bool"}
+            ]), Value::Null),
+            "hypermedia.manifold.cluster_foliage_aggregate_lods" => ("record", json!([
+                {"field":"asset","type":"encoded_resource","kind":"10d"},
+                {"field":"lod5_positions_f32x3_le","type":"encoded_resource","kind":"bin"},
+                {"field":"lod5_normals_f32x3_le","type":"encoded_resource","kind":"bin"},
+                {"field":"lod5_uv0_f32x2_le","type":"encoded_resource","kind":"bin"},
+                {"field":"lod5_cover_f32_le","type":"encoded_resource","kind":"bin"},
+                {"field":"lod5_triangle_indices_u32_le","type":"encoded_resource","kind":"bin"}
+            ]), Value::Null),
+            "hypermedia.manifold.bake_raytraced_emf_impostor_10d" => ("record", json!([
+                {"field":"asset","type":"encoded_resource","kind":"10d"},
+                {"field":"impo_section","type":"encoded_resource","kind":"bin"},
+                {"field":"emf_companion","type":"encoded_resource","kind":"emf"}
+            ]), Value::Null),
+            "hypermedia.manifold.compile_two_tier_forest_assembly" => ("record", json!([
+                {"field":"stand_10d","type":"encoded_resource","kind":"10d"},
+                {"field":"aref_section","type":"encoded_resource","kind":"aref"},
+                {"field":"iovr_section","type":"encoded_resource","kind":"iovr"},
+                {"field":"inst_section","type":"encoded_resource","kind":"inst"}
+            ]), Value::Null),
+            "hypermedia.manifold.verify_impostor_silhouette_psnr" => ("record", json!([
+                {"field":"mean_silhouette_iou","type":"scalar","kind":"f64"},
+                {"field":"holdout_depth_psnr_db","type":"scalar","kind":"f64"},
+                {"field":"holdout_coverage_psnr_db","type":"scalar","kind":"f64"},
+                {"field":"all_planes_64b_aligned","type":"scalar","kind":"bool"},
+                {"field":"holo_0x0306_present","type":"scalar","kind":"bool"}
+            ]), Value::Null),
+            "hypermedia.manifold.upgrade_legacy_rgba_10d_to_emf" => ("record", json!([
+                {"field":"asset","type":"encoded_resource","kind":"10d"},
+                {"field":"epistemic_class","type":"scalar","kind":"string"},
+                {"field":"band_validity_mask","type":"scalar","kind":"u32"},
+                {"field":"holo_v2_present","type":"scalar","kind":"bool"}
+            ]), Value::Null),
+            "hypermedia.geodesy.pack_bayer_horizon_tiles" => ("record", json!([
+                {"field":"tile_records","type":"encoded_resource","kind":"htil"},
+                {"field":"tile_count","type":"scalar","kind":"u64"},
+                {"field":"total_instances","type":"scalar","kind":"u64"}
+            ]), Value::Null),
+            "hypermedia.geodesy.build_canopy_shadow_pyramid" => ("record", json!([
+                {"field":"pyramid","type":"encoded_resource","kind":"shpy"},
+                {"field":"mip_count","type":"scalar","kind":"u64"},
+                {"field":"mean_sun_transmittance","type":"scalar","kind":"f64"}
+            ]), Value::Null),
+            "qualia.biosphere.couple_ecophysiology_to_emf_override" => ("record", json!([
+                {"field":"override_bytes_hex","type":"scalar","kind":"hex8b"},
+                {"field":"override_u16x4","type":"list","kind":"u16x4"},
+                {"field":"updated_e0_visible_basis","type":"list","kind":"f32x4"},
+                {"field":"updated_e1_bio_optical","type":"list","kind":"f32x4"}
+            ]), Value::Null),
+            "qualia.biosphere.simulate_lidar_waveform_from_emf" => ("record", json!([
+                {"field":"waveform_905nm_nir","type":"list","kind":"f64"},
+                {"field":"waveform_1550nm_swir","type":"list","kind":"f64"},
+                {"field":"lidar_moisture_index","type":"scalar","kind":"f64"}
+            ]), Value::Null),
+            "qualia.biosphere.audit_stand_biodiversity_allometry" => ("record", json!([
+                {"field":"shannon_h_prime","type":"scalar","kind":"f64"},
+                {"field":"pielou_evenness_j","type":"scalar","kind":"f64"},
+                {"field":"simpson_diversity","type":"scalar","kind":"f64"},
+                {"field":"wbe_rms_residual_m","type":"scalar","kind":"f64"}
+            ]), Value::Null),
+            "hypermedia.radiance.verify_multi_backend_shader_bundle" => ("record", json!([
+                {"field":"valid","type":"scalar","kind":"bool"},
+                {"field":"naga_validated","type":"scalar","kind":"bool"},
+                {"field":"webgl2_sanitized","type":"scalar","kind":"bool"},
+                {"field":"combined_texture_units","type":"scalar","kind":"u64","when":"webgl2_strict=true"}
+            ]), Value::Null),
+            "qualia.container.seal_multi_tier_hmc_embodiment" => ("record", json!([
+                {"field":"manifest","type":"encoded_resource","kind":"yaml"},
+                {"field":"manifest_sha256","type":"scalar","kind":"string"},
+                {"field":"l6_quantum_physics_present","type":"scalar","kind":"bool"},
+                {"field":"all_three_tiers_present","type":"scalar","kind":"bool"}
+            ]), Value::Null),
+            "hypermedia.radiance.render_multimodal_standpoint_sheet" => ("record", json!([
+                {"field":"image","type":"encoded_resource","kind":"png"},
+                {"field":"epistemic_class","type":"scalar","kind":"string"},
+                {"field":"standpoints","type":"list","kind":"string"}
+            ]), Value::Null),
+            "qualia.container.audit_zero_heap_sentinel_budget" => ("record", json!([
+                {"field":"prolog_sentinel_ok","type":"scalar","kind":"bool"},
+                {"field":"ring_10d_ok","type":"scalar","kind":"bool"},
+                {"field":"aggregate_ok","type":"scalar","kind":"bool"},
+                {"field":"package_ok","type":"scalar","kind":"bool"},
+                {"field":"all_budgets_ok","type":"scalar","kind":"bool"}
+            ]), Value::Null),
+            "hypermedia.interchange.export_gltf_glb_10d" => ("record", json!([
+                {"field":"asset","type":"encoded_resource","kind":"glb"},
+                {"field":"receipt","type":"encoded_resource","kind":"q42"}
+            ]), Value::Null),
+            "hypermedia.manifold.audit_assembly_clearance" => ("record", json!([
+                {"field":"receipt","type":"encoded_resource","kind":"json"},
+                {"field":"model","type":"encoded_resource","kind":"q42"},
+                {"field":"status","type":"scalar","kind":"string"}
+            ]), Value::Null),
+            "hypermedia.manifold.compile_halfspace_convex_10d" => ("record", json!([
+                {"field":"mesh","type":"mesh_handle"},
+                {"field":"scene","type":"typed_handle","kind":"scene_graph_10d"},
+                {"field":"assembly","type":"encoded_resource","kind":"10d"},
+                {"field":"map","type":"encoded_resource","kind":"map","when":"emit_map=true"},
+                {"field":"usda","type":"encoded_resource","kind":"usda","when":"emit_usda=true"}
+            ]), Value::Null),
+            "hypermedia.manifold.verify_cavity_enclosure_witness" => ("record", json!([
+                {"field":"sealed","type":"scalar","kind":"bool"},
+                {"field":"enclosed_volume_m3","type":"scalar","kind":"f64"},
+                {"field":"witness_polyline","type":"list","kind":"vec3_f64"}
+            ]), Value::Null),
+            "hypermedia.manifold.fuse_sparse_colored_tsdf_10d" => ("record", json!([
+                {"field":"asset","type":"encoded_resource","kind":"10d"},
+                {"field":"mesh","type":"mesh_handle"},
+                {"field":"sharp_feature_preserved","type":"scalar","kind":"bool"}
+            ]), Value::Null),
+            "hypermedia.manifold.consolidate_anisotropic_surfels_10d" => ("record", json!([
+                {"field":"asset","type":"encoded_resource","kind":"10d"},
+                {"field":"input_count","type":"scalar","kind":"u64"},
+                {"field":"consolidated_count","type":"scalar","kind":"u64"}
+            ]), Value::Null),
+            "hypermedia.manifold.audit_deadload_structural_equilibrium" => ("record", json!([
+                {"field":"stable","type":"scalar","kind":"bool"},
+                {"field":"tipping_safety_factor","type":"scalar","kind":"f64"},
+                {"field":"support_polygon_margin_m","type":"scalar","kind":"f64"},
+                {"field":"part_verdicts","type":"list","kind":"record"}
+            ]), Value::Null),
+            "hypermedia.discourse.project_hlr_blueprint_svg" => ("record", json!([
+                {"field":"asset","type":"encoded_resource","kind":"svg"},
+                {"field":"receipt","type":"encoded_resource","kind":"q42"}
+            ]), Value::Null),
             _ => ("operation_specific", json!([]), Value::Null),
         };
         let attribute_edit = matches!(operation.id,
@@ -1069,7 +1254,7 @@ pub(super) fn catalogue() -> Value {
     let recipes = output_recipes();
     json!({"schema":"synth.operation-contracts/v1", "count":operations.len(), "operations": operations,
         "fallback":"operation_specific means consult the codomain and implementation contract; no namespace-based export inference is permitted",
-        "production_profiles":[{"id":"preview","resource_mib":16,"aggregate_mib":64,"package_mib":80,"logical_work_units":50000000},{"id":"production16","resource_mib":128,"aggregate_mib":2048,"package_mib":2304,"logical_work_units":2000000000,"raster_max_dimension":2048,"precision":"RGBA16 UNORM with sRGB/linear PNG metadata"},{"id":"png-sequence","operation":"hypermedia.chronicle.capture_deterministic_movie","frames":64,"raster_max_dimension":2048,"precision":"congruent RGBA8 or RGBA16 frames","timing":"exact rational manifest, optional sample-aligned PCM WAV"}],
+        "production_profiles":[{"id":"preview","resource_mib":16,"aggregate_mib":64,"package_mib":80,"logical_work_units":50_000_000_u64},{"id":"production16","resource_mib":128,"aggregate_mib":2048,"package_mib":2304,"logical_work_units":2_000_000_000_u64,"raster_max_dimension":2048,"precision":"RGBA16 UNORM with sRGB/linear PNG metadata"},{"id":"exhibit","resource_mib":512,"aggregate_mib":4096,"package_mib":4608,"logical_work_units":8_000_000_000_u64,"raster_max_dimension":4096,"precision":"RGBA16 UNORM / Q42EMF64 v4 with lossless Open Master Archive (KLOD0..KLOD3); 42 MiB Prolog Sentinel remains strictly enforced on .q42 reasoning hot-paths"},{"id":"png-sequence","operation":"hypermedia.chronicle.capture_deterministic_movie","frames":64,"raster_max_dimension":2048,"precision":"congruent RGBA8 or RGBA16 frames","timing":"exact rational manifest, optional sample-aligned PCM WAV"}],
         "resource_type":{"type":"encoded_resource", "export_binding":{"key":"output.ext","resource":"$encoded"}},
         "output_recipes": recipes,
         "recipes": recipes})
@@ -1164,5 +1349,55 @@ mod tests {
         assert_eq!(encode_aac["output"]["type"], "encoded_resource");
         assert_eq!(cat["output_recipes"], recipes);
         assert_eq!(cat["recipes"], recipes);
+    }
+
+    #[test]
+    fn wp10_morphisms_have_explicit_contracts_and_exhibit_profile_is_registered() {
+        let cat = catalogue();
+        let profiles = cat["production_profiles"].as_array().expect("production_profiles");
+        let exhibit = profiles.iter().find(|p| p["id"] == "exhibit").expect("exhibit profile");
+        assert_eq!(exhibit["resource_mib"], 512);
+        assert_eq!(exhibit["aggregate_mib"], 4096);
+        assert_eq!(exhibit["package_mib"], 4608);
+
+        let ops = cat["operations"].as_array().expect("operations");
+        let wp10_ids = [
+            "hypermedia.electromagnetics.synthesize_prospect_leaf_emf",
+            "hypermedia.electromagnetics.fit_spectral_basis_jakob",
+            "hypermedia.electromagnetics.verify_mueller_surface_sheaf",
+            "hypermedia.electromagnetics.project_observer_standpoint",
+            "hypermedia.electromagnetics.solve_canopy_geometric_optical_emf",
+            "hypermedia.electromagnetics.evaluate_rf_vegetation_attenuation",
+            "hypermedia.surface.bind_emf_material_10d",
+            "hypermedia.surface.synthesize_sggx_microflake_field",
+            "hypermedia.surface.transcode_standpoint_compressed_atlas",
+            "hypermedia.surface.pack_plane_split_blocks",
+            "hypermedia.manifold.cluster_foliage_aggregate_lods",
+            "hypermedia.manifold.bake_raytraced_emf_impostor_10d",
+            "hypermedia.manifold.compile_two_tier_forest_assembly",
+            "hypermedia.manifold.verify_impostor_silhouette_psnr",
+            "hypermedia.manifold.upgrade_legacy_rgba_10d_to_emf",
+            "hypermedia.geodesy.pack_bayer_horizon_tiles",
+            "hypermedia.geodesy.build_canopy_shadow_pyramid",
+            "qualia.biosphere.couple_ecophysiology_to_emf_override",
+            "qualia.biosphere.simulate_lidar_waveform_from_emf",
+            "qualia.biosphere.audit_stand_biodiversity_allometry",
+            "hypermedia.radiance.verify_multi_backend_shader_bundle",
+            "qualia.container.seal_multi_tier_hmc_embodiment",
+            "hypermedia.radiance.render_multimodal_standpoint_sheet",
+            "qualia.container.audit_zero_heap_sentinel_budget",
+            "hypermedia.interchange.export_gltf_glb_10d",
+            "hypermedia.manifold.audit_assembly_clearance",
+            "hypermedia.manifold.compile_halfspace_convex_10d",
+            "hypermedia.manifold.verify_cavity_enclosure_witness",
+            "hypermedia.manifold.fuse_sparse_colored_tsdf_10d",
+            "hypermedia.manifold.consolidate_anisotropic_surfels_10d",
+            "hypermedia.manifold.audit_deadload_structural_equilibrium",
+            "hypermedia.discourse.project_hlr_blueprint_svg",
+        ];
+        for id in wp10_ids {
+            let op = ops.iter().find(|o| o["id"] == id).unwrap_or_else(|| panic!("missing contract for {id}"));
+            assert_eq!(op["output"]["type"], "record", "contract output type for {id}");
+        }
     }
 }
