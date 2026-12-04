@@ -72,13 +72,13 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/Aether
-          ref: afceb624fc115291cbf05367b93fca83c9fba7b3
+          ref: 6363470bae3c12165732e99bc0961097878edc8b
           path: Aether
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/etalon
-          ref: fbc48a3f9d6d183dbff5b727f866136ae37ed507
+          ref: c8e5e6ad6c983bb93fe8523df65eaca710f9b4ea
           path: etalon
 
       - name: Install Rust toolchain
@@ -227,13 +227,13 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/Aether
-          ref: afceb624fc115291cbf05367b93fca83c9fba7b3
+          ref: 6363470bae3c12165732e99bc0961097878edc8b
           path: Aether
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/etalon
-          ref: fbc48a3f9d6d183dbff5b727f866136ae37ed507
+          ref: c8e5e6ad6c983bb93fe8523df65eaca710f9b4ea
           path: etalon
 
       - name: Install Rust toolchain

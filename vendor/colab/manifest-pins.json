@@ -31,29 +31,29 @@
     "qualia-core-db": {
       "version": "0.0.41",
       "branch": "0.0.41.3",
-      "commit": "d12d43b18760ccbd317b2a886e26b6532aca7790"
+      "commit": "00cdd3bdfce8e7eb2c80c9b44a509a0a9958d507"
     },
     "vibescript-abi": {
       "version": "0.0.41",
       "branch": "0.0.41.3",
-      "commit": "d12d43b18760ccbd317b2a886e26b6532aca7790"
+      "commit": "00cdd3bdfce8e7eb2c80c9b44a509a0a9958d507"
     },
     "etalon": {
       "version": "0.0.3",
       "branch": "0.0.41.3",
-      "commit": "fbc48a3f9d6d183dbff5b727f866136ae37ed507"
+      "commit": "c8e5e6ad6c983bb93fe8523df65eaca710f9b4ea"
     },
     "hypermedia-production": {
       "version": "0.1.0",
       "branch": "0.0.41.3",
-      "commit": "58900edd8257f39bde82306bd517267a9c5fb989",
+      "commit": "56cf649759e10efd5b4926e737b1946512b3979b",
       "morphisms_count": 432
     },
     "qapc": {
       "package": "qapc-cli",
       "version": "0.0.41",
       "branch": "main",
-      "commit": "09e3b42d8b93adf72ed21d65d0e54eb46bfa96da"
+      "commit": "318bd5ef24d5424b9a55f436a9ad286faa486c80"
     }
   },
   "binaries": [
@@ -103,7 +103,7 @@
         "RAY_QUERY",
         "nvml"
       ],
-      "git_commit": "fbc48a3f9d6d183dbff5b727f866136ae37ed507",
+      "git_commit": "c8e5e6ad6c983bb93fe8523df65eaca710f9b4ea",
       "packaging_mode": "standalone_executable",
       "required": true,
       "profiles": [
@@ -134,7 +134,7 @@
         "sanctuary-crypto",
         "tensor-10d"
       ],
-      "git_commit": "d12d43b18760ccbd317b2a886e26b6532aca7790",
+      "git_commit": "00cdd3bdfce8e7eb2c80c9b44a509a0a9958d507",
       "packaging_mode": "linked_in_synth_or_standalone",
       "required": true,
       "profiles": [
@@ -159,7 +159,7 @@
         "no_std",
         "zero_heap_sentinel_42mib"
       ],
-      "git_commit": "d12d43b18760ccbd317b2a886e26b6532aca7790",
+      "git_commit": "00cdd3bdfce8e7eb2c80c9b44a509a0a9958d507",
       "packaging_mode": "linked_in_synth_or_standalone",
       "required": true,
       "profiles": [
@@ -185,7 +185,7 @@
         "qar-v1",
         "qecp-ed25519-ml-dsa-87"
       ],
-      "git_commit": "09e3b42d8b93adf72ed21d65d0e54eb46bfa96da",
+      "git_commit": "318bd5ef24d5424b9a55f436a9ad286faa486c80",
       "packaging_mode": "standalone_executable",
       "required": true,
       "profiles": [

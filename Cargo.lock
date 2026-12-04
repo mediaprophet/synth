@@ -140,7 +140,7 @@ dependencies = [
 [[package]]
 name = "aether"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "aether-config-macro",
  "aether-config-macros",
@@ -158,7 +158,7 @@ dependencies = [
 [[package]]
 name = "aether-asset-resolver"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "aether-cli-config",
  "http",
@@ -176,27 +176,27 @@ dependencies = [
 [[package]]
 name = "aether-cli-config"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 
 [[package]]
 name = "aether-config-macro"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 
 [[package]]
 name = "aether-config-macros"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 
 [[package]]
 name = "aether-const-vec"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 
 [[package]]
 name = "aether-core"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "aether-const-vec",
  "aether-core-macro",
@@ -221,7 +221,7 @@ dependencies = [
 [[package]]
 name = "aether-core-macro"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "aether-rsx",
  "convert_case 0.8.0",
@@ -233,7 +233,7 @@ dependencies = [
 [[package]]
 name = "aether-core-template"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "aether-const-vec",
  "serde",
@@ -243,12 +243,12 @@ dependencies = [
 [[package]]
 name = "aether-core-types"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 
 [[package]]
 name = "aether-desktop"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "aether-asset-resolver",
  "aether-cli-config",
@@ -306,7 +306,7 @@ dependencies = [
 [[package]]
 name = "aether-devtools"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "aether-cli-config",
  "aether-core",
@@ -323,7 +323,7 @@ dependencies = [
 [[package]]
 name = "aether-devtools-types"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "aether-core",
  "serde",
@@ -333,7 +333,7 @@ dependencies = [
 [[package]]
 name = "aether-document"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "aether-core",
  "aether-core-macro",
@@ -351,7 +351,7 @@ dependencies = [
 [[package]]
 name = "aether-history"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "aether-core",
  "tracing",
@@ -360,7 +360,7 @@ dependencies = [
 [[package]]
 name = "aether-hooks"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "aether-core",
  "aether-signals",
@@ -375,7 +375,7 @@ dependencies = [
 [[package]]
 name = "aether-html"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "aether-core",
  "aether-core-macro",
@@ -401,7 +401,7 @@ dependencies = [
 [[package]]
 name = "aether-html-internal-macro"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "convert_case 0.8.0",
  "proc-macro2",
@@ -412,7 +412,7 @@ dependencies = [
 [[package]]
 name = "aether-interpreter-js"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "aether-core",
  "aether-core-types",
@@ -427,7 +427,7 @@ dependencies = [
 [[package]]
 name = "aether-native"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "aether-asset-resolver",
  "aether-cli-config",
@@ -444,7 +444,7 @@ dependencies = [
  "blitz-shell",
  "blitz-traits",
  "cfg-if",
- "etalon 0.0.2",
+ "etalon",
  "futures-util",
  "gpu-device-context",
  "keyboard-types",
@@ -460,7 +460,7 @@ dependencies = [
 [[package]]
 name = "aether-native-dom"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "aether-core",
  "aether-html",
@@ -474,7 +474,7 @@ dependencies = [
 [[package]]
 name = "aether-rsx"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "aether-core-template",
  "proc-macro2",
@@ -487,7 +487,7 @@ dependencies = [
 [[package]]
 name = "aether-signals"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "aether-core",
  "futures-channel",
@@ -502,7 +502,7 @@ dependencies = [
 [[package]]
 name = "aether-stores"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "aether-core",
  "aether-signals",
@@ -513,7 +513,7 @@ dependencies = [
 [[package]]
 name = "aether-stores-macro"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "convert_case 0.8.0",
  "proc-macro2",
@@ -1070,7 +1070,7 @@ dependencies = [
  "discourse-scientific-matlang",
  "drafting-geometry",
  "electromagnetics-rf-sensing",
- "etalon 0.0.3",
+ "etalon",
  "etalon-wgsl-forge",
  "geodesy-spatial-analysis",
  "kinetics-block-simulation",
@@ -2177,7 +2177,7 @@ checksum = "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
 [[package]]
 name = "const-serialize"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "aether-const-vec",
  "const-serialize-macro",
@@ -2187,7 +2187,7 @@ dependencies = [
 [[package]]
 name = "const-serialize-macro"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3143,29 +3143,6 @@ checksum = "0b5343afd4a8365a643ac588dab4cf234a190c7f6c88c9f6dd6ffe00837661b7"
 
 [[package]]
 name = "etalon"
-version = "0.0.2"
-source = "git+https://github.com/mediaprophet/etalon.git?rev=575bab54accf1aafb24f67e9ba810c0f3f745aea#575bab54accf1aafb24f67e9ba810c0f3f745aea"
-dependencies = [
- "arrayvec",
- "bitflags 2.13.2",
- "bytemuck",
- "cfg-if",
- "cfg_aliases",
- "document-features",
- "etalon-core 0.0.2",
- "etalon-hal 0.0.2",
- "etalon-sync 0.0.2",
- "etalon-types 0.0.2",
- "hashbrown 0.17.1",
- "log",
- "profiling",
- "raw-window-handle 0.6.2",
- "smallvec",
- "static_assertions",
-]
-
-[[package]]
-name = "etalon"
 version = "0.0.3"
 dependencies = [
  "arrayvec",
@@ -3174,14 +3151,14 @@ dependencies = [
  "cfg-if",
  "cfg_aliases",
  "document-features",
- "etalon-core 0.0.3",
- "etalon-hal 0.0.3",
- "etalon-sync 0.0.3",
- "etalon-types 0.0.3",
+ "etalon-core",
+ "etalon-hal",
+ "etalon-sync",
+ "etalon-types",
  "hashbrown 0.17.1",
  "js-sys",
  "log",
- "naga 0.0.3",
+ "naga",
  "profiling",
  "raw-window-handle 0.6.2",
  "smallvec",
@@ -3198,44 +3175,12 @@ dependencies = [
  "anvil-core",
  "anvil-gpu",
  "bytemuck",
- "etalon 0.0.3",
+ "etalon",
  "etalon-resources",
- "etalon-types 0.0.3",
+ "etalon-types",
  "log",
  "thiserror 2.0.21",
  "windows",
-]
-
-[[package]]
-name = "etalon-core"
-version = "0.0.2"
-source = "git+https://github.com/mediaprophet/etalon.git?rev=575bab54accf1aafb24f67e9ba810c0f3f745aea#575bab54accf1aafb24f67e9ba810c0f3f745aea"
-dependencies = [
- "arrayvec",
- "bit-set 0.11.1",
- "bit-vec 0.10.1",
- "bitflags 2.13.2",
- "bytemuck",
- "cfg_aliases",
- "document-features",
- "etalon-core-deps-linux-android-bsd 0.0.2",
- "etalon-core-deps-windows 0.0.2",
- "etalon-hal 0.0.2",
- "etalon-naga-bridge 0.0.2",
- "etalon-sync 0.0.2",
- "etalon-types 0.0.2",
- "hashbrown 0.17.1",
- "indexmap",
- "log",
- "naga 0.0.2",
- "naga-types 0.0.2",
- "num-traits",
- "profiling",
- "raw-window-handle 0.6.2",
- "rustc-hash 1.1.0",
- "scopeguard",
- "smallvec",
- "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -3251,19 +3196,19 @@ dependencies = [
  "document-features",
  "etalon-core-deps-apple",
  "etalon-core-deps-emscripten",
- "etalon-core-deps-linux-android-bsd 0.0.3",
+ "etalon-core-deps-linux-android-bsd",
  "etalon-core-deps-wasm",
- "etalon-core-deps-windows 0.0.3",
- "etalon-hal 0.0.3",
- "etalon-naga-bridge 0.0.3",
- "etalon-sync 0.0.3",
- "etalon-types 0.0.3",
+ "etalon-core-deps-windows",
+ "etalon-hal",
+ "etalon-naga-bridge",
+ "etalon-sync",
+ "etalon-types",
  "hashbrown 0.17.1",
  "indexmap",
  "log",
  "macro_rules_attribute",
- "naga 0.0.3",
- "naga-types 0.0.3",
+ "naga",
+ "naga-types",
  "num-traits",
  "profiling",
  "raw-window-handle 0.6.2",
@@ -3278,51 +3223,35 @@ dependencies = [
 name = "etalon-core-deps-apple"
 version = "0.0.3"
 dependencies = [
- "etalon-hal 0.0.3",
+ "etalon-hal",
 ]
 
 [[package]]
 name = "etalon-core-deps-emscripten"
 version = "0.0.3"
 dependencies = [
- "etalon-hal 0.0.3",
-]
-
-[[package]]
-name = "etalon-core-deps-linux-android-bsd"
-version = "0.0.2"
-source = "git+https://github.com/mediaprophet/etalon.git?rev=575bab54accf1aafb24f67e9ba810c0f3f745aea#575bab54accf1aafb24f67e9ba810c0f3f745aea"
-dependencies = [
- "etalon-hal 0.0.2",
+ "etalon-hal",
 ]
 
 [[package]]
 name = "etalon-core-deps-linux-android-bsd"
 version = "0.0.3"
 dependencies = [
- "etalon-hal 0.0.3",
+ "etalon-hal",
 ]
 
 [[package]]
 name = "etalon-core-deps-wasm"
 version = "0.0.3"
 dependencies = [
- "etalon-hal 0.0.3",
-]
-
-[[package]]
-name = "etalon-core-deps-windows"
-version = "0.0.2"
-source = "git+https://github.com/mediaprophet/etalon.git?rev=575bab54accf1aafb24f67e9ba810c0f3f745aea#575bab54accf1aafb24f67e9ba810c0f3f745aea"
-dependencies = [
- "etalon-hal 0.0.2",
+ "etalon-hal",
 ]
 
 [[package]]
 name = "etalon-core-deps-windows"
 version = "0.0.3"
 dependencies = [
- "etalon-hal 0.0.3",
+ "etalon-hal",
 ]
 
 [[package]]
@@ -3331,33 +3260,11 @@ version = "0.0.3"
 dependencies = [
  "bytemuck",
  "ciborium",
- "etalon 0.0.3",
+ "etalon",
  "pollster 1.0.1",
  "rayon",
  "serde",
  "tempfile",
-]
-
-[[package]]
-name = "etalon-hal"
-version = "0.0.2"
-source = "git+https://github.com/mediaprophet/etalon.git?rev=575bab54accf1aafb24f67e9ba810c0f3f745aea#575bab54accf1aafb24f67e9ba810c0f3f745aea"
-dependencies = [
- "bitflags 2.13.2",
- "cfg-if",
- "cfg_aliases",
- "etalon-naga-bridge 0.0.2",
- "etalon-sync 0.0.2",
- "etalon-types 0.0.2",
- "hashbrown 0.17.1",
- "libloading 0.8.9",
- "log",
- "naga 0.0.2",
- "naga-types 0.0.2",
- "raw-window-handle 0.6.2",
- "renderdoc-sys",
- "static_assertions",
- "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -3373,9 +3280,9 @@ dependencies = [
  "bytemuck",
  "cfg-if",
  "cfg_aliases",
- "etalon-naga-bridge 0.0.3",
- "etalon-sync 0.0.3",
- "etalon-types 0.0.3",
+ "etalon-naga-bridge",
+ "etalon-sync",
+ "etalon-types",
  "glow",
  "glutin_wgl_sys",
  "gpu-allocator",
@@ -3385,8 +3292,8 @@ dependencies = [
  "libc",
  "libloading 0.8.9",
  "log",
- "naga 0.0.3",
- "naga-types 0.0.3",
+ "naga",
+ "naga-types",
  "ndk-sys",
  "objc2 0.6.5",
  "objc2-core-foundation",
@@ -3416,7 +3323,7 @@ name = "etalon-inference"
 version = "0.0.3"
 dependencies = [
  "bytemuck",
- "etalon 0.0.3",
+ "etalon",
  "etalon-inference-kernel",
  "etalon-model",
  "etalon-model-io",
@@ -3477,19 +3384,10 @@ dependencies = [
 
 [[package]]
 name = "etalon-naga-bridge"
-version = "0.0.2"
-source = "git+https://github.com/mediaprophet/etalon.git?rev=575bab54accf1aafb24f67e9ba810c0f3f745aea#575bab54accf1aafb24f67e9ba810c0f3f745aea"
-dependencies = [
- "etalon-types 0.0.2",
- "naga 0.0.2",
-]
-
-[[package]]
-name = "etalon-naga-bridge"
 version = "0.0.3"
 dependencies = [
- "etalon-types 0.0.3",
- "naga 0.0.3",
+ "etalon-types",
+ "naga",
 ]
 
 [[package]]
@@ -3497,7 +3395,7 @@ name = "etalon-nquin"
 version = "0.0.3"
 dependencies = [
  "bytemuck",
- "etalon 0.0.3",
+ "etalon",
  "log",
  "thiserror 2.0.21",
 ]
@@ -3507,13 +3405,13 @@ name = "etalon-render"
 version = "0.0.3"
 dependencies = [
  "bytemuck",
- "etalon 0.0.3",
- "etalon-types 0.0.3",
+ "etalon",
+ "etalon-types",
  "etalon-wasm",
  "flate2",
  "js-sys",
  "log",
- "naga 0.0.3",
+ "naga",
  "serde",
  "thiserror 2.0.21",
  "wasm-bindgen",
@@ -3526,7 +3424,7 @@ version = "0.0.3"
 dependencies = [
  "anvil-core",
  "anvil-gpu",
- "etalon 0.0.3",
+ "etalon",
 ]
 
 [[package]]
@@ -3549,19 +3447,6 @@ dependencies = [
 
 [[package]]
 name = "etalon-sync"
-version = "0.0.2"
-source = "git+https://github.com/mediaprophet/etalon.git?rev=575bab54accf1aafb24f67e9ba810c0f3f745aea#575bab54accf1aafb24f67e9ba810c0f3f745aea"
-dependencies = [
- "cfg-if",
- "lock_api",
- "once_cell",
- "parking_lot",
- "portable-atomic",
- "portable-atomic-util",
-]
-
-[[package]]
-name = "etalon-sync"
 version = "0.0.3"
 dependencies = [
  "cfg-if",
@@ -3577,26 +3462,12 @@ name = "etalon-tensor"
 version = "0.0.3"
 dependencies = [
  "bytemuck",
- "etalon 0.0.3",
- "etalon-types 0.0.3",
+ "etalon",
+ "etalon-types",
  "hashbrown 0.17.1",
  "log",
  "serde",
  "thiserror 2.0.21",
-]
-
-[[package]]
-name = "etalon-types"
-version = "0.0.2"
-source = "git+https://github.com/mediaprophet/etalon.git?rev=575bab54accf1aafb24f67e9ba810c0f3f745aea#575bab54accf1aafb24f67e9ba810c0f3f745aea"
-dependencies = [
- "bitflags 2.13.2",
- "bytemuck",
- "log",
- "macro_rules_attribute",
- "naga-types 0.0.2",
- "raw-window-handle 0.6.2",
- "static_assertions",
 ]
 
 [[package]]
@@ -3608,7 +3479,7 @@ dependencies = [
  "js-sys",
  "log",
  "macro_rules_attribute",
- "naga-types 0.0.3",
+ "naga-types",
  "raw-window-handle 0.6.2",
  "serde",
  "static_assertions",
@@ -3632,8 +3503,8 @@ name = "etalon-wasm"
 version = "0.0.3"
 dependencies = [
  "bytemuck",
- "etalon 0.0.3",
- "etalon-types 0.0.3",
+ "etalon",
+ "etalon-types",
  "log",
  "thiserror 2.0.21",
 ]
@@ -3645,14 +3516,14 @@ dependencies = [
  "blake3",
  "bytemuck",
  "cudarc",
- "etalon 0.0.3",
+ "etalon",
  "etalon-resources",
  "etalon-signal",
  "futures-channel",
  "half",
  "hashbrown 0.17.1",
  "log",
- "naga 0.0.3",
+ "naga",
  "pollster 1.0.1",
  "serde",
  "serde_json",
@@ -4218,7 +4089,7 @@ dependencies = [
 [[package]]
 name = "generational-box"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "parking_lot",
  "tracing",
@@ -4490,7 +4361,7 @@ dependencies = [
 name = "gpu-device-context"
 version = "0.10.0"
 dependencies = [
- "etalon 0.0.3",
+ "etalon",
  "futures-intrusive",
 ]
 
@@ -5533,7 +5404,7 @@ dependencies = [
 [[package]]
 name = "lazy-js-bundle"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 
 [[package]]
 name = "lazy_static"
@@ -5879,7 +5750,7 @@ dependencies = [
 [[package]]
 name = "manganis"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "const-serialize",
  "jni 0.21.1",
@@ -5893,7 +5764,7 @@ dependencies = [
 [[package]]
 name = "manganis-core"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "const-serialize",
  "serde",
@@ -5903,7 +5774,7 @@ dependencies = [
 [[package]]
 name = "manganis-macro"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "dunce",
  "macro-string",
@@ -6161,30 +6032,6 @@ checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
 
 [[package]]
 name = "naga"
-version = "0.0.2"
-source = "git+https://github.com/mediaprophet/etalon.git?rev=575bab54accf1aafb24f67e9ba810c0f3f745aea#575bab54accf1aafb24f67e9ba810c0f3f745aea"
-dependencies = [
- "arrayvec",
- "bit-set 0.11.1",
- "bitflags 2.13.2",
- "cfg-if",
- "cfg_aliases",
- "codespan-reporting",
- "half",
- "hashbrown 0.17.1",
- "indexmap",
- "libm",
- "log",
- "naga-types 0.0.2",
- "num-traits",
- "once_cell",
- "rustc-hash 1.1.0",
- "thiserror 2.0.21",
- "unicode-ident",
-]
-
-[[package]]
-name = "naga"
 version = "0.0.3"
 dependencies = [
  "arrayvec",
@@ -6198,24 +6045,13 @@ dependencies = [
  "indexmap",
  "libm",
  "log",
- "naga-types 0.0.3",
+ "naga-types",
  "num-traits",
  "once_cell",
  "rustc-hash 1.1.0",
  "spirv",
  "thiserror 2.0.21",
  "unicode-ident",
-]
-
-[[package]]
-name = "naga-types"
-version = "0.0.2"
-source = "git+https://github.com/mediaprophet/etalon.git?rev=575bab54accf1aafb24f67e9ba810c0f3f745aea#575bab54accf1aafb24f67e9ba810c0f3f745aea"
-dependencies = [
- "bytemuck",
- "hashbrown 0.17.1",
- "indexmap",
- "rustc-hash 1.1.0",
 ]
 
 [[package]]
@@ -7237,7 +7073,7 @@ name = "pixel-buffer-output"
 version = "0.17.2"
 dependencies = [
  "bytemuck",
- "etalon 0.0.3",
+ "etalon",
  "pollster 0.4.0",
  "raw-window-handle 0.6.2",
  "thiserror 2.0.21",
@@ -7665,7 +7501,7 @@ dependencies = [
  "cudarc",
  "dashmap",
  "ed25519-dalek",
- "etalon 0.0.3",
+ "etalon",
  "etalon-agent",
  "etalon-diagnostics",
  "etalon-inference",
@@ -7715,7 +7551,7 @@ dependencies = [
  "mikktspace",
  "minicbor",
  "mp4",
- "naga 0.0.3",
+ "naga",
  "num_cpus",
  "oxiri",
  "png 0.17.16",
@@ -9390,7 +9226,7 @@ dependencies = [
 [[package]]
 name = "subsecond"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "js-sys",
  "libc",
@@ -9408,7 +9244,7 @@ dependencies = [
 [[package]]
 name = "subsecond-types"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=afceb624fc115291cbf05367b93fca83c9fba7b3#afceb624fc115291cbf05367b93fca83c9fba7b3"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=6363470bae3c12165732e99bc0961097878edc8b#6363470bae3c12165732e99bc0961097878edc8b"
 dependencies = [
  "serde",
 ]
@@ -10474,7 +10310,7 @@ version = "0.11.0"
 dependencies = [
  "anyrender",
  "debug_timer",
- "etalon 0.0.3",
+ "etalon",
  "futures-channel",
  "glifo",
  "gpu-device-context",
@@ -10492,7 +10328,7 @@ name = "vector-hybrid-renderer"
 version = "0.3.0"
 dependencies = [
  "bytemuck",
- "etalon 0.0.3",
+ "etalon",
  "glifo",
  "hashbrown 0.17.1",
  "log",
@@ -10505,7 +10341,7 @@ dependencies = [
 name = "vector-hybrid-shaders"
 version = "0.3.0"
 dependencies = [
- "naga 0.0.3",
+ "naga",
  "wesl",
  "wesl-macros",
  "wgsl-parse",
@@ -10954,7 +10790,7 @@ dependencies = [
  "base64 0.23.1",
  "bytemuck",
  "cfg_aliases",
- "etalon 0.0.3",
+ "etalon",
  "etalon-render",
  "image",
  "js-sys",
