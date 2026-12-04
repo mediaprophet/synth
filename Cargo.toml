@@ -35,15 +35,15 @@ webpki-roots = "0.26"
 asset-production-vibe = { git = "https://github.com/mediaprophet/hypermedia-production.git", rev = "56cf649759e10efd5b4926e737b1946512b3979b" }
 qualia-anatomy-pack = { path = "../qualiaDB/crates/qualia-anatomy-pack", optional = true }
 
-aether-native = { git = "https://github.com/mediaprophet/Aether.git", rev = "adcedaf6d424019835ce02f3f9877dc319202f9b", default-features = false, features = ["vello-cpu-softbuffer", "system-fonts", "clipboard", "accessibility"], optional = true }
+aether-native = { git = "https://github.com/mediaprophet/Aether.git", rev = "9fc6adcf1575ba4d5ad6810700daaa19693387e0", default-features = false, features = ["vello-cpu-softbuffer", "system-fonts", "clipboard", "accessibility"], optional = true }
 futures-timer = { version = "=3.0.4", optional = true }
 
 # Linux native-ui uses pure aether-native (no Wry/WebKit2GTK). Windows/macOS keep the desktop tray.
 [target.'cfg(not(target_os = "linux"))'.dependencies]
-aether = { git = "https://github.com/mediaprophet/Aether.git", rev = "adcedaf6d424019835ce02f3f9877dc319202f9b", default-features = false, features = ["macro", "html", "signals", "hooks", "launch", "third-party-renderer", "desktop"], optional = true }
+aether = { git = "https://github.com/mediaprophet/Aether.git", rev = "9fc6adcf1575ba4d5ad6810700daaa19693387e0", default-features = false, features = ["macro", "html", "signals", "hooks", "launch", "third-party-renderer", "desktop"], optional = true }
 
 [target.'cfg(target_os = "linux")'.dependencies]
-aether = { git = "https://github.com/mediaprophet/Aether.git", rev = "adcedaf6d424019835ce02f3f9877dc319202f9b", default-features = false, features = ["macro", "html", "signals", "hooks", "launch", "native"], optional = true }
+aether = { git = "https://github.com/mediaprophet/Aether.git", rev = "9fc6adcf1575ba4d5ad6810700daaa19693387e0", default-features = false, features = ["macro", "html", "signals", "hooks", "launch", "native"], optional = true }
 
 [build-dependencies]
 winresource = "0.1"
