@@ -5,11 +5,11 @@ description: Produce Synth / Hypermedia assets from Grok. Use when making 3D mod
 
 # Synth Studio for Grok
 
-Webizen AI Synth 0.0.41.21 is the development tool (produce / preview / compile). QualiaPortal plus the world host is the visitor runtime. Hypermedia is the studio (locus, manifold, radiance, surface, kinetics, geodesy). A `.vibe` names the work. Grok does not add a Rust compiler per species or organ.
+Webizen AI Synth 0.0.41.22 is the development tool (produce / preview / compile). QualiaPortal plus the world host is the visitor runtime. Hypermedia is the studio (locus, manifold, radiance, surface, kinetics, geodesy). A `.vibe` names the work. Grok does not add a Rust compiler per species or organ.
 
 **Find work with `synth_find`** (`q=xpbd`, `nla`, `ik`, `navmesh`, `camera`, `input`, `gis`, `osm`, `n3`, `sparql`, `hmc`). CLI: `synth find xpbd`. Then open `C:\github\synth\agent-instructions\<category>.md` (index `agent-instructions/README.md`; house rules `AGENTS.md`). Function-level index: `C:\github\hypermedia-production\audit-docs\FUNCTIONS.md`. Do not re-audit the kernel in place of calling a morphism that is already listed.
 
-Counts must match: `OPERATIONS.len() == ontology::MORPHISMS.len() == 400` (`150` baseline + `250` expansion, `ONTOLOGY_NQUINS.len() == 1200`). Trust `AGENTS.md` and `operations_catalog.rs` over a connected MCP binary whose tool description still says 114, 148, 150, or 390.
+Counts must match: `OPERATIONS.len() == ontology::MORPHISMS.len() == 432` (`150` baseline + `282` expansion, `ONTOLOGY_NQUINS.len() == 1296`). Trust `AGENTS.md` and `operations_catalog.rs` over a connected MCP binary whose tool description still says 114, 148, 150, 390, or 400.
 
 Author logic as N3 (N3Logic + SHACL). Add scene assets as external HMC / `.10d` / `.q42` files; the host does not rebuild.
 - **Holographic 10D v2 Primacy (`HOLO` `0x0306`):** Every sealed `.10d` carries `FIELD_KIND_HOLOGRAPHIC_PHASE_SPACE` (`0x0306`, `M64HoloRecord` + `EulerianWavefieldRecord`), scale-space harmonic LODs $k=0..K$, Hamiltonian stationary-action trajectories ($\delta S = 0$), and two-tier constituency (`AREF`/`IOVR`/`INST`).
