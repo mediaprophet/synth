@@ -11,7 +11,7 @@ const MAX_FIND_RESULTS: usize = 400;
 pub const SCHEMA: &str = "synth.find/v1";
 pub const PRODUCT_NAME: &str = "Webizen AI Synth";
 /// Public release id. Cargo.toml stays SemVer `0.1.0` (Cargo rejects four-part versions).
-pub const RELEASE_VERSION: &str = "0.0.41.22";
+pub const RELEASE_VERSION: &str = "0.0.41.23";
 pub const ROLE: &str = "development tool (produce, preview, compile)";
 pub const RUNTIME: &str = "QualiaPortal + world host";
 
@@ -154,8 +154,8 @@ const TOOLS: &[ToolHit] = &[
     },
     ToolHit {
         name: "synth_colab",
-        haystack: "colab ultra trellis trellis2 ovoxel 3d glb pbr a100 l4 burst image-to-3d multiview q42 ontology compile",
-        invoke: "action=status|configure|routines|submit|poll|ingest|export_notebook. Offloads TRELLIS.2-4B 3D O-Voxel/PBR and 83GB High-RAM .q42 compilation to Google Colab Ultra, then seals .10d v2 (HOLO 0x0306) and .q42 locally.",
+        haystack: "colab ultra trellis trellis2 ovoxel 3d glb pbr a100 l4 burst image-to-3d multiview q42 ontology compile schedule retry gpu wait",
+        invoke: "action=status|configure|routines|submit|schedule|list_schedules|tick_schedules|cancel_schedule|poll|ingest|export_notebook. Offloads TRELLIS.2-4B 3D O-Voxel/PBR and 83GB High-RAM .q42 compilation to Google Colab Ultra with GPU-availability retry scheduling (every X minutes until required GPU/VRAM is available), then seals .10d v2 (HOLO 0x0306) and .q42 locally.",
     },
     ToolHit {
         name: "synth_convert_3d",

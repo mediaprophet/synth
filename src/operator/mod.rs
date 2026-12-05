@@ -354,6 +354,7 @@ pub fn snapshot_with_fetch(fetch_remote: bool) -> Value {
         "events": recent_events(),
         "bookmarks": bookmarks::summary(),
         "jobs": jobs::summary(),
+        "colab_schedules": crate::mcp_full::colab::schedules_summary(),
         "platforms": ["windows", "macos", "linux"],
         "tray": if cfg!(feature = "native-ui") {
             "Webizen AI Synth system tray (Windows, macOS, Linux). Close hides the window; left-click restores. Right-click for Show / Operator / Studio / Upgrade / Exit."

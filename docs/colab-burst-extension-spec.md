@@ -260,3 +260,24 @@ pub struct ColabArg {
      - Biosphere non-fiction evidence gate tests on `submit` and `ingest`.
      - Full mock Drive-Queue and HTTP round-trip tests for `trellis2_image_to_3d` $\rightarrow$ `convert_3d_with_provenance` (`.10d` v2 `HOLO` `0x0306` + `.ovoxel.json` + `.synth/changelog.json` with `NVIDIA A100-SXM4-40GB` telemetry) and `ontology_compile_q42` (`.q42` verification).
   3. Rebuild `C:\github\synth\target-prod\debug\synth.exe` and `synth-mcp.exe` so `synth_colab` is live immediately.
+
+---
+
+## 7. GPU-Availability Retry Scheduler (`v0.0.41.23`)
+
+Because Google Colab GPU tiers (NVIDIA A100 40/80 GB, L4 24 GB) are not always immediately available when a job is submitted, `synth_colab` includes a persistent retry scheduler:
+
+- **Persistent Store:** `.synth/colab-schedules.json` (`schema = "synth.colab-schedules/v1"`, max 64 schedules).
+- **Pre-Flight Staging:** `action = "schedule"` (`synth colab schedule ...`) runs all routine, hardware-profile, biosphere evidence, and Clean Chain-of-Title gates up front, stages inputs locally in `.synth/inbox/colab/{job_id}/`, and probes GPU availability immediately. If a matching worker is already online, it dispatches right away; otherwise it persists the job as `waiting_for_gpu` with `next_attempt_at_epoch_s = now + retry_interval_minutes * 60`.
+- **GPU Requirement Matching (`ColabGpuRequirement`):**
+  - `hardware_profile` (`profile_a_nvidia_gpu_cuda_vulkan` | `profile_b_high_ram_cpu` | `profile_c_google_tpu_openxla`)
+  - `min_vram_gib` (defaults from routine catalog: `24` for `trellis2_*`/`partcrafter_decompose_3d`/`domain_3d_master_wave`, `20` for `hunyuan3d_shape_and_pbr`, `16` for `unirig_auto_skeleton`, `0` for `ontology_compile_q42`; evaluated with a `950 MiB/GiB` threshold to account for driver/ECC VRAM reporting such as ~23,034 MiB on an L4 24 GB)
+  - `preferred_gpus` (optional case-insensitive substrings, e.g., `["A100", "L4"]`)
+  - `retry_interval_minutes` (`1..=1440`, default `5`), `max_attempts` (`0` = unlimited), `max_wait_minutes` (`0` = unlimited)
+- **Dual-Transport Probing & Worker Guard:**
+  - **HTTP Mode:** Probes `GET /health`; worker `POST /jobs` also enforces `check_job_gpu_requirements` and returns `503 gpu_requirement_not_met` rather than failing on an undersized GPU.
+  - **Drive Queue Mode:** `colab_worker.py` atomically writes `queue/worker_heartbeat.json` every 15s (freshness window: 180s) and skips pending jobs whose `params.gpu_requirement` is not met by the attached runtime.
+- **Automatic & Foreground Execution:**
+  - `synth operator` ticks due Colab schedules automatically inside `operator::jobs::tick()` and reports `colab_schedules` in `synth_operator_status` / `/operator`.
+  - CLI supports `synth colab schedule ... --retry-interval-minutes 5 --min-vram-gib 24 --gpu A100,L4 [--wait]`, `synth colab schedules`, `synth colab tick-schedules [--job-id ID] [--force] [--wait]`, and `synth colab cancel-schedule --job-id ID`.
+  - MCP exposes `action = "schedule" | "list_schedules" | "tick_schedules" | "cancel_schedule"`.

@@ -228,7 +228,9 @@ pub fn spawn_scheduler() {
 }
 
 pub fn tick() -> Result<Value, String> {
-    run_due()
+    let jobs_res = run_due();
+    let _ = crate::mcp_full::colab::tick_scheduled_jobs_background();
+    jobs_res
 }
 
 fn store_dir() -> Result<PathBuf, String> {

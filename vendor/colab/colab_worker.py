@@ -1858,6 +1858,51 @@ class SynthColabWorker:
 
         return outputs, None, {"compiler": "Webizen AI Synth QualiaDB Q42 Native Streaming Engine"}
 
+    def write_drive_heartbeat(self) -> None:
+        if not self.drive_root:
+            return
+        hb_path = self.drive_root / "queue" / "worker_heartbeat.json"
+        payload = {
+            "schema": "synth.colab-worker-heartbeat/v1",
+            "updated_at_epoch_s": int(time.time()),
+            "hardware_profile": self.hardware_profile,
+            "hardware": detect_hardware_telemetry(),
+            "idle_timeout_minutes": self.watchdog.idle_timeout_minutes,
+        }
+        try:
+            atomic_write_json(hb_path, payload)
+        except Exception:
+            pass
+
+    def check_job_gpu_requirements(self, job_req: Dict[str, Any]) -> Tuple[bool, str]:
+        params = job_req.get("params") or {}
+        gpu_req = params.get("gpu_requirement")
+        if not isinstance(gpu_req, dict):
+            return True, "ok"
+
+        req_prof = str(gpu_req.get("hardware_profile") or "").strip().lower()
+        if req_prof and req_prof != self.hardware_profile.lower():
+            return False, f"worker hardware_profile={self.hardware_profile} != required {req_prof}"
+
+        hw = detect_hardware_telemetry()
+        gpu_name = str(hw.get("gpu_name") or "CPU").strip()
+        vram_mib = int(hw.get("vram_total_mib") or 0)
+        cuda_ver = str(hw.get("cuda_version") or "none").strip()
+
+        if req_prof == PROFILE_A:
+            require_cuda = bool(gpu_req.get("require_cuda", True))
+            if require_cuda and (gpu_name.upper() == "CPU" or cuda_ver.lower() == "none"):
+                return False, f"worker has no active CUDA GPU (gpu_name={gpu_name}, cuda={cuda_ver})"
+            min_vram_gib = int(gpu_req.get("min_vram_gib") or 0)
+            min_vram_mib = min_vram_gib * 950
+            if vram_mib < min_vram_mib:
+                return False, f"worker GPU {gpu_name} has {vram_mib} MiB VRAM; need >= {min_vram_gib} GiB (~{min_vram_mib} MiB)"
+            preferred = [str(p).strip().lower() for p in (gpu_req.get("preferred_gpus") or []) if str(p).strip()]
+            if preferred and not any(pat in gpu_name.lower() for pat in preferred):
+                return False, f"worker GPU {gpu_name} does not match preferred_gpus {preferred}"
+
+        return True, "ok"
+
     def poll_drive_queue_once(self) -> int:
         if not self.drive_root:
             return 0
@@ -1875,6 +1920,15 @@ class SynthColabWorker:
             try:
                 job_id = validate_safe_component(entry.name, "job_id")
             except ValueError:
+                continue
+
+            try:
+                peek_req = json.loads(job_json.read_text(encoding="utf-8"))
+                gpu_ok, gpu_reason = self.check_job_gpu_requirements(peek_req)
+                if not gpu_ok:
+                    print(f"[Synth Colab Worker] Skipping pending job {job_id}: {gpu_reason}")
+                    continue
+            except Exception:
                 continue
 
             run_dir = running_root / job_id
@@ -1904,8 +1958,13 @@ class SynthColabWorker:
             return
 
         def _loop() -> None:
+            last_hb = 0.0
             while True:
                 try:
+                    now_t = time.time()
+                    if now_t - last_hb >= 15.0:
+                        self.write_drive_heartbeat()
+                        last_hb = now_t
                     self.poll_drive_queue_once()
                 except Exception:
                     traceback.print_exc()
@@ -2009,6 +2068,18 @@ def make_http_handler(worker: SynthColabWorker):
                     job_id = validate_safe_component(str(job_req.get("job_id", "")), "job_id")
                 except ValueError as e:
                     self._send_json(400, {"error": str(e)})
+                    return
+                gpu_ok, gpu_reason = worker.check_job_gpu_requirements(job_req)
+                if not gpu_ok:
+                    self._send_json(
+                        503,
+                        {
+                            "error": "gpu_requirement_not_met",
+                            "detail": gpu_reason,
+                            "hardware_profile": worker.hardware_profile,
+                            "hardware": detect_hardware_telemetry(),
+                        },
+                    )
                     return
                 job_dir = worker.jobs_dir / job_id
                 job_dir.mkdir(parents=True, exist_ok=True)

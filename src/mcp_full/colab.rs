@@ -24,6 +24,7 @@ use sha2::{Digest, Sha256};
 use std::fs;
 use std::io::Read;
 use std::path::{Path, PathBuf};
+use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 pub const COLAB_BOOKMARK_ID: &str = "colab-ultra";
@@ -32,11 +33,22 @@ pub const COLAB_JOB_REQUEST_SCHEMA: &str = "synth.colab-job-request/v1";
 pub const COLAB_WAVE_SCHEMA_V2: &str = "synth.colab-wave/v2";
 pub const COLAB_JOB_RECEIPT_SCHEMA: &str = "synth.colab-job-receipt/v1";
 pub const COLAB_TOOLCHAIN_PINS_SCHEMA: &str = "synth.colab-toolchain-pins/v1";
+pub const COLAB_SCHEDULES_SCHEMA: &str = "synth.colab-schedules/v1";
+pub const COLAB_SCHEDULES_FILE: &str = "colab-schedules.json";
+pub const COLAB_DEFAULT_RETRY_INTERVAL_MINUTES: u32 = 5;
+pub const COLAB_HEARTBEAT_MAX_AGE_SECS: u64 = 180;
+pub const COLAB_MAX_SCHEDULES: usize = 64;
 pub const COLAB_TOOLCHAIN_CACHE_ROOT: &str = "/content/drive/MyDrive/Synth-Colab-Ultra/cache/bin/";
 pub const COLAB_CONFIG_FILE: &str = "colab-config.json";
 pub const PROLOG_SENTINEL_MAX_BYTES: u64 = 42 * 1024 * 1024; // 44_040_192 bytes
 pub const WEBGL2_MAX_TEXTURE_UNITS: u32 = 14;
 pub const RESIDENT_ASSET_ENTRY_GPU_BYTES: u32 = 256;
+
+static SCHEDULE_TICK_LOCK: OnceLock<Mutex<()>> = OnceLock::new();
+
+fn schedule_tick_lock() -> &'static Mutex<()> {
+    SCHEDULE_TICK_LOCK.get_or_init(|| Mutex::new(()))
+}
 
 pub const COLAB_WAVE_STAGES: [&str; 6] = [
     "01_ingest",
@@ -49,9 +61,15 @@ pub const COLAB_WAVE_STAGES: [&str; 6] = [
 
 pub fn colab_arg_schema_properties() -> Value {
     let raw = r#"{
-        "action": {"type":"string","enum":["status","configure","routines","toolchain_pins","submit","poll","ingest","promote_staged","list_jobs","cancel","export_notebook","colab_mcp_cells"]},
+        "action": {"type":"string","enum":["status","configure","routines","toolchain_pins","submit","schedule","list_schedules","tick_schedules","cancel_schedule","poll","ingest","promote_staged","list_jobs","cancel","export_notebook","colab_mcp_cells"]},
         "routine": {"type":"string","enum":["trellis2_image_to_3d","trellis2_multiview_to_3d","hunyuan3d_shape_and_pbr","partcrafter_decompose_3d","unirig_auto_skeleton","ontology_compile_q42","domain_3d_master_wave","ontology_factory_wave","multiscale_sim_bake_wave","model_vault_p64_wave"]},
         "hardware_profile": {"type":"string","enum":["profile_a_nvidia_gpu_cuda_vulkan","profile_b_high_ram_cpu","profile_c_google_tpu_openxla"]},
+        "retry_interval_minutes": {"type":"integer","minimum":1,"maximum":1440,"description":"Retry interval in minutes when action=schedule waits for the required Colab GPU (default 5)"},
+        "max_attempts": {"type":"integer","minimum":0,"maximum":10000,"description":"Optional max GPU probe attempts for action=schedule (0 = unlimited until cancelled or max_wait_minutes)"},
+        "max_wait_minutes": {"type":"integer","minimum":0,"maximum":43200,"description":"Optional max total wait duration in minutes for action=schedule (0 = unlimited)"},
+        "min_vram_gib": {"type":"integer","minimum":0,"maximum":256,"description":"Minimum GPU VRAM in GiB required before dispatching a scheduled job (defaults to the routine's catalog requirement)"},
+        "preferred_gpus": {"type":"array","maxItems":16,"items":{"type":"string","maxLength":64},"description":"Optional list of acceptable GPU name substrings (case-insensitive, e.g. [\"A100\", \"L4\", \"H100\"])"},
+        "force_probe": {"type":"boolean","description":"When action=tick_schedules, probe waiting jobs immediately even if next_attempt_at_epoch_s has not elapsed"},
         "wave_preset": {"type":"string","maxLength":96,"description":"Optional workload preset (e.g. wellfair_human_anatomy_atlas for Segment 2 Priority #1)"},
         "strata_layer": {"type":"string","maxLength":64,"description":"Optional 7-layer hierarchy target (L0..L6, L6QuantumPhysics)"},
         "execution_engine": {"type":"string","enum":["cuda","vulkan","cpu","openxla","jax"]},
@@ -272,12 +290,19 @@ pub struct ColabStageCheckpoint {
 #[derive(Debug, Clone, Deserialize, Default)]
 #[serde(default, deny_unknown_fields)]
 pub struct ColabArg {
-    /// "status" | "configure" | "routines" | "toolchain_pins" | "submit" | "poll" | "ingest" | "promote_staged" | "list_jobs" | "cancel" | "export_notebook" | "colab_mcp_cells"
+    /// "status" | "configure" | "routines" | "toolchain_pins" | "submit" | "schedule" | "list_schedules" | "tick_schedules" | "cancel_schedule" | "poll" | "ingest" | "promote_staged" | "list_jobs" | "cancel" | "export_notebook" | "colab_mcp_cells"
     pub action: Option<String>,
     /// Routine ID or v2 wave ID
     pub routine: Option<String>,
     /// Hardware profile: "profile_a_nvidia_gpu_cuda_vulkan" | "profile_b_high_ram_cpu" | "profile_c_google_tpu_openxla"
     pub hardware_profile: Option<String>,
+    /// GPU availability scheduling options
+    pub retry_interval_minutes: Option<u32>,
+    pub max_attempts: Option<u32>,
+    pub max_wait_minutes: Option<u32>,
+    pub min_vram_gib: Option<u32>,
+    pub preferred_gpus: Option<Vec<String>>,
+    pub force_probe: Option<bool>,
     /// Optional workload preset (e.g. "wellfair_human_anatomy_atlas")
     pub wave_preset: Option<String>,
     /// Optional 7-layer hierarchy target (L0..L6, L6QuantumPhysics)
@@ -1290,13 +1315,17 @@ pub fn dispatch(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<Value
         "export_notebook" | "notebook" => export_colab_notebook(arg),
         "colab_mcp_cells" | "mcp_cells" => export_colab_mcp_cells(),
         "submit" | "run" => submit_colab_job(mcp, arg),
+        "schedule" => schedule_colab_job(mcp, arg),
+        "list_schedules" | "schedules" => list_colab_schedules(),
+        "tick_schedules" | "tick-schedules" => tick_scheduled_jobs(arg),
+        "cancel_schedule" | "cancel-schedule" => cancel_colab_schedule(arg),
         "poll" | "get" => poll_colab_job(mcp, arg),
         "ingest" | "fetch" => ingest_colab_job(mcp, arg),
         "promote_staged" | "promote" => promote_staged_colab_job(mcp, arg),
         "list_jobs" | "list" => list_colab_jobs(),
         "cancel" => cancel_colab_job(arg),
         other => Err(format!(
-            "Unknown synth_colab action `{other}`; expected status|configure|routines|toolchain_pins|submit|poll|ingest|promote_staged|list_jobs|cancel|export_notebook|colab_mcp_cells"
+            "Unknown synth_colab action `{other}`; expected status|configure|routines|toolchain_pins|submit|schedule|list_schedules|tick_schedules|cancel_schedule|poll|ingest|promote_staged|list_jobs|cancel|export_notebook|colab_mcp_cells"
         )),
     }
 }
@@ -1422,6 +1451,7 @@ fn colab_status(arg: ColabArg) -> Result<Value, String> {
         "idle_timeout_minutes": cfg.idle_timeout_minutes,
         "drive_queue": drive_status,
         "remote_health": remote_health,
+        "schedules": schedules_summary(),
         "notebook_path": r"C:\github\synth\vendor\colab\synth_colab_ultra_worker.ipynb",
         "worker_script_path": r"C:\github\synth\vendor\colab\colab_worker.py",
         "manifest_pins_path": r"C:\github\synth\vendor\colab\manifest-pins.json",
@@ -1802,11 +1832,24 @@ fn model_metadata_for_routine(routine: &str) -> (&'static str, &'static str, &'s
     }
 }
 
-fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<Value, String> {
+struct StagedColabJob {
+    job_req: ColabJobRequest,
+    local_job_dir: PathBuf,
+    raw_input_files: Vec<(String, Vec<u8>)>,
+    hardware_profile: ColabHardwareProfile,
+    routing_decision: HardwareRoutingDecision,
+    chain_of_title: ChainOfTitleDecision,
+}
+
+fn prepare_staged_colab_job(
+    mcp: Option<&StandaloneSynthMcp>,
+    arg: &ColabArg,
+    gpu_requirement: Option<&ColabGpuRequirement>,
+) -> Result<StagedColabJob, String> {
     let routine = arg
         .routine
         .as_deref()
-        .ok_or("submit requires routine (v1: trellis2_image_to_3d | trellis2_multiview_to_3d | hunyuan3d_shape_and_pbr | partcrafter_decompose_3d | unirig_auto_skeleton | ontology_compile_q42; or v2 wave: domain_3d_master_wave | ontology_factory_wave | multiscale_sim_bake_wave | model_vault_p64_wave)")?
+        .ok_or("submit/schedule requires routine (v1: trellis2_image_to_3d | trellis2_multiview_to_3d | hunyuan3d_shape_and_pbr | partcrafter_decompose_3d | unirig_auto_skeleton | ontology_compile_q42; or v2 wave: domain_3d_master_wave | ontology_factory_wave | multiscale_sim_bake_wave | model_vault_p64_wave)")?
         .trim()
         .to_ascii_lowercase();
 
@@ -2209,6 +2252,14 @@ fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
         });
     }
 
+    let mut params = params;
+    if let (Some(req_gpu), Some(obj)) = (gpu_requirement, params.as_object_mut()) {
+        obj.insert(
+            "gpu_requirement".into(),
+            serde_json::to_value(req_gpu).unwrap_or(Value::Null),
+        );
+    }
+
     let job_req = ColabJobRequest {
         schema: if is_v2_wave(&routine) {
             COLAB_WAVE_SCHEMA_V2.into()
@@ -2237,23 +2288,31 @@ fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
         fs::write(local_job_dir.join(fname), bytes).map_err(|e| e.to_string())?;
     }
 
-    // Determine effective transport ("http" vs "drive_queue")
-    let requested_transport = arg
-        .transport
-        .as_deref()
-        .unwrap_or(&cfg.transport)
-        .to_ascii_lowercase();
-    let endpoint = arg.endpoint_url.as_deref().or(cfg.endpoint_url.as_deref());
-    let drive_dir = arg
-        .drive_queue_dir
-        .as_deref()
-        .or(cfg.drive_queue_dir.as_deref());
+    Ok(StagedColabJob {
+        job_req,
+        local_job_dir,
+        raw_input_files,
+        hardware_profile,
+        routing_decision,
+        chain_of_title,
+    })
+}
 
-    let use_http = match requested_transport.as_str() {
+fn dispatch_staged_job_to_worker(
+    job_req: &ColabJobRequest,
+    local_job_dir: &Path,
+    raw_input_files: Option<&[(String, Vec<u8>)]>,
+    requested_transport: &str,
+    endpoint: Option<&str>,
+    drive_dir: Option<&str>,
+) -> Result<Value, String> {
+    let use_http = match requested_transport {
         "http" => true,
         "drive_queue" => false,
         _ => endpoint.is_some(),
     };
+
+    let job_req_bytes = serde_json::to_vec_pretty(job_req).map_err(|e| e.to_string())?;
 
     if use_http {
         let raw_url = endpoint.ok_or(
@@ -2262,8 +2321,17 @@ fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
         let base_url = validate_worker_endpoint_url(raw_url)?;
         let mut http_req_payload = job_req.clone();
         for inp in &mut http_req_payload.inputs {
-            if let Some((_, bytes)) = raw_input_files.iter().find(|(n, _)| *n == inp.filename) {
-                inp.base64_payload = Some(encode_base64(bytes));
+            if let Some(files) = raw_input_files {
+                if let Some((_, bytes)) = files.iter().find(|(n, _)| *n == inp.filename) {
+                    inp.base64_payload = Some(encode_base64(bytes));
+                    continue;
+                }
+            }
+            let staged_file = local_job_dir.join(&inp.filename);
+            if staged_file.is_file() {
+                if let Ok(bytes) = fs::read(&staged_file) {
+                    inp.base64_payload = Some(encode_base64(&bytes));
+                }
             }
         }
         let post_url = format!("{base_url}/jobs");
@@ -2281,7 +2349,7 @@ fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
         let body_str = serde_json::to_string(&http_req_payload).map_err(|e| e.to_string())?;
         let resp = req
             .send_string(&body_str)
-            .map_err(|_| "Failed to submit job to Colab HTTP endpoint (verify worker is online and Bearer token matches)".to_owned())?;
+            .map_err(|_| "Failed to submit job to Colab HTTP endpoint (verify worker is online, GPU requirement is met, and Bearer token matches)".to_owned())?;
         let remote_reply: Value = resp
             .into_string()
             .ok()
@@ -2289,17 +2357,8 @@ fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
             .unwrap_or_else(|| json!({"status": "queued"}));
 
         return Ok(json!({
-            "schema": "synth.colab-submit-receipt/v1",
-            "wave_protocol": job_req.schema,
-            "status": "submitted",
             "transport": "http",
-            "job_id": job_id,
-            "routine": routine,
-            "hardware_profile": hardware_profile,
-            "wave_preset": arg.wave_preset,
-            "routing_decision": routing_decision,
-            "chain_of_title": chain_of_title,
-            "local_staging_dir": local_job_dir,
+            "status": "submitted",
             "remote_response": remote_reply,
         }));
     }
@@ -2314,12 +2373,23 @@ fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
     let pending_job_dir = Path::new(dq_root)
         .join("queue")
         .join("pending")
-        .join(&job_id);
+        .join(&job_req.job_id);
     fs::create_dir_all(&pending_job_dir)
         .map_err(|e| format!("Failed to create Drive queue pending dir: {e}"))?;
-    for (fname, bytes) in &raw_input_files {
-        fs::write(pending_job_dir.join(fname), bytes)
-            .map_err(|e| format!("Failed to stage {fname} to Drive queue: {e}"))?;
+    if let Some(files) = raw_input_files {
+        for (fname, bytes) in files {
+            fs::write(pending_job_dir.join(fname), bytes)
+                .map_err(|e| format!("Failed to stage {fname} to Drive queue: {e}"))?;
+        }
+    } else {
+        for inp in &job_req.inputs {
+            let safe_fname = validate_safe_component(&inp.filename, "input filename")?;
+            let src = local_job_dir.join(&safe_fname);
+            if src.is_file() {
+                fs::copy(&src, pending_job_dir.join(&safe_fname))
+                    .map_err(|e| format!("Failed to stage {safe_fname} to Drive queue: {e}"))?;
+            }
+        }
     }
     // Atomic publish: write job.json.tmp first, then rename to job.json so Colab watcher never reads a partial file
     let tmp_job = pending_job_dir.join("job.json.tmp");
@@ -2328,19 +2398,919 @@ fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<V
     fs::rename(&tmp_job, &final_job).map_err(|e| e.to_string())?;
 
     Ok(json!({
-        "schema": "synth.colab-submit-receipt/v1",
-        "wave_protocol": job_req.schema,
-        "status": "queued_on_drive",
         "transport": "drive_queue",
-        "job_id": job_id,
-        "routine": routine,
-        "hardware_profile": hardware_profile,
-        "wave_preset": arg.wave_preset,
-        "routing_decision": routing_decision,
-        "chain_of_title": chain_of_title,
+        "status": "queued_on_drive",
         "drive_pending_dir": pending_job_dir,
-        "local_staging_dir": local_job_dir,
     }))
+}
+
+fn submit_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<Value, String> {
+    let staged = prepare_staged_colab_job(mcp, &arg, None)?;
+    let cfg = load_colab_config();
+    let requested_transport = arg
+        .transport
+        .as_deref()
+        .unwrap_or(&cfg.transport)
+        .to_ascii_lowercase();
+    let endpoint = arg.endpoint_url.as_deref().or(cfg.endpoint_url.as_deref());
+    let drive_dir = arg
+        .drive_queue_dir
+        .as_deref()
+        .or(cfg.drive_queue_dir.as_deref());
+
+    let dispatch_res = dispatch_staged_job_to_worker(
+        &staged.job_req,
+        &staged.local_job_dir,
+        Some(&staged.raw_input_files),
+        &requested_transport,
+        endpoint,
+        drive_dir,
+    )?;
+
+    let mut receipt = json!({
+        "schema": "synth.colab-submit-receipt/v1",
+        "wave_protocol": staged.job_req.schema,
+        "status": dispatch_res.get("status").and_then(Value::as_str).unwrap_or("submitted"),
+        "transport": dispatch_res.get("transport").and_then(Value::as_str).unwrap_or("http"),
+        "job_id": staged.job_req.job_id,
+        "routine": staged.job_req.routine,
+        "hardware_profile": staged.hardware_profile,
+        "wave_preset": arg.wave_preset,
+        "routing_decision": staged.routing_decision,
+        "chain_of_title": staged.chain_of_title,
+        "local_staging_dir": staged.local_job_dir,
+    });
+    if let Some(obj) = receipt.as_object_mut() {
+        if let Some(rr) = dispatch_res.get("remote_response") {
+            obj.insert("remote_response".into(), rr.clone());
+        }
+        if let Some(dp) = dispatch_res.get("drive_pending_dir") {
+            obj.insert("drive_pending_dir".into(), dp.clone());
+        }
+    }
+    Ok(receipt)
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ColabGpuRequirement {
+    pub hardware_profile: ColabHardwareProfile,
+    pub min_vram_gib: u32,
+    #[serde(default)]
+    pub preferred_gpus: Vec<String>,
+    pub require_cuda: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ColabProbeResult {
+    pub available: bool,
+    pub probed_at_epoch_s: u64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub transport: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hardware_profile: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gpu_name: Option<String>,
+    #[serde(default)]
+    pub vram_total_mib: u64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cuda_version: Option<String>,
+    pub reason: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ColabScheduledJob {
+    pub job_id: String,
+    pub routine: String,
+    /// "waiting_for_gpu" | "submitted" | "cancelled" | "expired" | "failed"
+    pub status: String,
+    pub transport: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub endpoint_url: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub drive_queue_dir: Option<String>,
+    pub gpu_requirement: ColabGpuRequirement,
+    pub retry_interval_minutes: u32,
+    pub max_attempts: u32,
+    pub max_wait_minutes: u32,
+    pub created_at_epoch_s: u64,
+    pub updated_at_epoch_s: u64,
+    pub next_attempt_at_epoch_s: u64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_attempt_at_epoch_s: Option<u64>,
+    pub attempt_count: u32,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_probe: Option<ColabProbeResult>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub submitted_at_epoch_s: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_error: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct ColabScheduleStore {
+    schema: String,
+    items: Vec<ColabScheduledJob>,
+}
+
+impl Default for ColabScheduleStore {
+    fn default() -> Self {
+        Self {
+            schema: COLAB_SCHEDULES_SCHEMA.into(),
+            items: Vec::new(),
+        }
+    }
+}
+
+pub fn default_min_vram_gib_for_routine(routine: &str, profile: ColabHardwareProfile) -> u32 {
+    if profile != ColabHardwareProfile::ProfileANvidiaGpuCudaVulkan {
+        return 0;
+    }
+    match routine {
+        "trellis2_image_to_3d"
+        | "trellis2_multiview_to_3d"
+        | "partcrafter_decompose_3d"
+        | "domain_3d_master_wave" => 24,
+        "hunyuan3d_shape_and_pbr" => 20,
+        "unirig_auto_skeleton" | "multiscale_sim_bake_wave" | "model_vault_p64_wave" => 16,
+        _ => 0,
+    }
+}
+
+/// Evaluate whether an observed Colab worker's hardware satisfies `ColabGpuRequirement`.
+/// Uses a 950 MiB/GiB threshold for driver/ECC-reserved VRAM reporting (e.g., an NVIDIA L4
+/// 24 GB card typically reports ~23,034 MiB total VRAM).
+pub fn evaluate_gpu_requirement(
+    req: &ColabGpuRequirement,
+    worker_profile: Option<&str>,
+    gpu_name: Option<&str>,
+    vram_total_mib: u64,
+    cuda_version: Option<&str>,
+) -> (bool, String) {
+    if let Some(prof) = worker_profile {
+        if !prof.eq_ignore_ascii_case(req.hardware_profile.as_str()) {
+            return (
+                false,
+                format!(
+                    "Worker hardware_profile `{prof}` does not match required `{}`",
+                    req.hardware_profile.as_str()
+                ),
+            );
+        }
+    }
+
+    if req.hardware_profile == ColabHardwareProfile::ProfileANvidiaGpuCudaVulkan {
+        let gpu_label = gpu_name.unwrap_or("CPU").trim();
+        let is_cpu = gpu_label.is_empty() || gpu_label.eq_ignore_ascii_case("CPU");
+        if req.require_cuda && is_cpu {
+            return (
+                false,
+                "Worker is running on CPU (no CUDA GPU allocated yet)".into(),
+            );
+        }
+        if req.require_cuda {
+            if let Some(cv) = cuda_version {
+                if cv.trim().is_empty() || cv.eq_ignore_ascii_case("none") {
+                    return (
+                        false,
+                        format!("Worker GPU `{gpu_label}` does not report active CUDA"),
+                    );
+                }
+            }
+        }
+        let min_vram_mib = (req.min_vram_gib as u64).saturating_mul(950);
+        if vram_total_mib < min_vram_mib {
+            return (
+                false,
+                format!(
+                    "Worker GPU `{gpu_label}` has {vram_total_mib} MiB VRAM; need >= {} GiB (~{min_vram_mib} MiB)",
+                    req.min_vram_gib
+                ),
+            );
+        }
+        if !req.preferred_gpus.is_empty() {
+            let gpu_lower = gpu_label.to_ascii_lowercase();
+            let matched = req
+                .preferred_gpus
+                .iter()
+                .any(|pat| !pat.trim().is_empty() && gpu_lower.contains(&pat.trim().to_ascii_lowercase()));
+            if !matched {
+                return (
+                    false,
+                    format!(
+                        "Worker GPU `{gpu_label}` ({vram_total_mib} MiB) does not match preferred_gpus {:?}",
+                        req.preferred_gpus
+                    ),
+                );
+            }
+        }
+        return (
+            true,
+            format!(
+                "Worker GPU `{gpu_label}` ({vram_total_mib} MiB VRAM) satisfies requirement (>= {} GiB)",
+                req.min_vram_gib
+            ),
+        );
+    }
+
+    (
+        true,
+        format!(
+            "Worker satisfies required hardware_profile `{}`",
+            req.hardware_profile.as_str()
+        ),
+    )
+}
+
+fn schedules_path() -> Result<PathBuf, String> {
+    Ok(bookmarks::store_dir()?.join(COLAB_SCHEDULES_FILE))
+}
+
+fn load_colab_schedules() -> ColabScheduleStore {
+    let Ok(path) = schedules_path() else {
+        return ColabScheduleStore::default();
+    };
+    let Ok(bytes) = fs::read(&path) else {
+        return ColabScheduleStore::default();
+    };
+    serde_json::from_slice::<ColabScheduleStore>(&bytes).unwrap_or_default()
+}
+
+fn save_colab_schedules(store: &ColabScheduleStore) -> Result<(), String> {
+    let path = schedules_path()?;
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+    }
+    let tmp = path.with_extension("json.tmp");
+    let bytes = serde_json::to_vec_pretty(store).map_err(|e| e.to_string())?;
+    fs::write(&tmp, &bytes).map_err(|e| format!("Failed to write colab-schedules.json.tmp: {e}"))?;
+    fs::rename(&tmp, &path).map_err(|e| format!("Failed to save colab-schedules.json: {e}"))
+}
+
+fn probe_http_worker_gpu(base_url: &str, req: &ColabGpuRequirement) -> ColabProbeResult {
+    let now = now_secs();
+    let Ok(valid_url) = validate_worker_endpoint_url(base_url) else {
+        return ColabProbeResult {
+            available: false,
+            probed_at_epoch_s: now,
+            transport: Some("http".into()),
+            hardware_profile: None,
+            gpu_name: None,
+            vram_total_mib: 0,
+            cuda_version: None,
+            reason: "Invalid Colab HTTP endpoint_url".into(),
+        };
+    };
+    let health_url = format!("{valid_url}/health");
+    let pq_agent = crate::pq_tls::agent(
+        Duration::from_secs(5),
+        5,
+        "Webizen-AI-Synth/0.1 (+https://github.com/mediaprophet/synth)",
+    );
+    let mut http_req = pq_agent.get(&health_url);
+    if let Some(tok) = resolve_colab_api_token() {
+        http_req = http_req.set("Authorization", &format!("Bearer {tok}"));
+    }
+    let resp = match http_req.call() {
+        Ok(r) => r,
+        Err(_) => {
+            return ColabProbeResult {
+                available: false,
+                probed_at_epoch_s: now,
+                transport: Some("http".into()),
+                hardware_profile: None,
+                gpu_name: None,
+                vram_total_mib: 0,
+                cuda_version: None,
+                reason: "Colab HTTP worker is offline or unreachable".into(),
+            };
+        }
+    };
+    let payload: Value = resp
+        .into_string()
+        .ok()
+        .and_then(|s| serde_json::from_str(&s).ok())
+        .unwrap_or(Value::Null);
+    let worker_profile = payload
+        .get("hardware_profile")
+        .and_then(Value::as_str)
+        .map(str::to_owned);
+    let hw = payload.get("hardware").unwrap_or(&Value::Null);
+    let gpu_name = hw.get("gpu_name").and_then(Value::as_str).map(str::to_owned);
+    let vram_total_mib = hw.get("vram_total_mib").and_then(Value::as_u64).unwrap_or(0);
+    let cuda_version = hw
+        .get("cuda_version")
+        .and_then(Value::as_str)
+        .map(str::to_owned);
+    let (ok, reason) = evaluate_gpu_requirement(
+        req,
+        worker_profile.as_deref(),
+        gpu_name.as_deref(),
+        vram_total_mib,
+        cuda_version.as_deref(),
+    );
+    ColabProbeResult {
+        available: ok,
+        probed_at_epoch_s: now,
+        transport: Some("http".into()),
+        hardware_profile: worker_profile,
+        gpu_name,
+        vram_total_mib,
+        cuda_version,
+        reason,
+    }
+}
+
+fn probe_drive_worker_gpu(drive_dir: &str, req: &ColabGpuRequirement) -> ColabProbeResult {
+    let now = now_secs();
+    let hb_path = Path::new(drive_dir)
+        .join("queue")
+        .join("worker_heartbeat.json");
+    let Ok(bytes) = fs::read(&hb_path) else {
+        return ColabProbeResult {
+            available: false,
+            probed_at_epoch_s: now,
+            transport: Some("drive_queue".into()),
+            hardware_profile: None,
+            gpu_name: None,
+            vram_total_mib: 0,
+            cuda_version: None,
+            reason: "No active Colab worker heartbeat found in Drive queue (worker_heartbeat.json missing)".into(),
+        };
+    };
+    let Ok(payload) = serde_json::from_slice::<Value>(&bytes) else {
+        return ColabProbeResult {
+            available: false,
+            probed_at_epoch_s: now,
+            transport: Some("drive_queue".into()),
+            hardware_profile: None,
+            gpu_name: None,
+            vram_total_mib: 0,
+            cuda_version: None,
+            reason: "Invalid worker_heartbeat.json in Drive queue".into(),
+        };
+    };
+    let updated_at = payload
+        .get("updated_at_epoch_s")
+        .and_then(Value::as_u64)
+        .unwrap_or(0);
+    let age_secs = now.saturating_sub(updated_at);
+    if updated_at == 0 || age_secs > COLAB_HEARTBEAT_MAX_AGE_SECS {
+        return ColabProbeResult {
+            available: false,
+            probed_at_epoch_s: now,
+            transport: Some("drive_queue".into()),
+            hardware_profile: payload
+                .get("hardware_profile")
+                .and_then(Value::as_str)
+                .map(str::to_owned),
+            gpu_name: payload
+                .get("hardware")
+                .and_then(|h| h.get("gpu_name"))
+                .and_then(Value::as_str)
+                .map(str::to_owned),
+            vram_total_mib: payload
+                .get("hardware")
+                .and_then(|h| h.get("vram_total_mib"))
+                .and_then(Value::as_u64)
+                .unwrap_or(0),
+            cuda_version: payload
+                .get("hardware")
+                .and_then(|h| h.get("cuda_version"))
+                .and_then(Value::as_str)
+                .map(str::to_owned),
+            reason: format!(
+                "Drive worker heartbeat is stale ({age_secs}s old; max {COLAB_HEARTBEAT_MAX_AGE_SECS}s)"
+            ),
+        };
+    }
+
+    let worker_profile = payload
+        .get("hardware_profile")
+        .and_then(Value::as_str)
+        .map(str::to_owned);
+    let hw = payload.get("hardware").unwrap_or(&Value::Null);
+    let gpu_name = hw.get("gpu_name").and_then(Value::as_str).map(str::to_owned);
+    let vram_total_mib = hw.get("vram_total_mib").and_then(Value::as_u64).unwrap_or(0);
+    let cuda_version = hw
+        .get("cuda_version")
+        .and_then(Value::as_str)
+        .map(str::to_owned);
+    let (ok, reason) = evaluate_gpu_requirement(
+        req,
+        worker_profile.as_deref(),
+        gpu_name.as_deref(),
+        vram_total_mib,
+        cuda_version.as_deref(),
+    );
+    ColabProbeResult {
+        available: ok,
+        probed_at_epoch_s: now,
+        transport: Some("drive_queue".into()),
+        hardware_profile: worker_profile,
+        gpu_name,
+        vram_total_mib,
+        cuda_version,
+        reason,
+    }
+}
+
+pub fn probe_colab_gpu_availability(
+    requested_transport: &str,
+    endpoint: Option<&str>,
+    drive_dir: Option<&str>,
+    req: &ColabGpuRequirement,
+) -> ColabProbeResult {
+    match requested_transport {
+        "http" => {
+            if let Some(url) = endpoint {
+                probe_http_worker_gpu(url, req)
+            } else {
+                ColabProbeResult {
+                    available: false,
+                    probed_at_epoch_s: now_secs(),
+                    transport: Some("http".into()),
+                    hardware_profile: None,
+                    gpu_name: None,
+                    vram_total_mib: 0,
+                    cuda_version: None,
+                    reason: "HTTP transport selected but no endpoint_url is configured".into(),
+                }
+            }
+        }
+        "drive_queue" => {
+            if let Some(dq) = drive_dir {
+                probe_drive_worker_gpu(dq, req)
+            } else {
+                ColabProbeResult {
+                    available: false,
+                    probed_at_epoch_s: now_secs(),
+                    transport: Some("drive_queue".into()),
+                    hardware_profile: None,
+                    gpu_name: None,
+                    vram_total_mib: 0,
+                    cuda_version: None,
+                    reason: "Drive queue transport selected but no drive_queue_dir is configured".into(),
+                }
+            }
+        }
+        _ => {
+            let mut last_probe: Option<ColabProbeResult> = None;
+            if let Some(url) = endpoint {
+                let p = probe_http_worker_gpu(url, req);
+                if p.available {
+                    return p;
+                }
+                last_probe = Some(p);
+            }
+            if let Some(dq) = drive_dir {
+                let p = probe_drive_worker_gpu(dq, req);
+                if p.available {
+                    return p;
+                }
+                if last_probe.is_none() || p.gpu_name.is_some() {
+                    last_probe = Some(p);
+                }
+            }
+            last_probe.unwrap_or_else(|| ColabProbeResult {
+                available: false,
+                probed_at_epoch_s: now_secs(),
+                transport: None,
+                hardware_profile: None,
+                gpu_name: None,
+                vram_total_mib: 0,
+                cuda_version: None,
+                reason: "Neither HTTP endpoint_url nor drive_queue_dir is configured".into(),
+            })
+        }
+    }
+}
+
+fn schedule_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<Value, String> {
+    let retry_interval_minutes = arg
+        .retry_interval_minutes
+        .unwrap_or(COLAB_DEFAULT_RETRY_INTERVAL_MINUTES);
+    if !(1..=1440).contains(&retry_interval_minutes) {
+        return Err("retry_interval_minutes must be between 1 and 1440".into());
+    }
+    let max_attempts = arg.max_attempts.unwrap_or(0);
+    let max_wait_minutes = arg.max_wait_minutes.unwrap_or(0);
+
+    let routine_preview = arg
+        .routine
+        .as_deref()
+        .ok_or("schedule requires routine")?
+        .trim()
+        .to_ascii_lowercase();
+    let hw_profile = if let Some(raw_prof) = arg.hardware_profile.as_deref() {
+        ColabHardwareProfile::parse(raw_prof)?
+    } else {
+        recommended_profile_for_routine(
+            &routine_preview,
+            arg.strata_layer.as_deref(),
+            arg.execution_engine.as_deref(),
+        )
+    };
+    let min_vram_gib = arg
+        .min_vram_gib
+        .unwrap_or_else(|| default_min_vram_gib_for_routine(&routine_preview, hw_profile));
+    let preferred_gpus: Vec<String> = arg
+        .preferred_gpus
+        .clone()
+        .unwrap_or_default()
+        .into_iter()
+        .map(|s| s.trim().to_owned())
+        .filter(|s| !s.is_empty())
+        .collect();
+    let gpu_req = ColabGpuRequirement {
+        hardware_profile: hw_profile,
+        min_vram_gib,
+        preferred_gpus,
+        require_cuda: arg
+            .require_cuda
+            .unwrap_or(hw_profile == ColabHardwareProfile::ProfileANvidiaGpuCudaVulkan),
+    };
+
+    let staged = prepare_staged_colab_job(mcp, &arg, Some(&gpu_req))?;
+    let cfg = load_colab_config();
+    let requested_transport = arg
+        .transport
+        .as_deref()
+        .unwrap_or(&cfg.transport)
+        .to_ascii_lowercase();
+    let endpoint = arg
+        .endpoint_url
+        .clone()
+        .or_else(|| cfg.endpoint_url.clone());
+    let drive_dir = arg
+        .drive_queue_dir
+        .clone()
+        .or_else(|| cfg.drive_queue_dir.clone());
+
+    if endpoint.is_none() && drive_dir.is_none() {
+        return Err(
+            "Neither HTTP endpoint_url nor drive_queue_dir is configured. Run `synth colab configure` first."
+                .into(),
+        );
+    }
+
+    let now = now_secs();
+    let probe = probe_colab_gpu_availability(
+        &requested_transport,
+        endpoint.as_deref(),
+        drive_dir.as_deref(),
+        &gpu_req,
+    );
+
+    let mut schedule = ColabScheduledJob {
+        job_id: staged.job_req.job_id.clone(),
+        routine: staged.job_req.routine.clone(),
+        status: "waiting_for_gpu".into(),
+        transport: requested_transport.clone(),
+        endpoint_url: endpoint.clone(),
+        drive_queue_dir: drive_dir.clone(),
+        gpu_requirement: gpu_req.clone(),
+        retry_interval_minutes,
+        max_attempts,
+        max_wait_minutes,
+        created_at_epoch_s: now,
+        updated_at_epoch_s: now,
+        next_attempt_at_epoch_s: now.saturating_add(u64::from(retry_interval_minutes) * 60),
+        last_attempt_at_epoch_s: Some(now),
+        attempt_count: 1,
+        last_probe: Some(probe.clone()),
+        submitted_at_epoch_s: None,
+        last_error: None,
+    };
+
+    let mut dispatch_receipt: Option<Value> = None;
+    if probe.available {
+        let effective_transport = probe
+            .transport
+            .as_deref()
+            .unwrap_or(requested_transport.as_str());
+        match dispatch_staged_job_to_worker(
+            &staged.job_req,
+            &staged.local_job_dir,
+            Some(&staged.raw_input_files),
+            effective_transport,
+            endpoint.as_deref(),
+            drive_dir.as_deref(),
+        ) {
+            Ok(res) => {
+                schedule.status = "submitted".into();
+                schedule.submitted_at_epoch_s = Some(now);
+                schedule.next_attempt_at_epoch_s = 0;
+                dispatch_receipt = Some(res);
+            }
+            Err(err) => {
+                schedule.last_error = Some(err);
+            }
+        }
+    } else if max_attempts == 1 {
+        schedule.status = "expired".into();
+        schedule.next_attempt_at_epoch_s = 0;
+    }
+
+    {
+        let _guard = schedule_tick_lock().lock().unwrap_or_else(|e| e.into_inner());
+        let mut store = load_colab_schedules();
+        store.schema = COLAB_SCHEDULES_SCHEMA.into();
+        store.items.retain(|s| s.job_id != schedule.job_id);
+        if store.items.len() >= COLAB_MAX_SCHEDULES {
+            // Prune oldest non-waiting entry first
+            if let Some(pos) = store.items.iter().position(|s| s.status != "waiting_for_gpu") {
+                store.items.remove(pos);
+            } else {
+                return Err(format!(
+                    "Colab schedule queue is full ({COLAB_MAX_SCHEDULES} waiting jobs); cancel an existing schedule first"
+                ));
+            }
+        }
+        store.items.push(schedule.clone());
+        save_colab_schedules(&store)?;
+    }
+
+    Ok(json!({
+        "schema": "synth.colab-schedule-receipt/v1",
+        "status": schedule.status,
+        "job_id": schedule.job_id,
+        "routine": schedule.routine,
+        "hardware_profile": staged.hardware_profile,
+        "routing_decision": staged.routing_decision,
+        "chain_of_title": staged.chain_of_title,
+        "local_staging_dir": staged.local_job_dir,
+        "schedule": schedule,
+        "dispatch": dispatch_receipt,
+        "note": if schedule.status == "waiting_for_gpu" {
+            format!(
+                "Required Colab GPU not currently available. Scheduled to retry every {} minute(s). Run `synth operator` for automatic background retries or `synth colab tick-schedules --wait` for foreground retries.",
+                retry_interval_minutes
+            )
+        } else {
+            "Required Colab GPU was immediately available; job submitted.".into()
+        }
+    }))
+}
+
+pub fn tick_scheduled_jobs_background() -> Result<Value, String> {
+    tick_scheduled_jobs(ColabArg::default())
+}
+
+fn tick_scheduled_jobs(arg: ColabArg) -> Result<Value, String> {
+    let _guard = schedule_tick_lock().lock().unwrap_or_else(|e| e.into_inner());
+    let mut store = load_colab_schedules();
+    let cfg = load_colab_config();
+    let now = now_secs();
+    let target_id = arg.job_id.as_deref();
+    let force_probe = arg.force_probe.unwrap_or(false) || target_id.is_some();
+
+    let mut checked: Vec<Value> = Vec::new();
+    let mut submitted_ids: Vec<String> = Vec::new();
+    let mut dirty = false;
+
+    for item in &mut store.items {
+        if item.status != "waiting_for_gpu" {
+            continue;
+        }
+        if let Some(tid) = target_id {
+            if item.job_id != tid {
+                continue;
+            }
+        }
+        if !force_probe && item.next_attempt_at_epoch_s > now {
+            continue;
+        }
+
+        dirty = true;
+        if item.max_wait_minutes > 0 {
+            let deadline = item
+                .created_at_epoch_s
+                .saturating_add(u64::from(item.max_wait_minutes) * 60);
+            if now >= deadline {
+                item.status = "expired".into();
+                item.updated_at_epoch_s = now;
+                item.next_attempt_at_epoch_s = 0;
+                item.last_error = Some(format!(
+                    "Timed out waiting for required Colab GPU after {} minute(s)",
+                    item.max_wait_minutes
+                ));
+                checked.push(json!({
+                    "job_id": item.job_id,
+                    "status": item.status,
+                    "reason": item.last_error,
+                }));
+                continue;
+            }
+        }
+
+        let endpoint = arg
+            .endpoint_url
+            .as_deref()
+            .or(item.endpoint_url.as_deref())
+            .or(cfg.endpoint_url.as_deref());
+        let drive_dir = arg
+            .drive_queue_dir
+            .as_deref()
+            .or(item.drive_queue_dir.as_deref())
+            .or(cfg.drive_queue_dir.as_deref());
+
+        let probe = probe_colab_gpu_availability(
+            &item.transport,
+            endpoint,
+            drive_dir,
+            &item.gpu_requirement,
+        );
+        item.attempt_count = item.attempt_count.saturating_add(1);
+        item.last_attempt_at_epoch_s = Some(now);
+        item.updated_at_epoch_s = now;
+        item.last_probe = Some(probe.clone());
+
+        if probe.available {
+            let local_job_dir = match colab_inbox_root() {
+                Ok(root) => root.join(&item.job_id),
+                Err(e) => {
+                    item.last_error = Some(e);
+                    item.next_attempt_at_epoch_s =
+                        now.saturating_add(u64::from(item.retry_interval_minutes) * 60);
+                    continue;
+                }
+            };
+            let job_json_path = local_job_dir.join("job.json");
+            let loaded_req = fs::read(&job_json_path)
+                .map_err(|e| format!("Failed to read staged job.json: {e}"))
+                .and_then(|b| {
+                    serde_json::from_slice::<ColabJobRequest>(&b)
+                        .map_err(|e| format!("Invalid staged job.json: {e}"))
+                });
+
+            match loaded_req {
+                Ok(job_req) => {
+                    let effective_transport = probe
+                        .transport
+                        .as_deref()
+                        .unwrap_or(item.transport.as_str());
+                    match dispatch_staged_job_to_worker(
+                        &job_req,
+                        &local_job_dir,
+                        None,
+                        effective_transport,
+                        endpoint,
+                        drive_dir,
+                    ) {
+                        Ok(dispatch_res) => {
+                            item.status = "submitted".into();
+                            item.submitted_at_epoch_s = Some(now);
+                            item.next_attempt_at_epoch_s = 0;
+                            item.last_error = None;
+                            submitted_ids.push(item.job_id.clone());
+                            checked.push(json!({
+                                "job_id": item.job_id,
+                                "status": "submitted",
+                                "attempt_count": item.attempt_count,
+                                "probe": probe,
+                                "dispatch": dispatch_res,
+                            }));
+                        }
+                        Err(err) => {
+                            item.last_error = Some(err.clone());
+                            item.next_attempt_at_epoch_s =
+                                now.saturating_add(u64::from(item.retry_interval_minutes) * 60);
+                            checked.push(json!({
+                                "job_id": item.job_id,
+                                "status": item.status,
+                                "attempt_count": item.attempt_count,
+                                "error": err,
+                                "next_attempt_at_epoch_s": item.next_attempt_at_epoch_s,
+                            }));
+                        }
+                    }
+                }
+                Err(err) => {
+                    item.status = "failed".into();
+                    item.next_attempt_at_epoch_s = 0;
+                    item.last_error = Some(err.clone());
+                    checked.push(json!({
+                        "job_id": item.job_id,
+                        "status": "failed",
+                        "error": err,
+                    }));
+                }
+            }
+        } else if item.max_attempts > 0 && item.attempt_count >= item.max_attempts {
+            item.status = "expired".into();
+            item.next_attempt_at_epoch_s = 0;
+            item.last_error = Some(format!(
+                "Reached max_attempts ({}) without acquiring required Colab GPU",
+                item.max_attempts
+            ));
+            checked.push(json!({
+                "job_id": item.job_id,
+                "status": "expired",
+                "attempt_count": item.attempt_count,
+                "probe": probe,
+            }));
+        } else {
+            item.next_attempt_at_epoch_s =
+                now.saturating_add(u64::from(item.retry_interval_minutes) * 60);
+            checked.push(json!({
+                "job_id": item.job_id,
+                "status": "waiting_for_gpu",
+                "attempt_count": item.attempt_count,
+                "next_attempt_at_epoch_s": item.next_attempt_at_epoch_s,
+                "probe": probe,
+            }));
+        }
+    }
+
+    if dirty {
+        save_colab_schedules(&store)?;
+    }
+
+    let waiting_remaining = store
+        .items
+        .iter()
+        .filter(|s| s.status == "waiting_for_gpu")
+        .count();
+
+    Ok(json!({
+        "schema": "synth.colab-schedule-tick/v1",
+        "checked_count": checked.len(),
+        "submitted": submitted_ids,
+        "waiting_remaining": waiting_remaining,
+        "results": checked,
+    }))
+}
+
+fn list_colab_schedules() -> Result<Value, String> {
+    let store = load_colab_schedules();
+    let waiting = store
+        .items
+        .iter()
+        .filter(|s| s.status == "waiting_for_gpu")
+        .count();
+    let submitted = store
+        .items
+        .iter()
+        .filter(|s| s.status == "submitted")
+        .count();
+    Ok(json!({
+        "schema": COLAB_SCHEDULES_SCHEMA,
+        "count": store.items.len(),
+        "waiting_for_gpu": waiting,
+        "submitted": submitted,
+        "items": store.items,
+    }))
+}
+
+fn cancel_colab_schedule(arg: ColabArg) -> Result<Value, String> {
+    let raw_id = arg.job_id.as_deref().ok_or("cancel_schedule requires job_id")?;
+    let job_id = validate_safe_component(raw_id, "job_id")?;
+    let _guard = schedule_tick_lock().lock().unwrap_or_else(|e| e.into_inner());
+    let mut store = load_colab_schedules();
+    let now = now_secs();
+    let item = store
+        .items
+        .iter_mut()
+        .find(|s| s.job_id == job_id)
+        .ok_or_else(|| format!("No scheduled Colab job found for `{job_id}`"))?;
+    item.status = "cancelled".into();
+    item.next_attempt_at_epoch_s = 0;
+    item.updated_at_epoch_s = now;
+    let snapshot = item.clone();
+    save_colab_schedules(&store)?;
+    Ok(json!({
+        "schema": "synth.colab-schedule-cancel/v1",
+        "job_id": job_id,
+        "status": "cancelled",
+        "schedule": snapshot,
+    }))
+}
+
+pub fn schedules_summary() -> Value {
+    let store = load_colab_schedules();
+    let now = now_secs();
+    let waiting = store
+        .items
+        .iter()
+        .filter(|s| s.status == "waiting_for_gpu")
+        .count();
+    let due = store
+        .items
+        .iter()
+        .filter(|s| s.status == "waiting_for_gpu" && s.next_attempt_at_epoch_s <= now)
+        .count();
+    let submitted = store
+        .items
+        .iter()
+        .filter(|s| s.status == "submitted")
+        .count();
+    json!({
+        "schema": COLAB_SCHEDULES_SCHEMA,
+        "count": store.items.len(),
+        "waiting_for_gpu": waiting,
+        "due": due,
+        "submitted": submitted,
+    })
 }
 
 fn poll_colab_job(mcp: Option<&StandaloneSynthMcp>, arg: ColabArg) -> Result<Value, String> {
@@ -3227,12 +4197,19 @@ pub fn run_cli(args: &[String]) -> Result<(), String> {
                                    (Note: Pass Bearer token via --token-stdin or SYNTH_COLAB_TOKEN env var)\n\
                export-notebook     Export synth_colab_ultra_worker.ipynb, colab_worker.py, and manifest-pins.json [--out DIR]\n\
                colab-mcp-cells     Emit live kernel execution cells for colab-mcp\n\
-               submit              Submit a v1 routine or v2 wave:\n\
+               submit              Submit a v1 routine or v2 wave immediately:\n\
                                    --routine trellis2_image_to_3d|trellis2_multiview_to_3d|ontology_compile_q42|domain_3d_master_wave|ontology_factory_wave|multiscale_sim_bake_wave|model_vault_p64_wave\n\
                                    [--hardware-profile profile_a_nvidia_gpu_cuda_vulkan|profile_b_high_ram_cpu|profile_c_google_tpu_openxla]\n\
                                    [--wave-preset wellfair_human_anatomy_atlas] [--strata-layer L6QuantumPhysics] [--execution-engine cuda|cpu|openxla]\n\
                                    [--image PATH] [--resolution 512|1024|1536] [--license SPDX] [--attribution TEXT]\n\
                                    [--acronym FMA] [--source-url URL] [--out-q42 FILE.q42]\n\
+               schedule            Schedule a Colab job to retry every X minutes until the required GPU is available:\n\
+                                   (accepts all submit options plus:)\n\
+                                   [--retry-interval-minutes MINUTES (default 5)] [--min-vram-gib GIB]\n\
+                                   [--gpu A100,L4] [--max-attempts N] [--max-wait-minutes MINUTES] [--wait]\n\
+               schedules           List scheduled Colab GPU jobs and retry state\n\
+               tick-schedules      Probe GPU availability for due scheduled jobs [--job-id ID] [--force] [--wait]\n\
+               cancel-schedule     Cancel a waiting scheduled Colab job: --job-id ID\n\
                poll                Poll job status: --job-id ID\n\
                ingest              Verify, run fail-closed gate check, and stage job outputs in Sanctuary Quarantine: --job-id ID [--out-dir DIR]\n\
                promote-staged      Promote a staged job from Sanctuary Quarantine after verifying ColabMechanicalGateReport: --job-id ID [--approved-by-did DID]\n\
@@ -3248,6 +4225,9 @@ pub fn run_cli(args: &[String]) -> Result<(), String> {
             "toolchain-pins" => "toolchain_pins".into(),
             "promote-staged" => "promote_staged".into(),
             "colab-mcp-cells" => "colab_mcp_cells".into(),
+            "schedules" | "list-schedules" => "list_schedules".into(),
+            "tick-schedules" => "tick_schedules".into(),
+            "cancel-schedule" => "cancel_schedule".into(),
             "list" => "list_jobs".into(),
             other => other.to_owned(),
         }),
@@ -3255,6 +4235,7 @@ pub fn run_cli(args: &[String]) -> Result<(), String> {
     };
 
     let mut read_token_stdin = false;
+    let mut wait_until_acquired = false;
     let mut i = 1;
     while i < args.len() {
         match args[i].as_str() {
@@ -3424,6 +4405,55 @@ pub fn run_cli(args: &[String]) -> Result<(), String> {
                 colab_arg.out_q42 = Some(args[i + 1].clone());
                 i += 2;
             }
+            "--retry-interval-minutes" | "--retry-minutes" | "--every" if i + 1 < args.len() => {
+                colab_arg.retry_interval_minutes = Some(
+                    args[i + 1]
+                        .parse::<u32>()
+                        .map_err(|_| "--retry-interval-minutes must be an integer (1..=1440)")?,
+                );
+                i += 2;
+            }
+            "--min-vram-gib" | "--min-vram" if i + 1 < args.len() => {
+                colab_arg.min_vram_gib = Some(
+                    args[i + 1]
+                        .parse::<u32>()
+                        .map_err(|_| "--min-vram-gib must be a non-negative integer (GiB)")?,
+                );
+                i += 2;
+            }
+            "--gpu" | "--preferred-gpus" if i + 1 < args.len() => {
+                let list: Vec<String> = args[i + 1]
+                    .split(',')
+                    .map(|s| s.trim().to_owned())
+                    .filter(|s| !s.is_empty())
+                    .collect();
+                colab_arg.preferred_gpus = Some(list);
+                i += 2;
+            }
+            "--max-attempts" if i + 1 < args.len() => {
+                colab_arg.max_attempts = Some(
+                    args[i + 1]
+                        .parse::<u32>()
+                        .map_err(|_| "--max-attempts must be a non-negative integer")?,
+                );
+                i += 2;
+            }
+            "--max-wait-minutes" if i + 1 < args.len() => {
+                colab_arg.max_wait_minutes = Some(
+                    args[i + 1]
+                        .parse::<u32>()
+                        .map_err(|_| "--max-wait-minutes must be a non-negative integer")?,
+                );
+                i += 2;
+            }
+            "--force" | "--force-probe" => {
+                colab_arg.force_probe = Some(true);
+                i += 1;
+            }
+            "--wait" => {
+                wait_until_acquired = true;
+                i += 1;
+            }
             other => {
                 return Err(format!(
                     "Unknown `synth colab` option `{other}` (use `synth colab --help`)"
@@ -3444,7 +4474,46 @@ pub fn run_cli(args: &[String]) -> Result<(), String> {
         colab_arg.api_token = Some(trimmed);
     }
 
-    let report = dispatch(None, colab_arg)?;
+    let action_name = colab_arg.action.clone().unwrap_or_default();
+    let mut report = dispatch(None, colab_arg.clone())?;
+    if wait_until_acquired && matches!(action_name.as_str(), "schedule" | "tick_schedules") {
+        let tracked_job_id = report
+            .get("job_id")
+            .and_then(Value::as_str)
+            .map(str::to_owned)
+            .or_else(|| colab_arg.job_id.clone());
+        let retry_mins = colab_arg
+            .retry_interval_minutes
+            .unwrap_or(COLAB_DEFAULT_RETRY_INTERVAL_MINUTES)
+            .max(1);
+        loop {
+            let status_str = report
+                .get("status")
+                .and_then(Value::as_str)
+                .unwrap_or("");
+            let waiting_remaining = report
+                .get("waiting_remaining")
+                .and_then(Value::as_u64)
+                .unwrap_or(if status_str == "waiting_for_gpu" { 1 } else { 0 });
+            if status_str != "waiting_for_gpu" && waiting_remaining == 0 {
+                break;
+            }
+            let sleep_secs = u64::from(retry_mins) * 60;
+            eprintln!(
+                "[synth colab] Required GPU not yet available; retrying in {retry_mins} minute(s)..."
+            );
+            std::thread::sleep(Duration::from_secs(sleep_secs));
+            report = tick_scheduled_jobs(ColabArg {
+                action: Some("tick_schedules".into()),
+                job_id: tracked_job_id.clone(),
+                endpoint_url: colab_arg.endpoint_url.clone(),
+                drive_queue_dir: colab_arg.drive_queue_dir.clone(),
+                force_probe: Some(true),
+                ..ColabArg::default()
+            })?;
+        }
+    }
+
     println!(
         "{}",
         serde_json::to_string_pretty(&report).map_err(|e| e.to_string())?
@@ -4183,5 +5252,235 @@ mod tests {
         assert!(cat["hardware_profiles"]["profile_b_high_ram_cpu"].is_object());
         assert!(cat["hardware_profiles"]["profile_c_google_tpu_openxla"].is_object());
         assert!(cat["toolchain_bundle"].is_object());
+    }
+
+    #[test]
+    fn gpu_requirement_evaluation_checks_profile_vram_and_preferred_gpu() {
+        let req_24 = ColabGpuRequirement {
+            hardware_profile: ColabHardwareProfile::ProfileANvidiaGpuCudaVulkan,
+            min_vram_gib: 24,
+            preferred_gpus: vec!["A100".into(), "L4".into()],
+            require_cuda: true,
+        };
+
+        // Reject CPU runtime
+        let (ok, _) = evaluate_gpu_requirement(
+            &req_24,
+            Some("profile_b_high_ram_cpu"),
+            Some("CPU"),
+            0,
+            Some("none"),
+        );
+        assert!(!ok);
+
+        // Reject T4 (15360 MiB < 24 GiB)
+        let (ok, _) = evaluate_gpu_requirement(
+            &req_24,
+            Some("profile_a_nvidia_gpu_cuda_vulkan"),
+            Some("Tesla T4"),
+            15360,
+            Some("12.4"),
+        );
+        assert!(!ok);
+
+        // Accept L4 (~23034 MiB reported VRAM on 24GB card)
+        let (ok, _) = evaluate_gpu_requirement(
+            &req_24,
+            Some("profile_a_nvidia_gpu_cuda_vulkan"),
+            Some("NVIDIA L4"),
+            23034,
+            Some("12.4"),
+        );
+        assert!(ok);
+
+        // Reject L4 when A100 is explicitly preferred
+        let req_a100_only = ColabGpuRequirement {
+            hardware_profile: ColabHardwareProfile::ProfileANvidiaGpuCudaVulkan,
+            min_vram_gib: 40,
+            preferred_gpus: vec!["A100".into()],
+            require_cuda: true,
+        };
+        let (ok, _) = evaluate_gpu_requirement(
+            &req_a100_only,
+            Some("profile_a_nvidia_gpu_cuda_vulkan"),
+            Some("NVIDIA L4"),
+            23034,
+            Some("12.4"),
+        );
+        assert!(!ok);
+        let (ok, _) = evaluate_gpu_requirement(
+            &req_a100_only,
+            Some("profile_a_nvidia_gpu_cuda_vulkan"),
+            Some("NVIDIA A100-SXM4-40GB"),
+            40536,
+            Some("12.4"),
+        );
+        assert!(ok);
+    }
+
+    #[test]
+    fn schedule_retries_until_required_gpu_heartbeat_arrives_and_dispatches() {
+        static TEST_ENV_LOCK: OnceLock<Mutex<()>> = OnceLock::new();
+        let _env_guard = TEST_ENV_LOCK
+            .get_or_init(|| Mutex::new(()))
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let prev_bm = std::env::var("SYNTH_BOOKMARK_ROOT").ok();
+        let prev_in = std::env::var("SYNTH_INPUT_ROOT").ok();
+        let temp_base = std::env::temp_dir().join(format!(
+            "synth-colab-sched-test-{}",
+            SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        let input_dir = temp_base.join("inputs");
+        let drive_dir = temp_base.join("drive");
+        fs::create_dir_all(&input_dir).unwrap();
+        fs::create_dir_all(drive_dir.join("queue").join("pending")).unwrap();
+        let img_path = input_dir.join("ref.png");
+        fs::write(&img_path, b"\x89PNG\r\n\x1a\nfake").unwrap();
+
+        std::env::set_var("SYNTH_BOOKMARK_ROOT", &temp_base);
+        std::env::set_var("SYNTH_INPUT_ROOT", &input_dir);
+
+        // 1. Schedule when no GPU worker is online -> waiting_for_gpu
+        let sched_resp = dispatch(
+            None,
+            ColabArg {
+                action: Some("schedule".into()),
+                job_id: Some("sched-a100-test".into()),
+                routine: Some("trellis2_image_to_3d".into()),
+                image_path: Some("ref.png".into()),
+                spdx_license: Some("CC-BY-NC-ND-4.0".into()),
+                attribution_notice: Some("Copyright (c) 2026 Timothy Charles Holborn".into()),
+                transport: Some("drive_queue".into()),
+                drive_queue_dir: Some(drive_dir.to_string_lossy().into_owned()),
+                retry_interval_minutes: Some(5),
+                min_vram_gib: Some(40),
+                preferred_gpus: Some(vec!["A100".into()]),
+                ..Default::default()
+            },
+        )
+        .expect("schedule must succeed");
+        assert_eq!(sched_resp["status"], "waiting_for_gpu");
+        assert_eq!(sched_resp["schedule"]["attempt_count"], 1);
+        assert!(!drive_dir
+            .join("queue")
+            .join("pending")
+            .join("sched-a100-test")
+            .join("job.json")
+            .is_file());
+
+        // 2. Write a T4 16GB heartbeat -> force tick must still stay waiting_for_gpu
+        let hb_path = drive_dir.join("queue").join("worker_heartbeat.json");
+        fs::write(
+            &hb_path,
+            serde_json::to_vec_pretty(&json!({
+                "schema": "synth.colab-worker-heartbeat/v1",
+                "updated_at_epoch_s": now_secs(),
+                "hardware_profile": "profile_a_nvidia_gpu_cuda_vulkan",
+                "hardware": {
+                    "gpu_name": "Tesla T4",
+                    "vram_total_mib": 15360,
+                    "cuda_version": "12.4"
+                }
+            }))
+            .unwrap(),
+        )
+        .unwrap();
+
+        let tick1 = dispatch(
+            None,
+            ColabArg {
+                action: Some("tick_schedules".into()),
+                job_id: Some("sched-a100-test".into()),
+                force_probe: Some(true),
+                ..Default::default()
+            },
+        )
+        .expect("tick 1 must succeed");
+        assert_eq!(tick1["waiting_remaining"], 1);
+        assert_eq!(tick1["submitted"].as_array().unwrap().len(), 0);
+        assert_eq!(tick1["results"][0]["probe"]["gpu_name"], "Tesla T4");
+
+        // 3. Write an A100 40GB heartbeat -> tick must acquire & submit!
+        fs::write(
+            &hb_path,
+            serde_json::to_vec_pretty(&json!({
+                "schema": "synth.colab-worker-heartbeat/v1",
+                "updated_at_epoch_s": now_secs(),
+                "hardware_profile": "profile_a_nvidia_gpu_cuda_vulkan",
+                "hardware": {
+                    "gpu_name": "NVIDIA A100-SXM4-40GB",
+                    "vram_total_mib": 40536,
+                    "cuda_version": "12.4"
+                }
+            }))
+            .unwrap(),
+        )
+        .unwrap();
+
+        let tick2 = dispatch(
+            None,
+            ColabArg {
+                action: Some("tick_schedules".into()),
+                job_id: Some("sched-a100-test".into()),
+                force_probe: Some(true),
+                ..Default::default()
+            },
+        )
+        .expect("tick 2 must succeed");
+        assert_eq!(tick2["waiting_remaining"], 0);
+        assert_eq!(tick2["submitted"], json!(["sched-a100-test"]));
+        assert!(drive_dir
+            .join("queue")
+            .join("pending")
+            .join("sched-a100-test")
+            .join("job.json")
+            .is_file());
+
+        // 4. Test cancel_schedule on a second job
+        let _ = fs::remove_file(&hb_path);
+        let sched2 = dispatch(
+            None,
+            ColabArg {
+                action: Some("schedule".into()),
+                job_id: Some("sched-cancel-test".into()),
+                routine: Some("trellis2_image_to_3d".into()),
+                image_path: Some("ref.png".into()),
+                spdx_license: Some("CC-BY-NC-ND-4.0".into()),
+                attribution_notice: Some("Copyright (c) 2026 Timothy Charles Holborn".into()),
+                transport: Some("drive_queue".into()),
+                drive_queue_dir: Some(drive_dir.to_string_lossy().into_owned()),
+                retry_interval_minutes: Some(10),
+                ..Default::default()
+            },
+        )
+        .expect("second schedule must succeed");
+        assert_eq!(sched2["status"], "waiting_for_gpu");
+
+        let cancel_resp = dispatch(
+            None,
+            ColabArg {
+                action: Some("cancel_schedule".into()),
+                job_id: Some("sched-cancel-test".into()),
+                ..Default::default()
+            },
+        )
+        .expect("cancel_schedule must succeed");
+        assert_eq!(cancel_resp["status"], "cancelled");
+
+        if let Some(prev) = prev_bm {
+            std::env::set_var("SYNTH_BOOKMARK_ROOT", prev);
+        } else {
+            std::env::remove_var("SYNTH_BOOKMARK_ROOT");
+        }
+        if let Some(prev) = prev_in {
+            std::env::set_var("SYNTH_INPUT_ROOT", prev);
+        } else {
+            std::env::remove_var("SYNTH_INPUT_ROOT");
+        }
+        let _ = fs::remove_dir_all(&temp_base);
     }
 }
