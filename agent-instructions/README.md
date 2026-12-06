@@ -2,7 +2,7 @@
 
 Read [`../AGENTS.md`](../AGENTS.md) first. This directory is the **per-category handbook** so agents load only the morphisms they need. `AGENTS.md` is the index (house rules, MCP tools, DCC mapping). `GEMINI.md` is the Antigravity always-on digest.
 
-`OPERATIONS` and `ontology::MORPHISMS` must contain the same IDs (`452` morphisms = `150` baseline + `302` expansion, backed by `1,356` `NQuin48` triples across `58` categories). The per-category tables below describe the 150-operation baseline, and the **Expansion Discovery** section below indexes the 302 expansion morphisms (`WP-01`..`WP-40` + Wave 3B + Wave 3C + Wave 3D). Use `synth_find` (`q=<keyword>`) or `synth_operations` for live discovery of all 452 morphisms and the [implementation ledger](../docs/CODEX-SWARM-IMPLEMENTATION-LEDGER.md) for expansion and audit status.
+`OPERATIONS` and `ontology::MORPHISMS` must contain the same IDs (`460` morphisms = `150` baseline + `310` expansion, backed by `1,380` `NQuin48` triples across `58` categories). The per-category tables below describe the 150-operation baseline, and the **Expansion Discovery** section below indexes the 310 expansion morphisms (`WP-01`..`WP-40` + Wave 3B + Wave 3C + Wave 3D + Wave 3E). Use `synth_find` (`q=<keyword>`) or `synth_operations` for live discovery of all 460 morphisms and the [implementation ledger](../docs/CODEX-SWARM-IMPLEMENTATION-LEDGER.md) for expansion and audit status.
 
 ## Protocol
 
@@ -44,7 +44,7 @@ Do not paste these tables into `AGENTS.md`. That file must stay an index so Anti
 | [chronicle.md](chronicle.md) | chronicle | 5 | MP4, spatial motors, fiduciary archive |
 | [species.md](species.md) | species | 1 | `qualia.species.assemble_corpus` |
 
-## Expansion discovery (`302` expansion morphisms -> `452 / 452` total)
+## Expansion discovery (`310` expansion morphisms -> `460 / 460` total)
 
 Use the exact ID with `synth_operation_contracts` for the arguments and output handles. Search with `synth_find q=<keyword>` by `sdfb`, `cutaway`, `skl2`, `pack_and_diff_hmc`, `symbolic_cas`, `econometrics`, `blackboard`, `research_and_grounding`, `corridor`, `q42_journal`, `hbbtv`, `solid_pod`, `gtop`, `homogenize`, `advanced_cg`, `ternary`, `semantic_instruments`, `lifecycle_and_abac`, `cardiac_m64`, `passivity`, `bioacoustics`, `datacubes`, `cohort_access_gate`, `portfolio`, `ddg_poisson`, `super_resolve`, `situated_place_time`, `active_learning`, `decompile_merge`, `reconstruct_sar_isar_tomography`, `measure_semantic_sections`, `compile_scene_focus_graph`, `plan_hmc_semantic_working_set`, `rebase_hmc_review_anchors`, `audit_affordance_equivalence`, `verify_semantic_lod_transition`, `bind_timed_semantic_cues`, `bind_evidence_fragments`, `plan_semantic_viewpoints`, or `retarget_semantic_clip`. The [implementation ledger](../docs/CODEX-SWARM-IMPLEMENTATION-LEDGER.md) records branch coverage and outstanding work.
 
@@ -55,3 +55,5 @@ Wave 3B EMF, Impostor, Multi-Backend & CAD TSDF/Enclosure expansion morphisms (`
 Wave 3C EMF-First Procedural Material DAG, FX-Map, SBS/MCMAT, Cage Mesh-Map Baking, UV Padding, Smart Masks, 3D Projection, Height-to-Normal, PBR Albedo Validation & Packed Texture Export (`#283`–`#292`): `cook_material_graph`, `eval_fx_pattern`, `transcode_sbs_mcmat`, `bake_mesh_maps_cage`, `pad_uv_seams`, `generate_mesh_mask`, `project_3d_pattern`, `height_to_normal`, `validate_pbr_albedo`, and `export_packed_texture_set`.
 
 Wave 3D Parametric CAD, Cell Grids, Involute/Straight Shaft Splines, Mesh-to-BRep Reconstruction, Structural Frames, CNC Joinery/Dogbones, Hole Stacks/Threads, Molded Enclosures, Multibody Joint Dynamics, URDF/IGES/3MF Interchange & Weld/GD&T Drawings (`#293`–`#302`): `plan_cell_grid`, `synthesize_shaft_spline`, `reconstruct_parametric_brep`, `compile_structural_frame`, `plan_joinery_and_dogbones`, `drill_hole_stack_and_thread`, `synthesize_enclosure_features`, `solve_multibody_joints`, `export_urdf_and_iges`, and `compile_weld_and_gdt_drawing`.
+
+Wave 3E Vector Illustration, Perspective Grids, Coons Gradient Meshes, Print Preflight & Tiling, Kashida/Type-on-Path Typography, OVERKILL & Island Hatching, DXF/EPS Interchange & Paper-Space CTB/STB Plotting (`#303`–`#310`): `interpolate_vector_blend`, `project_perspective_grid`, `synthesize_gradient_mesh`, `preflight_and_tile_print`, `shape_kashida_and_type_on_path`, `deduplicate_overkill_and_hatch`, `transcode_dxf_dwg_eps`, and `plot_paper_space_sheet`.
