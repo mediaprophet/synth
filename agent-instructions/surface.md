@@ -17,6 +17,23 @@ UV, tangents, BSDF, procedural maps, PBR bake, MaterialX, brushes. Find: `synth_
 | `hypermedia.surface.expand_procedural_brush` | `stroke_weight`, `bristle_count`, `wetness` |
 | `hypermedia.surface.pack_pbr_set` | `colour`, `normal`, `orm` → encoded PNG handles |
 
+## Wave 3C Expansion Morphisms (EMF-First Procedural & Cage Baking, `#283`–`#292`)
+
+All RGB/PBR surface outputs emit a Schema 134 `emf_binding` (Jakob visible-spectrum uplift `(c0, c1, c2)`, `VIS_ONLY` fail-closed on non-visible standpoints unless `epistemic_class=EMPIRICAL|BIOPHYSICAL_PROSPECT`).
+
+| ID | Args |
+|---|---|
+| `hypermedia.surface.cook_material_graph` | `graph`, `resolution?`, `seed?`, `params?`, `inputs?`, `normal_convention?`, `epistemic_class?`, `emf_standpoint?` |
+| `hypermedia.surface.eval_fx_pattern` | `mode=fx_map\|pixel_processor\|value_processor`, `graph`, `resolution?`, `seed?`, `max_steps?` |
+| `hypermedia.surface.transcode_sbs_mcmat` | `direction=import\|cook\|export`, `source?`, `graph?`, `graph_name?`, `resolution?`, `params?`, `mesh_maps?` |
+| `hypermedia.surface.bake_mesh_maps_cage` | `mesh`, `high_poly?`, `cage?`, `maps`, `resolution`, `samples?`, `max_frontal?`, `max_rear?`, `normal_convention?`, `epistemic_class?`, `emf_standpoint?` |
+| `hypermedia.surface.pad_uv_seams` | `image`, `mesh?`, `coverage_mask?`, `mode=dilation\|infinite\|diffusion\|seam_3d`, `radius_px?` |
+| `hypermedia.surface.generate_mesh_mask` | `generator=edge_wear\|dirt\|thin_areas\|curvature\|ao\|position_gradient\|direction_gradient\|id_select\|dripping_rust`, `mesh_maps`, `balance?`, `contrast?`, `grunge_amount?`, `micro_height?` |
+| `hypermedia.surface.project_3d_pattern` | `mesh`, `source_kind=procedural\|image`, `procedural?`, `image?`, `projection=uv\|triplanar\|planar\|spherical\|cylindrical\|decal`, `resolution`, `scale?`, `mirror_axis?`, `epistemic_class?`, `emf_standpoint?` |
+| `hypermedia.surface.height_to_normal` | `height`, `base_normal?`, `overwrite?`, `world_units?`, `surface_size_cm?`, `height_depth_cm?`, `intensity?`, `convention=opengl\|directx` |
+| `hypermedia.surface.validate_pbr_albedo` | `base_color`, `metallic?`, `mode=combined\|albedo\|metal`, `albedo_dark_srgb?`, `metal_low_pct?` |
+| `hypermedia.surface.export_packed_texture_set` | `channels`, `preset=gltf\|openpbr\|usd_preview_surface\|unreal\|unity_hdrp\|unity_urp\|blender\|godot4\|orm`, `bit_depth=8\|16`, `normal_convention?`, `epistemic_class?`, `emf_standpoint?` |
+
 ## Produce-path
 
 ### `unwrap_slim`
