@@ -13,7 +13,7 @@ Read `AGENTS.md` in this directory before claiming a tool is missing or writing 
 3. Invoke morphisms with `capability.invoke` **inside** `synth_produce_present` source. `vibe_invoke` is a different Poet snapshot.
 4. Inspect returned PNG / SVG / native review files. A file existing is not a visual review.
 
-CLI: `synth find xpbd`. Catalog tools are paged (default 40 summaries; pass `category`, `id`, `q`, `offset`, `limit`, `detail=ids|summary|full`). Count is **460** (`150` base + `310` expansion across `58` categories and `1,380` `NQuin48` triples). Trust `AGENTS.md` over a stale MCP binary that still says 114, 148, 150, 390, 400, 432, 442, or 452.
+CLI: `synth find xpbd`. Catalog tools are paged (default 40 summaries; pass `category`, `id`, `q`, `offset`, `limit`, `detail=ids|summary|full`). Count is **1,186** (`150` base + `1,036` expansion across `84` categories and `3,558` `NQuin48` triples). Trust `AGENTS.md` over a stale MCP binary that still says 114, 148, 150, 390, 400, 432, 442, 452, 460, 475, 492, 498, 512, 524, 532, 544, 559, or 580.
 
 ## MCP (Antigravity names are unprefixed)
 

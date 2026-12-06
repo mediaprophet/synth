@@ -154,7 +154,7 @@ fn full_operation_catalogue_fits_real_stdio_transport_and_smaller_budget_refuses
             "\n",
             r#"{"jsonrpc":"2.0","method":"notifications/initialized"}"#,
             "\n",
-            r#"{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"synth_operations","arguments":{"detail":"full","limit":512}}}"#,
+            r#"{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"synth_operations","arguments":{"detail":"full","limit":2048}}}"#,
             "\n"
         );
         let mut wire=Vec::new();

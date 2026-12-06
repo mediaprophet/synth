@@ -687,12 +687,13 @@ impl StandaloneSynthMcp {
 
 /// Bounded standalone transport for the combined tool and full operation catalog.
 /// Authoring admits result objects at one eighth of the wire budget before making
-/// text+structured copies. The 432+ morphism operation catalog fits comfortably inside
-/// an 8 MiB wire budget (1 MiB single-result ceiling) while keeping smaller test budgets
+/// text+structured copies. The 1,186-morphism operation catalog (with full explicit
+/// `ParamSpec` and QUDT v3.5.3 bounds) fits comfortably inside a 48 MiB wire budget
+/// (6 MiB single-result ceiling at 1/8 framing) while keeping smaller test budgets
 /// (such as 2 MiB) cleanly enforced.
 pub fn comprehensive_protocol_limits() -> ProtocolLimits {
     ProtocolLimits {
-        max_message_bytes: 8 * 1024 * 1024,
+        max_message_bytes: 48 * 1024 * 1024,
         max_tools: 128,
         max_id_bytes: 256,
     }

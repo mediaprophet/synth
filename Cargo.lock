@@ -1052,6 +1052,7 @@ dependencies = [
  "acoustics-daw-session",
  "anyrender",
  "audio-aac-codec",
+ "audio-opus-codec",
  "audio-timebase",
  "base64 0.22.1",
  "biosphere-authoring-forge",
@@ -1087,6 +1088,7 @@ dependencies = [
  "locus-parametric-solver",
  "manifold-bim-csg",
  "media-isobmff",
+ "media-ogg",
  "multimodal-synthesis-schema",
  "parley",
  "peniko",
@@ -1120,6 +1122,7 @@ dependencies = [
  "vector-surface-brush",
  "vibe",
  "vibescript-abi",
+ "video-h264-codec",
  "video-h264-preview",
  "video-prores-codec",
  "wellfare-core",
@@ -1308,6 +1311,10 @@ dependencies = [
  "bitstream-codec",
  "thiserror 2.0.21",
 ]
+
+[[package]]
+name = "audio-opus-codec"
+version = "0.5.0"
 
 [[package]]
 name = "audio-timebase"
@@ -5836,6 +5843,10 @@ dependencies = [
  "bitstream-codec",
  "thiserror 2.0.21",
 ]
+
+[[package]]
+name = "media-ogg"
+version = "0.5.0"
 
 [[package]]
 name = "memchr"
