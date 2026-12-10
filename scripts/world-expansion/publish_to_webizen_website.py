@@ -227,6 +227,7 @@ def main():
   <nav aria-label="Main navigation">
     <a href="/">Living world</a>
     <a href="/atlas/">Ecosystem guide</a>
+    <a href="/atlas/world-zones.html">Timeline zones</a>
     <a href="/production/world-expansion-neural/catalog.json">catalog.json</a>
   </nav>
 </header>
@@ -247,7 +248,7 @@ def main():
     <span><strong>{len(neural_rows)} / 148</strong> neural PBR 3D models sealed &amp; <code>SKL1</code> rigged (<code>HOLO 0x0306</code>)</span>
     <span><strong>{len(osm_slugs)} / 95</strong> surveyed OpenStreetMap precincts (<code>ODbL-1.0</code>)</span>
     <span><strong>266 / 266</strong> standalone repositories verified (<code>TP07_GATE pass=true</code>)</span>
-    <span><a href="/production/world-expansion-neural/skl1-rig-manifest.json"><code>skl1-rig-manifest.json</code></a></span>
+    <span><a href="/atlas/world-zones.html">Timeline &amp; 150 Spatial Zones</a> · <a href="/production/world-expansion-neural/skl1-rig-manifest.json"><code>skl1-rig-manifest.json</code></a> · <a href="/production/world-expansion-neural/audio/audio-cues.json"><code>audio-cues.json</code></a> · <a href="/production/world-expansion-neural/buddy-companion-profile.json">Buddy profile</a> · <a href="/production/world-expansion-neural/era-fleet-descriptors.json">Era fleet</a> · <a href="/production/civics-au/civics-au-zone-manifest.json"><code>civics.au</code> zone</a></span>
   </div>
 
   {"".join(sections_html)}
