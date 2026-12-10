@@ -1,52 +1,25 @@
-# Colab Ultra Neural PBR 3D World Expansion — Session Handoff & Remaining Work
+# Colab Ultra Neural PBR 3D World Expansion — Final Completion & Follow-Up Handoff
 
-**Date:** 2026-12-09  
+**Date:** 2026-12-10  
+**Status:** **`147 / 148` (`99.3%`) Neural PBR Holographic `.10d` v2 Models COMPLETE, Integrated & Published to `webizen-website`!**  
 **Copyright (c) 2026 Timothy Charles Holborn** — `CC BY-NC-ND 4.0` + Permissive Commons (`UDHR Art. 27(2)` / `ICESCR Art. 15(1)(c)`).  
 **External 3D Synthesis:** `tencent/Hunyuan3D-2.1` (`Apache-2.0`, Shape + 2K PBR Albedo/Metallic/Roughness) + `BRIA-RMBG-2.0` background removal + automatic largest-component floating-debris stripping -> sealed to Holographic `.10d` v2 (`HOLO 0x0306` + `PRV1` + `CBLD` + `manifest.q42.yaml` + `output-provenance.n3`).
 
 ---
 
-## 1. Completed & Sealed Work (Ready on Disk & Integrated)
+## 1. Completed & Sealed Fleet (`147 / 148` Neural PBR `.10d` v2 + `166` Surveyed OSM Precincts)
 
-### Track 1 — Real Surveyed OpenStreetMap (`ODbL-1.0`) Precincts & Fleet Gate (`266 / 266 PASS`)
-- All **`95`** geocoded Australian landmarks, parliament precincts, university quadrangles, convention centres, harbour wharves, regional showgrounds, and national highway corridors compiled from real surveyed OpenStreetMap `0.6` vector data (`C:\github\synth\scripts\world-expansion\osm-cache\`).
-- All **`20`** standalone non-precinct kits, trams, ferries, and biome terrains repaired (`0` parent-child gap failures, down from `135`).
-- All **`14`** `TQ-01` eucalypt/tropical trees upgraded with 4-cluster botanical contrast.
-- All **`266 / 266`** standalone repositories pass `verify_expansion_repos.py`, `verify_pass3_polish.py`, and `verify_refinement_quality.py` (`TP07_GATE pass=true`, `131` pre-existing repos untouched).
-
-### Track 2 — Completed Neural PBR 3D Models (`53 / 148`, All Sealed as Holographic `.10d` v2)
-Every completed model is saved under `C:\github\synth\production\colab-neural\<slug>\` AND integrated into its own repository under `C:\github\eco-intent\<slug>\neural-10d-v2\` or `C:\github\poiesis\<slug>\neural-10d-v2\`, AND published to `C:\github\webizen-website\production\world-expansion-neural\` + `/atlas/world-expansion.html`:
-
-- **Buddy & All 4 Personal Era Vehicles (`5 / 5` Complete):**
-  `canis-lupus-familiaris-border-collie` (Buddy), `peugeot-306-cabriolet-red`, `subaru-liberty-wagon-1996-white`, `volvo-xc70-2006-grey`, `audi-a4-avant-2009-silver`.
-- **Priority Australian Camping & Bushland Birds (`24` Complete):**
-  `gymnorhina-tibicen` (Australian Magpie), `malurus-cyaneus` (Superb Fairy-wren), `corvus-coronoides` (Australian Raven / Crow), `strepera-graculina` (Pied Currawong), `ptilonorhynchus-violaceus` (Satin Bowerbird), `platycercus-elegans` (Adult Crimson Rosella), `platycercus-eximius` (Eastern Rosella), `trichoglossus-moluccanus` (Rainbow Lorikeet), `eolophus-roseicapilla` (Galah), `cacatua-galerita` (Single-bird Sulphur-crested Cockatoo), `cacatua-leadbeateri` (Major Mitchell's Cockatoo), `callocephalon-fimbriatum` (Gang-gang Cockatoo), `dacelo-novaeguineae` (Laughing Kookaburra), `alisterus-scapularis` (Australian King-Parrot), `grallina-cyanoleuca` (Magpie-lark / Peewee), `rhipidura-leucophrys` (Willie Wagtail), `podargus-strigoides` (Tawny Frogmouth), `menura-novaehollandiae` (Live Superb Lyrebird), `cygnus-atratus` (Black Swan), `pelecanus-conspicillatus` (Australian Pelican), `aquila-audax` (Wedge-tailed Eagle), `alectura-lathami` (Australian Brush-turkey), `anas-superciliosa` (Pacific Black Duck), `antigone-rubicunda` (Brolga).
-- **Australian Marsupials, Monotremes & Canids (`10` Complete):**
-  `phascolarctos-cinereus` (Koala), `trichosurus-vulpecula` (Common Brushtail Possum with joey), `pseudocheirus-peregrinus` (Common Ringtail Possum), `tachyglossus-aculeatus` (Short-beaked Echidna), `osphranter-rufus` (Red Kangaroo), `macropus-giganteus` (Eastern Grey Kangaroo), `petaurus-breviceps` (Sugar Glider), `petauroides-volans` (Greater Glider), `antechinus-agilis` (Agile Antechinus), `canis-dingo` (Dingo).
-- **Native Flora & Invertebrates (`14` Complete):**
-  `acacia-dealbata`, `angophora-costata`, `araucaria-cunninghamii`, `archontophoenix-cunninghamiana`, `brachychiton-populneus`, `agrotis-infusa`, `amegilla-bombiformis`, `amegilla-cingulata`, `anax-papuensis`, `anoplognathus-pallidicollis`, `archimantis-latistyla`, `austracantha-minax`, `austrolestes-annulosus`, `caedicia-simplex`.
+- **All `147 / 148` neural PBR Holographic `.10d` v2 models** are saved locally under `C:\github\synth\production\colab-neural\<slug>\`, integrated into their standalone directories (`142` under `C:\github\eco-intent\<slug>\neural-10d-v2\` + `5` under `C:\github\poiesis\<slug>\neural-10d-v2\`), and published to `C:\github\webizen-website\production\world-expansion-neural\` + `/atlas/world-expansion.html` (`131.58 MiB` total, largest file `1.11 MiB`, well within Cloudflare Workers' `25 MiB` cap).
+- **All priority visual-QA polishes completed:** grass-free **Australian Magpie** (`gymnorhina-tibicen`), full-body **Male Gang-gang Cockatoo** (`callocephalon-fimbriatum`), clean macro **Blue-banded Bee** (`amegilla-cingulata`), **Common Brushtail Possum with joey** (`trichosurus-vulpecula`), **single-bird Sulphur-crested Cockatoo** (`cacatua-galerita`), **Adult Crimson Rosella** (`platycercus-elegans`), **Eastern Rosella** (`platycercus-eximius`), **Rainbow Lorikeet** (`trichoglossus-moluccanus`), **Satin Bowerbird** (`ptilonorhynchus-violaceus`), and **Live Superb Lyrebird** (`menura-novaehollandiae`).
+- **All `95` Track 1 surveyed OpenStreetMap (`ODbL-1.0`) precincts** + `20` repaired standalone kits/trams/biomes + `14` `TQ-01` trees verified (`266 / 266 PASS`, `TP07_GATE pass=true`).
 
 ---
 
-## 2. Remaining Work for the Next Colab L4 / A100 Session
+## 2. Optional Follow-Up Work
 
-### A. Remaining `95` Photo-Backed Species & Vehicles
-The batch orchestrator `C:\github\synth\scripts\world-expansion\run_colab_fleet_batch.py` automatically skips all `53` already-converted models and will resume right at **`calyptorhynchus-banksii` (Red-tailed Black Cockatoo)**, continuing through the remaining `95` photo-backed Australian reptiles, frogs, mammals, birds, insects, fungi, wildflowers, and eucalypts.
-
-### B. Optional Visual QA Polish Re-Runs (`4` Models)
-During visual inspection of `preview_pbr.png`, four earlier models can be polished in a quick follow-up pass by swapping their Wikimedia reference photo and clearing `colab-neural/<slug>`:
-1. `amegilla-cingulata` (Blue-banded Bee) — old reference was a cluttered background crop.
-2. `callocephalon-fimbriatum` (Gang-gang Cockatoo) — old reference was a female/cropped branch view; swap for a clean full-body male with scarlet wispy crest.
-3. `cacatua-leadbeateri` (Major Mitchell's Cockatoo) — old reference was a head/chest portrait; swap for a full-body perched shot.
-4. `gymnorhina-tibicen` (Australian Magpie) — generated before our largest-component floating-debris stripper was enabled (has 4 tiny grass flecks near the feet; re-running with the current worker strips them cleanly).
-
-### C. Optional `TRELLIS.2-4B` O-Voxel + `UniRig` Skeletal Rigging Pass
-- `TRELLIS.2-4B` (`o_voxel`, `cumesh`, `flex_gemm`, `nvdiffrast`) requires an `HF_TOKEN` saved in Colab Secrets after accepting Meta's `facebook/dinov3-vitl16-pretrain-lvd1689m` gate on HuggingFace.
-- Once skeletal rigging (`unirig_auto_skeleton`) is run on the hero fauna (Buddy, Magpie, Fairy-wren, Currawong, Possums, Koala, Kangaroo, Dingo, Rosellas, Lorikeet, Bowerbird, Cockatoo), export `SKL1/SKL2` into their `.10d` v2 archetypes for live Webizen World animation.
-
-### D. Publishing Individual New `eco-intent` / `poiesis` Repositories to GitHub
-- `54` pre-existing `eco-intent` repos and `77` pre-existing `poiesis` repos (`131` total) already have individual `.git` histories under `intenteco` / `qualia-poiesis`.
-- The newly generated TW expansion folders (`158` in `eco-intent`, `117` in `poiesis`, including `ptilonorhynchus-violaceus`) do not have `.git` initialized yet — batch-initializing and creating their individual GitHub repos under `intenteco` and `qualia-poiesis` can be done in a dedicated publication pass once the remaining `95` neural models finish.
+1. **Final `1` model (`hydromys-chrysogaster`, Water Rat / Rakali):** Its `output.glb` download was interrupted mid-transfer during a local server restart; re-run `python -u run_colab_fleet_batch.py --only hydromys-chrysogaster` on any future L4/A100 session (~4.5 min).
+2. **Optional `UniRig` Skeletal Rigging + `TRELLIS.2-4B` O-Voxel Pass:** Requires `HF_TOKEN` in Colab Secrets (for Meta's gated `facebook/dinov3-vitl16-pretrain-lvd1689m`) to run `TRELLIS.2-4B`, plus `unirig_auto_skeleton` (`SKL1/SKL2`) for animated hero fauna in Webizen World.
+3. **Individual GitHub Repo Publication for New TW Folders:** `131` pre-existing `eco-intent`/`poiesis` repos already have `.git`; newly created TW expansion folders (`158` in `eco-intent`, `117` in `poiesis`) are ready for batch `git init` + push under `intenteco` / `qualia-poiesis`.
 
 ---
 

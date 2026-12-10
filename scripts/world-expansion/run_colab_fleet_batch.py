@@ -20,7 +20,7 @@ import time
 import urllib.error
 import urllib.request
 
-ENDPOINT = "https://stated-lodging-hearts-drum.trycloudflare.com"
+ENDPOINT = "https://classification-trailer-modules-subjects.trycloudflare.com"
 TOKEN = "URjRUrY7sqh2a2zEVyjVit3R2Y1zOM4CO8P71UhWsbs"
 REFS_ROOT = pathlib.Path(r"C:\github\synth\scripts\world-expansion\references")
 ECO_ROOT = pathlib.Path(r"C:\github\eco-intent")
@@ -87,9 +87,17 @@ def api_request(method: str, path: str, payload=None, timeout: int = 120):
     headers = {"Authorization": f"Bearer {TOKEN}"}
     if data is not None:
         headers["Content-Type"] = "application/json"
-    req = urllib.request.Request(url, data=data, headers=headers, method=method)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+    last_err = None
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(url, data=data, headers=headers, method=method)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except Exception as e:
+            last_err = e
+            if attempt < 3:
+                time.sleep(3 * (attempt + 1))
+    raise last_err
 
 
 def discover_models():
