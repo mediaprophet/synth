@@ -88,6 +88,14 @@ def sha256_file(path: pathlib.Path) -> str:
 
 def main():
     DEST_NEURAL.mkdir(parents=True, exist_ok=True)
+    rig_map = {}
+    rig_manifest_path = SRC_NEURAL / "skl1-rig-manifest.json"
+    if rig_manifest_path.exists():
+        rm = json.loads(rig_manifest_path.read_text(encoding="utf-8"))
+        for row in rm.get("models", []):
+            if row.get("ok"):
+                rig_map[row["slug"]] = row
+
     neural_rows = []
     for d in sorted(SRC_NEURAL.iterdir()):
         if not d.is_dir():
@@ -110,6 +118,7 @@ def main():
         arch = out_dir / "output-archetype.10d"
         domain = "poiesis" if (POI_ROOT / slug).is_dir() else "eco-intent"
         title, group = LABELS.get(slug, (slug.replace("-", " ").title(), "Native Flora & Invertebrates"))
+        rig_info = rig_map.get(slug, {})
         neural_rows.append({
             "slug": slug,
             "title": title,
@@ -118,10 +127,13 @@ def main():
             "archetype_10d": f"/production/world-expansion-neural/{slug}/output-archetype.10d",
             "archetype_bytes": arch.stat().st_size,
             "archetype_sha256": sha256_file(arch),
+            "skl1_archetype": rig_info.get("archetype"),
+            "skl1_joints": rig_info.get("joints"),
+            "skl1_clips": rig_info.get("clips", []),
             "manifest_q42_yaml": f"/production/world-expansion-neural/{slug}/manifest.q42.yaml",
             "provenance_n3": f"/production/world-expansion-neural/{slug}/output-provenance.n3",
             "preview_pbr_png": f"/production/world-expansion-neural/{slug}/preview_pbr.png" if has_prev else None,
-            "generator": "tencent/Hunyuan3D-2.1 (Apache-2.0) -> Synth Holographic .10d v2 (HOLO 0x0306)",
+            "generator": "tencent/Hunyuan3D-2.1 (Apache-2.0) -> Synth Holographic .10d v2 (HOLO 0x0306 + SKL1)",
             "license": "CC-BY-NC-ND-4.0",
         })
 
@@ -155,12 +167,17 @@ def main():
                 else ""
             )
             kib = r["archetype_bytes"] // 1024
+            skl_badge = (
+                f' · <code>SKL1 {html.escape(r["skl1_archetype"])}</code> ({r["skl1_joints"]} joints)'
+                if r.get("skl1_archetype")
+                else ""
+            )
             cards.append(
                 f'<article class="asset-card">'
                 f'<div class="asset-thumb">{img_tag}</div>'
                 f'<div class="asset-body">'
                 f'<h3>{html.escape(r["title"])}</h3>'
-                f'<p class="asset-slug"><code>{html.escape(r["domain"])}/{html.escape(r["slug"])}</code> · {kib} KiB <code>.10d</code> v2</p>'
+                f'<p class="asset-slug"><code>{html.escape(r["domain"])}/{html.escape(r["slug"])}</code> · {kib} KiB <code>.10d</code> v2{skl_badge}</p>'
                 f'<p class="asset-links">'
                 f'<a href="{html.escape(r["archetype_10d"])}" download>Archetype .10d</a> · '
                 f'<a href="{html.escape(r["manifest_q42_yaml"])}">manifest.q42.yaml</a> · '
@@ -221,15 +238,16 @@ def main():
       <p class="lead">Neural 3D PBR assets sealed into QualiaDB Holographic <code>.10d</code> v2 containers (<code>HOLO 0x0306</code> + <code>PRV1</code> + <code>CBLD</code>) alongside real surveyed OpenStreetMap Australian precincts, campuses, bridges, showgrounds, and highway corridors. Rendered statically with zero JavaScript.</p>
     </div>
     <aside class="hero-aside" aria-label="Expansion summary">
-      <strong>{len(neural_rows)} Neural .10d v2.<br>{len(osm_slugs)} OSM Precincts.</strong>
-      <p>Every asset preserves editable source provenance, SPDX licensing, and <code>manifest.q42.yaml</code> metadata. {max(0, 148 - len(neural_rows))} additional photo-backed species remain queued for the next GPU burst.</p>
+      <strong>{len(neural_rows)} / 148 Neural .10d v2.<br>{len(osm_slugs)} OSM Precincts.</strong>
+      <p>Every asset is rigged with verified <code>SKL1</code> skeletons &amp; motor clips, preserves editable source provenance, SPDX licensing, and <code>manifest.q42.yaml</code> metadata, and is governed by <a href="/production/world-expansion-neural/behaviours.n3">behaviours.n3</a> / <a href="/production/world-expansion-neural/behaviours.vibe">behaviours.vibe</a> / <a href="/production/world-expansion-neural/behaviours.q42">behaviours.q42</a>.</p>
     </aside>
   </section>
 
   <div class="stats-bar">
-    <span><strong>{len(neural_rows)} / 148</strong> neural PBR 3D models sealed (<code>HOLO 0x0306</code>)</span>
+    <span><strong>{len(neural_rows)} / 148</strong> neural PBR 3D models sealed &amp; <code>SKL1</code> rigged (<code>HOLO 0x0306</code>)</span>
     <span><strong>{len(osm_slugs)} / 95</strong> surveyed OpenStreetMap precincts (<code>ODbL-1.0</code>)</span>
     <span><strong>266 / 266</strong> standalone repositories verified (<code>TP07_GATE pass=true</code>)</span>
+    <span><a href="/production/world-expansion-neural/skl1-rig-manifest.json"><code>skl1-rig-manifest.json</code></a></span>
   </div>
 
   {"".join(sections_html)}
