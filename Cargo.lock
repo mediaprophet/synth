@@ -80,7 +80,7 @@ dependencies = [
 [[package]]
 name = "aether"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "aether-config-macro",
  "aether-config-macros",
@@ -98,7 +98,7 @@ dependencies = [
 [[package]]
 name = "aether-asset-resolver"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "aether-cli-config",
  "http",
@@ -116,27 +116,27 @@ dependencies = [
 [[package]]
 name = "aether-cli-config"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 
 [[package]]
 name = "aether-config-macro"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 
 [[package]]
 name = "aether-config-macros"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 
 [[package]]
 name = "aether-const-vec"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 
 [[package]]
 name = "aether-core"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "aether-const-vec",
  "aether-core-macro",
@@ -161,7 +161,7 @@ dependencies = [
 [[package]]
 name = "aether-core-macro"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "aether-rsx",
  "convert_case 0.8.0",
@@ -173,7 +173,7 @@ dependencies = [
 [[package]]
 name = "aether-core-template"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "aether-const-vec",
  "serde",
@@ -183,12 +183,12 @@ dependencies = [
 [[package]]
 name = "aether-core-types"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 
 [[package]]
 name = "aether-desktop"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "aether-asset-resolver",
  "aether-cli-config",
@@ -246,7 +246,7 @@ dependencies = [
 [[package]]
 name = "aether-devtools"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "aether-cli-config",
  "aether-core",
@@ -263,7 +263,7 @@ dependencies = [
 [[package]]
 name = "aether-devtools-types"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "aether-core",
  "serde",
@@ -273,7 +273,7 @@ dependencies = [
 [[package]]
 name = "aether-document"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "aether-core",
  "aether-core-macro",
@@ -291,7 +291,7 @@ dependencies = [
 [[package]]
 name = "aether-history"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "aether-core",
  "tracing",
@@ -300,7 +300,7 @@ dependencies = [
 [[package]]
 name = "aether-hooks"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "aether-core",
  "aether-signals",
@@ -315,7 +315,7 @@ dependencies = [
 [[package]]
 name = "aether-html"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "aether-core",
  "aether-core-macro",
@@ -341,7 +341,7 @@ dependencies = [
 [[package]]
 name = "aether-html-internal-macro"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "convert_case 0.8.0",
  "proc-macro2",
@@ -352,7 +352,7 @@ dependencies = [
 [[package]]
 name = "aether-interpreter-js"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "aether-core",
  "aether-core-types",
@@ -367,7 +367,7 @@ dependencies = [
 [[package]]
 name = "aether-native"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "aether-asset-resolver",
  "aether-cli-config",
@@ -404,7 +404,7 @@ dependencies = [
 [[package]]
 name = "aether-native-dom"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "aether-core",
  "aether-html",
@@ -425,7 +425,7 @@ dependencies = [
 [[package]]
 name = "aether-rsx"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "aether-core-template",
  "proc-macro2",
@@ -438,7 +438,7 @@ dependencies = [
 [[package]]
 name = "aether-signals"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "aether-core",
  "futures-channel",
@@ -453,7 +453,7 @@ dependencies = [
 [[package]]
 name = "aether-stores"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "aether-core",
  "aether-signals",
@@ -464,7 +464,7 @@ dependencies = [
 [[package]]
 name = "aether-stores-macro"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "convert_case 0.8.0",
  "proc-macro2",
@@ -1581,7 +1581,7 @@ dependencies = [
 [[package]]
 name = "browser-abi"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "bitflags 2.13.2",
  "serde",
@@ -1994,7 +1994,7 @@ checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
 [[package]]
 name = "const-serialize"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "aether-const-vec",
  "const-serialize-macro",
@@ -2004,7 +2004,7 @@ dependencies = [
 [[package]]
 name = "const-serialize-macro"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2216,7 +2216,7 @@ dependencies = [
 [[package]]
 name = "css-cascade"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "browser-abi",
  "css-selectors",
@@ -2226,7 +2226,7 @@ dependencies = [
 [[package]]
 name = "css-layout-bridge"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "browser-abi",
  "css-cascade",
@@ -2239,7 +2239,7 @@ dependencies = [
 [[package]]
 name = "css-selectors"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "browser-abi",
  "css-syntax",
@@ -2248,7 +2248,7 @@ dependencies = [
 [[package]]
 name = "css-syntax"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 
 [[package]]
 name = "cssparser"
@@ -2648,7 +2648,7 @@ dependencies = [
 [[package]]
 name = "dom-core"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "browser-abi",
  "css-cascade",
@@ -3874,7 +3874,7 @@ dependencies = [
 [[package]]
 name = "generational-box"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "parking_lot",
  "tracing",
@@ -5154,7 +5154,7 @@ dependencies = [
 [[package]]
 name = "layout-fc"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "browser-abi",
  "parley 0.13.0",
@@ -5185,7 +5185,7 @@ dependencies = [
 [[package]]
 name = "lazy-js-bundle"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 
 [[package]]
 name = "lazy_static"
@@ -5520,7 +5520,7 @@ checksum = "fc04a4c58212d57930a24bf47d3fa87485264a3a054e9c10e042eb373573ad3c"
 [[package]]
 name = "manganis"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "const-serialize",
  "jni 0.21.1",
@@ -5534,7 +5534,7 @@ dependencies = [
 [[package]]
 name = "manganis-core"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "const-serialize",
  "serde",
@@ -5544,7 +5544,7 @@ dependencies = [
 [[package]]
 name = "manganis-macro"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "dunce",
  "macro-string",
@@ -8765,7 +8765,7 @@ dependencies = [
 [[package]]
 name = "subsecond"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "js-sys",
  "libc",
@@ -8783,7 +8783,7 @@ dependencies = [
 [[package]]
 name = "subsecond-types"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=acc7c339395e67e40a5f20077c0035c001f7fa25#acc7c339395e67e40a5f20077c0035c001f7fa25"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7b48575f8051047b70065fc25aeb7deee2bbbf77#7b48575f8051047b70065fc25aeb7deee2bbbf77"
 dependencies = [
  "serde",
 ]

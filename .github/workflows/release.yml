@@ -72,7 +72,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/Aether
-          ref: acc7c339395e67e40a5f20077c0035c001f7fa25
+          ref: 7b48575f8051047b70065fc25aeb7deee2bbbf77
           path: Aether
 
       - uses: actions/checkout@v5
@@ -227,7 +227,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/Aether
-          ref: acc7c339395e67e40a5f20077c0035c001f7fa25
+          ref: 7b48575f8051047b70065fc25aeb7deee2bbbf77
           path: Aether
 
       - uses: actions/checkout@v5
