@@ -431,9 +431,9 @@ Use existing `df64` paths where suitable, with their probes and limitations. Pai
 | Implementation evidence | Source/layout identity, validator results, CPU/GPU comparisons, adversarial fixtures, resource behaviour. |
 | Application qualification | Whether the representation and physics meet an intended use under a defined domain and acceptance procedure. |
 
-**REQ-29 — Stage honesty.** Preserve existing Forge levels: Generated → NagaValidated → PipelineCreated → OracleVerified → Profiled → Certified. “Certified” means satisfaction of that scoped Forge procedure. It does not itself establish formal programme correctness, geometric bounds, or application qualification.
+**REQ-29 — Stage honesty.** Preserve existing Forge levels: Generated → PrismValidated → PipelineCreated → OracleVerified → Profiled → Certified. “Certified” means satisfaction of that scoped Forge procedure. It does not itself establish formal programme correctness, geometric bounds, or application qualification.
 
-Naga checks, pipeline creation, oracle execution, and profiling must be individually recorded. Unsupported adapters and skipped tests remain explicit. Workload-specific expected failures may pass only when the profile declares the rejection outcome in advance.
+Prism checks, pipeline creation, oracle execution, and profiling must be individually recorded. Unsupported adapters and skipped tests remain explicit. Workload-specific expected failures may pass only when the profile declares the rejection outcome in advance.
 
 ### 10.3 Record identities and invalidation
 

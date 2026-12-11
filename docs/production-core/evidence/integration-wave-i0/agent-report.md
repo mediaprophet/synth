@@ -12,7 +12,7 @@ Fetched into cargo git db from local `C:\github\etalon` (offline). Did not check
 
 ## Paths written
 
-- `C:\github\qualiaDB\Cargo.toml` — 19 workspace etalon/naga revs `1cb112d` → `143a1d7`
+- `C:\github\qualiaDB\Cargo.toml` — 19 workspace etalon/prism revs `1cb112d` → `143a1d7`
 - `C:\github\qualiaDB\Cargo.lock` — etalon packages now git source `rev=143a1d7`
 - `C:\github\qualiaDB\tools\accelerator-harness\Cargo.toml`
 - `C:\github\qualiaDB\crates\qualia-etalon-sensing-bridge\Cargo.toml`

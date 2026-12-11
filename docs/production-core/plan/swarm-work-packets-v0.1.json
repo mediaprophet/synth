@@ -685,7 +685,7 @@
       "write_scope": "Existing emit/schedule adapters and kernel execution tests.",
       "deliverables": [
         "Checked indices, tail paths, loops, barriers, alias/effect rules and ABI layouts.",
-        "Generated -> Naga -> pipeline -> oracle stages with real execution receipts."
+        "Generated -> Prism -> pipeline -> oracle stages with real execution receipts."
       ],
       "acceptance": [
         "Empty/ragged/max shapes; odd workgroup tails; divergent-barrier rejection; alias counterexamples.",

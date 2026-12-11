@@ -2,7 +2,7 @@
 
 Antigravity’s SDK is `vendor/antigravity-sdk-python`. This directory is the Grok equivalent: MCP wiring, a Grok skill, and a JSON invoke helper. It does not add a modeller. Hypermedia morphisms stay in Synth; Grok calls them.
 
-Catalog: **432** morphisms (`OPERATIONS.len() == ontology::MORPHISMS.len() == 432`, 150 baseline + 282 expansion). Canonical contract: `C:\github\synth\AGENTS.md`. Public identity: **0.0.41.23**.
+Catalog: **1,186** morphisms (`OPERATIONS.len() == ontology::MORPHISMS.len() == 1186`, 150 legacy seed + 1,036 expansion across 84 categories, 3,558 NQuin48). Canonical contract: `C:\github\synth\AGENTS.md`. Public identity: **0.0.41.23**.
 
 ## What this gives Grok
 
@@ -23,7 +23,7 @@ Merge only the Synth server entry, preserving unrelated project settings. In a G
 
 Do not write this into `~/.grok/config.toml` unless you want Synth MCP on every Grok project.
 
-Reload MCP (`/mcps` or a new session) after the files land so the spawned child is `target-prod` (400 morphisms, `synth-mcp.exe`). A session that still talks to `target-studio` will advertise a stale catalog.
+Reload MCP (`/mcps` or a new session) after the files land so the spawned child is `target-prod` (1,186 morphisms, `synth-mcp.exe`). A session that still talks to `target-studio` will advertise a stale catalog.
 
 ## Binary
 
@@ -36,10 +36,10 @@ C:\github\synth\target-studio\debug\synth.exe
 Do not rebuild into `target` or `target-studio`. Default command in `config.toml` is the isolated preview CLI, measured 2026-11-17:
 
 ```
-C:\github\synth\target-prod\debug\synth-mcp.exe mcp
+C:\github\synth\target-prod\debug\synth-mcp-04123.exe mcp
 ```
 
-`synth operations` on that binary reports `"count": 150`. `target-gap-review` still reports 148; `target-studio` is the locked live Studio process.
+`synth operations` on that binary reports `"count": 1186`. `target-studio` is the locked live Studio process.
 
 Rebuild the isolated binary without touching the locked MCP exe:
 

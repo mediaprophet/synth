@@ -26,7 +26,7 @@ Clear the Etalon GPU-check warnings named in `C:\github\qualiaDB\target-producti
 | `C:\github\etalon\crates\etalon-inference\src\gpu_resources\gemv.rs` | `_options` prefix; native subgroup use retained |
 | `C:\github\synth\docs\production-core\evidence\integration-wave-i4e\agent-report.md` | This report |
 
-Not edited: `Cargo.lock`, naga, Hypermedia codec, `qualia-core-db`, swarm-board, leases, other inference GPU builders.
+Not edited: `Cargo.lock`, prism, Hypermedia codec, `qualia-core-db`, swarm-board, leases, other inference GPU builders.
 
 ## Remaining gaps
 

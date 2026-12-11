@@ -2,7 +2,7 @@
   "forge_schema_version": 2,
   "crate_version": "0.0.2",
   "wgpu_api_version": "30.0.0",
-  "naga_api_version": "30.0.0",
+  "prism_api_version": "30.0.0",
   "kernel_id": "affine-f32",
   "semantic_hash": "5ad91ac72d82f4b43cb70e65027c2e4ab79ebbfbe2e2b9d599780bf07c5389c7",
   "source_hash": "a3b66e43cd04f453b067d7ba8fec7a935afb1952bb8fd7ba439768c502b0578e",
@@ -18,7 +18,7 @@
       "affine_f32"
     ],
     "binding_count": 3,
-    "naga_validated": true,
+    "prism_validated": true,
     "native_tool_validated": null
   },
   "adapter": {

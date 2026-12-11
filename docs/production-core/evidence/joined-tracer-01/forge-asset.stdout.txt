@@ -56,7 +56,7 @@
       "wall_ns": 1328400
     },
     {
-      "stage": "naga_validated",
+      "stage": "prism_validated",
       "wall_ns": 4240600
     },
     {

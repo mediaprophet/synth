@@ -104,7 +104,7 @@ Today's [`colab_worker.py`](../vendor/colab/colab_worker.py) and [`src/mcp_full/
 4. **`CE-WP-4` — On-Colab Mechanical Gatekeeper (`etalon-render 0.0.3` Vulkan + CUDA + `HotZeroHeap` Sentinel):**
    - Before any job transitions to `completed`, the pinned Linux gate binary executes the Wave 3B/5 verification morphisms directly on Colab's NVIDIA `A100`/`L4` GPU:
      - Multi-modal standpoint & 3-plane cutaway sheets (`render_multimodal_standpoint_sheet` across Wyman CIE CMFs + `EmfObserverStandpoint`),
-     - Multi-backend WGSL → Vulkan/DX12/Metal/WebGPU/WebGL2 (`<= 14` texture units, Naga `Layouter` 256B `ResidentAssetEntryGpu`, `ieee_strict_math`/`NoContraction`) verification (`verify_multi_backend_shader_bundle`) and impostor PSNR (`verify_impostor_silhouette_psnr`),
+     - Multi-backend WGSL → Vulkan/DX12/Metal/WebGPU/WebGL2 (`<= 14` texture units, Prism `Layouter` 256B `ResidentAssetEntryGpu`, `ieee_strict_math`/`NoContraction`) verification (`verify_multi_backend_shader_bundle`) and impostor PSNR (`verify_impostor_silhouette_psnr`),
      - Domain physical/topological invariant sweeps (`verify_cavity_enclosure_witness` 3D flood-fill breach witness + `SKL2` ROM / cavity-SDF / bowstring sweeps for Biosphere & Anatomy; `QuadBvh64` `audit_assembly_clearance` + `audit_deadload_structural_equilibrium` for Made-World; `HorizonTileRecord64` / CRS seam checks for Geodesy/Cosmos),
      - `seal_multi_tier_hmc_embodiment` + `audit_zero_heap_sentinel_budget` (`<= 42 MiB` Prolog Sentinel, Tier-1 `HotZeroHeap` 0-alloc & Tier-2 `ColdBounded` `GeometryWorkspace` compliance) + whole-file CRC-32C / `Q42\0` shard verification.
 5. **`CE-WP-5` — `Poet` & `Webizen Desktop` Human-Centric Integration + `colab-mcp` Bridge:**

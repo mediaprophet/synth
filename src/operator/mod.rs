@@ -22,6 +22,7 @@ mod aether_tray;
 pub mod bookmarks;
 pub mod branding;
 pub mod jobs;
+pub mod statistical_providers;
 pub mod update;
 pub use branding::APP_DISPLAY_NAME;
 

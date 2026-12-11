@@ -6,7 +6,7 @@ Cwd: `C:\github\etalon`. Packet: I4E. Do not run cargo.
 ## Constraints
 
 - Do not commit, push, kill Synth MCP, or rebuild synth `target` / `target-studio`.
-- Do not run cargo. Do not edit `Cargo.lock` or naga except the listed files.
+- Do not run cargo. Do not edit `Cargo.lock` or prism except the listed files.
 - P00 is the only accepted packet. Do not mark qualified.
 - After two failed bounded repairs, stop and report.
 

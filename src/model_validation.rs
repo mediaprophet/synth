@@ -23,6 +23,7 @@ use std::{
 
 pub const FORM_VALIDATION_SCHEMA: &str = "synth.computational-form-validation/v1";
 pub const OUTPUT_VERIFICATION_SCHEMA: &str = "synth.output-verification/v1";
+pub const PLENUM_ASSET_SCHEMA_V2: &str = "hmc-asset-schema/v2";
 
 /// REQ-7.2: 4-Tier Kinematic & Structural LOD Budget (`KLOD0`..`KLOD3`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -811,7 +812,16 @@ pub fn validate_computational_model_form(args: Value) -> Result<Value, String> {
         }
     }
 
-    let status = if missing_required.is_empty() && violations.is_empty() {
+    let plenum_readiness = args
+        .get("plenum_manifest")
+        .map(evaluate_plenum_six_layer_readiness);
+    let plenum_blocked = plenum_readiness
+        .as_ref()
+        .and_then(|r| r.get("promotion_gate"))
+        .and_then(Value::as_str)
+        == Some("BLOCKED");
+
+    let status = if missing_required.is_empty() && violations.is_empty() && !plenum_blocked {
         "pass"
     } else {
         "fail"
@@ -836,7 +846,8 @@ pub fn validate_computational_model_form(args: Value) -> Result<Value, String> {
         "topological_and_radial_invariants": topological_report,
         "shex_shapemap_and_cyclic_topology": shex_report,
         "shacl_extension_validation": shacl_extension_validation,
-        "container_10d_inspection": container_inspection
+        "container_10d_inspection": container_inspection,
+        "plenum_six_layer_readiness": plenum_readiness
     }))
 }
 
@@ -1414,9 +1425,22 @@ pub fn convert_3d_with_provenance(
         }
     }
 
-    // Persist O-Voxel volumetric sidecar (multi-segment M64HoloRecord clusters + VOX0 DAG nodes) when provided
+    // Persist O-Voxel volumetric sidecar (multi-segment M64HoloRecord clusters + VOX0 DAG nodes) when provided or discovered beside source_path
     let mut ovoxel_sidecar_path: Option<PathBuf> = None;
-    if let Some(ovoxel_val) = &overrides.ovoxel_sidecar_json {
+    let resolved_ovoxel: Option<Value> = match &overrides.ovoxel_sidecar_json {
+        Some(v) => Some(v.clone()),
+        None => {
+            let sibling_ovoxel = src_path.with_extension("ovoxel.json");
+            if sibling_ovoxel.is_file() {
+                fs::read(&sibling_ovoxel)
+                    .ok()
+                    .and_then(|raw| serde_json::from_slice::<Value>(&raw).ok())
+            } else {
+                None
+            }
+        }
+    };
+    if let Some(ovoxel_val) = &resolved_ovoxel {
         let ovoxel_fname = format!("{stem}.ovoxel.json");
         let ovoxel_p = out_dir.join(&ovoxel_fname);
         let ovoxel_bytes = serde_json::to_vec_pretty(ovoxel_val).unwrap_or_default();
@@ -1431,7 +1455,7 @@ pub fn convert_3d_with_provenance(
         ovoxel_sidecar_path = Some(ovoxel_p);
     }
 
-    // Emit companion UTF-8 N3 provenance graph & 7-Layer (L0-L6) manifest.q42.yaml
+    // Emit companion UTF-8 N3 provenance graph, sealed provenance .q42, & 7-Layer (L0-L6) manifest.q42.yaml
     let prov_n3_fname = format!("{stem}-provenance.n3");
     let prov_n3_path = out_dir.join(&prov_n3_fname);
     let prov_n3_content = format!(
@@ -1466,6 +1490,35 @@ pub fn convert_3d_with_provenance(
         new_sha256: Some(format!("{:x}", Sha256::digest(prov_n3_content.as_bytes()))),
         bytes: prov_n3_content.len(),
     });
+
+    let mut prov_q42_path: Option<PathBuf> = None;
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let q42_fname = format!("{stem}-provenance.q42");
+        let q42_p = out_dir.join(&q42_fname);
+        if let Ok(fmt) = crate::mcp_full::q42::infer_compile_format(Some("n3"), None) {
+            if let Ok((_, _, q42_sha)) = crate::mcp_full::q42::compile_file_to_q42(
+                &prov_n3_path,
+                prov_n3_content.len() as u64,
+                &q42_p,
+                fmt,
+                None,
+                false,
+                None,
+                true,
+            ) {
+                let q42_len = fs::metadata(&q42_p).map(|m| m.len() as usize).unwrap_or(0);
+                changed.push(crate::changelog_licensing::ChangedResourceDelta {
+                    key: q42_fname,
+                    op: "Added".into(),
+                    old_sha256: None,
+                    new_sha256: Some(q42_sha),
+                    bytes: q42_len,
+                });
+                prov_q42_path = Some(q42_p);
+            }
+        }
+    }
 
     let memf_tag = std::str::from_utf8(&MAGIC_MEMF).unwrap_or("MEMF");
     let impo_tag = std::str::from_utf8(&MAGIC_IMPO).unwrap_or("IMPO");
@@ -1695,6 +1748,7 @@ pub fn convert_3d_with_provenance(
         "archetype_compiled_crc32c": converted.archetype_compiled_digest,
         "archetype_bytes": converted.archetype_10d.len(),
         "provenance_n3_path": prov_n3_path,
+        "provenance_q42_path": prov_q42_path,
         "manifest_q42_yaml_path": manifest_path,
         "open_master_manifest_path": open_master_path,
         "ovoxel_sidecar_path": ovoxel_sidecar_path,
@@ -1708,6 +1762,235 @@ pub fn convert_3d_with_provenance(
         "license_tier": converted.license_tier.iri(),
         "changelog_head_rev": changelog.head_rev,
     }))
+}
+
+/// Webizen Plenum (`webizen-plenum`) 6-Layer Complete Open-World `.hmc` Asset Readiness Evaluator.
+///
+/// Validates `hmc-asset-schema/v2` manifests across all 6 open-world layers (Spatial/LODs/Proxies,
+/// Physics/Matter/Destructibility, Kinematics/Animation, Interactions/Affordances/NavMesh,
+/// Multi-Modal Sensory/Spectral/Acoustic, and World Persistence/Provenance) with class-conditional
+/// fail-closed gates, explicit `not_applicable_reason` enforcement, and remediation morphism cues.
+pub fn evaluate_plenum_six_layer_readiness(manifest: &Value) -> Value {
+    let asset_id = manifest
+        .get("@id")
+        .or_else(|| manifest.get("asset_id"))
+        .and_then(Value::as_str)
+        .unwrap_or("urn:plenum:asset:unknown");
+    let asset_class = manifest
+        .get("asset_class")
+        .and_then(Value::as_str)
+        .unwrap_or("prop_structure");
+
+    let has_na_reason = |obj: Option<&Value>| -> bool {
+        obj.and_then(|v| v.get("not_applicable_reason"))
+            .and_then(Value::as_str)
+            .map(|s| !s.trim().is_empty())
+            .unwrap_or(false)
+    };
+    let non_empty_str = |v: Option<&Value>| -> bool {
+        v.and_then(Value::as_str)
+            .map(|s| !s.trim().is_empty())
+            .unwrap_or(false)
+    };
+    let non_empty_arr = |v: Option<&Value>| -> bool {
+        v.and_then(Value::as_array)
+            .map(|a| !a.is_empty())
+            .unwrap_or(false)
+    };
+
+    let mut total_checks = 0usize;
+    let mut passed_checks = 0usize;
+    let mut any_fail_closed = false;
+
+    let mut eval_layer = |checks: Vec<(&str, bool, bool, &str, &str)>| -> Value {
+        let mut l_passed = 0usize;
+        let l_total = checks.len();
+        let mut l_blocked = false;
+        let mut cues = Vec::new();
+        for (gate_id, ok, fail_closed, msg, morphism) in checks {
+            total_checks += 1;
+            if ok {
+                passed_checks += 1;
+                l_passed += 1;
+            } else {
+                if fail_closed {
+                    l_blocked = true;
+                    any_fail_closed = true;
+                }
+                cues.push(json!({
+                    "gate_id": gate_id,
+                    "severity": if fail_closed { "FAIL_CLOSED" } else { "WARN" },
+                    "message": msg,
+                    "remediation_morphism": morphism
+                }));
+            }
+        }
+        json!({
+            "status": if l_blocked { "BLOCKED" } else if !cues.is_empty() { "WARN" } else { "PASS" },
+            "checks_passed": l_passed,
+            "checks_total": l_total,
+            "cues": cues
+        })
+    };
+
+    // Layer 1: Spatial Proxies, LODs & Streaming Topology
+    let l1 = manifest.get("spatial_topology");
+    let rp = l1.and_then(|v| v.get("render_profiles"));
+    let l1_1 = rp.and_then(|v| v.get("holo")).is_some()
+        && rp.and_then(|v| v.get("lod0")).is_some()
+        && rp.and_then(|v| v.get("lod1")).is_some()
+        && rp.and_then(|v| v.get("lod2")).is_some()
+        && rp.and_then(|v| v.get("impostor")).is_some();
+    let ch = l1.and_then(|v| v.get("collision_hulls"));
+    let l1_2 = non_empty_arr(ch.and_then(|v| v.get("simple")))
+        || has_na_reason(ch);
+    let vp = l1.and_then(|v| v.get("visibility_proxies"));
+    let l1_3 = non_empty_str(vp.and_then(|v| v.get("shadow_proxy")))
+        && vp.and_then(|v| v.get("sdf_gi_volume")).is_some()
+        && (asset_class != "prop_structure"
+            || non_empty_str(vp.and_then(|v| v.get("occlusion_blocker")))
+            || has_na_reason(vp));
+    let l1_4 = l1.and_then(|v| v.get("bounding_sphere_m")).and_then(Value::as_f64).map(|r| r > 0.0).unwrap_or(false)
+        && l1.and_then(|v| v.get("aabb_min_m")).is_some()
+        && l1.and_then(|v| v.get("aabb_max_m")).is_some()
+        && l1.and_then(|v| v.get("streaming")).is_some();
+    let l1_report = eval_layer(vec![
+        ("L1.1", l1_1, true, "Missing HOLO 0x0306, LOD0/LOD1/LOD2, or IMPO impostor profile", "hypermedia.manifold.compile_10d_pbr"),
+        ("L1.2", l1_2, asset_class != "flora", "Missing simple/complex collision hulls (or explicit not_applicable_reason)", "hypermedia.physics.build_collision_hull"),
+        ("L1.3", l1_3, true, "Missing shadow proxy, SDF/GI volume, or occlusion blocker for structure", "hypermedia.manifold.compile_10d_pbr"),
+        ("L1.4", l1_4, true, "Missing positive bounding_sphere_m, AABB, or streaming metadata", "qualia.topology.harbour_gtop_geometry_graphs"),
+    ]);
+
+    // Layer 2: Physical Properties, Matter & Destructibility
+    let l2 = manifest.get("physics_matter");
+    let dyn_v = l2.and_then(|v| v.get("dynamics"));
+    let l2_1 = asset_class == "terrain_zone"
+        || (dyn_v.and_then(|v| v.get("mass_kg")).and_then(Value::as_f64).map(|m| m > 0.0).unwrap_or(false)
+            && dyn_v.and_then(|v| v.get("friction_static")).is_some());
+    let l2_2 = non_empty_arr(l2.and_then(|v| v.get("surface_materials")));
+    let frac = l2.and_then(|v| v.get("fracture_destructibility"));
+    let l2_3 = frac.and_then(|v| v.get("destructible")).and_then(Value::as_bool) == Some(true)
+        || has_na_reason(frac);
+    let thermo = l2.and_then(|v| v.get("thermodynamics_weathering"));
+    let l2_4 = thermo.is_some()
+        && (thermo.and_then(|v| v.get("thermal_emission_c")).is_some()
+            || thermo.and_then(|v| v.get("ignition_temp_c")).is_some()
+            || has_na_reason(thermo));
+    let l2_report = eval_layer(vec![
+        ("L2.1", l2_1, asset_class != "flora", "Missing rigid/soft-body dynamics (mass_kg > 0, friction)", "hypermedia.physics.compile_rigid_body"),
+        ("L2.2", l2_2, true, "Missing physical surface material tags (traction/footstep/impact lookup)", "hypermedia.surface.compile_bsdf_graph"),
+        ("L2.3", l2_3, asset_class == "prop_structure" || asset_class == "fauna", "Missing fracture hierarchy or explicit not_applicable_reason", "hypermedia.physics.fracture_voronoi"),
+        ("L2.4", l2_4, true, "Missing thermodynamics/weathering profile (thermal_emission_c / ignition_temp_c)", "hypermedia.electromagnetics.compile_emf"),
+    ]);
+
+    // Layer 3: Kinematics, Animation & Procedural Motion
+    let l3 = manifest.get("kinematics_animation");
+    let rig = l3.and_then(|v| v.get("rig"));
+    let needs_rig = matches!(asset_class, "fauna" | "vehicle");
+    let l3_1 = if needs_rig {
+        rig.and_then(|v| v.get("joint_count")).and_then(Value::as_u64).unwrap_or(0) > 0
+            && non_empty_str(rig.and_then(|v| v.get("section")))
+    } else if asset_class == "flora" {
+        l3.and_then(|v| v.get("secondary_motion")).and_then(|v| v.get("wind_hierarchy_vcol")).is_some()
+            || has_na_reason(l3)
+    } else {
+        l3.is_some() || has_na_reason(l3)
+    };
+    let l3_2 = if asset_class == "fauna" {
+        non_empty_arr(l3.and_then(|v| v.get("ik_targets")))
+            && l3.and_then(|v| v.get("secondary_motion")).is_some()
+    } else {
+        true
+    };
+    let clips = l3.and_then(|v| v.get("state_graph")).and_then(|v| v.get("clips")).and_then(Value::as_object);
+    let l3_3 = if needs_rig {
+        clips.map(|m| {
+            !m.is_empty()
+                && m.values().all(|c| {
+                    c.get("duration_s").and_then(Value::as_f64).map(|d| d > 0.0).unwrap_or(false)
+                        && c.get("propulsion_window").is_some()
+                })
+        }).unwrap_or(false)
+    } else {
+        true
+    };
+    let l3_report = eval_layer(vec![
+        ("L3.1", l3_1, needs_rig || asset_class == "flora", "Missing SKL1/SKL2 rig (fauna/vehicle) or wind hierarchy (flora)", "hypermedia.kinetics.compile_skl2_rig"),
+        ("L3.2", l3_2, asset_class == "fauna", "Missing IK contact targets or secondary spring-damper chains", "hypermedia.kinetics.bind_ik_targets"),
+        ("L3.3", l3_3, needs_rig, "Missing clip state_graph propulsion_window / duration_s metadata", "hypermedia.kinetics.compile_clip_state_graph"),
+    ]);
+
+    // Layer 4: Interactions, Affordances & Trigger Volumes
+    let l4 = manifest.get("interactions_affordances");
+    let l4_1 = non_empty_arr(l4.and_then(|v| v.get("trigger_volumes")))
+        && non_empty_arr(l4.and_then(|v| v.get("smart_object_slots")));
+    let sm = l4.and_then(|v| v.get("state_machine"));
+    let needs_vbc = matches!(asset_class, "fauna" | "vehicle" | "story_overlay");
+    let l4_2 = non_empty_str(sm.and_then(|v| v.get("controller")))
+        && (non_empty_str(sm.and_then(|v| v.get("controller_vbc"))) || !needs_vbc)
+        && non_empty_str(sm.and_then(|v| v.get("script_abi")));
+    let l4_3 = l4.and_then(|v| v.get("navigation_markup")).is_some();
+    let l4_report = eval_layer(vec![
+        ("L4.1", l4_1, true, "Missing trigger_volumes or EONT smart_object_slots", "qualia.manifold.compile_ssm1_and_eont_affordances"),
+        ("L4.2", l4_2, needs_vbc, "Missing script_abi, runtime controller.vibe, or VBC1 controller_vbc", "qualia.vibe.compile_vbc1"),
+        ("L4.3", l4_3, asset_class != "flora", "Missing NavMesh carving / traversal cost markup", "hypermedia.navmesh.compile_obstacle_markup"),
+    ]);
+
+    // Layer 5: Multi-Modal Sensory, Spectral & Acoustic Profiles
+    let l5 = manifest.get("sensory_spectral_acoustic");
+    let opt = l5.and_then(|v| v.get("surface_optical"));
+    let l5_1 = non_empty_str(opt.and_then(|v| v.get("albedo")))
+        && non_empty_str(opt.and_then(|v| v.get("normal")))
+        && non_empty_str(opt.and_then(|v| v.get("orm")))
+        && l5.and_then(|v| v.get("overlay_receivers")).is_some();
+    let ac = l5.and_then(|v| v.get("acoustic_profile"));
+    let l5_2 = non_empty_arr(ac.and_then(|v| v.get("cues")))
+        && ac.and_then(|v| v.get("acoustic_material")).is_some();
+    let nv = l5.and_then(|v| v.get("non_visual_stimuli"));
+    let l5_3 = non_empty_str(nv.and_then(|v| v.get("emf_entry")))
+        || has_na_reason(nv);
+    let l5_report = eval_layer(vec![
+        ("L5.1", l5_1, true, "Missing PBR/spectral maps (albedo/normal/orm) or overlay_receivers", "hypermedia.surface.pack_pbr_set"),
+        ("L5.2", l5_2, asset_class != "flora", "Missing .qac audio cues or acoustic material coefficients", "hypermedia.acoustics.encode_aac"),
+        ("L5.3", l5_3, matches!(asset_class, "fauna" | "terrain_zone"), "Missing non-visual stimuli (.emf thermal/EM or scent radius)", "hypermedia.electromagnetics.compile_emf"),
+    ]);
+
+    // Layer 6: World Persistence, Provenance & Lifecycle Metadata
+    let l6 = manifest.get("persistence_provenance");
+    let l6_1 = l6.and_then(|v| v.get("serialization")).is_some()
+        && l6.and_then(|v| v.get("ecology_lifecycle")).is_some();
+    let prov = l6.and_then(|v| v.get("provenance_rights"));
+    let l6_2 = non_empty_str(prov.and_then(|v| v.get("creator")))
+        && non_empty_str(prov.and_then(|v| v.get("license_spdx")))
+        && non_empty_str(prov.and_then(|v| v.get("qecp_signature_alg")));
+    let l6_report = eval_layer(vec![
+        ("L6.1", l6_1, matches!(asset_class, "fauna" | "flora" | "terrain_zone"), "Missing serialization delta fields or ecology_lifecycle rules", "qualia.ontology.compile_q42"),
+        ("L6.2", l6_2, true, "Missing creator, license_spdx, or QECP hybrid signature algorithm", "qualia.security.sign_qecp_hmc"),
+    ]);
+
+    let score = if total_checks == 0 {
+        0
+    } else {
+        ((passed_checks * 100) / total_checks) as u64
+    };
+
+    json!({
+        "schema": PLENUM_ASSET_SCHEMA_V2,
+        "asset_id": asset_id,
+        "asset_class": asset_class,
+        "promotion_gate": if any_fail_closed { "BLOCKED" } else { "PASS" },
+        "completeness_score_0_100": score,
+        "checks_passed": passed_checks,
+        "checks_total": total_checks,
+        "layers": {
+            "L1_spatial_topology": l1_report,
+            "L2_physics_matter": l2_report,
+            "L3_kinematics_animation": l3_report,
+            "L4_interactions_affordances": l4_report,
+            "L5_sensory_spectral_acoustic": l5_report,
+            "L6_persistence_provenance": l6_report
+        }
+    })
 }
 
 #[cfg(test)]
@@ -1729,6 +2012,12 @@ mod tests {
         let root = unique_tmp_dir("exhibit");
         let obj_path = root.join("specimen.obj");
         fs::write(&obj_path, b"v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n").unwrap();
+        let ovoxel_sibling = root.join("specimen.ovoxel.json");
+        fs::write(
+            &ovoxel_sibling,
+            br#"{"schema":"synth.ovoxel-volumetric-sidecar/v1","voxel_resolution":512}"#,
+        )
+        .unwrap();
 
         // Fail-closed: VIS_ONLY rejects non-visible standpoint before creating out_dir
         let blocked_out = root.join("blocked_out");
@@ -1770,6 +2059,14 @@ mod tests {
         assert_eq!(receipt["emf_first_v4"]["physiological_iovr_v2_bytes"], 8);
         assert_eq!(receipt["emf_first_v4"]["impostor_v2_tag"], "IMPO");
         assert_eq!(receipt["emf_first_v4"]["impostor_v2_plane_align_bytes"], 64);
+        assert!(
+            PathBuf::from(receipt["ovoxel_sidecar_path"].as_str().expect("auto-discovered ovoxel")).is_file(),
+            "companion .ovoxel.json must be auto-discovered and sealed"
+        );
+        assert!(
+            PathBuf::from(receipt["provenance_q42_path"].as_str().expect("provenance_q42_path")).is_file(),
+            "companion -provenance.q42 must be compiled and sealed"
+        );
 
         let om_path = PathBuf::from(
             receipt["open_master_manifest_path"]
@@ -1790,5 +2087,78 @@ mod tests {
         assert!(manifest_yaml.contains("specimen-open-master.json"));
 
         let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn plenum_six_layer_readiness_passes_complete_fauna_and_blocks_missing_vbc1() {
+        let complete = json!({
+            "@id": "https://ecopunk.org/entity/taxa/macropus-giganteus",
+            "asset_class": "fauna",
+            "spatial_topology": {
+                "bounding_sphere_m": 1.35,
+                "aabb_min_m": [-0.3, 0.0, -1.2],
+                "aabb_max_m": [0.3, 1.72, 0.45],
+                "streaming": { "priority_weight": 0.85 },
+                "render_profiles": { "holo": {}, "lod0": {}, "lod1": {}, "lod2": {}, "impostor": {} },
+                "collision_hulls": { "simple": [{ "shape": "capsule" }] },
+                "visibility_proxies": { "shadow_proxy": "dist/lods/lod2.10d", "sdf_gi_volume": {} }
+            },
+            "physics_matter": {
+                "dynamics": { "mass_kg": 54.0, "friction_static": 0.75 },
+                "surface_materials": [{ "tag": "ecopunk:MatMammalianPelage" }],
+                "fracture_destructibility": { "destructible": false, "not_applicable_reason": "Non-violent fauna invariant" },
+                "thermodynamics_weathering": { "thermal_emission_c": 36.2 }
+            },
+            "kinematics_animation": {
+                "rig": { "section": "SKL1", "joint_count": 28 },
+                "ik_targets": [{ "id": "ik_foot_l" }],
+                "secondary_motion": { "spring_chains": [{ "joints": ["left_ear"] }] },
+                "state_graph": {
+                    "clips": {
+                        "rest":   { "duration_s": 4.8,   "propulsion_window": [0.0, 0.0] },
+                        "walk":   { "duration_s": 1.333, "propulsion_window": [0.25, 0.68] },
+                        "active": { "duration_s": 0.667, "propulsion_window": [0.36, 0.96] }
+                    }
+                }
+            },
+            "interactions_affordances": {
+                "trigger_volumes": [{ "id": "trig_wake" }],
+                "smart_object_slots": [{ "affordance_iri": "ecopunk:InspectableSpecimen" }],
+                "state_machine": {
+                    "script_abi": "vibe:0.2/actor-soa",
+                    "controller": "source/actuation.vibe",
+                    "controller_vbc": "dist/actuation.vbc"
+                },
+                "navigation_markup": { "navmesh_carve": "dynamic_obstacle" }
+            },
+            "sensory_spectral_acoustic": {
+                "surface_optical": { "albedo": "a.png", "normal": "n.png", "orm": "o.png" },
+                "overlay_receivers": { "accepts_decals": false },
+                "acoustic_profile": { "cues": [{ "id": "cue.vocal" }], "acoustic_material": { "absorption": 0.42 } },
+                "non_visual_stimuli": { "emf_entry": "dist/field.emf" }
+            },
+            "persistence_provenance": {
+                "serialization": { "delta_fields": ["world_pos64"] },
+                "ecology_lifecycle": { "activity_schedule": "crepuscular" },
+                "provenance_rights": {
+                    "creator": "Timothy Charles Holborn",
+                    "license_spdx": "CC-BY-NC-ND-4.0",
+                    "qecp_signature_alg": "ed25519+ml-dsa-87"
+                }
+            }
+        });
+        let pass_report = evaluate_plenum_six_layer_readiness(&complete);
+        assert_eq!(pass_report["promotion_gate"], "PASS");
+        assert_eq!(pass_report["completeness_score_0_100"], 100);
+
+        let mut incomplete = complete.clone();
+        incomplete["interactions_affordances"]["state_machine"]["controller_vbc"] = Value::Null;
+        let blocked = evaluate_plenum_six_layer_readiness(&incomplete);
+        assert_eq!(blocked["promotion_gate"], "BLOCKED");
+        assert_eq!(blocked["layers"]["L4_interactions_affordances"]["status"], "BLOCKED");
+        assert_eq!(
+            blocked["layers"]["L4_interactions_affordances"]["cues"][0]["remediation_morphism"],
+            "qualia.vibe.compile_vbc1"
+        );
     }
 }

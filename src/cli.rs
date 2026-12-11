@@ -127,6 +127,8 @@ pub fn run() {
         let mut creator = "Timothy Charles Holborn".to_string();
         let mut notice = None;
         let mut uri = "urn:qualia:converted:asset".to_string();
+        let mut quality_profile: Option<String> = None;
+        let mut emit_open_master = false;
         let mut i = 1;
         while i < args.len() {
             match args[i].as_str() {
@@ -136,6 +138,8 @@ pub fn run() {
                 "--creator" if i + 1 < args.len() => { creator = args[i + 1].clone(); i += 2; }
                 "--attribution" if i + 1 < args.len() => { notice = Some(args[i + 1].clone()); i += 2; }
                 "--uri" if i + 1 < args.len() => { uri = args[i + 1].clone(); i += 2; }
+                "--quality-profile" if i + 1 < args.len() => { quality_profile = Some(args[i + 1].clone()); i += 2; }
+                "--emit-open-master" => { emit_open_master = true; i += 1; }
                 _ => i += 1,
             }
         }
@@ -145,7 +149,9 @@ pub fn run() {
             "spdx_license": license,
             "creator": creator,
             "attribution_notice": notice,
-            "asset_uri": uri
+            "asset_uri": uri,
+            "quality_profile": quality_profile,
+            "emit_open_master_manifest": emit_open_master
         }))
         .map(|rep| println!("{}", serde_json::to_string_pretty(&rep).unwrap()))
     } else if args.first().is_some_and(|arg| arg == "find") {

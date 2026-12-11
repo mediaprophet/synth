@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "synth": {
-      "command": "C:\\github\\synth\\target-prod\\debug\\synth-mcp.exe",
+      "command": "C:\\Users\\Hp\\AppData\\Local\\Programs\\Webizen AI Synth\\synth.exe",
       "args": ["mcp"],
       "env": {
         "SYNTH_INPUT_ROOT": "C:\\github",

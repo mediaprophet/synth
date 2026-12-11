@@ -9,7 +9,7 @@ I1 green (portal wasm EXIT=0). Log:
 
 ## Pin
 
-Replace QualiaDB workspace etalon / naga `rev` currently
+Replace QualiaDB workspace etalon / prism `rev` currently
 `1cb112dd59de44330f981f6b2d3195ffa2e8514d` with
 `143a1d7538ceae867ceab1dc7e43126bc688752f` (etalon `0.0.41.3`, includes
 `4c99669` SSBO-align skip and Forge production-core).

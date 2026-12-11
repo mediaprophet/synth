@@ -503,7 +503,7 @@
         "P15"
       ],
       "fixture_id": "forge_stages",
-      "fixture_description": "Generated/Naga/pipeline/oracle/profile stages",
+      "fixture_description": "Generated/Prism/pipeline/oracle/profile stages",
       "method": "Retain actual checkpoints and adapter identity",
       "threshold": "No silent skip promoted to pass",
       "backend": "Native + browser",

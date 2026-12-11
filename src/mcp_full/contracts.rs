@@ -1171,7 +1171,7 @@ pub(super) fn catalogue() -> Value {
             ]), Value::Null),
             "hypermedia.radiance.verify_multi_backend_shader_bundle" => ("record", json!([
                 {"field":"valid","type":"scalar","kind":"bool"},
-                {"field":"naga_validated","type":"scalar","kind":"bool"},
+                {"field":"prism_validated","type":"scalar","kind":"bool"},
                 {"field":"webgl2_sanitized","type":"scalar","kind":"bool"},
                 {"field":"combined_texture_units","type":"scalar","kind":"u64","when":"webgl2_strict=true"}
             ]), Value::Null),

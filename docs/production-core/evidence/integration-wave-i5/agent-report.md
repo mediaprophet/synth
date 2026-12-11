@@ -28,7 +28,7 @@ Github QualiaDB HEAD compiled against: `7296c131a410831a143165999b329ba74abd123e
 
 Measured with `cargo metadata --offline --format-version 1 --filter-platform wasm32-unknown-unknown` from `native/world-host` (2026-11-17). Not invented:
 
-- resolved wasm provider crates (`etalon*` / `naga` / `naga-types`): **24**, all `source` ending `#143a1d7538ceae867ceab1dc7e43126bc688752f`
+- resolved wasm provider crates (`etalon*` / `prism` / `prism-types`): **24**, all `source` ending `#143a1d7538ceae867ceab1dc7e43126bc688752f`
 - `Cargo.lock` `etalon.git` providers: **31**, same pin
 
 `receipt.py` now fingerprints `core=Path('C:/github/qualiaDB/crates/qualia-core-db')` and asserts those counts + pin.

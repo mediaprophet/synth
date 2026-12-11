@@ -61,7 +61,7 @@ Core directly depends on qualia-inference-kernel, not etalon-inference-kernel. I
 - MCP standalone4MiB wire budget and actual stdio full-catalogue regression after installed Antigravity reproduced the old internal budget refusal.
 - Retained EMF state and recovery plus explicit pending/uploaded/unavailable status; four real codec/state tests now passed.
 - Portal render_emf_preview(amplitude_gain): bounded1024², explicit z=0/t=0 WebGPU phase/sigma diagnostic, display-only gain, submission-only receipt. Actual canvas pixels remain separate acceptance.
-- Etalon shadow receiver-plane correction uses actual per-tap fractional bilinear support, bounded singular/grazing fallback, forward-Z sign and nonzero precision floor. Source frozen; CPU analytic cases and full WGSL/Naga validation await execution. Shader is re-exported into Qualia, not duplicated.
+- Etalon shadow receiver-plane correction uses actual per-tap fractional bilinear support, bounded singular/grazing fallback, forward-Z sign and nonzero precision floor. Source frozen; CPU analytic cases and full WGSL/Prism validation await execution. Shader is re-exported into Qualia, not duplicated.
 
 ## Renderer checks required on resume
 

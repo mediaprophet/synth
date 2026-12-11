@@ -77,7 +77,7 @@ Live I6 force-GL receipt: `hasNavigatorGpu: true` and `selected_backend: "webgl2
 
 Pin `143a1d7538ceae867ceab1dc7e43126bc688752f` is in:
 
-- QualiaDB workspace `Cargo.toml` (etalon/naga revs)
+- QualiaDB workspace `Cargo.toml` (etalon/prism revs)
 - QualiaDB workspace `Cargo.lock` (`1cb112d` = 0)
 - Hypermedia crate `Cargo.toml` files and `Cargo.lock` (`1cb112d` = 0, `a326f82` = 0)
 - Website world-host `Cargo.lock` and served `runtime-identity.json`

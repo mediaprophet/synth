@@ -244,7 +244,7 @@ qualification and not a GPU rewrite campaign.
 | yes | yes | unit tests only | **no** |
 
 Source: `production_lowering/{mod.rs,admission.rs,wgsl.rs,tests.rs}`. Unit
-tests emit geometry WGSL and run Naga parse/validate on the host. No
+tests emit geometry WGSL and run Prism parse/validate on the host. No
 generated → pipeline → oracle GPU execution of this new lowering path. The
 historical AffineF32 probe is a different kernel. GPU unavailability was
 honestly recorded as unsupported Metal in `forge-negative-checks.json`; that

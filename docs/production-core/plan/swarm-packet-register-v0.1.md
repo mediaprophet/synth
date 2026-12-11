@@ -339,7 +339,7 @@ Read alongside the implementation plan and specification v0.2. Hours include the
 **Deliverables**
 
 - Checked indices, tail paths, loops, barriers, alias/effect rules and ABI layouts.
-- Generated -> Naga -> pipeline -> oracle stages with real execution receipts.
+- Generated -> Prism -> pipeline -> oracle stages with real execution receipts.
 
 **Acceptance**
 

@@ -47,7 +47,7 @@ All logs UTF-8 under each repo `target-production-core/logs/` except wasm.
 | Check | Command | Exit | Errors | Warnings of note |
 |---|---|---|---|---|
 | QualiaDB lib, no default features | `cargo --config .cargo/production-core.toml check --offline --no-default-features -p qualia-core-db -j 1` | 0 | 0 | 0 (GPU/portal not built) |
-| Etalon native | `cargo check --offline -j 1 -p etalon -p etalon-hal -p etalon-render -p etalon-wgsl-forge -p naga` | 0 | 0 | 0 |
+| Etalon native | `cargo check --offline -j 1 -p etalon -p etalon-hal -p etalon-render -p etalon-wgsl-forge -p prism` | 0 | 0 | 0 |
 | Hypermedia | `cargo check --offline -j 1 -p asset-production-vibe` | 0 | 0 | `production_simplify` dead fields; pre-existing `video-h264-codec` / `radiance-color-grading` unused |
 | Synth | `cargo check --offline -j 1 -p synth --no-default-features` into `synth/target-production-core` | 0 | 0 | same Hypermedia warnings + `set_adapter_info` unused |
 | QualiaDB GPU (default features, sibling Etalon) | same config, **with** default features | 0 | 0 | Forge unused imports in `acoustic_fdtd.rs`; `etalon-wasm` `fetch_update` deprecated; `set_adapter_info` unused |

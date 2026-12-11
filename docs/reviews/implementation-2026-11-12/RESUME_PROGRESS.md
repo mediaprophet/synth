@@ -24,7 +24,7 @@ The user requires source limits to be dynamically allocated based on the asset. 
 - Real valid presentation-container fixtures, explicit production16/attribute-discard fixture, EMF dispatch work/integrity assertions, analytic closed Boolean volume/replay checks.
 - MCP catalogue transport raised to bounded4MiB after the actual installed Antigravity SDK reproduced the old internal response-budget refusal. Wire-level regression added; full SDK parity pending new binary.
 - Portal retains one bounded accepted EMF through early initialization/device recovery and failed replacement. Explicit pending/uploaded/unavailable state and direct bounded WebGPU phase/sigma slice API are implemented. The conversion is a diagnostic, not calibrated RGB. Actual CPU lifecycle tests and staged WASM/browser checks remain pending.
-- Etalon receiver-plane PCF correction follows actual per-tap bilinear support. Analytic slope/contact/singular cases plus complete-shader Naga validation are authored; tests and real shadow comparisons pending.
+- Etalon receiver-plane PCF correction follows actual per-tap bilinear support. Analytic slope/contact/singular cases plus complete-shader Prism validation are authored; tests and real shadow comparisons pending.
 
 ## Visual review
 
