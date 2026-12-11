@@ -54,7 +54,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/qualiaDB
-          ref: 0.0.41.3
+          ref: 0.0.41.4
           path: qualiaDB
 
       - uses: actions/checkout@v5
@@ -72,13 +72,13 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/Aether
-          ref: 341b3fcb276353b3d80d03974444b0e1195a6f96
+          ref: ec533cf302b65f6b3acb80c80ca0295dabf60753
           path: Aether
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/etalon
-          ref: c8e5e6ad6c983bb93fe8523df65eaca710f9b4ea
+          ref: d703296c64a972d9fc87f1d7c031e620ac7b0862
           path: etalon
 
       - name: Install Rust toolchain
@@ -204,7 +204,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/qualiaDB
-          ref: 0.0.41.3
+          ref: 0.0.41.4
           path: qualiaDB
 
       - uses: actions/checkout@v5
@@ -227,13 +227,13 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/Aether
-          ref: 341b3fcb276353b3d80d03974444b0e1195a6f96
+          ref: ec533cf302b65f6b3acb80c80ca0295dabf60753
           path: Aether
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/etalon
-          ref: c8e5e6ad6c983bb93fe8523df65eaca710f9b4ea
+          ref: d703296c64a972d9fc87f1d7c031e620ac7b0862
           path: etalon
 
       - name: Install Rust toolchain
