@@ -1,0 +1,45 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix qgis: <https://qualia.webizen.org/ns/gis#> .
+
+# Copyright (c) 2026 Timothy Charles Holborn. CC BY-NC-ND 4.0.
+# OpenStreetMap vector data (c) OpenStreetMap contributors, ODbL-1.0.
+
+<https://qualia.webizen.org/gis/highres/talbingo-jounama-pondage-tumut3-nsw>
+    a qgis:HighResRegionalGISDataset, prov:Entity ;
+    rdfs:label "Talbingo / Jounama Pondage / Tumut 3 Power Station (NSW)"@en ;
+    dct:creator "Timothy Charles Holborn" ;
+    dct:rights "Copyright (c) 2026 Timothy Charles Holborn" ;
+    dct:license <https://creativecommons.org/licenses/by-nc-nd/4.0/> ;
+    qgis:upstreamLicense <https://opendatacommons.org/licenses/odbl/1-0/> ;
+    qgis:upstreamAttribution "OpenStreetMap vector data (c) OpenStreetMap contributors, ODbL-1.0" ;
+    qgis:elevationSource "OpenTopoData SRTM30m API (https://api.opentopodata.org/v1/srtm30m)" ;
+    prov:generatedAtTime "2026-12-11T00:38:57.170238+00:00"^^xsd:dateTime ;
+    qgis:payloadFile "talbingo-highres-gis.json" ;
+    qgis:payloadSha256 "ee0d3a08cd515938fbd0bf71dbd102143c5c119794a8c5807182b940f3e23424" ;
+    qgis:osmRawSha256 "de0a9d8e9b3a8bb7f2bc9cf9b67c120b981255b9ef0319b3a2576aa1ccdd1209" ;
+    qgis:bboxSouth "-35.61"^^xsd:double ;
+    qgis:bboxWest "148.275"^^xsd:double ;
+    qgis:bboxNorth "-35.56"^^xsd:double ;
+    qgis:bboxEast "148.325"^^xsd:double ;
+    qgis:extentEastWestM "4521.5"^^xsd:double ;
+    qgis:extentNorthSouthM "5559.8"^^xsd:double ;
+    qgis:osmRawElements "11036"^^xsd:integer ;
+    qgis:waterwayCount "15"^^xsd:integer ;
+    qgis:waterBodyCount "3"^^xsd:integer ;
+    qgis:roadCount "90"^^xsd:integer ;
+    qgis:bridgeCount "3"^^xsd:integer ;
+    qgis:infrastructureCount "210"^^xsd:integer ;
+    qgis:landmarkCount "39"^^xsd:integer ;
+    qgis:buildingCount "81"^^xsd:integer ;
+    qgis:totalRoadLengthM "83206.4"^^xsd:double ;
+    qgis:totalWaterwayLengthM "28619.9"^^xsd:double ;
+    qgis:elevationMinM "353.0"^^xsd:double ;
+    qgis:elevationMaxM "1083.0"^^xsd:double ;
+    qgis:elevationMeanM "519.483"^^xsd:double ;
+    qgis:elevationReliefM "730.0"^^xsd:double ;
+    qgis:elevationGridPoints "1089"^^xsd:integer .

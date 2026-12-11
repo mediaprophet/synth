@@ -1,0 +1,45 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix qgis: <https://qualia.webizen.org/ns/gis#> .
+
+# Copyright (c) 2026 Timothy Charles Holborn. CC BY-NC-ND 4.0.
+# OpenStreetMap vector data (c) OpenStreetMap contributors, ODbL-1.0.
+
+<https://qualia.webizen.org/gis/highres/cotter-reserve-campground-act>
+    a qgis:HighResRegionalGISDataset, prov:Entity ;
+    rdfs:label "Cotter Reserve / Campground & Murrumbidgee Confluence (ACT)"@en ;
+    dct:creator "Timothy Charles Holborn" ;
+    dct:rights "Copyright (c) 2026 Timothy Charles Holborn" ;
+    dct:license <https://creativecommons.org/licenses/by-nc-nd/4.0/> ;
+    qgis:upstreamLicense <https://opendatacommons.org/licenses/odbl/1-0/> ;
+    qgis:upstreamAttribution "OpenStreetMap vector data (c) OpenStreetMap contributors, ODbL-1.0" ;
+    qgis:elevationSource "OpenTopoData SRTM30m API (https://api.opentopodata.org/v1/srtm30m)" ;
+    prov:generatedAtTime "2026-12-11T00:38:57.055121+00:00"^^xsd:dateTime ;
+    qgis:payloadFile "cotter-highres-gis.json" ;
+    qgis:payloadSha256 "59dcbfc35fb255ebe672b0a1852b6fb3f323ab5bdb39571d31a5d3cd04eaa427" ;
+    qgis:osmRawSha256 "f579226b23a1d6ebe0c82b8a22094c7eee1e1da4ec912c8bab81ea43d6b6cb0d" ;
+    qgis:bboxSouth "-35.335"^^xsd:double ;
+    qgis:bboxWest "148.93"^^xsd:double ;
+    qgis:bboxNorth "-35.315"^^xsd:double ;
+    qgis:bboxEast "148.96"^^xsd:double ;
+    qgis:extentEastWestM "2721.6"^^xsd:double ;
+    qgis:extentNorthSouthM "2223.9"^^xsd:double ;
+    qgis:osmRawElements "10851"^^xsd:integer ;
+    qgis:waterwayCount "83"^^xsd:integer ;
+    qgis:waterBodyCount "7"^^xsd:integer ;
+    qgis:roadCount "197"^^xsd:integer ;
+    qgis:bridgeCount "10"^^xsd:integer ;
+    qgis:infrastructureCount "229"^^xsd:integer ;
+    qgis:landmarkCount "219"^^xsd:integer ;
+    qgis:buildingCount "59"^^xsd:integer ;
+    qgis:totalRoadLengthM "50095.5"^^xsd:double ;
+    qgis:totalWaterwayLengthM "90894.0"^^xsd:double ;
+    qgis:elevationMinM "462.0"^^xsd:double ;
+    qgis:elevationMaxM "665.0"^^xsd:double ;
+    qgis:elevationMeanM "528.637"^^xsd:double ;
+    qgis:elevationReliefM "203.0"^^xsd:double ;
+    qgis:elevationGridPoints "775"^^xsd:integer .
