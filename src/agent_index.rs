@@ -11,7 +11,7 @@ const MAX_FIND_RESULTS: usize = 400;
 pub const SCHEMA: &str = "synth.find/v1";
 pub const PRODUCT_NAME: &str = "Webizen AI Synth";
 /// Public release id. Cargo.toml stays SemVer `0.1.0` (Cargo rejects four-part versions).
-pub const RELEASE_VERSION: &str = "0.0.41.23";
+pub const RELEASE_VERSION: &str = "0.0.41.32";
 pub const ROLE: &str = "development tool (produce, preview, compile)";
 pub const RUNTIME: &str = "QualiaPortal + world host";
 
@@ -197,6 +197,11 @@ const TOOLS: &[ToolHit] = &[
         haystack: "verify outputs 10d png svg emf m64 q42 hmc crc render pass fail",
         invoke: "Pass export_dir. Returns a pass|fail|error matrix over sealed deliverables.",
     },
+    ToolHit {
+        name: "synth_workspace",
+        haystack: "workspace output root folder project run runs layout artifacts previews receipts scratch staged clean gc garbage backup relocate",
+        invoke: "action=status|set_root|new_run|list_projects|clean|relocate. Persists ~/.synth/workspace.json (e.g. C:\\synth-output) and cleans garbage (dry-run unless apply=true).",
+    },
 ];
 
 const NOTES: &[Note] = &[
@@ -231,6 +236,10 @@ const NOTES: &[Note] = &[
     Note {
         tokens: &["colab", "trellis", "trellis2", "ovoxel", "a100", "l4", "burst"],
         text: "Heavy 24GB+ VRAM / 83GB High-RAM jobs (microsoft/TRELLIS.2-4B O-Voxel 3D + 4K PBR and multi-GB ontology .q42 compilation) run via synth_colab (CLI: synth colab) over HTTPS tunnel or Google Drive queue, automatically sealing Holographic .10d v2 (HOLO 0x0306) and .q42 volumes locally.",
+    },
+    Note {
+        tokens: &["workspace", "clean", "garbage", "backup", "runs", "output"],
+        text: "Configure an external production root (e.g. C:\\synth-output) with synth_workspace action=set_root (CLI: synth workspace set-root C:\\synth-output --sync-clients). Pass project=<slug> on synth_produce_present to organize outputs under projects/<project>/runs/<run-id>/{artifacts,previews,receipts,scratch}.",
     },
 ];
 

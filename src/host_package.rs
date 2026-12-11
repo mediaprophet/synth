@@ -24,6 +24,9 @@ impl NativeOutputRoot {
                 .map_err(|_| "Output root cannot be resolved")?,
         })
     }
+    pub fn canonical_path(&self) -> &Path {
+        &self.canonical
+    }
     fn destination(&self, name: &str) -> Result<PathBuf, String> {
         self.destination_with_ext(name, ".hmc", "Use a visible HMC filename without directory components")
     }

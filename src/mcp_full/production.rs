@@ -30,6 +30,8 @@ struct ProduceArg {
     wait_ms: Option<u64>,
     gpu_backend: Option<String>,
     verify_outputs: Option<bool>,
+    project: Option<String>,
+    run_id: Option<String>,
 }
 
 pub(super) struct InputRoot { configured: PathBuf, canonical: PathBuf }
@@ -145,21 +147,118 @@ pub(super) fn produce(mcp: &StandaloneSynthMcp, args: Value) -> Result<Value, To
     if !parsed.preview_assets.is_empty() && parsed.export_dir.is_none() {
         return Err(ToolError::new("invalid_arguments", "preview_assets requires export_dir"));
     }
-    let hmc = destination(mcp, parsed.out_hmc.as_deref(), ".hmc")?;
-    let html = destination(mcp, parsed.present_html.as_deref(), ".html")?;
-    let export = destination(mcp, parsed.export_dir.as_deref(), "")?;
-    let receipt_path = destination(mcp, parsed.receipt_json.as_deref(), ".json")?;
-    let mut destinations: Vec<PathBuf> = [&hmc, &html, &export, &receipt_path].into_iter().flatten().cloned().collect();
-    let mut previews = Vec::new();
-    for (index, key) in parsed.preview_assets.iter().enumerate() {
-        if !key.ends_with(".10d") || parsed.preview_assets[..index].contains(key) {
-            return Err(ToolError::new("invalid_arguments", "Preview assets must be distinct .10d resource keys"));
+    #[cfg(not(target_arch = "wasm32"))]
+    let allocated_run = if let Some(proj_slug) = parsed.project.as_deref() {
+        let base_root = mcp.output_root.as_ref().ok_or_else(|| {
+            ToolError::new("native_output_unconfigured", "Native output destination not configured")
+        })?;
+        Some(
+            crate::operator::workspace::allocate_project_run(
+                base_root.canonical_path(),
+                proj_slug,
+                parsed.run_id.as_deref(),
+            )
+            .map_err(|e| ToolError::new("native_output_refused", e))?,
+        )
+    } else {
+        None
+    };
+    #[cfg(target_arch = "wasm32")]
+    let allocated_run: Option<()> = {
+        let _ = (&parsed.project, &parsed.run_id);
+        None
+    };
+
+    let (hmc, html, export, receipt_path, previews, destinations) = {
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Some(ref run) = allocated_run {
+            let art_root = NativeOutputRoot::admit(&run.artifacts_dir)
+                .map_err(|e| ToolError::new("native_output_refused", e))?;
+            let prev_root = NativeOutputRoot::admit(&run.previews_dir)
+                .map_err(|e| ToolError::new("native_output_refused", e))?;
+            let rec_root = NativeOutputRoot::admit(&run.receipts_dir)
+                .map_err(|e| ToolError::new("native_output_refused", e))?;
+            let msg = "Use a visible output name without directory components";
+            let hmc = parsed
+                .out_hmc
+                .as_deref()
+                .map(|n| art_root.destination_with_ext(n, ".hmc", msg))
+                .transpose()
+                .map_err(|e| ToolError::new("native_output_refused", e))?;
+            let html = parsed
+                .present_html
+                .as_deref()
+                .map(|n| prev_root.destination_with_ext(n, ".html", msg))
+                .transpose()
+                .map_err(|e| ToolError::new("native_output_refused", e))?;
+            let export = parsed
+                .export_dir
+                .as_deref()
+                .map(|n| art_root.destination_with_ext(n, "", msg))
+                .transpose()
+                .map_err(|e| ToolError::new("native_output_refused", e))?;
+            let receipt_name = parsed
+                .receipt_json
+                .as_deref()
+                .unwrap_or("production-receipt.json");
+            let receipt_path = Some(
+                rec_root
+                    .destination_with_ext(receipt_name, ".json", msg)
+                    .map_err(|e| ToolError::new("native_output_refused", e))?,
+            );
+            let mut destinations: Vec<PathBuf> =
+                [&hmc, &html, &export, &receipt_path].into_iter().flatten().cloned().collect();
+            let mut previews = Vec::new();
+            for (index, key) in parsed.preview_assets.iter().enumerate() {
+                if !key.ends_with(".10d") || parsed.preview_assets[..index].contains(key) {
+                    return Err(ToolError::new("invalid_arguments", "Preview assets must be distinct .10d resource keys"));
+                }
+                let name = format!("{}-review-{index}", parsed.export_dir.as_deref().unwrap());
+                let path = prev_root
+                    .destination_with_ext(&name, "", msg)
+                    .map_err(|e| ToolError::new("native_output_refused", e))?;
+                destinations.push(path.clone());
+                previews.push((key, path));
+            }
+            (hmc, html, export, receipt_path, previews, destinations)
+        } else {
+            let hmc = destination(mcp, parsed.out_hmc.as_deref(), ".hmc")?;
+            let html = destination(mcp, parsed.present_html.as_deref(), ".html")?;
+            let export = destination(mcp, parsed.export_dir.as_deref(), "")?;
+            let receipt_path = destination(mcp, parsed.receipt_json.as_deref(), ".json")?;
+            let mut destinations: Vec<PathBuf> = [&hmc, &html, &export, &receipt_path].into_iter().flatten().cloned().collect();
+            let mut previews = Vec::new();
+            for (index, key) in parsed.preview_assets.iter().enumerate() {
+                if !key.ends_with(".10d") || parsed.preview_assets[..index].contains(key) {
+                    return Err(ToolError::new("invalid_arguments", "Preview assets must be distinct .10d resource keys"));
+                }
+                let name = format!("{}-review-{index}", parsed.export_dir.as_deref().unwrap());
+                let path = destination(mcp, Some(&name), "")?.unwrap();
+                destinations.push(path.clone());
+                previews.push((key, path));
+            }
+            (hmc, html, export, receipt_path, previews, destinations)
         }
-        let name = format!("{}-review-{index}", parsed.export_dir.as_deref().unwrap());
-        let path = destination(mcp, Some(&name), "")?.unwrap();
-        destinations.push(path.clone());
-        previews.push((key, path));
-    }
+        #[cfg(target_arch = "wasm32")]
+        {
+            let hmc = destination(mcp, parsed.out_hmc.as_deref(), ".hmc")?;
+            let html = destination(mcp, parsed.present_html.as_deref(), ".html")?;
+            let export = destination(mcp, parsed.export_dir.as_deref(), "")?;
+            let receipt_path = destination(mcp, parsed.receipt_json.as_deref(), ".json")?;
+            let mut destinations: Vec<PathBuf> = [&hmc, &html, &export, &receipt_path].into_iter().flatten().cloned().collect();
+            let mut previews = Vec::new();
+            for (index, key) in parsed.preview_assets.iter().enumerate() {
+                if !key.ends_with(".10d") || parsed.preview_assets[..index].contains(key) {
+                    return Err(ToolError::new("invalid_arguments", "Preview assets must be distinct .10d resource keys"));
+                }
+                let name = format!("{}-review-{index}", parsed.export_dir.as_deref().unwrap());
+                let path = destination(mcp, Some(&name), "")?.unwrap();
+                destinations.push(path.clone());
+                previews.push((key, path));
+            }
+            (hmc, html, export, receipt_path, previews, destinations)
+        }
+    };
     for (index, path) in destinations.iter().enumerate() {
         if fs::symlink_metadata(path).is_ok() || destinations[..index].iter().any(|p| p.to_string_lossy().eq_ignore_ascii_case(&path.to_string_lossy())) {
             return Err(ToolError::new("native_output_refused", "Output already exists or destinations overlap"));
@@ -266,6 +365,10 @@ pub(super) fn produce(mcp: &StandaloneSynthMcp, args: Value) -> Result<Value, To
         "gpu_runtime_profile": crate::session_admission::detect_runtime_and_gpu_profile(parsed.gpu_backend.as_deref()),
         "session_slot": json!(slot_lease),
     });
+    #[cfg(not(target_arch = "wasm32"))]
+    if let Some(ref run) = allocated_run {
+        receipt["workspace_run"] = json!(run);
+    }
     // Persist provenance before GPU work. A failed review does not erase completed exports.
     save_receipt(export.as_deref(), receipt_path.as_deref(), &receipt)?;
     let mut reviews = Vec::new();
@@ -348,6 +451,10 @@ pub(super) fn produce(mcp: &StandaloneSynthMcp, args: Value) -> Result<Value, To
     let mut summary = crate::present::session_presentation_summary(&session, html.as_ref().map(|p| p.to_string_lossy()).as_deref())
         .map_err(|e| ToolError::new("summary_failed", e))?;
     summary["saved_hmc"] = json!(hmc);
+    #[cfg(not(target_arch = "wasm32"))]
+    if let Some(ref run) = allocated_run {
+        summary["workspace_run"] = json!(run);
+    }
     summary["strict_replay_verified"] = json!(true);
     summary["open_annotations_count"] = json!(crate::project::current()
         .and_then(|p| p.load_annotations().ok())

@@ -1,25 +1,41 @@
 {
   "mcpServers": {
+    "colab-mcp": {
+      "args": [
+        "git+https://github.com/googlecolab/colab-mcp"
+      ],
+      "command": "uvx",
+      "timeout": 30000
+    },
     "synth": {
+      "args": [
+        "mcp"
+      ],
       "command": "C:\\Users\\Hp\\AppData\\Local\\Programs\\Webizen AI Synth\\synth.exe",
-      "args": ["mcp"],
       "env": {
         "SYNTH_INPUT_ROOT": "C:\\github",
-        "SYNTH_OUTPUT_ROOT": "C:\\github\\synth\\production"
+        "SYNTH_OUTPUT_ROOT": "C:\\synth-output"
       },
       "tools": {
-        "synth_find": { "eager": true },
-        "synth_produce_present": { "eager": true },
-        "synth_compile_q42": { "eager": true },
-        "synth_operation_contracts": { "eager": true },
-        "synth_colab": { "eager": true },
-        "synth_convert_3d": { "eager": true }
+        "synth_colab": {
+          "eager": true
+        },
+        "synth_compile_q42": {
+          "eager": true
+        },
+        "synth_convert_3d": {
+          "eager": true
+        },
+        "synth_find": {
+          "eager": true
+        },
+        "synth_operation_contracts": {
+          "eager": true
+        },
+        "synth_produce_present": {
+          "eager": true
+        }
       }
-    },
-    "colab-mcp": {
-      "command": "uvx",
-      "args": ["git+https://github.com/googlecolab/colab-mcp"],
-      "timeout": 30000
     }
   }
 }

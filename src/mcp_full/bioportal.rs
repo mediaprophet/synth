@@ -474,8 +474,8 @@ fn download_bioportal_ontology(
         );
         if bio_root.is_dir() {
             bio_root.join(&clean_acr)
-        } else if let Ok(out_root) = std::env::var("SYNTH_OUTPUT_ROOT") {
-            Path::new(out_root.trim()).join(&clean_acr)
+        } else if let Some(out_root) = crate::operator::workspace::effective_output_root() {
+            out_root.join(&clean_acr)
         } else {
             PathBuf::from(&clean_acr)
         }
@@ -733,13 +733,10 @@ fn resolve_output_dir(
         fs::create_dir_all(&pb).map_err(|e| e.to_string())?;
         return Ok(pb);
     }
-    if let Ok(out_root) = std::env::var("SYNTH_OUTPUT_ROOT") {
-        let trimmed = out_root.trim();
-        if !trimmed.is_empty() {
-            let dir = Path::new(trimmed).join(format!("biomedical-{}", acronym.to_ascii_lowercase()));
-            fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-            return Ok(dir);
-        }
+    if let Some(out_root) = crate::operator::workspace::effective_output_root() {
+        let dir = out_root.join(format!("biomedical-{}", acronym.to_ascii_lowercase()));
+        fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+        return Ok(dir);
     }
     let dir = src
         .parent()
@@ -1304,13 +1301,8 @@ pub fn refactor_owl_to_linked_shacl_n3(
                 let pb = PathBuf::from(name);
                 if pb.is_absolute() {
                     pb
-                } else if let Ok(root) = std::env::var("SYNTH_OUTPUT_ROOT") {
-                    let r = root.trim();
-                    if !r.is_empty() {
-                        Path::new(r).join(name)
-                    } else {
-                        out_dir.join(name)
-                    }
+                } else if let Some(root) = crate::operator::workspace::effective_output_root() {
+                    root.join(name)
                 } else {
                     out_dir.join(name)
                 }

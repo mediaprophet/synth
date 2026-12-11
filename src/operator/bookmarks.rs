@@ -120,14 +120,11 @@ pub fn store_dir() -> Result<PathBuf, String> {
     if let Some(project) = crate::project::current() {
         return Ok(project.root.join(".synth"));
     }
-    if let Ok(raw) = std::env::var("SYNTH_OUTPUT_ROOT") {
-        let trimmed = raw.trim();
-        if !trimmed.is_empty() {
-            return Ok(PathBuf::from(trimmed).join(".synth"));
-        }
+    if let Some(root) = super::workspace::effective_output_root() {
+        return Ok(root.join(".synth"));
     }
     Err(
-        "Set SYNTH_OUTPUT_ROOT, SYNTH_BOOKMARK_ROOT, or attach a project so bookmarks can live in .synth/"
+        "Set SYNTH_OUTPUT_ROOT, run `synth workspace set-root <DIR>`, set SYNTH_BOOKMARK_ROOT, or attach a project so bookmarks can live in .synth/"
             .into(),
     )
 }

@@ -931,6 +931,23 @@ pub fn handle_connection(mut stream: TcpStream) -> Result<(), String> {
         );
     }
     #[cfg(not(target_arch = "wasm32"))]
+    if method == "GET" && path == "/api/workspace" {
+        let payload = crate::operator::workspace::status_json();
+        let bytes = serde_json::to_vec_pretty(&payload).map_err(|e| e.to_string())?;
+        return write_http_response(stream, "200 OK", "application/json", &bytes);
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    if method == "POST" && path == "/api/workspace" {
+        let payload = match serde_json::from_slice::<crate::operator::workspace::WorkspaceArg>(body)
+        {
+            Ok(arg) => crate::operator::workspace::dispatch(arg)
+                .unwrap_or_else(|error| json!({ "ok": false, "error": error })),
+            Err(err) => json!({ "ok": false, "error": format!("Invalid workspace JSON: {err}") }),
+        };
+        let bytes = serde_json::to_vec_pretty(&payload).map_err(|e| e.to_string())?;
+        return write_http_response(stream, "200 OK", "application/json", &bytes);
+    }
+    #[cfg(not(target_arch = "wasm32"))]
     if method == "GET" && path == "/api/gpu" {
         let payload = crate::session_admission::detect_runtime_and_gpu_profile(None);
         let bytes = serde_json::to_vec_pretty(&payload).map_err(|e| e.to_string())?;

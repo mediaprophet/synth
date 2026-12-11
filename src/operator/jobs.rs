@@ -743,9 +743,8 @@ fn file_url(path: &Path) -> String {
 
 fn resolve_input_path(rel: &str) -> Result<PathBuf, String> {
     let raw = Path::new(rel);
-    let root = std::env::var("SYNTH_INPUT_ROOT")
-        .map_err(|_| "SYNTH_INPUT_ROOT is required to compile a source_path".to_string())?;
-    let root = PathBuf::from(root.trim());
+    let root = super::workspace::effective_input_root()
+        .ok_or_else(|| "SYNTH_INPUT_ROOT is required to compile a source_path".to_string())?;
     let joined = if raw.is_absolute() {
         raw.to_path_buf()
     } else {
@@ -1078,15 +1077,11 @@ fn write_snapshot(
 }
 
 fn promote_q42(src: &Path, name: &str) -> Result<Option<String>, String> {
-    let Ok(root) = std::env::var("SYNTH_OUTPUT_ROOT") else {
+    let Some(root) = super::workspace::effective_output_root() else {
         return Ok(None);
     };
-    let root = root.trim();
-    if root.is_empty() {
-        return Ok(None);
-    }
     validate_out_q42(name)?;
-    let dest = Path::new(root).join(name);
+    let dest = root.join(name);
     if dest.exists() {
         return Ok(None);
     }

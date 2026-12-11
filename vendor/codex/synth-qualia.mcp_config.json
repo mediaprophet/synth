@@ -1,16 +1,20 @@
 {
   "mcpServers": {
+    "colab-mcp": {
+      "args": [
+        "git+https://github.com/googlecolab/colab-mcp"
+      ],
+      "command": "uvx"
+    },
     "synth": {
+      "args": [
+        "mcp"
+      ],
       "command": "C:/github/synth/target-prod/debug/synth-mcp.exe",
-      "args": ["mcp"],
       "env": {
         "SYNTH_INPUT_ROOT": "C:\\github",
-        "SYNTH_OUTPUT_ROOT": "C:\\github\\synth\\production"
+        "SYNTH_OUTPUT_ROOT": "C:\\synth-output"
       }
-    },
-    "colab-mcp": {
-      "command": "uvx",
-      "args": ["git+https://github.com/googlecolab/colab-mcp"]
     }
   }
 }

@@ -7,7 +7,7 @@ use std::{
 };
 use crate::production::{Candidate, ProducerRegistry, ProductionLimits, ProductionSession, Resource};
 
-const USAGE: &str = "synth produce [--profile files] [--quality-profile preview|production16|authoring|exhibit] --source FILE.vibe [--source EDIT.vibe ...] [--input KEY KIND FILE ...] [--resource-mib N] [--total-mib N] [--package-mib N] --out NEW.hmc [--export-dir NEW_DIR] [--present NEW.html]\nsynth produce --reopen SAVED.hmc --out NEW.hmc [--export-dir NEW_DIR] [--present NEW.html]\nsynth present [--profile files] [--quality-profile preview|production16|authoring|exhibit] --source FILE.vibe [--source EDIT.vibe ...] [--input KEY KIND FILE ...] --out NEW.html\nsynth present --reopen SAVED.hmc --out NEW.html";
+const USAGE: &str = "synth produce [--profile files] [--quality-profile preview|production16|authoring|exhibit] [--project SLUG [--run-id ID]] --source FILE.vibe [--source EDIT.vibe ...] [--input KEY KIND FILE ...] [--resource-mib N] [--total-mib N] [--package-mib N] [--out NEW.hmc] [--export-dir NEW_DIR] [--present NEW.html]\nsynth produce --reopen SAVED.hmc --out NEW.hmc [--export-dir NEW_DIR] [--present NEW.html]\nsynth present [--profile files] [--quality-profile preview|production16|authoring|exhibit] --source FILE.vibe [--source EDIT.vibe ...] [--input KEY KIND FILE ...] --out NEW.html\nsynth present --reopen SAVED.hmc --out NEW.html";
 
 enum CommandMode {
     Produce,
@@ -46,6 +46,8 @@ fn parse(args: &[String]) -> Result<Options, String> {
     let mut resource_mib = None;
     let mut total_mib = None;
     let mut package_mib = None;
+    let mut project_slug: Option<String> = None;
+    let mut run_id: Option<String> = None;
     let mut i = 1;
     let value = |i: usize| {
         args.get(i)
@@ -99,6 +101,14 @@ fn parse(args: &[String]) -> Result<Options, String> {
                 package_mib = Some(parse_mib(&value(i + 1)?)?);
                 i += 2;
             }
+            "--project" if matches!(mode, CommandMode::Produce) && project_slug.is_none() => {
+                project_slug = Some(value(i + 1)?);
+                i += 2;
+            }
+            "--run-id" if matches!(mode, CommandMode::Produce) && run_id.is_none() => {
+                run_id = Some(value(i + 1)?);
+                i += 2;
+            }
             _ => return Err(USAGE.into()),
         }
     }
@@ -108,6 +118,22 @@ fn parse(args: &[String]) -> Result<Options, String> {
         return Err(
             "Supply source/input/profile for generation, or only --reopen for strict replay".into(),
         );
+    }
+    if let Some(slug) = project_slug.as_deref() {
+        let root = crate::operator::workspace::effective_output_root().ok_or_else(|| {
+            "Configure a workspace root first (`synth workspace set-root C:\\synth-output`) or set SYNTH_OUTPUT_ROOT".to_owned()
+        })?;
+        let run = crate::operator::workspace::allocate_project_run(&root, slug, run_id.as_deref())?;
+        println!("Synth workspace run allocated: {}", run.run_dir.display());
+        if out.is_none() {
+            out = Some(run.artifacts_dir.join(format!("{}.hmc", run.project)));
+        }
+        if export.is_none() {
+            export = Some(run.artifacts_dir.join("export"));
+        }
+        if present.is_none() {
+            present = Some(run.previews_dir.join(format!("{}.html", run.project)));
+        }
     }
     Ok(Options {
         mode,

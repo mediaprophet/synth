@@ -24,6 +24,7 @@ pub mod branding;
 pub mod jobs;
 pub mod statistical_providers;
 pub mod update;
+pub mod workspace;
 pub use branding::APP_DISPLAY_NAME;
 
 #[cfg(test)]
@@ -63,8 +64,8 @@ impl RuleDecision {
 }
 
 fn rules_document() -> Value {
-    if let Ok(root) = std::env::var("SYNTH_INPUT_ROOT") {
-        let path = Path::new(root.trim()).join("ecopunk/docs/production-rules.json");
+    if let Some(root) = workspace::effective_input_root() {
+        let path = root.join("ecopunk/docs/production-rules.json");
         if let Ok(bytes) = fs::read(&path) {
             if let Ok(value) = serde_json::from_slice::<Value>(&bytes) {
                 return value;
@@ -84,8 +85,8 @@ fn evidence_present(req: &RuleRequest) -> bool {
         if Path::new(path).is_file() {
             return true;
         }
-        if let Ok(root) = std::env::var("SYNTH_INPUT_ROOT") {
-            if Path::new(root.trim()).join(path).is_file() {
+        if let Some(root) = workspace::effective_input_root() {
+            if root.join(path).is_file() {
                 return true;
             }
         }
@@ -94,8 +95,8 @@ fn evidence_present(req: &RuleRequest) -> bool {
         if taxon.is_empty() {
             return false;
         }
-        if let Ok(root) = std::env::var("SYNTH_INPUT_ROOT") {
-            let dir = Path::new(root.trim()).join("ecopunk/entities/taxa").join(taxon);
+        if let Some(root) = workspace::effective_input_root() {
+            let dir = root.join("ecopunk/entities/taxa").join(taxon);
             if dir.is_dir() {
                 if let Ok(entries) = fs::read_dir(&dir) {
                     for entry in entries.flatten() {
@@ -194,12 +195,8 @@ pub fn enforce_produce(req: &RuleRequest) -> Result<(), String> {
 }
 
 fn events_path() -> Option<PathBuf> {
-    let root = std::env::var("SYNTH_OUTPUT_ROOT").ok()?;
-    let trimmed = root.trim();
-    if trimmed.is_empty() {
-        return None;
-    }
-    Some(Path::new(trimmed).join(".synth").join("operator-events.jsonl"))
+    let root = workspace::effective_output_root()?;
+    Some(root.join(".synth").join("operator-events.jsonl"))
 }
 
 pub fn record_event(tool: &str, ok: bool, detail: Option<&str>) {
@@ -344,8 +341,9 @@ pub fn snapshot_with_fetch(fetch_remote: bool) -> Value {
         "runtime": crate::agent_index::RUNTIME,
         "morphisms": crate::production::assets::OPERATIONS.len(),
         "synth_tools": crate::mcp_full::StandaloneSynthMcp::synth_tools().len(),
-        "input_root": std::env::var("SYNTH_INPUT_ROOT").ok(),
-        "output_root": std::env::var("SYNTH_OUTPUT_ROOT").ok(),
+        "input_root": workspace::effective_input_root().map(|p| p.display().to_string()),
+        "output_root": workspace::effective_output_root().map(|p| p.display().to_string()),
+        "workspace": workspace::status_json(),
         "app": branding::APP_DISPLAY_NAME,
         "pid": std::process::id(),
         "encyclopedia": "ecopunk",
@@ -425,6 +423,15 @@ button{background:#142523;color:#e5f1ea;border:1px solid #2b4c46;border-radius:6
 <button onclick="saveGpuConfig()" style="background:#134e4a;color:#99f6e4;border:1px solid #2dd4bf;">Apply GPU Selection</button>
 </p>
 <pre id="gpu-status">loading…</pre>
+<h2>Workspace output root &amp; garbage cleanup</h2>
+<p>Keep heavy production outputs outside Git source directories (e.g. <code>C:\synth-output</code>). Persists to <code>~/.synth/workspace.json</code> with structured runs under <code>projects/&lt;project&gt;/runs/&lt;run-id&gt;/{artifacts,previews,receipts,scratch}</code> and protected <code>staged/</code> + <code>.synth/</code>. CLI: <code>synth workspace set-root C:\synth-output --sync-clients</code>, <code>synth workspace clean --apply</code>.</p>
+<p>
+<input id="ws-root" type="text" placeholder="C:\synth-output" style="width:320px;padding:7px;background:#12211e;color:#d7eee6;border:1px solid #2b4c46;border-radius:6px;margin-right:8px;"/>
+<button onclick="saveWorkspaceRoot()" style="background:#134e4a;color:#99f6e4;border:1px solid #2dd4bf;">Set Output Root</button>
+<button onclick="cleanWorkspace(false)">Dry-run Cleanup</button>
+<button onclick="cleanWorkspace(true)" style="background:#3f2a14;color:#fde68a;border:1px solid #f59e0b;">Apply Cleanup</button>
+</p>
+<pre id="ws-status">loading…</pre>
 <h2>Semantic bookmarks</h2>
 <p>Paste an RDF dump, SPARQL endpoint, or landing-page URL. Keys go to <code>.synth/secrets.json</code> (gitignored), never GitHub.</p>
 <p>
@@ -547,8 +554,32 @@ async function saveGpuConfig(){
   document.getElementById('gpu-status').textContent = JSON.stringify(j,null,2);
   refresh(false);
 }
+async function refreshWorkspace(){
+  const r = await fetch('/api/workspace');
+  const j = await r.json();
+  const el = document.getElementById('ws-status');
+  if (el) el.textContent = JSON.stringify(j,null,2);
+  const inp = document.getElementById('ws-root');
+  if (inp && document.activeElement !== inp && (j.effective_output_root || j.configured_output_root)) {
+    inp.value = j.effective_output_root || j.configured_output_root;
+  }
+}
+async function saveWorkspaceRoot(){
+  const output_root = document.getElementById('ws-root').value.trim();
+  if (!output_root) return;
+  const r = await fetch('/api/workspace', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({action:'set_root', output_root, sync_clients: true})});
+  const j = await r.json();
+  document.getElementById('ws-status').textContent = JSON.stringify(j,null,2);
+  refresh(false);
+}
+async function cleanWorkspace(apply){
+  const r = await fetch('/api/workspace', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({action:'clean', include_dxf: true, apply})});
+  const j = await r.json();
+  document.getElementById('ws-status').textContent = JSON.stringify(j,null,2);
+}
 refresh(false);
 refreshGpu();
+refreshWorkspace();
 refreshBookmarks();
 refreshJobs();
 setInterval(()=>{refresh(false); refreshBookmarks(); refreshJobs();}, 2500);

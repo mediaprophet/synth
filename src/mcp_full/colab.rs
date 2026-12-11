@@ -1669,11 +1669,9 @@ fn resolve_confined_input_file(
             .ok_or_else(|| "Set SYNTH_INPUT_ROOT to admit local input files".to_owned())?;
         return root.read(requested, max_bytes).map_err(|e| e.message);
     }
-    let env_root = std::env::var("SYNTH_INPUT_ROOT")
-        .ok()
-        .filter(|s| !s.trim().is_empty())
-        .unwrap_or_else(|| r"C:\github".to_owned());
-    let root = super::production::InputRoot::admit(Path::new(env_root.trim()))?;
+    let env_root = crate::operator::workspace::effective_input_root()
+        .unwrap_or_else(|| PathBuf::from(r"C:\github"));
+    let root = super::production::InputRoot::admit(&env_root)?;
     root.read(requested, max_bytes).map_err(|e| e.message)
 }
 
@@ -1689,11 +1687,9 @@ fn resolve_confined_input_path_only(
             .ok_or_else(|| "Set SYNTH_INPUT_ROOT to admit local input paths".to_owned())?;
         return root.resolve_path(requested, max_bytes).map_err(|e| e.message);
     }
-    let env_root = std::env::var("SYNTH_INPUT_ROOT")
-        .ok()
-        .filter(|s| !s.trim().is_empty())
-        .unwrap_or_else(|| r"C:\github".to_owned());
-    let root = super::production::InputRoot::admit(Path::new(env_root.trim()))?;
+    let env_root = crate::operator::workspace::effective_input_root()
+        .unwrap_or_else(|| PathBuf::from(r"C:\github"));
+    let root = super::production::InputRoot::admit(&env_root)?;
     root.resolve_path(requested, max_bytes).map_err(|e| e.message)
 }
 
@@ -3753,11 +3749,9 @@ fn ingest_trellis2_3d_outputs(
         };
         Path::new(base_repo).join(&safe_slug).join(&job_id)
     } else {
-        let out_root = std::env::var("SYNTH_OUTPUT_ROOT")
-            .ok()
-            .filter(|s| !s.trim().is_empty())
-            .unwrap_or_else(|| r"C:\github\synth\production".to_owned());
-        Path::new(out_root.trim()).join(format!("{job_id}-10d"))
+        let out_root = crate::operator::workspace::effective_output_root()
+            .unwrap_or_else(|| PathBuf::from(r"C:\github\synth\production"));
+        out_root.join("colab").join(format!("{job_id}-10d"))
     };
 
     let spdx = arg
@@ -3970,8 +3964,8 @@ fn ingest_ontology_q42_outputs(
         } else {
             local_job_dir.to_path_buf()
         }
-    } else if let Ok(raw) = std::env::var("SYNTH_OUTPUT_ROOT") {
-        PathBuf::from(raw.trim())
+    } else if let Some(root) = crate::operator::workspace::effective_output_root() {
+        root
     } else {
         local_job_dir.to_path_buf()
     };

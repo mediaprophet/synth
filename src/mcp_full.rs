@@ -117,19 +117,30 @@ impl StandaloneSynthMcp {
         self
     }
 
-    /// Operator-configured native directory (`SYNTH_OUTPUT_ROOT`). Unset means writes are refused.
+    /// Operator-configured native directory (`SYNTH_OUTPUT_ROOT` or `~/.synth/workspace.json`). Unset means writes are refused.
     pub fn from_process_env() -> Result<Self, String> {
         crate::session_admission::init_gpu_policy_on_startup();
         let mut mcp = Self::default();
-        match std::env::var("SYNTH_OUTPUT_ROOT") {
-            Ok(raw) if !raw.trim().is_empty() => {
-                mcp.output_root = Some(NativeOutputRoot::admit(Path::new(raw.trim()))?);
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            if let Some(out_dir) = crate::operator::workspace::effective_output_root() {
+                mcp.output_root = Some(NativeOutputRoot::admit(&out_dir)?);
             }
-            _ => {}
+            if let Some(in_dir) = crate::operator::workspace::effective_input_root() {
+                mcp.input_root = Some(production::InputRoot::admit(&in_dir)?);
+            }
         }
-        if let Ok(raw) = std::env::var("SYNTH_INPUT_ROOT") {
-            if !raw.trim().is_empty() {
-                mcp.input_root = Some(production::InputRoot::admit(Path::new(raw.trim()))?);
+        #[cfg(target_arch = "wasm32")]
+        {
+            if let Ok(raw) = std::env::var("SYNTH_OUTPUT_ROOT") {
+                if !raw.trim().is_empty() {
+                    mcp.output_root = Some(NativeOutputRoot::admit(Path::new(raw.trim()))?);
+                }
+            }
+            if let Ok(raw) = std::env::var("SYNTH_INPUT_ROOT") {
+                if !raw.trim().is_empty() {
+                    mcp.input_root = Some(production::InputRoot::admit(Path::new(raw.trim()))?);
+                }
             }
         }
         Ok(mcp)
@@ -365,6 +376,33 @@ impl StandaloneSynthMcp {
                     vec![],
                 ),
             },
+            #[cfg(not(target_arch = "wasm32"))]
+            AuthoringTool {
+                name: "synth_workspace".into(),
+                description: "Configure Synth's external production output root (persisted in ~/.synth/workspace.json, e.g. C:\\synth-output, keeping heavy artefacts outside Git repos for clean backups), allocate structured project runs (projects/<project>/runs/<run-id>/{artifacts,previews,receipts,scratch} + staged/), run marker-verified garbage cleanup (dry-run by default; purges headless browser profiles, embedded Cargo .pdb/.rlib, .lock/.tmp/.dxf, and optional older unpromoted runs while protecting .synth/ and staged/), or relocate legacy repo production directories.".into(),
+                input_schema: object(
+                    json!({
+                        "action": {"type":"string","enum":["status","set_root","new_run","list_projects","clean","relocate"]},
+                        "output_root": {"type":"string","maxLength":4096,"description":"Target external production root (e.g. C:\\synth-output) for action=set_root|new_run|relocate"},
+                        "input_root": {"type":"string","maxLength":4096,"description":"Optional default SYNTH_INPUT_ROOT (e.g. C:\\github) for action=set_root"},
+                        "redirect_legacy_repo_production": {"type":"boolean","description":"Redirect legacy <repo>/synth/production SYNTH_OUTPUT_ROOT values to output_root (default true)"},
+                        "default_keep_runs_per_project": {"type":"integer","minimum":0,"maximum":1000},
+                        "sync_clients": {"type":"boolean","description":"Also update local MCP client config files (.agents/mcp_config.json, ~/.gemini/config/mcp_config.json, .grok/config.toml)"},
+                        "project": {"type":"string","maxLength":80,"pattern":"^[A-Za-z0-9_][A-Za-z0-9_-]*$","description":"Project slug for action=new_run"},
+                        "run_id": {"type":"string","maxLength":80,"pattern":"^[A-Za-z0-9_][A-Za-z0-9_-]*$","description":"Optional run identifier for action=new_run"},
+                        "target_dir": {"type":"string","maxLength":4096,"description":"Optional target directory for action=clean (defaults to active output_root)"},
+                        "from_dir": {"type":"string","maxLength":4096,"description":"Legacy production directory to relocate from (defaults to <repo>/production)"},
+                        "apply": {"type":"boolean","description":"Execute deletions/moves when true; false (default) performs a safe dry-run"},
+                        "include_dxf": {"type":"boolean","description":"Also clean intermediate .dxf scratch files"},
+                        "include_embedded_builds": {"type":"boolean","description":"Clean embedded Cargo target dirs and .pdb/.rlib/.rmeta files (default true)"},
+                        "include_browser_profiles": {"type":"boolean","description":"Clean headless Chrome/Chromium profile & shader cache directories (default true)"},
+                        "include_temp_scratch": {"type":"boolean","description":"Clean .tmp/.lock/.pyc/__pycache__ and run scratch/ contents (default true)"},
+                        "keep_latest_runs": {"type":"integer","minimum":0,"maximum":1000,"description":"Optional number of latest unpromoted .synth-run.json runs to retain per project"},
+                        "purge_garbage_first": {"type":"boolean","description":"Purge garbage in from_dir before relocating (default true)"}
+                    }),
+                    vec![],
+                ),
+            },
             AuthoringTool {
                 name: "synth_gpu".into(),
                 description: "Inspect or select Synth's physical GPU adapter preference (default: discrete-only, refusing Intel/on-board integrated GPUs so the host desktop never throttles or locks up) and graphics/compute backend (default: vulkan; also cuda, dx12, metal, gl, auto). Persists in .synth/gpu-config.json.".into(),
@@ -486,7 +524,9 @@ impl StandaloneSynthMcp {
                         "agent_id": {"type":"string","maxLength":128,"description":"Optional calling agent ID for slot attribution"},
                         "wait_ms": {"type":"integer","minimum":0,"maximum":15000,"description":"Optional FIFO wait time in ms when production slots are busy"},
                         "gpu_backend": {"type":"string","enum":["auto","vulkan","cuda","dx12","metal","gl","webgpu-wasm","webgl2-wasm","cpu"]},
-                        "verify_outputs": {"type":"boolean","description":"Automatically run multi-format output verification (REQ-9.1) on export_dir"}
+                        "verify_outputs": {"type":"boolean","description":"Automatically run multi-format output verification (REQ-9.1) on export_dir"},
+                        "project": {"type":"string","maxLength":80,"pattern":"^[A-Za-z0-9_][A-Za-z0-9_-]*$","description":"Optional project slug to allocate a structured run under <output_root>/projects/<project>/runs/<run-id>/{artifacts,previews,receipts,scratch}"},
+                        "run_id": {"type":"string","maxLength":80,"pattern":"^[A-Za-z0-9_][A-Za-z0-9_-]*$","description":"Optional explicit run identifier when project is set"}
                     }),
                     vec![],
                     );
@@ -593,6 +633,27 @@ impl StandaloneSynthMcp {
                     .map_err(|e| ToolError::new("invalid_arguments", format!("Invalid synth_jobs arguments: {e}")))?;
                 crate::operator::jobs::dispatch(req)
                     .map_err(|e| ToolError::new("job_failed", e))
+            }
+            #[cfg(not(target_arch = "wasm32"))]
+            "synth_workspace" | "synth.workspace" => {
+                let req: crate::operator::workspace::WorkspaceArg = serde_json::from_value(args)
+                    .map_err(|e| ToolError::new("invalid_arguments", format!("Invalid synth_workspace arguments: {e}")))?;
+                let is_set_root = req.action.as_deref() == Some("set_root");
+                let res = crate::operator::workspace::dispatch(req)
+                    .map_err(|e| ToolError::new("workspace_failed", e))?;
+                if is_set_root {
+                    if let Some(out_dir) = crate::operator::workspace::effective_output_root() {
+                        if let Ok(admitted) = NativeOutputRoot::admit(&out_dir) {
+                            self.output_root = Some(admitted);
+                        }
+                    }
+                    if let Some(in_dir) = crate::operator::workspace::effective_input_root() {
+                        if let Ok(admitted) = production::InputRoot::admit(&in_dir) {
+                            self.input_root = Some(admitted);
+                        }
+                    }
+                }
+                Ok(res)
             }
             #[cfg(not(target_arch = "wasm32"))]
             "synth_update" | "synth.update" => {

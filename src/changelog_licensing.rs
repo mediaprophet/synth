@@ -425,8 +425,19 @@ pub fn dispatch_changelog_license_mcp(args: Value) -> Result<Value, String> {
         .and_then(Value::as_str)
         .map(PathBuf::from)
         .or_else(|| crate::project::current().map(|p| p.root.clone()))
-        .or_else(|| std::env::var("SYNTH_OUTPUT_ROOT").ok().map(|s| PathBuf::from(s.trim())))
-        .ok_or("Specify project_dir or configure SYNTH_OUTPUT_ROOT")?;
+        .or_else(|| {
+            #[cfg(not(target_arch = "wasm32"))]
+            {
+                crate::operator::workspace::effective_output_root()
+            }
+            #[cfg(target_arch = "wasm32")]
+            {
+                std::env::var("SYNTH_OUTPUT_ROOT")
+                    .ok()
+                    .map(|s| PathBuf::from(s.trim()))
+            }
+        })
+        .ok_or("Specify project_dir or configure SYNTH_OUTPUT_ROOT / `synth workspace set-root`")?;
     let synth_dir = target_dir.join(".synth");
     let (changelog_path, license_path) = (synth_dir.join("changelog.json"), synth_dir.join("license-contract.json"));
     match action {

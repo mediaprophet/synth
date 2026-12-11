@@ -353,10 +353,18 @@ pub fn dispatch_annotations_mcp(args: serde_json::Value) -> Result<serde_json::V
         Project::from_root(PathBuf::from(dir))?
     } else if let Some(p) = current() {
         p.clone()
-    } else if let Ok(root) = std::env::var("SYNTH_OUTPUT_ROOT") {
-        Project::from_root(PathBuf::from(root.trim()))?
     } else {
-        return Err("No active project; pass project_dir or attach a project".into());
+        #[cfg(not(target_arch = "wasm32"))]
+        let fallback = crate::operator::workspace::effective_output_root();
+        #[cfg(target_arch = "wasm32")]
+        let fallback = std::env::var("SYNTH_OUTPUT_ROOT")
+            .ok()
+            .map(|r| PathBuf::from(r.trim()));
+        if let Some(root) = fallback {
+            Project::from_root(root)?
+        } else {
+            return Err("No active project; pass project_dir or attach a project".into());
+        }
     };
 
     match action {

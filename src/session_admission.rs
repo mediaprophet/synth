@@ -152,15 +152,27 @@ impl Default for GpuSelectionConfig {
     }
 }
 
+fn active_output_root() -> Option<PathBuf> {
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        return crate::operator::workspace::effective_output_root();
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        std::env::var("SYNTH_OUTPUT_ROOT")
+            .ok()
+            .map(|s| s.trim().to_owned())
+            .filter(|s| !s.is_empty())
+            .map(PathBuf::from)
+    }
+}
+
 fn gpu_config_paths() -> Vec<PathBuf> {
     let mut paths = Vec::new();
-    if let Ok(root) = std::env::var("SYNTH_OUTPUT_ROOT") {
-        let trimmed = root.trim();
-        if !trimmed.is_empty() {
-            let dir = Path::new(trimmed).join(".synth");
-            let _ = fs::create_dir_all(&dir);
-            paths.push(dir.join("gpu-config.json"));
-        }
+    if let Some(root) = active_output_root() {
+        let dir = root.join(".synth");
+        let _ = fs::create_dir_all(&dir);
+        paths.push(dir.join("gpu-config.json"));
     }
     let repo_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join(".synth");
     let _ = fs::create_dir_all(&repo_dir);
@@ -443,12 +455,8 @@ pub fn detect_runtime_and_gpu_profile(requested_backend: Option<&str>) -> Value 
 }
 
 fn slots_ledger_path() -> Option<PathBuf> {
-    let root = std::env::var("SYNTH_OUTPUT_ROOT").ok()?;
-    let trimmed = root.trim();
-    if trimmed.is_empty() {
-        return None;
-    }
-    let dir = Path::new(trimmed).join(".synth");
+    let root = active_output_root()?;
+    let dir = root.join(".synth");
     let _ = fs::create_dir_all(&dir);
     Some(dir.join("slots.json"))
 }
