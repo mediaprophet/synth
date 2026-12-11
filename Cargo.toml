@@ -24,8 +24,8 @@ qualia-core-db = { workspace = true }
 webizen-render = { workspace = true, optional = true }
 vibe = { workspace = true }
 vibescript-abi = { workspace = true }
-qualia-cooperative-core = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "254b6b8a7e24369e4d8ed94558eae4a9e51a52ba" }
-qualia-mcp = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "254b6b8a7e24369e4d8ed94558eae4a9e51a52ba", default-features = false, features = ["authoring", "engine-tools"] }
+qualia-cooperative-core = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "7008c47c1ce257bd5f7430c3650bedbc64e7efc0" }
+qualia-mcp = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "7008c47c1ce257bd5f7430c3650bedbc64e7efc0", default-features = false, features = ["authoring", "engine-tools"] }
 serde = { workspace = true }
 serde_json = { workspace = true }
 sha2 = { workspace = true }
@@ -65,10 +65,10 @@ default-members = ["."]
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 sha2 = "0.10"
-qualia-core-db = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "254b6b8a7e24369e4d8ed94558eae4a9e51a52ba", default-features = false }
-vibe = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "254b6b8a7e24369e4d8ed94558eae4a9e51a52ba" }
-vibescript-abi = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "254b6b8a7e24369e4d8ed94558eae4a9e51a52ba" }
-webizen-render = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "254b6b8a7e24369e4d8ed94558eae4a9e51a52ba" }
+qualia-core-db = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "7008c47c1ce257bd5f7430c3650bedbc64e7efc0", default-features = false }
+vibe = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "7008c47c1ce257bd5f7430c3650bedbc64e7efc0" }
+vibescript-abi = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "7008c47c1ce257bd5f7430c3650bedbc64e7efc0" }
+webizen-render = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "7008c47c1ce257bd5f7430c3650bedbc64e7efc0" }
 
 [patch."https://github.com/mediaprophet/qualiaDB.git"]
 qualia-core-db = { path = "../qualiaDB/crates/qualia-core-db" }
