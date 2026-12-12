@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Any
 
 STAGING_JSON = Path(r"C:\github\synth\scripts\world-expansion\plenum-zone-staging.json")
-STATE_JSON = Path(r"C:\github\synth\production\colab-neural\wp-g-publish-state.json")
+STATE_JSON = Path(r"C:\synth-output\projects\webizen-world-migration\standalone-269-publish-state.json")
 
 DOMAIN_TO_ORG = {
     "eco-intent": "intenteco",
@@ -33,6 +33,7 @@ DOMAIN_TO_ORG = {
 }
 
 COMMIT_MESSAGE = "Initial release: 6-layer hmc-asset-schema/v2 + SKL1 Holographic .10d v2"
+UPDATE_COMMIT_MESSAGE = "Upgrade HMC v2 embodiment and Construct streaming derivatives (Synth v0.0.41.32)"
 
 LICENSE_TEXT = """Copyright (c) 2026 Timothy Charles Holborn
 https://www.linkedin.com/in/ubiquitous/ | timothy.holborn@gmail.com
@@ -119,15 +120,14 @@ def preflight_repo(asset: dict[str, Any]) -> tuple[bool, str]:
     if not repo_path.is_dir():
         return False, f"directory missing: {repo_path}"
 
-    # Fail-closed: 0 .py / .ps1 scripts inside eco-intent dirs
-    if domain == "eco-intent":
-        for root, dirs, files in os.walk(repo_path):
-            if ".git" in dirs:
-                dirs.remove(".git")
-            for fname in files:
-                lower = fname.lower()
-                if lower.endswith(".py") or lower.endswith(".ps1"):
-                    return False, f"prohibited script in eco-intent dir: {os.path.join(root, fname)}"
+    # Fail-closed: 0 .py / .ps1 / .js / .rs / .toml scripts inside any standalone model repo
+    for root, dirs, files in os.walk(repo_path):
+        if ".git" in dirs:
+            dirs.remove(".git")
+        for fname in files:
+            lower = fname.lower()
+            if lower.endswith((".py", ".ps1", ".js", ".rs", ".toml")):
+                return False, f"prohibited script in {domain} dir: {os.path.join(root, fname)}"
 
     # Verify dist/*.hmc exists
     hmcs = glob.glob(str(repo_path / "dist" / "*.hmc"))
@@ -277,16 +277,26 @@ def run_git(repo_path: Path, args: list[str], token: str, timeout: int = 180) ->
     return proc
 
 
-def git_init_commit_push(repo_path: Path, org: str, slug: str, token: str) -> tuple[bool, str]:
+def git_init_commit_push(
+    repo_path: Path, org: str, slug: str, token: str, api_outcome: str = "created"
+) -> tuple[bool, str]:
     remote_url = f"https://github.com/{org}/{slug}.git"
+    was_new_git = not (repo_path / ".git").is_dir()
 
-    if not (repo_path / ".git").is_dir():
+    if was_new_git:
         p = run_git(repo_path, ["init", "-b", "main"], token)
         if p.returncode != 0:
             return False, f"git init failed: {p.stderr.strip()}"
         p = run_git(repo_path, ["remote", "add", "origin", remote_url], token)
         if p.returncode != 0:
             return False, f"git remote add failed: {p.stderr.strip()}"
+        if api_outcome == "already_existed":
+            # Adopt remote main parent non-destructively so push is a clean fast-forward
+            f_proc = run_git(repo_path, ["fetch", "origin", "main"], token, timeout=180)
+            if f_proc.returncode == 0:
+                v_proc = run_git(repo_path, ["rev-parse", "--verify", "origin/main"], token)
+                if v_proc.returncode == 0:
+                    run_git(repo_path, ["reset", "--mixed", "origin/main"], token)
     else:
         # Ensure branch is main and origin URL matches
         p = run_git(repo_path, ["remote", "get-url", "origin"], token)
@@ -304,17 +314,15 @@ def git_init_commit_push(repo_path: Path, org: str, slug: str, token: str) -> tu
     if p.returncode != 0:
         return False, f"git add -A failed: {p.stderr.strip()}"
 
+    has_head = run_git(repo_path, ["rev-parse", "--verify", "HEAD"], token).returncode == 0
+    msg = COMMIT_MESSAGE if not has_head else UPDATE_COMMIT_MESSAGE
+
     # Check if there are staged changes to commit
     diff_cached = run_git(repo_path, ["diff", "--cached", "--quiet"], token)
-    if diff_cached.returncode == 1:
-        p = run_git(repo_path, ["commit", "-m", COMMIT_MESSAGE], token)
-        if p.returncode != 0:
-            return False, f"git commit failed: {p.stderr.strip() or p.stdout.strip()}"
-    elif diff_cached.returncode != 0:
-        # Also handle initial repo if diff --cached returns error
+    if diff_cached.returncode == 1 or not has_head:
         status_p = run_git(repo_path, ["status", "--porcelain"], token)
-        if status_p.stdout.strip():
-            p = run_git(repo_path, ["commit", "-m", COMMIT_MESSAGE], token)
+        if status_p.stdout.strip() or not has_head:
+            p = run_git(repo_path, ["commit", "-m", msg], token)
             if p.returncode != 0:
                 return False, f"git commit failed: {p.stderr.strip() or p.stdout.strip()}"
 
@@ -325,6 +333,11 @@ def git_init_commit_push(repo_path: Path, org: str, slug: str, token: str) -> tu
         if p.returncode == 0:
             return True, "pushed_ok"
         last_err = (p.stderr or p.stdout).strip()
+        if "fetch first" in last_err.lower() or "non-fast-forward" in last_err.lower():
+            # Pull --rebase if remote received an earlier commit
+            rb = run_git(repo_path, ["pull", "--rebase", "origin", "main"], token, timeout=180)
+            if rb.returncode == 0:
+                continue
         if attempt < 3:
             time.sleep(3 * attempt)
     return False, f"git push failed: {last_err[:400]}"
@@ -373,26 +386,87 @@ def compute_summary(repos_map: dict[str, Any], total_expected: int) -> dict[str,
     }
 
 
+LEDGER_269_JSON = Path(r"C:\synth-output\projects\webizen-world-migration\morning-hmc-upgrade-ledger.json")
+
+
+def scan_verified_269_repos() -> list[dict[str, Any]]:
+    ledger = json.loads(LEDGER_269_JSON.read_text(encoding="utf-8"))
+    out: list[dict[str, Any]] = []
+    for r in ledger["repos"]:
+        slug = r["slug"]
+        out.append({
+            "slug": slug,
+            "domain": r["domain"],
+            "repo_path": r["repo_path"],
+            "title": slug.replace("-", " ").title(),
+        })
+    return out
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="WP-G: Publish all 266 standalone expansion repos to GitHub")
+    parser = argparse.ArgumentParser(description="WP-G: Publish all verified standalone expansion repos to GitHub")
     parser.add_argument("--workers", type=int, default=2, help="Concurrent workers for git push (default: 2)")
     parser.add_argument("--create-delay", type=float, default=0.75, help="Seconds between GitHub repo creation POSTs")
-    parser.add_argument("--limit", type=int, default=0, help="Optional limit for testing (0 = all 266)")
+    parser.add_argument("--limit", type=int, default=0, help="Optional limit for testing (0 = all)")
     parser.add_argument("--force", action="store_true", help="Re-process repos already marked pushed_ok")
+    parser.add_argument("--scan-verified-269", action="store_true", help="Scan all 269 standalone repos under eco-intent/* and poiesis/*")
+    parser.add_argument("--only-changed", action="store_true", help="Skip repos whose local git working tree is already clean and synced with origin/main")
+    parser.add_argument("--dry-run", action="store_true", help="Run preflight and git status audit without network API or git push")
     args = parser.parse_args()
 
-    staging = json.loads(STAGING_JSON.read_text(encoding="utf-8"))
-    assets: list[dict[str, Any]] = staging["assets"]
-    if len(assets) != 266:
-        print(f"ERROR: Expected 266 assets in {STAGING_JSON}, found {len(assets)}", file=sys.stderr)
-        return 1
+    if args.scan_verified_269:
+        assets = scan_verified_269_repos()
+        if len(assets) != 269:
+            print(f"ERROR: Expected 269 standalone repos from directory scan, found {len(assets)}", file=sys.stderr)
+            return 1
+    else:
+        staging = json.loads(STAGING_JSON.read_text(encoding="utf-8"))
+        assets = staging["assets"]
+        if len(assets) != 266:
+            print(f"ERROR: Expected 266 assets in {STAGING_JSON}, found {len(assets)}", file=sys.stderr)
+            return 1
 
-    # Verify domain counts
     eco_count = sum(1 for a in assets if a["domain"] == "eco-intent")
     poe_count = sum(1 for a in assets if a["domain"] == "poiesis")
-    if eco_count != 151 or poe_count != 115:
+    if not args.scan_verified_269 and (eco_count != 151 or poe_count != 115):
         print(f"ERROR: Unexpected domain split: eco-intent={eco_count}, poiesis={poe_count}", file=sys.stderr)
         return 1
+
+    if args.dry_run:
+        failures = []
+        new_git_repos = []
+        dirty_git_repos = []
+        clean_git_repos = []
+        for a in assets:
+            ok, msg = preflight_repo(a)
+            org = DOMAIN_TO_ORG[a["domain"]]
+            key = f"{org}/{a['slug']}"
+            rp = Path(a["repo_path"])
+            if not ok:
+                failures.append({"repo": key, "error": msg})
+                continue
+            if not (rp / ".git").is_dir():
+                new_git_repos.append(key)
+            else:
+                st = run_git(rp, ["status", "--porcelain"], "")
+                ahead = run_git(rp, ["status", "-sb"], "")
+                if st.stdout.strip() or "[ahead " in ahead.stdout:
+                    dirty_git_repos.append(key)
+                else:
+                    clean_git_repos.append(key)
+        report = {
+            "dry_run": True,
+            "total_repos": len(assets),
+            "eco_intent_count": eco_count,
+            "poiesis_count": poe_count,
+            "preflight_failures": failures,
+            "new_uninitialized_repos_count": len(new_git_repos),
+            "modified_existing_repos_count": len(dirty_git_repos),
+            "already_clean_synced_repos_count": len(clean_git_repos),
+            "new_uninitialized_repos": new_git_repos,
+        }
+        print(json.dumps(report, indent=2))
+        return 0 if not failures else 2
 
     token = get_github_token()
     api = GitHubApiClient(token=token, create_delay_s=args.create_delay)
@@ -418,6 +492,24 @@ def main() -> int:
         repo_path = Path(asset["repo_path"])
         title = asset.get("title") or slug
         desc = f"{title} — 6-layer hmc-asset-schema/v2 + SKL1 Holographic .10d v2 (CC BY-NC-ND 4.0)"
+
+        if args.only_changed and (repo_path / ".git").is_dir():
+            st = run_git(repo_path, ["status", "--porcelain"], "")
+            sb = run_git(repo_path, ["status", "-sb"], "")
+            if not st.stdout.strip() and "...origin/main" in sb.stdout and "[ahead " not in sb.stdout:
+                with state_lock:
+                    repos_state[key] = {
+                        "org": org,
+                        "slug": slug,
+                        "domain": domain,
+                        "repo_api_status": "already_existed",
+                        "status": "pushed_ok",
+                        "note": "already_clean_and_synced",
+                        "url": f"https://github.com/{org}/{slug}",
+                        "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                    }
+                    completed_counter[0] += 1
+                return
 
         with state_lock:
             existing = repos_state.get(key)
@@ -461,7 +553,7 @@ def main() -> int:
                 print(f"[{completed_counter[0]}/{total_work}] FAIL api {key}: {api_detail}", flush=True)
             return
 
-        pushed, git_detail = git_init_commit_push(repo_path, org, slug, token)
+        pushed, git_detail = git_init_commit_push(repo_path, org, slug, token, api_outcome)
         with state_lock:
             repos_state[key] = {
                 "org": org,

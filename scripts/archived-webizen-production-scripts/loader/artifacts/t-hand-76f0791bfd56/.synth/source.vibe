@@ -1,0 +1,4 @@
+requires [capability("capability.invoke")];
+let p=capability.invoke("hypermedia.locus.spline",{points:[[-24.8,64.0],[-28.0,24.0],[-52.8,-2.0],[-56.8,-12.8],[-48.0,-14.4],[-26.4,3.2],[-24.8,-36.0],[-28.8,-68.0],[-24.0,-74.4],[-17.6,-68.8],[-12.8,-38.0],[-9.6,-80.8],[-3.2,-87.2],[3.2,-80.8],[4.0,-39.2],[12.0,-76.8],[18.4,-81.6],[24.0,-75.2],[19.2,-34.4],[31.2,-58.4],[37.6,-60.8],[41.6,-54.4],[32.8,-20.8],[28.0,16.0],[24.0,64.0]],closed:true,tolerance:0.2});
+let s=capability.invoke("hypermedia.locus.project_svg",{profile:p,fill:[201,122,64,255],padding:4.0});
+let mut asset={files:[{key:"s.svg",resource:s}]};

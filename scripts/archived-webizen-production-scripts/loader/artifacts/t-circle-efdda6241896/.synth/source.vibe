@@ -1,0 +1,5 @@
+requires [capability("capability.invoke")];
+let p=capability.invoke("hypermedia.locus.construct",{shape:"circle",radius:7.0,segments:24});
+let t=capability.invoke("hypermedia.locus.transform",{profile:p,matrix:[1.0,0.0,0.0,1.0,5.0,5.0]});
+let s=capability.invoke("hypermedia.locus.project_svg",{profile:t});
+let mut asset={files:[{key:"s.svg",resource:s}]};

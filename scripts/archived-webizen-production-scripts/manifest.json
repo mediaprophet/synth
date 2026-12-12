@@ -1,0 +1,2345 @@
+{
+  "schema": "webizen.evacuated-production-scripts/v1",
+  "source_dir": "C:\\github\\webizen-website\\production",
+  "synth_archive_dir": "C:\\github\\synth\\scripts\\archived-webizen-production-scripts",
+  "backup_archive_dir": "C:\\synth-output\\projects\\webizen-world-migration\\evacuated-production-scripts",
+  "archived_script_count": 584,
+  "scripts": [
+    {
+      "rel": "aaa-environment/artifacts/bank-rock-d754bdb630c6/.synth/source.vibe",
+      "bytes": 11597
+    },
+    {
+      "rel": "aaa-environment/artifacts/bank-rock-dc81d2ad4f1f/.synth/source.vibe",
+      "bytes": 11597
+    },
+    {
+      "rel": "aaa-environment/artifacts/bank-rock-mid-a707d9df8b3b/.synth/source.vibe",
+      "bytes": 6039
+    },
+    {
+      "rel": "aaa-environment/artifacts/bank-rock-mid-surface-b18c148202e2/.synth/source.vibe",
+      "bytes": 1365
+    },
+    {
+      "rel": "aaa-environment/artifacts/bank-rock-near-57194b2ba35d/.synth/source.vibe",
+      "bytes": 11724
+    },
+    {
+      "rel": "aaa-environment/artifacts/bank-rock-near-surface-e4601d0b8ac7/.synth/source.vibe",
+      "bytes": 1366
+    },
+    {
+      "rel": "aaa-environment/artifacts/bank-rock-surface-bdf41420509d/.synth/source.vibe",
+      "bytes": 1361
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-bank-rock-mid-0-b93e7533cae9/.synth/source.vibe",
+      "bytes": 339
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-bank-rock-mid-0-f7baff3ea668/.synth/source.vibe",
+      "bytes": 453
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-bank-rock-mid-1-e8db609c8e4d/.synth/source.vibe",
+      "bytes": 339
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-bank-rock-mid-2-633f0de32634/.synth/source.vibe",
+      "bytes": 339
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-bank-rock-near-0-1feb4fe61cb8/.synth/source.vibe",
+      "bytes": 340
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-eucalyptus-mid-0-80b3d080d31c/.synth/source.vibe",
+      "bytes": 340
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-eucalyptus-mid-1-fa1b71de9da3/.synth/source.vibe",
+      "bytes": 340
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-eucalyptus-mid-10-5712e3de7e7b/.synth/source.vibe",
+      "bytes": 341
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-eucalyptus-mid-11-b58a38b37b78/.synth/source.vibe",
+      "bytes": 341
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-eucalyptus-mid-12-032d45cb7e3d/.synth/source.vibe",
+      "bytes": 341
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-eucalyptus-mid-13-b8ac2cde8eca/.synth/source.vibe",
+      "bytes": 341
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-eucalyptus-mid-14-c78ae0692fdd/.synth/source.vibe",
+      "bytes": 341
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-eucalyptus-mid-2-4fedbc04223c/.synth/source.vibe",
+      "bytes": 340
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-eucalyptus-mid-3-62878864f24b/.synth/source.vibe",
+      "bytes": 340
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-eucalyptus-mid-4-f35dab957e19/.synth/source.vibe",
+      "bytes": 340
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-eucalyptus-mid-5-5cb2d3e1841d/.synth/source.vibe",
+      "bytes": 340
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-eucalyptus-mid-6-71ebeb030968/.synth/source.vibe",
+      "bytes": 340
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-eucalyptus-mid-7-cd2525f3147a/.synth/source.vibe",
+      "bytes": 340
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-eucalyptus-mid-8-95c16892259c/.synth/source.vibe",
+      "bytes": 340
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-eucalyptus-mid-9-531b7d9a67fd/.synth/source.vibe",
+      "bytes": 340
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-eucalyptus-near-0-fdd3c104990f/.synth/source.vibe",
+      "bytes": 341
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-eucalyptus-near-1-9e24071721e4/.synth/source.vibe",
+      "bytes": 341
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-eucalyptus-near-2-c9827682066b/.synth/source.vibe",
+      "bytes": 341
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-grass-mid-0-1f829471e534/.synth/source.vibe",
+      "bytes": 335
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-grass-mid-1-f07c02af75df/.synth/source.vibe",
+      "bytes": 335
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-grass-mid-2-63430519e288/.synth/source.vibe",
+      "bytes": 335
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-grass-mid-3-987108517571/.synth/source.vibe",
+      "bytes": 335
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-grass-mid-4-7d3138da5c53/.synth/source.vibe",
+      "bytes": 335
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-grass-mid-5-59203d2ef99b/.synth/source.vibe",
+      "bytes": 335
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-grass-near-0-dcd41c3e3ef8/.synth/source.vibe",
+      "bytes": 336
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-grass-near-1-03975b34dca1/.synth/source.vibe",
+      "bytes": 336
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-grass-near-2-c880e38d0716/.synth/source.vibe",
+      "bytes": 336
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-leaf-litter-0-4c8910616ccc/.synth/source.vibe",
+      "bytes": 337
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-shrub-branches-0-5c00f733cfbc/.synth/source.vibe",
+      "bytes": 340
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-shrub-leaves-0-69249323a82e/.synth/source.vibe",
+      "bytes": 338
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-shrub-leaves-1-d6739749d1eb/.synth/source.vibe",
+      "bytes": 338
+    },
+    {
+      "rel": "aaa-environment/artifacts/ecology-shrub-leaves-2-18b8fe1a8395/.synth/source.vibe",
+      "bytes": 338
+    },
+    {
+      "rel": "aaa-environment/artifacts/grass-mid-8fe9d5c963e8/.synth/source.vibe",
+      "bytes": 51309
+    },
+    {
+      "rel": "aaa-environment/artifacts/grass-mid-surface-6c448ed364ca/.synth/source.vibe",
+      "bytes": 1361
+    },
+    {
+      "rel": "aaa-environment/artifacts/grass-near-eec0c5f538d3/.synth/source.vibe",
+      "bytes": 98322
+    },
+    {
+      "rel": "aaa-environment/artifacts/grass-near-surface-259ba85b8d01/.synth/source.vibe",
+      "bytes": 1362
+    },
+    {
+      "rel": "aaa-environment/artifacts/grass-tuft-f009d6218de2/.synth/source.vibe",
+      "bytes": 111345
+    },
+    {
+      "rel": "aaa-environment/artifacts/grass-tuft-surface-bd9551690ae3/.synth/source.vibe",
+      "bytes": 1362
+    },
+    {
+      "rel": "aaa-environment/artifacts/habitat-field-comparison-0e5e19892185/.synth/source.vibe",
+      "bytes": 64542
+    },
+    {
+      "rel": "aaa-environment/artifacts/leaf-litter-425d84562b15/.synth/source.vibe",
+      "bytes": 31232
+    },
+    {
+      "rel": "aaa-environment/artifacts/leaf-litter-surface-96421d645457/.synth/source.vibe",
+      "bytes": 1362
+    },
+    {
+      "rel": "aaa-environment/artifacts/shrub-branches-539c4f234c3a/.synth/source.vibe",
+      "bytes": 39641
+    },
+    {
+      "rel": "aaa-environment/artifacts/shrub-branches-surface-418a27b27bf4/.synth/source.vibe",
+      "bytes": 1365
+    },
+    {
+      "rel": "aaa-environment/artifacts/shrub-leaves-source-0-f40b1ebee6dc/.synth/source.vibe",
+      "bytes": 101137
+    },
+    {
+      "rel": "aaa-environment/artifacts/shrub-leaves-source-1-b64c917d66a6/.synth/source.vibe",
+      "bytes": 101218
+    },
+    {
+      "rel": "aaa-environment/artifacts/shrub-leaves-source-2-1aab7c8b38ae/.synth/source.vibe",
+      "bytes": 92964
+    },
+    {
+      "rel": "aaa-environment/artifacts/shrub-leaves-surface-edc53fb43f3a/.synth/source.vibe",
+      "bytes": 1364
+    },
+    {
+      "rel": "aaa-environment/artifacts/understorey-study-2d79421624b7/.synth/source.vibe",
+      "bytes": 333
+    },
+    {
+      "rel": "aaa-environment/assemble.py",
+      "bytes": 12228
+    },
+    {
+      "rel": "aaa-environment/build.py",
+      "bytes": 8885
+    },
+    {
+      "rel": "aaa-environment/check_habitat_batch.py",
+      "bytes": 758
+    },
+    {
+      "rel": "aaa-environment/compare_habitat.py",
+      "bytes": 3039
+    },
+    {
+      "rel": "aaa-environment/ecology.py",
+      "bytes": 2116
+    },
+    {
+      "rel": "aaa-environment/finalise.py",
+      "bytes": 3534
+    },
+    {
+      "rel": "aaa-environment/inputs/fictional-world-frame.vibe",
+      "bytes": 1400
+    },
+    {
+      "rel": "aaa-environment/inspect_placement_groups.py",
+      "bytes": 402
+    },
+    {
+      "rel": "aaa-environment/patch_adapter.py",
+      "bytes": 846
+    },
+    {
+      "rel": "aaa-environment/patch_study.py",
+      "bytes": 900
+    },
+    {
+      "rel": "aaa-environment/produce_set.py",
+      "bytes": 1854
+    },
+    {
+      "rel": "aaa-environment/prototype_inventory.py",
+      "bytes": 3440
+    },
+    {
+      "rel": "aaa-environment/recipes/bank-rock-mid-surface.vibe",
+      "bytes": 1373
+    },
+    {
+      "rel": "aaa-environment/recipes/bank-rock-mid.vibe",
+      "bytes": 6042
+    },
+    {
+      "rel": "aaa-environment/recipes/bank-rock-near-surface.vibe",
+      "bytes": 1374
+    },
+    {
+      "rel": "aaa-environment/recipes/bank-rock-near.vibe",
+      "bytes": 11727
+    },
+    {
+      "rel": "aaa-environment/recipes/bank-rock-surface.vibe",
+      "bytes": 1369
+    },
+    {
+      "rel": "aaa-environment/recipes/bank-rock.vibe",
+      "bytes": 11600
+    },
+    {
+      "rel": "aaa-environment/recipes/ecological-placement.vibe",
+      "bytes": 957
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-bank-rock-mid-0.vibe",
+      "bytes": 342
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-bank-rock-mid-1.vibe",
+      "bytes": 342
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-bank-rock-mid-2.vibe",
+      "bytes": 342
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-bank-rock-near-0.vibe",
+      "bytes": 343
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-eucalyptus-mid-0.vibe",
+      "bytes": 343
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-eucalyptus-mid-1.vibe",
+      "bytes": 343
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-eucalyptus-mid-10.vibe",
+      "bytes": 344
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-eucalyptus-mid-11.vibe",
+      "bytes": 344
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-eucalyptus-mid-12.vibe",
+      "bytes": 344
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-eucalyptus-mid-13.vibe",
+      "bytes": 344
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-eucalyptus-mid-14.vibe",
+      "bytes": 344
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-eucalyptus-mid-2.vibe",
+      "bytes": 343
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-eucalyptus-mid-3.vibe",
+      "bytes": 343
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-eucalyptus-mid-4.vibe",
+      "bytes": 343
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-eucalyptus-mid-5.vibe",
+      "bytes": 343
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-eucalyptus-mid-6.vibe",
+      "bytes": 343
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-eucalyptus-mid-7.vibe",
+      "bytes": 343
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-eucalyptus-mid-8.vibe",
+      "bytes": 343
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-eucalyptus-mid-9.vibe",
+      "bytes": 343
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-eucalyptus-near-0.vibe",
+      "bytes": 344
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-eucalyptus-near-1.vibe",
+      "bytes": 344
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-eucalyptus-near-2.vibe",
+      "bytes": 344
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-grass-mid-0.vibe",
+      "bytes": 338
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-grass-mid-1.vibe",
+      "bytes": 338
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-grass-mid-2.vibe",
+      "bytes": 338
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-grass-mid-3.vibe",
+      "bytes": 338
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-grass-mid-4.vibe",
+      "bytes": 338
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-grass-mid-5.vibe",
+      "bytes": 338
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-grass-near-0.vibe",
+      "bytes": 339
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-grass-near-1.vibe",
+      "bytes": 339
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-grass-near-2.vibe",
+      "bytes": 339
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-leaf-litter-0.vibe",
+      "bytes": 340
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-shrub-branches-0.vibe",
+      "bytes": 343
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-shrub-leaves-0.vibe",
+      "bytes": 341
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-shrub-leaves-1.vibe",
+      "bytes": 341
+    },
+    {
+      "rel": "aaa-environment/recipes/ecology-shrub-leaves-2.vibe",
+      "bytes": 341
+    },
+    {
+      "rel": "aaa-environment/recipes/grass-mid-surface.vibe",
+      "bytes": 1369
+    },
+    {
+      "rel": "aaa-environment/recipes/grass-mid.vibe",
+      "bytes": 51426
+    },
+    {
+      "rel": "aaa-environment/recipes/grass-near-surface.vibe",
+      "bytes": 1370
+    },
+    {
+      "rel": "aaa-environment/recipes/grass-near.vibe",
+      "bytes": 98527
+    },
+    {
+      "rel": "aaa-environment/recipes/grass-tuft-surface.vibe",
+      "bytes": 1370
+    },
+    {
+      "rel": "aaa-environment/recipes/grass-tuft.vibe",
+      "bytes": 111574
+    },
+    {
+      "rel": "aaa-environment/recipes/leaf-litter-surface.vibe",
+      "bytes": 1370
+    },
+    {
+      "rel": "aaa-environment/recipes/leaf-litter.vibe",
+      "bytes": 31309
+    },
+    {
+      "rel": "aaa-environment/recipes/shrub-branches-surface.vibe",
+      "bytes": 1373
+    },
+    {
+      "rel": "aaa-environment/recipes/shrub-branches.vibe",
+      "bytes": 39726
+    },
+    {
+      "rel": "aaa-environment/recipes/shrub-leaves-source-0.vibe",
+      "bytes": 101378
+    },
+    {
+      "rel": "aaa-environment/recipes/shrub-leaves-source-1.vibe",
+      "bytes": 101459
+    },
+    {
+      "rel": "aaa-environment/recipes/shrub-leaves-source-2.vibe",
+      "bytes": 93185
+    },
+    {
+      "rel": "aaa-environment/recipes/shrub-leaves-surface.vibe",
+      "bytes": 1372
+    },
+    {
+      "rel": "aaa-environment/recipes/shrub-leaves.vibe",
+      "bytes": 296764
+    },
+    {
+      "rel": "aaa-environment/recipes/understorey-study.vibe",
+      "bytes": 336
+    },
+    {
+      "rel": "aaa-environment/record_final_reviews.py",
+      "bytes": 4502
+    },
+    {
+      "rel": "aaa-environment/record_habitat_comparison.py",
+      "bytes": 1835
+    },
+    {
+      "rel": "aaa-environment/record_revised_review.py",
+      "bytes": 5526
+    },
+    {
+      "rel": "aaa-environment/record_visual_review.py",
+      "bytes": 2587
+    },
+    {
+      "rel": "aaa-environment/resolve_editorial_findings.py",
+      "bytes": 454
+    },
+    {
+      "rel": "aaa-environment/review/habitat-field/render.vibe",
+      "bytes": 64546
+    },
+    {
+      "rel": "aaa-environment/review/material-field-before.vibe",
+      "bytes": 1285
+    },
+    {
+      "rel": "aaa-environment/review_camera.py",
+      "bytes": 638
+    },
+    {
+      "rel": "aaa-environment/review_camera_close.py",
+      "bytes": 507
+    },
+    {
+      "rel": "aaa-environment/review_study.py",
+      "bytes": 2214
+    },
+    {
+      "rel": "aaa-environment/select_review.py",
+      "bytes": 5343
+    },
+    {
+      "rel": "aaa-environment/surface_adapter.py",
+      "bytes": 1096
+    },
+    {
+      "rel": "aaa-field/artifacts/light-field-8828b0f83e20/.synth/source.vibe",
+      "bytes": 1862
+    },
+    {
+      "rel": "aaa-field/build-admission.ps1",
+      "bytes": 574
+    },
+    {
+      "rel": "aaa-field/build.py",
+      "bytes": 640
+    },
+    {
+      "rel": "aaa-field/finalise.py",
+      "bytes": 7688
+    },
+    {
+      "rel": "aaa-field/light-field.vibe",
+      "bytes": 1864
+    },
+    {
+      "rel": "aaa-instancing/artifacts/prototype-bank-rock-mid-e91529ae6d3b/.synth/source.vibe",
+      "bytes": 339
+    },
+    {
+      "rel": "aaa-instancing/artifacts/prototype-bank-rock-near-21423c1e380f/.synth/source.vibe",
+      "bytes": 340
+    },
+    {
+      "rel": "aaa-instancing/artifacts/prototype-eucalyptus-mid-f54efff8a17d/.synth/source.vibe",
+      "bytes": 340
+    },
+    {
+      "rel": "aaa-instancing/artifacts/prototype-eucalyptus-near-5fec9dc1f95e/.synth/source.vibe",
+      "bytes": 341
+    },
+    {
+      "rel": "aaa-instancing/artifacts/prototype-grass-mid-8ee49526eb0f/.synth/source.vibe",
+      "bytes": 335
+    },
+    {
+      "rel": "aaa-instancing/artifacts/prototype-grass-near-27ff46c5e2cf/.synth/source.vibe",
+      "bytes": 336
+    },
+    {
+      "rel": "aaa-instancing/artifacts/prototype-leaf-litter-0a623892b883/.synth/source.vibe",
+      "bytes": 337
+    },
+    {
+      "rel": "aaa-instancing/artifacts/prototype-shrub-branches-2ee5e850bf9d/.synth/source.vibe",
+      "bytes": 340
+    },
+    {
+      "rel": "aaa-instancing/artifacts/prototype-shrub-leaves-8076ef0cb956/.synth/source.vibe",
+      "bytes": 338
+    },
+    {
+      "rel": "aaa-instancing/assemble_scene.py",
+      "bytes": 2631
+    },
+    {
+      "rel": "aaa-instancing/build_prototypes.py",
+      "bytes": 3106
+    },
+    {
+      "rel": "aaa-instancing/recipes/prototype-bank-rock-mid.vibe",
+      "bytes": 342
+    },
+    {
+      "rel": "aaa-instancing/recipes/prototype-bank-rock-near.vibe",
+      "bytes": 343
+    },
+    {
+      "rel": "aaa-instancing/recipes/prototype-eucalyptus-mid.vibe",
+      "bytes": 343
+    },
+    {
+      "rel": "aaa-instancing/recipes/prototype-eucalyptus-near.vibe",
+      "bytes": 344
+    },
+    {
+      "rel": "aaa-instancing/recipes/prototype-grass-mid.vibe",
+      "bytes": 338
+    },
+    {
+      "rel": "aaa-instancing/recipes/prototype-grass-near.vibe",
+      "bytes": 339
+    },
+    {
+      "rel": "aaa-instancing/recipes/prototype-leaf-litter.vibe",
+      "bytes": 340
+    },
+    {
+      "rel": "aaa-instancing/recipes/prototype-shrub-branches.vibe",
+      "bytes": 343
+    },
+    {
+      "rel": "aaa-instancing/recipes/prototype-shrub-leaves.vibe",
+      "bytes": 341
+    },
+    {
+      "rel": "aaa-instancing/verify_assets.py",
+      "bytes": 2920
+    },
+    {
+      "rel": "aaa-proof/materials/build.ps1",
+      "bytes": 776
+    },
+    {
+      "rel": "aaa-proof/materials/namespace.py",
+      "bytes": 4012
+    },
+    {
+      "rel": "aaa-proof/materials/verify_batch.py",
+      "bytes": 2394
+    },
+    {
+      "rel": "aaa-terrain/artifacts/habitat-0de19226cb5b/.synth/source.vibe",
+      "bytes": 65367
+    },
+    {
+      "rel": "aaa-terrain/artifacts/habitat-43f72501f8e2/.synth/source.vibe",
+      "bytes": 64916
+    },
+    {
+      "rel": "aaa-terrain/artifacts/habitat-dfc8c1d70197/.synth/source.vibe",
+      "bytes": 65385
+    },
+    {
+      "rel": "aaa-terrain/build.py",
+      "bytes": 7431
+    },
+    {
+      "rel": "aaa-terrain/finalise.py",
+      "bytes": 3000
+    },
+    {
+      "rel": "aaa-terrain/material-field.vibe",
+      "bytes": 2947
+    },
+    {
+      "rel": "aaa-terrain/recipes/habitat.vibe",
+      "bytes": 64922
+    },
+    {
+      "rel": "aaa-terrain/recipes/terrain.vibe",
+      "bytes": 300
+    },
+    {
+      "rel": "artifacts/canopy-f7436450b849/.synth/source.vibe",
+      "bytes": 164043
+    },
+    {
+      "rel": "artifacts/canopy-sealed-679f721f0deb/.synth/source.vibe",
+      "bytes": 291
+    },
+    {
+      "rel": "artifacts/canopy-sealed-7a425393816a/.synth/source.vibe",
+      "bytes": 291
+    },
+    {
+      "rel": "artifacts/catchment-7a5bb20972d0/.synth/source.vibe",
+      "bytes": 906
+    },
+    {
+      "rel": "artifacts/memory-frond-927823f1e603/.synth/source.vibe",
+      "bytes": 104880
+    },
+    {
+      "rel": "artifacts/memory-frond-eced1a72d9da/.synth/source.vibe",
+      "bytes": 102574
+    },
+    {
+      "rel": "artifacts/memory-frond-sealed-0cbbcec0a8f7/.synth/source.vibe",
+      "bytes": 297
+    },
+    {
+      "rel": "artifacts/memory-frond-sealed-28353d65ffd4/.synth/source.vibe",
+      "bytes": 297
+    },
+    {
+      "rel": "artifacts/tidal-vessel-0ae6f56c0f78/.synth/source.vibe",
+      "bytes": 205731
+    },
+    {
+      "rel": "artifacts/tidal-vessel-b4cdf08db984/.synth/source.vibe",
+      "bytes": 205731
+    },
+    {
+      "rel": "artifacts/tidal-vessel-sealed-442786b2645d/.synth/source.vibe",
+      "bytes": 297
+    },
+    {
+      "rel": "artifacts/tidal-vessel-sealed-6878f9e14103/.synth/source.vibe",
+      "bytes": 297
+    },
+    {
+      "rel": "artifacts/tidal-vessel-sealed-eef0037957b5/.synth/source.vibe",
+      "bytes": 297
+    },
+    {
+      "rel": "build_art.py",
+      "bytes": 8935
+    },
+    {
+      "rel": "build_environment.py",
+      "bytes": 3908
+    },
+    {
+      "rel": "campsite/camper/artifacts/vintage-windup-camper-122b6c9fc9f7/.synth/source.vibe",
+      "bytes": 179027
+    },
+    {
+      "rel": "campsite/camper/artifacts/vintage-windup-camper-26b14a3f3a90/.synth/source.vibe",
+      "bytes": 176967
+    },
+    {
+      "rel": "campsite/camper/artifacts/vintage-windup-camper-4f10f732d958/.synth/source.vibe",
+      "bytes": 189185
+    },
+    {
+      "rel": "campsite/camper/artifacts/vintage-windup-camper-5c42d1b24a3b/.synth/source.vibe",
+      "bytes": 189145
+    },
+    {
+      "rel": "campsite/camper/artifacts/vintage-windup-camper-78530ea7700c/.synth/source.vibe",
+      "bytes": 180597
+    },
+    {
+      "rel": "campsite/camper/artifacts/vintage-windup-camper-b92795d4ee54/.synth/source.vibe",
+      "bytes": 177478
+    },
+    {
+      "rel": "campsite/camper/artifacts/vintage-windup-camper-c01e288f09b2/.synth/source.vibe",
+      "bytes": 190444
+    },
+    {
+      "rel": "campsite/camper/artifacts/vintage-windup-camper-ccd4c1c787d1/.synth/source.vibe",
+      "bytes": 176799
+    },
+    {
+      "rel": "campsite/camper/artifacts/vintage-windup-camper-ddaeb716a23b/.synth/source.vibe",
+      "bytes": 177516
+    },
+    {
+      "rel": "campsite/camper/artifacts/vintage-windup-camper-e401c13e7daf/.synth/source.vibe",
+      "bytes": 180174
+    },
+    {
+      "rel": "campsite/camper/artifacts/vintage-windup-camper-sealed-074eaa8d4a0b/.synth/source.vibe",
+      "bytes": 306
+    },
+    {
+      "rel": "campsite/camper/artifacts/vintage-windup-camper-sealed-0e351813e46a/.synth/source.vibe",
+      "bytes": 306
+    },
+    {
+      "rel": "campsite/camper/artifacts/vintage-windup-camper-sealed-21d2347c2225/.synth/source.vibe",
+      "bytes": 306
+    },
+    {
+      "rel": "campsite/camper/artifacts/vintage-windup-camper-sealed-271e58a0a6d7/.synth/source.vibe",
+      "bytes": 306
+    },
+    {
+      "rel": "campsite/camper/artifacts/vintage-windup-camper-sealed-325897c16f7c/.synth/source.vibe",
+      "bytes": 306
+    },
+    {
+      "rel": "campsite/camper/artifacts/vintage-windup-camper-sealed-40413912b123/.synth/source.vibe",
+      "bytes": 306
+    },
+    {
+      "rel": "campsite/camper/artifacts/vintage-windup-camper-sealed-431568283817/.synth/source.vibe",
+      "bytes": 306
+    },
+    {
+      "rel": "campsite/camper/artifacts/vintage-windup-camper-sealed-7bfb66247e78/.synth/source.vibe",
+      "bytes": 306
+    },
+    {
+      "rel": "campsite/camper/artifacts/vintage-windup-camper-sealed-a41271bde3fa/.synth/source.vibe",
+      "bytes": 306
+    },
+    {
+      "rel": "campsite/camper/artifacts/vintage-windup-camper-sealed-a6bb76ff7814/.synth/source.vibe",
+      "bytes": 306
+    },
+    {
+      "rel": "campsite/camper/build_camper.py",
+      "bytes": 15128
+    },
+    {
+      "rel": "campsite/camper/recipes/vintage-windup-camper-seal.vibe",
+      "bytes": 309
+    },
+    {
+      "rel": "campsite/camper/recipes/vintage-windup-camper.vibe",
+      "bytes": 189570
+    },
+    {
+      "rel": "campsite/camper/validate_camper.py",
+      "bytes": 1856
+    },
+    {
+      "rel": "campsite/car/artifacts/car-passat-0af5d1c8a894/.synth/source.vibe",
+      "bytes": 320871
+    },
+    {
+      "rel": "campsite/car/artifacts/car-passat-4d22b837c45f/.synth/source.vibe",
+      "bytes": 570403
+    },
+    {
+      "rel": "campsite/car/artifacts/car-passat-6ff65657e864/.synth/source.vibe",
+      "bytes": 261780
+    },
+    {
+      "rel": "campsite/car/artifacts/car-passat-8ed19209bc41/.synth/source.vibe",
+      "bytes": 321831
+    },
+    {
+      "rel": "campsite/car/artifacts/car-passat-ec2f353bbc4e/.synth/source.vibe",
+      "bytes": 323992
+    },
+    {
+      "rel": "campsite/car/artifacts/car-passat-sealed-1716c2876f5a/.synth/source.vibe",
+      "bytes": 294
+    },
+    {
+      "rel": "campsite/car/artifacts/car-passat-sealed-5e9f55508edc/.synth/source.vibe",
+      "bytes": 294
+    },
+    {
+      "rel": "campsite/car/artifacts/car-passat-sealed-89162a64847c/.synth/source.vibe",
+      "bytes": 294
+    },
+    {
+      "rel": "campsite/car/artifacts/car-passat-sealed-abdcdba98c88/.synth/source.vibe",
+      "bytes": 294
+    },
+    {
+      "rel": "campsite/car/artifacts/car-passat-sealed-acba09dceba5/.synth/source.vibe",
+      "bytes": 294
+    },
+    {
+      "rel": "campsite/car/build_car.py",
+      "bytes": 17105
+    },
+    {
+      "rel": "campsite/car/recipes/passat-b7-seal.vibe",
+      "bytes": 294
+    },
+    {
+      "rel": "campsite/car/recipes/passat-b7.vibe",
+      "bytes": 570403
+    },
+    {
+      "rel": "campsite/car/validate_car.py",
+      "bytes": 3149
+    },
+    {
+      "rel": "campsite/equipment/artifacts/solar-array-a991c2ac176f/.synth/source.vibe",
+      "bytes": 46480
+    },
+    {
+      "rel": "campsite/equipment/artifacts/solar-array-sealed-8a984c54b100/.synth/source.vibe",
+      "bytes": 296
+    },
+    {
+      "rel": "campsite/equipment/artifacts/starlink-mini-6174a74cdd42/.synth/source.vibe",
+      "bytes": 14001
+    },
+    {
+      "rel": "campsite/equipment/artifacts/starlink-mini-sealed-2e2d2fdc9891/.synth/source.vibe",
+      "bytes": 298
+    },
+    {
+      "rel": "campsite/equipment/build_equipment.py",
+      "bytes": 6641
+    },
+    {
+      "rel": "campsite/equipment/recipes/solar-array-seal.vibe",
+      "bytes": 299
+    },
+    {
+      "rel": "campsite/equipment/recipes/solar-array.vibe",
+      "bytes": 46649
+    },
+    {
+      "rel": "campsite/equipment/recipes/starlink-mini-seal.vibe",
+      "bytes": 301
+    },
+    {
+      "rel": "campsite/equipment/recipes/starlink-mini.vibe",
+      "bytes": 14032
+    },
+    {
+      "rel": "campsite/equipment/validate_equipment.py",
+      "bytes": 2233
+    },
+    {
+      "rel": "campsite/terrain/artifacts/catchment-clearing-f5bf33f7ba84/.synth/source.vibe",
+      "bytes": 457
+    },
+    {
+      "rel": "campsite/terrain/build_terrain.py",
+      "bytes": 4126
+    },
+    {
+      "rel": "campsite/terrain/export.mjs",
+      "bytes": 1504
+    },
+    {
+      "rel": "campsite/terrain/recipes/clearing.vibe",
+      "bytes": 461
+    },
+    {
+      "rel": "campsite/terrain/validate_terrain.py",
+      "bytes": 2294
+    },
+    {
+      "rel": "campsite/woodland/artifacts/eucalyptus-130269c645fa/.synth/source.vibe",
+      "bytes": 380408
+    },
+    {
+      "rel": "campsite/woodland/artifacts/eucalyptus-sealed-07d0416f52ea/.synth/source.vibe",
+      "bytes": 330
+    },
+    {
+      "rel": "campsite/woodland/build_eucalyptus.py",
+      "bytes": 9727
+    },
+    {
+      "rel": "campsite/woodland/recipes/eucalyptus-seal.vibe",
+      "bytes": 330
+    },
+    {
+      "rel": "campsite/woodland/recipes/eucalyptus.vibe",
+      "bytes": 380408
+    },
+    {
+      "rel": "campsite/woodland/validate_eucalyptus.py",
+      "bytes": 1899
+    },
+    {
+      "rel": "campsite/woodland/woodland_bridge.py",
+      "bytes": 2828
+    },
+    {
+      "rel": "cotter-drive/synth-v2-lod1-vibes/dacelo-novaeguineae-flight-v2-lod1.vibe",
+      "bytes": 151623
+    },
+    {
+      "rel": "cotter-drive/synth-v2-lod1-vibes/macropus-giganteus-v2-lod1.vibe",
+      "bytes": 161119
+    },
+    {
+      "rel": "cotter-drive/synth-v2-lod1-vibes/ornithorhynchus-anatinus-v2-lod1.vibe",
+      "bytes": 164673
+    },
+    {
+      "rel": "cotter-drive/synth-v2-lod1-vibes/vombatus-ursinus-v2-lod1.vibe",
+      "bytes": 132397
+    },
+    {
+      "rel": "cotter-drive/synth-v2-lod1-vibes/wallabia-bicolor-v2-lod1.vibe",
+      "bytes": 123825
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/cacatua-galerita-flight-v2.vibe",
+      "bytes": 32553
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/commons-rig-workshop-v2.vibe",
+      "bytes": 31930
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/community-grounds-garden.vibe",
+      "bytes": 19752
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/community-grounds-hall.vibe",
+      "bytes": 15218
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/corvus-coronoides-v2.vibe",
+      "bytes": 23646
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/cotter-picnic-shelter-v2.vibe",
+      "bytes": 10347
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/dacelo-novaeguineae-flight-v2.vibe",
+      "bytes": 291083
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/explorer-female-v1.vibe",
+      "bytes": 20720
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/explorer-female-v2.vibe",
+      "bytes": 58620
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/explorer-female-v3.vibe",
+      "bytes": 116107
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/explorer-male-v1.vibe",
+      "bytes": 19532
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/explorer-male-v2.vibe",
+      "bytes": 56991
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/explorer-male-v3.vibe",
+      "bytes": 112042
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/gymnorhina-tibicen-v2.vibe",
+      "bytes": 22523
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/macropus-forelimbs-v2.vibe",
+      "bytes": 54621
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/macropus-giganteus-hop-v2.vibe",
+      "bytes": 372621
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/macropus-giganteus-v2.vibe",
+      "bytes": 365592
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/macropus-head-v2.vibe",
+      "bytes": 98122
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/macropus-hind-feet-v2.vibe",
+      "bytes": 51347
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/macropus-hind-legs-v2.vibe",
+      "bytes": 24757
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/macropus-tail-v2.vibe",
+      "bytes": 23506
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/macropus-torso-v2.vibe",
+      "bytes": 41039
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/malurus-cyaneus-female-v2.vibe",
+      "bytes": 17849
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/malurus-cyaneus-male-v2.vibe",
+      "bytes": 17811
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/ornithorhynchus-anatinus-v2.vibe",
+      "bytes": 348137
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/vombatus-ursinus-v2.vibe",
+      "bytes": 248547
+    },
+    {
+      "rel": "cotter-drive/synth-v2-vibes/wallabia-bicolor-v2.vibe",
+      "bytes": 230716
+    },
+    {
+      "rel": "loader/artifacts/loader-art-9b43232514ba/.synth/source.vibe",
+      "bytes": 24759
+    },
+    {
+      "rel": "loader/artifacts/t-circle-efdda6241896/.synth/source.vibe",
+      "bytes": 357
+    },
+    {
+      "rel": "loader/artifacts/t-hand-76f0791bfd56/.synth/source.vibe",
+      "bytes": 612
+    },
+    {
+      "rel": "loader/artifacts/t-poly-433421564165/.synth/source.vibe",
+      "bytes": 284
+    },
+    {
+      "rel": "loader/build_loader_art.py",
+      "bytes": 7943
+    },
+    {
+      "rel": "loader/loader-art.vibe",
+      "bytes": 24865
+    },
+    {
+      "rel": "lush-woodland/artifacts/eucalyptus-lush-mid-81ed6eed12a2/.synth/source.vibe",
+      "bytes": 110092
+    },
+    {
+      "rel": "lush-woodland/artifacts/eucalyptus-lush-mid-9beab0c005c0/.synth/source.vibe",
+      "bytes": 95080
+    },
+    {
+      "rel": "lush-woodland/artifacts/eucalyptus-lush-mid-c22dc56d2102/.synth/source.vibe",
+      "bytes": 95084
+    },
+    {
+      "rel": "lush-woodland/artifacts/eucalyptus-lush-mid-preview-209d67d8e1be/.synth/source.vibe",
+      "bytes": 311
+    },
+    {
+      "rel": "lush-woodland/artifacts/eucalyptus-lush-mid-preview-60dcde643d26/.synth/source.vibe",
+      "bytes": 311
+    },
+    {
+      "rel": "lush-woodland/artifacts/eucalyptus-lush-mid-preview-6c81b2d99e94/.synth/source.vibe",
+      "bytes": 311
+    },
+    {
+      "rel": "lush-woodland/artifacts/eucalyptus-lush-near-0069f03164e9/.synth/source.vibe",
+      "bytes": 521645
+    },
+    {
+      "rel": "lush-woodland/artifacts/eucalyptus-lush-near-094bb4e6ed5f/.synth/source.vibe",
+      "bytes": 521679
+    },
+    {
+      "rel": "lush-woodland/artifacts/eucalyptus-lush-near-preview-2b544810675c/.synth/source.vibe",
+      "bytes": 312
+    },
+    {
+      "rel": "lush-woodland/artifacts/eucalyptus-lush-near-preview-bddd5dca965b/.synth/source.vibe",
+      "bytes": 312
+    },
+    {
+      "rel": "lush-woodland/artifacts/prototype-eucalyptus-lush-mid-ba066d9aa05d/.synth/source.vibe",
+      "bytes": 345
+    },
+    {
+      "rel": "lush-woodland/artifacts/prototype-eucalyptus-lush-near-c388649b6297/.synth/source.vibe",
+      "bytes": 346
+    },
+    {
+      "rel": "lush-woodland/assemble_world.py",
+      "bytes": 10088
+    },
+    {
+      "rel": "lush-woodland/build_trees.py",
+      "bytes": 12889
+    },
+    {
+      "rel": "lush-woodland/native-vegetation/riparian-gum.vibe",
+      "bytes": 6671
+    },
+    {
+      "rel": "lush-woodland/native-vegetation/understorey-shrub.vibe",
+      "bytes": 6710
+    },
+    {
+      "rel": "lush-woodland/recipes/eucalyptus-lush-mid.vibe",
+      "bytes": 95080
+    },
+    {
+      "rel": "lush-woodland/recipes/eucalyptus-lush-near.vibe",
+      "bytes": 521645
+    },
+    {
+      "rel": "lush-woodland/recipes/lush-placement.vibe",
+      "bytes": 1455
+    },
+    {
+      "rel": "lush-woodland/recipes/prototype-eucalyptus-lush-mid.vibe",
+      "bytes": 348
+    },
+    {
+      "rel": "lush-woodland/recipes/prototype-eucalyptus-lush-near.vibe",
+      "bytes": 349
+    },
+    {
+      "rel": "native-world/artifacts/eucalyptus-2000-9675d655ce45/.synth/source.vibe",
+      "bytes": 2704
+    },
+    {
+      "rel": "native-world/artifacts/eucalyptus-40000-c9b3e72dd5a9/.synth/source.vibe",
+      "bytes": 2712
+    },
+    {
+      "rel": "native-world/artifacts/eucalyptus-8000-fe44f7b0ab21/.synth/source.vibe",
+      "bytes": 2710
+    },
+    {
+      "rel": "native-world/artifacts/native-river-e7c136d24be5/.synth/source.vibe",
+      "bytes": 14281
+    },
+    {
+      "rel": "native-world/artifacts/world-biology--helix-gold-73997342c910/.synth/source.vibe",
+      "bytes": 493
+    },
+    {
+      "rel": "native-world/artifacts/world-biology--helix-teal-04560922fb65/.synth/source.vibe",
+      "bytes": 493
+    },
+    {
+      "rel": "native-world/artifacts/world-biology--pale-limestone-5accf30c1085/.synth/source.vibe",
+      "bytes": 501
+    },
+    {
+      "rel": "native-world/artifacts/world-biology--shadow-metal-1709a966a509/.synth/source.vibe",
+      "bytes": 497
+    },
+    {
+      "rel": "native-world/artifacts/world-canopy--bronze-6b709c78cc2b/.synth/source.vibe",
+      "bytes": 483
+    },
+    {
+      "rel": "native-world/artifacts/world-canopy--limestone-a98775721a27/.synth/source.vibe",
+      "bytes": 489
+    },
+    {
+      "rel": "native-world/artifacts/world-canopy--timber-59d613a19f3c/.synth/source.vibe",
+      "bytes": 483
+    },
+    {
+      "rel": "native-world/artifacts/world-car-passat-b7--alloy-902b78b2abc3/.synth/source.vibe",
+      "bytes": 518
+    },
+    {
+      "rel": "native-world/artifacts/world-car-passat-b7--brake-b518d9f8d6b8/.synth/source.vibe",
+      "bytes": 517
+    },
+    {
+      "rel": "native-world/artifacts/world-car-passat-b7--chrome-6aed2871cf79/.synth/source.vibe",
+      "bytes": 519
+    },
+    {
+      "rel": "native-world/artifacts/world-car-passat-b7--glass-2e26f87bad23/.synth/source.vibe",
+      "bytes": 517
+    },
+    {
+      "rel": "native-world/artifacts/world-car-passat-b7--gold-425bbc34a0c8/.synth/source.vibe",
+      "bytes": 515
+    },
+    {
+      "rel": "native-world/artifacts/world-car-passat-b7--lamp-6f9d88fc963a/.synth/source.vibe",
+      "bytes": 516
+    },
+    {
+      "rel": "native-world/artifacts/world-car-passat-b7--lamp-interior-bfa71ea682f4/.synth/source.vibe",
+      "bytes": 534
+    },
+    {
+      "rel": "native-world/artifacts/world-car-passat-b7--plate-3a13099ac43d/.synth/source.vibe",
+      "bytes": 518
+    },
+    {
+      "rel": "native-world/artifacts/world-car-passat-b7--projector-22f2b6f5ae02/.synth/source.vibe",
+      "bytes": 526
+    },
+    {
+      "rel": "native-world/artifacts/world-car-passat-b7--red-e43803ac45b8/.synth/source.vibe",
+      "bytes": 514
+    },
+    {
+      "rel": "native-world/artifacts/world-car-passat-b7--roofbox-7bf3f9a61430/.synth/source.vibe",
+      "bytes": 522
+    },
+    {
+      "rel": "native-world/artifacts/world-car-passat-b7--roofbox-base-d9c4a57808be/.synth/source.vibe",
+      "bytes": 532
+    },
+    {
+      "rel": "native-world/artifacts/world-car-passat-b7--rubber-3fa598e2ca84/.synth/source.vibe",
+      "bytes": 519
+    },
+    {
+      "rel": "native-world/artifacts/world-car-passat-b7--trim-22b0088446f4/.synth/source.vibe",
+      "bytes": 515
+    },
+    {
+      "rel": "native-world/artifacts/world-eucalyptus--leaf-blue-bf4a4777c684/.synth/source.vibe",
+      "bytes": 1077
+    },
+    {
+      "rel": "native-world/artifacts/world-eucalyptus--leaf-olive-db6368b81711/.synth/source.vibe",
+      "bytes": 1079
+    },
+    {
+      "rel": "native-world/artifacts/world-eucalyptus--leaf-young-dbd2570f7daa/.synth/source.vibe",
+      "bytes": 1079
+    },
+    {
+      "rel": "native-world/artifacts/world-eucalyptus--old-bark-689ea2b1059e/.synth/source.vibe",
+      "bytes": 1075
+    },
+    {
+      "rel": "native-world/artifacts/world-eucalyptus--pale-bark-0e9e4a340967/.synth/source.vibe",
+      "bytes": 1077
+    },
+    {
+      "rel": "native-world/artifacts/world-eucalyptus--twig-9109ff749908/.synth/source.vibe",
+      "bytes": 1067
+    },
+    {
+      "rel": "native-world/artifacts/world-eucalyptus--warm-bark-9725ea34338c/.synth/source.vibe",
+      "bytes": 1077
+    },
+    {
+      "rel": "native-world/artifacts/world-eucalyptus-far--leaf-blue-449e07ad51f6/.synth/source.vibe",
+      "bytes": 1815
+    },
+    {
+      "rel": "native-world/artifacts/world-eucalyptus-far--leaf-olive-13d2aaae73b6/.synth/source.vibe",
+      "bytes": 1817
+    },
+    {
+      "rel": "native-world/artifacts/world-eucalyptus-far--leaf-young-5dd3413b3820/.synth/source.vibe",
+      "bytes": 1817
+    },
+    {
+      "rel": "native-world/artifacts/world-eucalyptus-far--old-bark-f8177777b2eb/.synth/source.vibe",
+      "bytes": 1813
+    },
+    {
+      "rel": "native-world/artifacts/world-eucalyptus-far--pale-bark-9ad5a380637c/.synth/source.vibe",
+      "bytes": 1815
+    },
+    {
+      "rel": "native-world/artifacts/world-eucalyptus-far--twig-159d12e49ff6/.synth/source.vibe",
+      "bytes": 1805
+    },
+    {
+      "rel": "native-world/artifacts/world-eucalyptus-far--warm-bark-10d383db906c/.synth/source.vibe",
+      "bytes": 1815
+    },
+    {
+      "rel": "native-world/artifacts/world-eucalyptus-lod2000-5d0e7aad2347/.synth/source.vibe",
+      "bytes": 476
+    },
+    {
+      "rel": "native-world/artifacts/world-eucalyptus-lod40000-462c59451396/.synth/source.vibe",
+      "bytes": 479
+    },
+    {
+      "rel": "native-world/artifacts/world-eucalyptus-lod8000-c1988a24e020/.synth/source.vibe",
+      "bytes": 476
+    },
+    {
+      "rel": "native-world/artifacts/world-footbridge--bridge-heartwood-2b438efa02c1/.synth/source.vibe",
+      "bytes": 514
+    },
+    {
+      "rel": "native-world/artifacts/world-footbridge--bridge-timber-46bf6418b187/.synth/source.vibe",
+      "bytes": 508
+    },
+    {
+      "rel": "native-world/artifacts/world-footbridge--pale-limestone-4b66e2a59f09/.synth/source.vibe",
+      "bytes": 510
+    },
+    {
+      "rel": "native-world/artifacts/world-footbridge--patinated-bronze-0c2df788d101/.synth/source.vibe",
+      "bytes": 514
+    },
+    {
+      "rel": "native-world/artifacts/world-memory-frond--bronze-5ad33e003785/.synth/source.vibe",
+      "bytes": 506
+    },
+    {
+      "rel": "native-world/artifacts/world-memory-frond--leaf-c2aa8cc5e152/.synth/source.vibe",
+      "bytes": 502
+    },
+    {
+      "rel": "native-world/artifacts/world-memory-frond--limestone-133754bdb521/.synth/source.vibe",
+      "bytes": 512
+    },
+    {
+      "rel": "native-world/artifacts/world-observatory--pale-limestone-d6f6f35ec94b/.synth/source.vibe",
+      "bytes": 518
+    },
+    {
+      "rel": "native-world/artifacts/world-observatory--patinated-bronze-5097deb06842/.synth/source.vibe",
+      "bytes": 522
+    },
+    {
+      "rel": "native-world/artifacts/world-observatory--receiver-ceramic-a4c992082b9b/.synth/source.vibe",
+      "bytes": 522
+    },
+    {
+      "rel": "native-world/artifacts/world-observatory--shadow-metal-33257a5708fc/.synth/source.vibe",
+      "bytes": 514
+    },
+    {
+      "rel": "native-world/artifacts/world-solar-array-three--aluminium-9ed12a1e1811/.synth/source.vibe",
+      "bytes": 648
+    },
+    {
+      "rel": "native-world/artifacts/world-solar-array-three--backing-5c05fddd33a4/.synth/source.vibe",
+      "bytes": 644
+    },
+    {
+      "rel": "native-world/artifacts/world-solar-array-three--cell-line-136965e1a052/.synth/source.vibe",
+      "bytes": 648
+    },
+    {
+      "rel": "native-world/artifacts/world-solar-array-three--cell-line-cdc4bd1d5903/.synth/source.vibe",
+      "bytes": 648
+    },
+    {
+      "rel": "native-world/artifacts/world-solar-array-three--panel-01abdc5de4fe/.synth/source.vibe",
+      "bytes": 640
+    },
+    {
+      "rel": "native-world/artifacts/world-solar-array-three--panel-4e11312b187d/.synth/source.vibe",
+      "bytes": 640
+    },
+    {
+      "rel": "native-world/artifacts/world-solar-array-three--panel-60c3b625ba53/.synth/source.vibe",
+      "bytes": 620
+    },
+    {
+      "rel": "native-world/artifacts/world-solar-array-three--rubber-3007b9d0187f/.synth/source.vibe",
+      "bytes": 642
+    },
+    {
+      "rel": "native-world/artifacts/world-solar-array-two--aluminium-e26c374ac76e/.synth/source.vibe",
+      "bytes": 527
+    },
+    {
+      "rel": "native-world/artifacts/world-solar-array-two--backing-dded420c731f/.synth/source.vibe",
+      "bytes": 523
+    },
+    {
+      "rel": "native-world/artifacts/world-solar-array-two--cell-line-df0c037a0ecd/.synth/source.vibe",
+      "bytes": 527
+    },
+    {
+      "rel": "native-world/artifacts/world-solar-array-two--panel-06d2a2633981/.synth/source.vibe",
+      "bytes": 519
+    },
+    {
+      "rel": "native-world/artifacts/world-solar-array-two--rubber-8fbc7c09e637/.synth/source.vibe",
+      "bytes": 521
+    },
+    {
+      "rel": "native-world/artifacts/world-starlink-mini--aluminium-56cb7d8c0a78/.synth/source.vibe",
+      "bytes": 516
+    },
+    {
+      "rel": "native-world/artifacts/world-starlink-mini--backing-1551fb0f6e02/.synth/source.vibe",
+      "bytes": 512
+    },
+    {
+      "rel": "native-world/artifacts/world-starlink-mini--dish-back-f92162e1704e/.synth/source.vibe",
+      "bytes": 516
+    },
+    {
+      "rel": "native-world/artifacts/world-starlink-mini--dish-front-012899a571bc/.synth/source.vibe",
+      "bytes": 518
+    },
+    {
+      "rel": "native-world/artifacts/world-starlink-mini--mount-e5f099cdbdca/.synth/source.vibe",
+      "bytes": 508
+    },
+    {
+      "rel": "native-world/artifacts/world-starlink-mini--rubber-985940aeff79/.synth/source.vibe",
+      "bytes": 510
+    },
+    {
+      "rel": "native-world/artifacts/world-terrain--grassland-0b9b6e84afba/.synth/source.vibe",
+      "bytes": 462
+    },
+    {
+      "rel": "native-world/artifacts/world-terrain--high-ridge-53ab8619bfd9/.synth/source.vibe",
+      "bytes": 464
+    },
+    {
+      "rel": "native-world/artifacts/world-terrain--river-bank-032ff90ef2d7/.synth/source.vibe",
+      "bytes": 464
+    },
+    {
+      "rel": "native-world/artifacts/world-terrain--upland-d5cdbc0a6a26/.synth/source.vibe",
+      "bytes": 456
+    },
+    {
+      "rel": "native-world/artifacts/world-tidal-vessel--bronze-fe27c3f37842/.synth/source.vibe",
+      "bytes": 504
+    },
+    {
+      "rel": "native-world/artifacts/world-tidal-vessel--limestone-f507a4491518/.synth/source.vibe",
+      "bytes": 510
+    },
+    {
+      "rel": "native-world/artifacts/world-tidal-vessel--verdigris-f3d3dd6d91bd/.synth/source.vibe",
+      "bytes": 510
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--amber-lens-2fdfc6f837fd/.synth/source.vibe",
+      "bytes": 549
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--amber-lens-3af71999361a/.synth/source.vibe",
+      "bytes": 549
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--amber-lens-838a578f1913/.synth/source.vibe",
+      "bytes": 549
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--amber-lens-fedefb411986/.synth/source.vibe",
+      "bytes": 549
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--canvas-4ce93a422cfb/.synth/source.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--canvas-631c48423be4/.synth/source.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--canvas-ab03a6872b50/.synth/source.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--canvas-fa1fa033f7a6/.synth/source.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--canvas-roof-621ef63f42f8/.synth/source.vibe",
+      "bytes": 551
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--canvas-roof-8954a97cbf77/.synth/source.vibe",
+      "bytes": 551
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--canvas-roof-8fa8e3135a97/.synth/source.vibe",
+      "bytes": 551
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--canvas-roof-cbee68a85829/.synth/source.vibe",
+      "bytes": 551
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--canvas-roof-d7f6383268fe/.synth/source.vibe",
+      "bytes": 551
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--canvas-seam-6d8ba10a26cd/.synth/source.vibe",
+      "bytes": 551
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--canvas-seam-7734aba07cc0/.synth/source.vibe",
+      "bytes": 551
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--canvas-seam-90068f75c59c/.synth/source.vibe",
+      "bytes": 551
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--canvas-seam-e10e64dce77c/.synth/source.vibe",
+      "bytes": 551
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--chassis-1729c388f598/.synth/source.vibe",
+      "bytes": 543
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--chassis-3ee777e75c7d/.synth/source.vibe",
+      "bytes": 543
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--chassis-6cb6186831bc/.synth/source.vibe",
+      "bytes": 543
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--chassis-ebecfa828a16/.synth/source.vibe",
+      "bytes": 543
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--chrome-213fe5133914/.synth/source.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--chrome-2216dcb067b4/.synth/source.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--chrome-96097c4c551c/.synth/source.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--chrome-a46fb83503ed/.synth/source.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--chrome-b2ef28e1d6f3/.synth/source.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--enamel-5da71b9a4ac0/.synth/source.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--enamel-c87ddbf72f79/.synth/source.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--enamel-cfe34840dbbc/.synth/source.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--enamel-d967537cf6b2/.synth/source.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--ochre-9cd7dc9a1f0a/.synth/source.vibe",
+      "bytes": 539
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--ochre-a3b8bb822db2/.synth/source.vibe",
+      "bytes": 539
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--ochre-ab90001d7025/.synth/source.vibe",
+      "bytes": 539
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--ochre-eb392713aded/.synth/source.vibe",
+      "bytes": 539
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--olive-27c1f9ed1d9c/.synth/source.vibe",
+      "bytes": 539
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--olive-8de8007b9be1/.synth/source.vibe",
+      "bytes": 539
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--olive-d294c3954011/.synth/source.vibe",
+      "bytes": 539
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--olive-f611887bc64d/.synth/source.vibe",
+      "bytes": 539
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--red-lens-2c036189bcb3/.synth/source.vibe",
+      "bytes": 545
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--red-lens-4c1d8a1723fe/.synth/source.vibe",
+      "bytes": 545
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--red-lens-9fe53bd2e748/.synth/source.vibe",
+      "bytes": 545
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--red-lens-fdfc20c79b2e/.synth/source.vibe",
+      "bytes": 545
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--roof-0859c61f3845/.synth/source.vibe",
+      "bytes": 537
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--roof-10f36bab792f/.synth/source.vibe",
+      "bytes": 537
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--roof-304fcf9d7ebd/.synth/source.vibe",
+      "bytes": 537
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--roof-82a4aeebda4a/.synth/source.vibe",
+      "bytes": 537
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--roof-c50141a60300/.synth/source.vibe",
+      "bytes": 537
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--rubber-3d6822d4fcdd/.synth/source.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--rubber-b47bded30e78/.synth/source.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--rubber-ead3c194ac60/.synth/source.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--rubber-fdb06c6fe773/.synth/source.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--screen-3f8d07247c50/.synth/source.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--screen-88cc8636e718/.synth/source.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--screen-a2beb12aeeff/.synth/source.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--screen-f7da58fd71af/.synth/source.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--screen-wire-5ad66a47b9b2/.synth/source.vibe",
+      "bytes": 551
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--screen-wire-b3c2760349e2/.synth/source.vibe",
+      "bytes": 551
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--screen-wire-d6c2e4492c7f/.synth/source.vibe",
+      "bytes": 551
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--screen-wire-da8b9681af68/.synth/source.vibe",
+      "bytes": 551
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--steel-41b37c706ccb/.synth/source.vibe",
+      "bytes": 539
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--steel-4a485fe92ff3/.synth/source.vibe",
+      "bytes": 539
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--steel-b850e50b5de8/.synth/source.vibe",
+      "bytes": 539
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--steel-cff3e792b742/.synth/source.vibe",
+      "bytes": 539
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--steel-ff5aee939b0d/.synth/source.vibe",
+      "bytes": 539
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--step-40635680cca4/.synth/source.vibe",
+      "bytes": 537
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--step-4fc3a7c82542/.synth/source.vibe",
+      "bytes": 537
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--step-6e924aba0be1/.synth/source.vibe",
+      "bytes": 537
+    },
+    {
+      "rel": "native-world/artifacts/world-vintage-windup-camper--step-dcecf3f2ae4e/.synth/source.vibe",
+      "bytes": 537
+    },
+    {
+      "rel": "native-world/attest.py",
+      "bytes": 2809
+    },
+    {
+      "rel": "native-world/build.py",
+      "bytes": 15427
+    },
+    {
+      "rel": "native-world/lod/eucalyptus-2000.vibe",
+      "bytes": 2726
+    },
+    {
+      "rel": "native-world/lod/eucalyptus-40000.vibe",
+      "bytes": 2734
+    },
+    {
+      "rel": "native-world/lod/eucalyptus-8000.vibe",
+      "bytes": 2732
+    },
+    {
+      "rel": "native-world/provenance/build.ps1",
+      "bytes": 487
+    },
+    {
+      "rel": "native-world/provenance/check.py",
+      "bytes": 1127
+    },
+    {
+      "rel": "native-world/recipes/biology--helix-gold.vibe",
+      "bytes": 497
+    },
+    {
+      "rel": "native-world/recipes/biology--helix-teal.vibe",
+      "bytes": 497
+    },
+    {
+      "rel": "native-world/recipes/biology--pale-limestone.vibe",
+      "bytes": 505
+    },
+    {
+      "rel": "native-world/recipes/biology--shadow-metal.vibe",
+      "bytes": 501
+    },
+    {
+      "rel": "native-world/recipes/canopy--bronze.vibe",
+      "bytes": 487
+    },
+    {
+      "rel": "native-world/recipes/canopy--limestone.vibe",
+      "bytes": 493
+    },
+    {
+      "rel": "native-world/recipes/canopy--timber.vibe",
+      "bytes": 487
+    },
+    {
+      "rel": "native-world/recipes/car-passat-b7--alloy.vibe",
+      "bytes": 522
+    },
+    {
+      "rel": "native-world/recipes/car-passat-b7--brake.vibe",
+      "bytes": 521
+    },
+    {
+      "rel": "native-world/recipes/car-passat-b7--chrome.vibe",
+      "bytes": 523
+    },
+    {
+      "rel": "native-world/recipes/car-passat-b7--glass.vibe",
+      "bytes": 521
+    },
+    {
+      "rel": "native-world/recipes/car-passat-b7--gold.vibe",
+      "bytes": 519
+    },
+    {
+      "rel": "native-world/recipes/car-passat-b7--lamp-interior.vibe",
+      "bytes": 538
+    },
+    {
+      "rel": "native-world/recipes/car-passat-b7--lamp.vibe",
+      "bytes": 520
+    },
+    {
+      "rel": "native-world/recipes/car-passat-b7--plate.vibe",
+      "bytes": 522
+    },
+    {
+      "rel": "native-world/recipes/car-passat-b7--projector.vibe",
+      "bytes": 530
+    },
+    {
+      "rel": "native-world/recipes/car-passat-b7--red.vibe",
+      "bytes": 518
+    },
+    {
+      "rel": "native-world/recipes/car-passat-b7--roofbox-base.vibe",
+      "bytes": 536
+    },
+    {
+      "rel": "native-world/recipes/car-passat-b7--roofbox.vibe",
+      "bytes": 526
+    },
+    {
+      "rel": "native-world/recipes/car-passat-b7--rubber.vibe",
+      "bytes": 523
+    },
+    {
+      "rel": "native-world/recipes/car-passat-b7--trim.vibe",
+      "bytes": 519
+    },
+    {
+      "rel": "native-world/recipes/eucalyptus--leaf-blue.vibe",
+      "bytes": 1081
+    },
+    {
+      "rel": "native-world/recipes/eucalyptus--leaf-olive.vibe",
+      "bytes": 1083
+    },
+    {
+      "rel": "native-world/recipes/eucalyptus--leaf-young.vibe",
+      "bytes": 1083
+    },
+    {
+      "rel": "native-world/recipes/eucalyptus--old-bark.vibe",
+      "bytes": 1079
+    },
+    {
+      "rel": "native-world/recipes/eucalyptus--pale-bark.vibe",
+      "bytes": 1081
+    },
+    {
+      "rel": "native-world/recipes/eucalyptus--twig.vibe",
+      "bytes": 1071
+    },
+    {
+      "rel": "native-world/recipes/eucalyptus--warm-bark.vibe",
+      "bytes": 1081
+    },
+    {
+      "rel": "native-world/recipes/eucalyptus-far--leaf-blue.vibe",
+      "bytes": 1819
+    },
+    {
+      "rel": "native-world/recipes/eucalyptus-far--leaf-olive.vibe",
+      "bytes": 1821
+    },
+    {
+      "rel": "native-world/recipes/eucalyptus-far--leaf-young.vibe",
+      "bytes": 1821
+    },
+    {
+      "rel": "native-world/recipes/eucalyptus-far--old-bark.vibe",
+      "bytes": 1817
+    },
+    {
+      "rel": "native-world/recipes/eucalyptus-far--pale-bark.vibe",
+      "bytes": 1819
+    },
+    {
+      "rel": "native-world/recipes/eucalyptus-far--twig.vibe",
+      "bytes": 1809
+    },
+    {
+      "rel": "native-world/recipes/eucalyptus-far--warm-bark.vibe",
+      "bytes": 1819
+    },
+    {
+      "rel": "native-world/recipes/eucalyptus-lod2000.vibe",
+      "bytes": 480
+    },
+    {
+      "rel": "native-world/recipes/eucalyptus-lod40000.vibe",
+      "bytes": 483
+    },
+    {
+      "rel": "native-world/recipes/eucalyptus-lod8000.vibe",
+      "bytes": 480
+    },
+    {
+      "rel": "native-world/recipes/evaluated-world.vibe",
+      "bytes": 16595
+    },
+    {
+      "rel": "native-world/recipes/field-studio-operator.vibe",
+      "bytes": 58280
+    },
+    {
+      "rel": "native-world/recipes/footbridge--bridge-heartwood.vibe",
+      "bytes": 518
+    },
+    {
+      "rel": "native-world/recipes/footbridge--bridge-timber.vibe",
+      "bytes": 512
+    },
+    {
+      "rel": "native-world/recipes/footbridge--pale-limestone.vibe",
+      "bytes": 514
+    },
+    {
+      "rel": "native-world/recipes/footbridge--patinated-bronze.vibe",
+      "bytes": 518
+    },
+    {
+      "rel": "native-world/recipes/memory-frond--bronze.vibe",
+      "bytes": 510
+    },
+    {
+      "rel": "native-world/recipes/memory-frond--leaf.vibe",
+      "bytes": 506
+    },
+    {
+      "rel": "native-world/recipes/memory-frond--limestone.vibe",
+      "bytes": 516
+    },
+    {
+      "rel": "native-world/recipes/observatory--pale-limestone.vibe",
+      "bytes": 522
+    },
+    {
+      "rel": "native-world/recipes/observatory--patinated-bronze.vibe",
+      "bytes": 526
+    },
+    {
+      "rel": "native-world/recipes/observatory--receiver-ceramic.vibe",
+      "bytes": 526
+    },
+    {
+      "rel": "native-world/recipes/observatory--shadow-metal.vibe",
+      "bytes": 518
+    },
+    {
+      "rel": "native-world/recipes/river.vibe",
+      "bytes": 14285
+    },
+    {
+      "rel": "native-world/recipes/solar-array-three--aluminium.vibe",
+      "bytes": 652
+    },
+    {
+      "rel": "native-world/recipes/solar-array-three--backing.vibe",
+      "bytes": 648
+    },
+    {
+      "rel": "native-world/recipes/solar-array-three--cell-line.vibe",
+      "bytes": 652
+    },
+    {
+      "rel": "native-world/recipes/solar-array-three--panel.vibe",
+      "bytes": 644
+    },
+    {
+      "rel": "native-world/recipes/solar-array-three--rubber.vibe",
+      "bytes": 646
+    },
+    {
+      "rel": "native-world/recipes/solar-array-two--aluminium.vibe",
+      "bytes": 531
+    },
+    {
+      "rel": "native-world/recipes/solar-array-two--backing.vibe",
+      "bytes": 527
+    },
+    {
+      "rel": "native-world/recipes/solar-array-two--cell-line.vibe",
+      "bytes": 531
+    },
+    {
+      "rel": "native-world/recipes/solar-array-two--panel.vibe",
+      "bytes": 523
+    },
+    {
+      "rel": "native-world/recipes/solar-array-two--rubber.vibe",
+      "bytes": 525
+    },
+    {
+      "rel": "native-world/recipes/starlink-mini--aluminium.vibe",
+      "bytes": 520
+    },
+    {
+      "rel": "native-world/recipes/starlink-mini--backing.vibe",
+      "bytes": 516
+    },
+    {
+      "rel": "native-world/recipes/starlink-mini--dish-back.vibe",
+      "bytes": 520
+    },
+    {
+      "rel": "native-world/recipes/starlink-mini--dish-front.vibe",
+      "bytes": 522
+    },
+    {
+      "rel": "native-world/recipes/starlink-mini--mount.vibe",
+      "bytes": 512
+    },
+    {
+      "rel": "native-world/recipes/starlink-mini--rubber.vibe",
+      "bytes": 514
+    },
+    {
+      "rel": "native-world/recipes/terrain--grassland.vibe",
+      "bytes": 466
+    },
+    {
+      "rel": "native-world/recipes/terrain--high-ridge.vibe",
+      "bytes": 468
+    },
+    {
+      "rel": "native-world/recipes/terrain--river-bank.vibe",
+      "bytes": 468
+    },
+    {
+      "rel": "native-world/recipes/terrain--upland.vibe",
+      "bytes": 460
+    },
+    {
+      "rel": "native-world/recipes/tidal-vessel--bronze.vibe",
+      "bytes": 508
+    },
+    {
+      "rel": "native-world/recipes/tidal-vessel--limestone.vibe",
+      "bytes": 514
+    },
+    {
+      "rel": "native-world/recipes/tidal-vessel--verdigris.vibe",
+      "bytes": 514
+    },
+    {
+      "rel": "native-world/recipes/vintage-windup-camper--amber-lens.vibe",
+      "bytes": 553
+    },
+    {
+      "rel": "native-world/recipes/vintage-windup-camper--canvas-roof.vibe",
+      "bytes": 555
+    },
+    {
+      "rel": "native-world/recipes/vintage-windup-camper--canvas-seam.vibe",
+      "bytes": 555
+    },
+    {
+      "rel": "native-world/recipes/vintage-windup-camper--canvas.vibe",
+      "bytes": 545
+    },
+    {
+      "rel": "native-world/recipes/vintage-windup-camper--chassis.vibe",
+      "bytes": 547
+    },
+    {
+      "rel": "native-world/recipes/vintage-windup-camper--chrome.vibe",
+      "bytes": 545
+    },
+    {
+      "rel": "native-world/recipes/vintage-windup-camper--enamel.vibe",
+      "bytes": 545
+    },
+    {
+      "rel": "native-world/recipes/vintage-windup-camper--ochre.vibe",
+      "bytes": 543
+    },
+    {
+      "rel": "native-world/recipes/vintage-windup-camper--olive.vibe",
+      "bytes": 543
+    },
+    {
+      "rel": "native-world/recipes/vintage-windup-camper--red-lens.vibe",
+      "bytes": 549
+    },
+    {
+      "rel": "native-world/recipes/vintage-windup-camper--roof.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/recipes/vintage-windup-camper--rubber.vibe",
+      "bytes": 545
+    },
+    {
+      "rel": "native-world/recipes/vintage-windup-camper--screen-wire.vibe",
+      "bytes": 555
+    },
+    {
+      "rel": "native-world/recipes/vintage-windup-camper--screen.vibe",
+      "bytes": 545
+    },
+    {
+      "rel": "native-world/recipes/vintage-windup-camper--steel.vibe",
+      "bytes": 543
+    },
+    {
+      "rel": "native-world/recipes/vintage-windup-camper--step.vibe",
+      "bytes": 541
+    },
+    {
+      "rel": "native-world/scene-authoring.vibe",
+      "bytes": 6482
+    },
+    {
+      "rel": "native-world/validate.py",
+      "bytes": 3353
+    },
+    {
+      "rel": "native-world/woodland_lod.py",
+      "bytes": 2887
+    },
+    {
+      "rel": "native-world/working/field-studio-operator/emit_cad.py",
+      "bytes": 26630
+    },
+    {
+      "rel": "native_bridge.py",
+      "bytes": 2739
+    },
+    {
+      "rel": "publish_gallery.py",
+      "bytes": 2415
+    },
+    {
+      "rel": "recipes/canopy-seal.vibe",
+      "bytes": 294
+    },
+    {
+      "rel": "recipes/canopy.vibe",
+      "bytes": 164098
+    },
+    {
+      "rel": "recipes/catchment.vibe",
+      "bytes": 912
+    },
+    {
+      "rel": "recipes/memory-frond-seal.vibe",
+      "bytes": 300
+    },
+    {
+      "rel": "recipes/memory-frond.vibe",
+      "bytes": 104925
+    },
+    {
+      "rel": "recipes/tidal-vessel-seal.vibe",
+      "bytes": 300
+    },
+    {
+      "rel": "recipes/tidal-vessel.vibe",
+      "bytes": 205742
+    },
+    {
+      "rel": "species-cohort/assemble_se_australia_world.py",
+      "bytes": 54936
+    },
+    {
+      "rel": "species-cohort/build_species_catalog.py",
+      "bytes": 13263
+    },
+    {
+      "rel": "species-cohort/build_species_lods.py",
+      "bytes": 49838
+    },
+    {
+      "rel": "species-cohort/verify_intenteco_publish.py",
+      "bytes": 10268
+    },
+    {
+      "rel": "terrain-v2/build_terrain_v2.py",
+      "bytes": 37420
+    },
+    {
+      "rel": "terrain-v2/recipes/compile_lod0.vibe",
+      "bytes": 500
+    },
+    {
+      "rel": "terrain-v2/recipes/compile_lod1.vibe",
+      "bytes": 500
+    },
+    {
+      "rel": "terrain-v2/recipes/compile_water.vibe",
+      "bytes": 502
+    },
+    {
+      "rel": "terrain-v2/recipes/geodesy_m64.vibe",
+      "bytes": 28634
+    },
+    {
+      "rel": "terrain-v2/recipes/pbr_maps.vibe",
+      "bytes": 80086
+    },
+    {
+      "rel": "validate_geometry.py",
+      "bytes": 1117
+    },
+    {
+      "rel": "world-expansion-neural/behaviours.vibe",
+      "bytes": 2617
+    }
+  ]
+}
