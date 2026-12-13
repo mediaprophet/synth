@@ -547,6 +547,8 @@ impl AuthoringBackend for StandaloneSynthMcp {
     }
     fn tools(&self) -> Vec<AuthoringTool> {
         let mut all = Self::synth_tools();
+        #[cfg(not(target_arch = "wasm32"))]
+        all.extend(crate::story::story_mcp_tools());
         all.extend(qualia_engine_authoring_tools());
         all
     }
@@ -572,6 +574,10 @@ impl AuthoringBackend for StandaloneSynthMcp {
 
 impl StandaloneSynthMcp {
     fn call_inner(&mut self, name: &str, args: Value) -> Result<Value, ToolError> {
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Some(story_res) = crate::story::dispatch_story_mcp(name, &args) {
+            return story_res;
+        }
         match name {
             "synth_find" | "synth.find" => {
                 let q = args

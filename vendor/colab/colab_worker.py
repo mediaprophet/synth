@@ -53,6 +53,27 @@ import zlib
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+try:
+    from .colab_wave_v3 import (
+        PROFILE_A1_L4,
+        PROFILE_A2_A100_H100,
+        V3_STORY_WAVE_ROUTINES,
+        WAVE_SCHEMA_V3,
+        WAVE_STAGES_V3,
+        execute_story_wave_v3,
+        validate_v3_story_route,
+    )
+except ImportError:
+    from colab_wave_v3 import (  # type: ignore[no-redef]
+        PROFILE_A1_L4,
+        PROFILE_A2_A100_H100,
+        V3_STORY_WAVE_ROUTINES,
+        WAVE_SCHEMA_V3,
+        WAVE_STAGES_V3,
+        execute_story_wave_v3,
+        validate_v3_story_route,
+    )
+
 SAFE_COMPONENT_RE = re.compile(r"^[A-Za-z0-9_-][A-Za-z0-9._-]{0,95}$")
 RECEIPT_SCHEMA = "synth.colab-job-receipt/v1"
 WAVE_SCHEMA_V2 = "synth.colab-wave/v2"
@@ -68,7 +89,7 @@ QECP_BUNDLE87_WIRE_LEN = 7321
 PROFILE_A = "profile_a_nvidia_gpu_cuda_vulkan"
 PROFILE_B = "profile_b_high_ram_cpu"
 PROFILE_C = "profile_c_google_tpu_openxla"
-VALID_HARDWARE_PROFILES = (PROFILE_A, PROFILE_B, PROFILE_C)
+VALID_HARDWARE_PROFILES = (PROFILE_A, PROFILE_A1_L4, PROFILE_A2_A100_H100, PROFILE_B, PROFILE_C)
 
 WAVE_STAGES = (
     "01_ingest",
@@ -391,6 +412,8 @@ def validate_routine_against_hardware_profile(
       - Refuse GPU-required 3D/CUDA/Vulkan routines on Profile B CPU.
     """
     p = params or {}
+    if routine in V3_STORY_WAVE_ROUTINES:
+        return validate_v3_story_route(routine, hw_profile, p)
     req_vulkan = bool(p.get("require_vulkan_ray_query", False))
     req_nvdiffrast = bool(p.get("require_nvdiffrast", False))
     req_ovoxel = bool(p.get("require_ovoxel", False))
@@ -1024,7 +1047,23 @@ class SynthColabWorker:
             validate_pre_flight_chain_of_title(job_req)
             self._stage_inputs_to_dir(job_req, job_dir)
 
-            if routine in V2_WAVE_ROUTINES:
+            if routine in V3_STORY_WAVE_ROUTINES:
+                drive_ckpt = (
+                    (self.drive_root / "checkpoints" / job_id)
+                    if self.drive_root is not None
+                    else (job_dir / "checkpoints")
+                )
+                outputs, ovoxel_summary, model_prov, stage_checkpoints, mechanical_gate = execute_story_wave_v3(
+                    job_id,
+                    routine,
+                    requested_profile,
+                    job_req,
+                    job_dir,
+                    atomic_write_json,
+                    sha256_file,
+                    drive_ckpt,
+                )
+            elif routine in V2_WAVE_ROUTINES:
                 outputs, ovoxel_summary, model_prov, stage_checkpoints, mechanical_gate = self._execute_wave_v2(
                     job_id, routine, requested_profile, job_req, job_dir
                 )

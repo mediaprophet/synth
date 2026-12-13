@@ -27,6 +27,8 @@ pub mod present_style;
 pub mod production;
 pub mod session_admission;
 #[cfg(not(target_arch = "wasm32"))]
+pub mod story;
+#[cfg(not(target_arch = "wasm32"))]
 pub mod substrate_compiler;
 pub mod tray_env;
 pub mod vibe_runtime;
