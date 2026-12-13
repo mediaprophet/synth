@@ -136,16 +136,19 @@ jobs:
           tag_name: ${{ env.RELEASE_TAG }}
           name: Webizen AI Synth ${{ env.RELEASE_TAG }}
           body: |
-            Webizen AI Synth — signed installer plus portable CLI (Windows, macOS, Linux).
+            Webizen AI Synth ${{ env.RELEASE_TAG }} — CNSA 2.0 `QECP-87` (`Ed25519 + ML-DSA-87`) signed installer plus portable CLI (Windows, macOS, Debian Bookworm Linux `amd64` & `arm64`).
 
-            Prefer the installer for first install:
+            ### Highlights
+            - **1,186-Morphism Studio (`84` Categories, `3,558` `NQuin48` Triples):** Holographic 10D v2 (`HOLO` `0x0306`), two-tier `AREF`/`IOVR`/`INST` constituency, 7-layer `L0`–`L6` (`L6QuantumPhysics`) manifests, `ShEx -> N3Logic -> SHACL` anatomical/pathological topology validation, and fail-closed `source-asset-licensing.n3` 3D conversion.
+            - **4-Layer `.emf` Spectral Wave-Optics WESL Pipeline (`Q42EMF64` v4):** 4-wavelength Hero Wavelength Spectral Sampling, Cauchy/Sellmeier dispersion & polarized complex Fresnel Stokes transport, 3-tier boundary collapse (`Rgba16Float` `CIE 1931 XYZ -> Rec.2020 -> AgX`, `[UV, PAR, NIR, Thermal_LWIR]` ecological irradiance, offline `OpenEXR 2.0` / `.emf`), 256 WESL archetypes (`H0`–`H5` + Mobile WebGL2 ES 3.00).
+            - **8-Tool Multi-Scene Storytelling Pipeline (`synth story` CLI & `synth_story_*` MCP):** `SanctuaryScrubberGate` zero-raw-PII ingress, binary `story_bible.q42` SHACL continuity + `QECP-87` natural-person voice/likeness consent vault, Colab Wave v3 per-shot resumable checkpoints, `OpenEXR 2.0` HDR16F, `.qac` v1 Ambisonic HOA + EBU R128 + ITU-R BS.1770-4, `QBDL` v1 `StoryMaster.hmc`, frame-sequence ITU-R BT.1702 Harding PSE QC, CMAF `.m4s`, `EPUB 3.3` + SMIL 3.0, and `PDF/X-4`.
 
-            - Windows: `WebizenAI-Synth-Setup-windows-x86_64.exe`
-            - macOS: `WebizenAI-Synth-macos-aarch64.dmg`
-            - Linux: `webizen-ai-synth_*_amd64.deb` / `webizen-ai-synth_*_arm64.deb`
+            ### Installers (Preferred for First Install)
+            - Windows (`x86_64`): `WebizenAI-Synth-Setup-windows-x86_64.exe`
+            - macOS (`aarch64` Apple Silicon): `WebizenAI-Synth-macos-aarch64.dmg`
+            - Debian Bookworm / Ubuntu Linux (`amd64` & `arm64`, `glibc <= 2.36`, pure `aether-native`): `webizen-ai-synth_*_amd64.deb` / `webizen-ai-synth_*_arm64.deb`
 
-            Portable binaries stay available for `synth update verify` / `apply`.
-            Apply copies next to the running binary and never overwrites a locked `synth.exe`.
+            Portable binaries (`synth-*`) with `.sig` (`QECP-87`) and `.sha256` sidecars stay available for `synth update upgrade` / `verify` / `apply`. Apply copies next to the running binary and never overwrites a locked `synth.exe`.
           files: |
             synth/dist/${{ matrix.artifact }}
             synth/dist/${{ matrix.artifact }}.sig

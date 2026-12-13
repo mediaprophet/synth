@@ -1,8 +1,8 @@
 !ifndef SYNTH_VERSION
-  !define SYNTH_VERSION "0.0.41.21"
+  !define SYNTH_VERSION "0.0.41.34"
 !endif
 !ifndef SYNTH_VI_VERSION
-  !define SYNTH_VI_VERSION "0.0.41.21"
+  !define SYNTH_VI_VERSION "0.0.41.34"
 !endif
 !ifndef SYNTH_BIN
   !define SYNTH_BIN "dist\synth-windows-x86_64.exe"
@@ -32,6 +32,7 @@ BrandingText "Webizen AI Synth"
 VIProductVersion "${SYNTH_VI_VERSION}"
 VIAddVersionKey "ProductName" "Webizen AI Synth"
 VIAddVersionKey "FileDescription" "Webizen AI Synth operator"
+VIAddVersionKey "LegalCopyright" "Copyright (c) 2026 Timothy Charles Holborn (CC BY-NC-ND 4.0)"
 VIAddVersionKey "FileVersion" "${SYNTH_VERSION}"
 VIAddVersionKey "ProductVersion" "${SYNTH_VERSION}"
 

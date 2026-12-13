@@ -1,32 +1,41 @@
 {
-  "qualification": "General-purpose Synth integration pins; prior species validation is historical",
+  "qualification": "Webizen AI Synth v0.0.41.34 unified 0.0.41.6 stack pins (1,186 morphisms, 4-layer EMF wave-optics WESL, 8-tool storytelling pipeline, QECP-87 signing)",
+  "release_version": "0.0.41.34",
   "repositories": [
     {
-      "name": "hypermedia-production",
-      "url": "https://github.com/mediaprophet/hypermedia-production.git",
-      "commit": "a01384e6b79fa0f80d4de0d0de94da38f184b3d0",
-      "usage": "150 categorical ontology morphisms across 12 categories and modular domain crates"
-    },
-    {
-      "name": "qualiaDB",
-      "url": "https://github.com/mediaprophet/qualiaDB.git",
-      "commit": "4ec9ab3dfb2eabf8b19af8c10bcf52c714c5c994"
+      "name": "anvil",
+      "url": "https://github.com/mediaprophet/anvil.git",
+      "commit": "1280ad7640b85444279f9ce16eb7c94c6635b820",
+      "usage": "H0-H5 hardware capability routing and shader specialization"
     },
     {
       "name": "etalon",
       "url": "https://github.com/mediaprophet/etalon.git",
-      "commit": "057545fc14bc1202a167b9a76a8f82e246c1738f"
+      "commit": "7559e32d4c4802a7cfcb3cb165d9355c1a35e379",
+      "usage": "4-layer EMF spectral wave-optics WESL standard library, 256 shader archetypes, CIE 1931 XYZ temporal resolve, and WebGL2 ES 3.00 lowering"
+    },
+    {
+      "name": "qualiaDB",
+      "url": "https://github.com/mediaprophet/qualiaDB.git",
+      "commit": "d0527edeece4824e078e6af6561c91626b32065b",
+      "usage": "VibeScript runtime, Holographic 10D v2, Q42EMF64 v4, binary story_bible.q42 SHACL continuity, QECP-87 post-quantum consent/signing, and internal SPARQL"
+    },
+    {
+      "name": "hypermedia-production",
+      "url": "https://github.com/mediaprophet/hypermedia-production.git",
+      "commit": "967db6b0fcbf7e7c93a2126041c3a5b35d42ae13",
+      "usage": "1,186 categorical ontology morphisms across 84 categories (3,558 NQuin48 triples), HDR16F vector/chart/CMYK compute shaders, and ITU-R BT.1702 Harding QC"
+    },
+    {
+      "name": "Aether",
+      "url": "https://github.com/mediaprophet/Aether.git",
+      "commit": "67bbb813cc64bd12d3f64acf12214bb48f40b989",
+      "usage": "Native GPU/CPU operator UI (pure aether-native on Debian Linux; desktop tray on Windows/macOS)"
     },
     {
       "name": "vibe-script",
       "commit": "2696fa6ab8220cdfb5fc9b2c2173f4061526966f",
       "usage": "SDK distribution/tooling reference; compiled ABI is unified with QualiaDB's local vibescript-abi"
-    },
-    {
-      "name": "Aether",
-      "url": "https://github.com/mediaprophet/Aether.git",
-      "commit": "d5ccce3bb9d6cab2aa5d7ef185d57ad786737c27",
-      "usage": "optional native-ui"
     }
   ]
 }
