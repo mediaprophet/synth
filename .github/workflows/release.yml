@@ -54,19 +54,19 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/qualiaDB
-          ref: 0.0.41.4
+          ref: 467394db9a63cd02ed9949e750ee517caeef87e7
           path: qualiaDB
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/anvil
-          ref: main
+          ref: 1280ad7640b85444279f9ce16eb7c94c6635b820
           path: anvil
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/hypermedia-production
-          ref: 0.0.41.3
+          ref: bd8c4e5382e813e218aaf3c50d93d083da999520
           path: hypermedia-production
 
       - uses: actions/checkout@v5
@@ -78,7 +78,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/etalon
-          ref: 419c0684b7b3f97899312aab5be61a54f19f6e77
+          ref: 5d59b28033ada17eb9c0782a3f96e176a0116dfc
           path: etalon
 
       - name: Install Rust toolchain
@@ -204,19 +204,19 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/qualiaDB
-          ref: 0.0.41.4
+          ref: 467394db9a63cd02ed9949e750ee517caeef87e7
           path: qualiaDB
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/anvil
-          ref: main
+          ref: 1280ad7640b85444279f9ce16eb7c94c6635b820
           path: anvil
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/hypermedia-production
-          ref: 0.0.41.3
+          ref: bd8c4e5382e813e218aaf3c50d93d083da999520
           path: hypermedia-production
 
       - uses: actions/checkout@v5
@@ -233,7 +233,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/etalon
-          ref: 419c0684b7b3f97899312aab5be61a54f19f6e77
+          ref: 5d59b28033ada17eb9c0782a3f96e176a0116dfc
           path: etalon
 
       - name: Install Rust toolchain
