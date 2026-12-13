@@ -4,9 +4,12 @@
 
 pub mod assembler;
 pub mod bible_and_script;
+pub mod epub_and_pdfx4;
 pub mod ingest_and_audience;
 pub mod previs_and_burst;
 pub mod project;
+pub mod qac_emf_hmc;
+pub mod script_sync;
 
 #[cfg(test)]
 mod tests;
@@ -33,13 +36,17 @@ pub fn story_mcp_tools() -> Vec<AuthoringTool> {
         },
         AuthoringTool {
             name: "synth_story_ingest".into(),
-            description: "Ingest research claims into a 5-Track Epistemic CausalConceptDAG with fail-closed chain-of-title licensing and Sphere::Selfhood Sanctuary TaintedLocalOnly tracking inside the 42 MiB zero-heap Sentinel.".into(),
+            description: "Ingest research claims or source documents (--source) into a 5-Track Epistemic CausalConceptDAG + binary concept_dag.q42 with uncertain residual isolation, Branch A/B counterfactuals, QUDT units, and zero-heap Sentinel validation.".into(),
             input_schema: json!({
                 "type": "object",
-                "required": ["project_dir", "claims"],
+                "required": ["project_dir"],
                 "properties": {
                     "project_dir": {"type": "string", "maxLength": 4096},
-                    "claims": {"type": "array", "maxItems": 64, "items": {"type": "object"}}
+                    "claims": {"type": "array", "maxItems": 64, "items": {"type": "object"}},
+                    "source_path": {"type": "string", "maxLength": 4096},
+                    "source_text": {"type": "string"},
+                    "episteme": {"type": "string", "maxLength": 64},
+                    "default_citation_uri": {"type": "string", "maxLength": 1024}
                 }
             }),
         },
@@ -52,6 +59,7 @@ pub fn story_mcp_tools() -> Vec<AuthoringTool> {
                 "properties": {
                     "project_dir": {"type": "string", "maxLength": 4096},
                     "preset": {"type": "string", "maxLength": 64},
+                    "profile": {"type": "string", "maxLength": 64},
                     "pacing_wpm": {"type": "integer", "minimum": 60, "maximum": 230},
                     "max_flash_hz": {"type": "number", "minimum": 0.5, "maximum": 2.95},
                     "retained_claim_ids": {"type": "array", "items": {"type": "string"}}
@@ -60,12 +68,13 @@ pub fn story_mcp_tools() -> Vec<AuthoringTool> {
         },
         AuthoringTool {
             name: "synth_story_bible".into(),
-            description: "Seal CharacterSpec (enforcing dual QECP Ed25519 + ML-DSA-87 living-person voice/likeness consent and forbidding owl:Thing), parametric .emf StyleBibleSpec (forbidding empirical hex-RGB truth), and LocationChronotopeSpec records.".into(),
+            description: "Seal CharacterSpec (cryptographic CNSA 2.0 QECP Ed25519 + ML-DSA-87 living-person voice/likeness consent vault, zero owl:Thing), parametric .emf StyleBibleSpec, LocationChronotopeSpec, and binary story_bible.q42.".into(),
             input_schema: json!({
                 "type": "object",
                 "required": ["project_dir"],
                 "properties": {
                     "project_dir": {"type": "string", "maxLength": 4096},
+                    "action": {"type": "string", "maxLength": 64},
                     "characters": {"type": "array", "items": {"type": "object"}},
                     "styles_emf": {"type": "array", "items": {"type": "object"}},
                     "locations": {"type": "array", "items": {"type": "object"}}
@@ -74,38 +83,44 @@ pub fn story_mcp_tools() -> Vec<AuthoringTool> {
         },
         AuthoringTool {
             name: "synth_story_script".into(),
-            description: "Bidirectionally synchronize Fountain screenplay and .vibe staging script ASTs without clobbering custom .vibe camera blocking in untouched scenes, enforcing STU-09 180-degree line-of-action continuity.".into(),
+            description: "Bidirectionally synchronize Fountain / Final Draft .fdx and .vibe staging script ASTs (fountain_to_vibe or vibe_to_fountain) preserving custom .vibe camera blocking and enforcing STU-09 180-degree line-of-action continuity.".into(),
             input_schema: json!({
                 "type": "object",
                 "required": ["project_dir"],
                 "properties": {
                     "project_dir": {"type": "string", "maxLength": 4096},
+                    "direction": {"type": "string", "enum": ["fountain_to_vibe", "vibe_to_fountain"]},
                     "fountain_source": {"type": "string"},
+                    "fdx_source": {"type": "string"},
+                    "vibe_source": {"type": "string"},
                     "existing_vibe_source": {"type": "string"}
                 }
             }),
         },
         AuthoringTool {
             name: "synth_story_previs".into(),
-            description: "Compile instant local Previs animatics (.otio in flicks) and 6-channel Conditioning Guide AOV descriptors (Depth, Normal, OpticalFlow, Pose, Cryptomatte, Sink 0 Rgba16Float BeautyProxy) with per-shot SHA-256 dirty caching.".into(),
+            description: "Compile instant local Previs animatics (.otio in flicks, scratch_dialogue.qac v1) and binary 6-channel OpenEXR 2.0 Conditioning Guides (Depth, Normal, OpticalFlow, Pose, Cryptomatte, Sink 0 Rgba16Float BeautyProxy) with BLAKE3 dirty-shot caching.".into(),
             input_schema: json!({
                 "type": "object",
                 "required": ["project_dir"],
                 "properties": {
                     "project_dir": {"type": "string", "maxLength": 4096},
+                    "scene": {"type": "string", "maxLength": 128},
+                    "export_guides": {"type": "boolean"},
                     "sanctuary_tainted_scenes": {"type": "array", "items": {"type": "string"}}
                 }
             }),
         },
         AuthoringTool {
             name: "synth_story_burst".into(),
-            description: "Quote (--dry-run) or dispatch Colab Wave v3.0 / external burst synthesis behind the fail-closed SanctuaryScrubberGate (zero TaintedLocalOnly egress), BurstBudgetGovernor ceilings, and inbound < 3.0 Hz Harding quarantine validation.".into(),
+            description: "Quote (--dry-run) or dispatch Colab Wave v3.0 / external burst synthesis behind the fail-closed SanctuaryScrubberGate, BurstBudgetGovernor ceilings, and binary OpenEXR < 3.0 Hz Harding quarantine validation.".into(),
             input_schema: json!({
                 "type": "object",
                 "required": ["project_dir"],
                 "properties": {
                     "project_dir": {"type": "string", "maxLength": 4096},
                     "provider": {"type": "string", "maxLength": 128},
+                    "target": {"type": "string", "maxLength": 128},
                     "dry_run": {"type": "boolean"},
                     "max_budget_aud": {"type": "number", "minimum": 0.0},
                     "max_colab_cu": {"type": "number", "minimum": 0.0},
@@ -115,7 +130,7 @@ pub fn story_mcp_tools() -> Vec<AuthoringTool> {
         },
         AuthoringTool {
             name: "synth_story_assemble".into(),
-            description: "Run cross-shot Oklab continuity check (DeltaE00 < 1.2), fail-closed gate_story_v3 (< 3.0 Hz Harding + -23 LUFS EBU R128), package 6 multi-embodiment masters (including mobile WebGL2 <= 14 TU .hmc), and seal C2PA 2.1 + PC-PAYDOWN-1.0 receipt.".into(),
+            description: "Run cross-shot Reinhard-Oklab continuity harmonization (DeltaE00 < 1.2), J/L-cut QAC v1 audio mix, gate_story_v3 (< 3.0 Hz Harding + -23 LUFS BS.1770), Haar DWT Anchor92 watermark, 6 binary delivery masters (OpenEXR, CMAF, 9:16 EXR, QBDL .hmc, EPUB 3.3, PDF/X-4), and QECP-87-signed C2PA 2.1 receipt.".into(),
             input_schema: json!({
                 "type": "object",
                 "required": ["project_dir"],
@@ -125,7 +140,8 @@ pub fn story_mcp_tools() -> Vec<AuthoringTool> {
                     "measured_max_flash_hz": {"type": "number"},
                     "integrated_lufs": {"type": "number"},
                     "true_peak_dbtp": {"type": "number"},
-                    "embodiments": {"type": "array", "items": {"type": "string"}}
+                    "embodiments": {"type": "array", "items": {"type": "string"}},
+                    "outputs": {"type": "array", "items": {"type": "string"}}
                 }
             }),
         },
@@ -158,7 +174,7 @@ pub fn dispatch_story_mcp(name: &str, args: &Value) -> Option<Result<Value, Tool
 pub fn run_story_cli(args: &[String]) -> Result<(), String> {
     if args.is_empty() || args[0] == "--help" || args[0] == "-h" {
         println!(
-            "Usage: synth story <init|ingest|adapt-audience|bible|script|previs|burst|assemble> --project-dir <DIR> [--json <INLINE_JSON>] [--dry-run] [--preset <PRESET>] [--provider <PROVIDER>]"
+            "Usage: synth story <init|ingest|adapt-audience|bible|script|previs|burst|assemble> [<DIR>] [--project-dir <DIR>] [--source <PATH>] [--episteme <TRACK>] [--profile <PRESET>] [--compile-vibe|--sync-fountain] [--target <PROVIDER>] [--dry-run] [--outputs <LIST>]"
         );
         return Ok(());
     }
@@ -175,7 +191,7 @@ pub fn run_story_cli(args: &[String]) -> Result<(), String> {
         other => {
             return Err(format!(
                 "unknown `synth story` subcommand `{other}` (expected init, ingest, adapt-audience, bible, script, previs, burst, or assemble)"
-            ))
+            ));
         }
     };
 
@@ -205,12 +221,36 @@ pub fn run_story_cli(args: &[String]) -> Result<(), String> {
                 payload.insert("title".into(), Value::String(args[i + 1].clone()));
                 i += 2;
             }
-            "--preset" if i + 1 < args.len() => {
+            "--license" if i + 1 < args.len() => {
+                payload.insert("license_spdx".into(), Value::String(args[i + 1].clone()));
+                i += 2;
+            }
+            "--source" if i + 1 < args.len() => {
+                payload.insert("source_path".into(), Value::String(args[i + 1].clone()));
+                i += 2;
+            }
+            "--episteme" if i + 1 < args.len() => {
+                payload.insert("episteme".into(), Value::String(args[i + 1].clone()));
+                i += 2;
+            }
+            "--preset" | "--profile" if i + 1 < args.len() => {
                 payload.insert("preset".into(), Value::String(args[i + 1].clone()));
                 i += 2;
             }
-            "--provider" if i + 1 < args.len() => {
+            "--provider" | "--target" if i + 1 < args.len() => {
                 payload.insert("provider".into(), Value::String(args[i + 1].clone()));
+                i += 2;
+            }
+            "--scene" if i + 1 < args.len() => {
+                payload.insert("scene".into(), Value::String(args[i + 1].clone()));
+                i += 2;
+            }
+            "--outputs" if i + 1 < args.len() => {
+                let list: Vec<Value> = args[i + 1]
+                    .split(',')
+                    .map(|s| Value::String(s.trim().to_string()))
+                    .collect();
+                payload.insert("outputs".into(), Value::Array(list));
                 i += 2;
             }
             "--max-budget-aud" if i + 1 < args.len() => {
@@ -220,17 +260,39 @@ pub fn run_story_cli(args: &[String]) -> Result<(), String> {
                 payload.insert("max_budget_aud".into(), json!(b));
                 i += 2;
             }
+            "--compile-vibe" => {
+                payload.insert("direction".into(), Value::String("fountain_to_vibe".into()));
+                i += 1;
+            }
+            "--sync-fountain" => {
+                payload.insert("direction".into(), Value::String("vibe_to_fountain".into()));
+                i += 1;
+            }
+            "--breakdown" | "--export-guides" => {
+                payload.insert("export_guides".into(), Value::Bool(true));
+                i += 1;
+            }
             "--dry-run" => {
                 payload.insert("dry_run".into(), Value::Bool(true));
                 i += 1;
             }
-            _ => i += 1,
+            act @ ("add-character" | "add-style" | "add-location" | "lock") if sub == "bible" => {
+                payload.insert("action".into(), Value::String(act.to_string()));
+                i += 1;
+            }
+            positional if !positional.starts_with('-') && !payload.contains_key("project_dir") => {
+                payload.insert("project_dir".into(), Value::String(positional.to_string()));
+                i += 1;
+            }
+            other => {
+                return Err(format!("unrecognized `synth story {sub}` flag `{other}`"));
+            }
         }
     }
 
     let out = dispatch_story_mcp(tool_name, &Value::Object(payload))
-        .expect("mapped story tool")
-        .map_err(|e| e.message)?;
+        .ok_or_else(|| "internal story tool dispatch error".to_string())?
+        .map_err(|e| format!("{}: {}", e.code, e.message))?;
     println!(
         "{}",
         serde_json::to_string_pretty(&out).map_err(|e| e.to_string())?

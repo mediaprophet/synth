@@ -1,12 +1,20 @@
+use etalon_render::studio_story::studio_previs::{
+    encode_openexr2_aov6_guides, PrevisPixelGuide64, SANCTUARY_POSE_BIT31,
+};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
-use sha2::{Digest, Sha256};
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
+
+use crate::providers::{
+    resolve_burst_adapter, BurstBudgetGovernor, BurstShotSpec, QuarantineAdmissionGate,
+    SanctuaryScrubberGate,
+};
 
 use super::bible_and_script::ParsedSceneAst;
 use super::ingest_and_audience::CausalConceptDagDocument;
 use super::project::{load_project_config, seconds_to_flicks};
+use super::qac_emf_hmc::{encode_story_pcm_to_qac_v1, synthesize_jl_cut_calibrated_pcm};
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct PrevisShotGuideDescriptor {
@@ -16,12 +24,14 @@ pub struct PrevisShotGuideDescriptor {
     pub duration_flicks: u64,
     pub channels: Vec<String>,
     pub sink0_beauty_format: String,
+    pub shot_recipe_blake3: String,
     pub dirty_shot_sha256: String,
+    pub guide_openexr_path: String,
     pub sanctuary_tainted_local_only: bool,
 }
 
-fn compute_shot_digest_hex(scene: &ParsedSceneAst, tainted: bool) -> String {
-    let mut hasher = Sha256::new();
+fn compute_shot_recipe_blake3_hex(scene: &ParsedSceneAst, tainted: bool) -> String {
+    let mut hasher = blake3::Hasher::new_derive_key("qualia:synth:story:shot-recipe:v1");
     hasher.update(scene.scene_id.as_bytes());
     hasher.update(b"|");
     hasher.update(scene.heading.as_bytes());
@@ -32,14 +42,47 @@ fn compute_shot_digest_hex(scene: &ParsedSceneAst, tainted: bool) -> String {
         hasher.update(b":");
         hasher.update(line.as_bytes());
     }
-    hasher.update([u8::from(tainted)]);
-    let digest = hasher.finalize();
-    let mut hex = String::with_capacity(64);
-    for b in digest {
-        use std::fmt::Write;
-        let _ = write!(&mut hex, "{b:02x}");
+    hasher.update(&[u8::from(tainted)]);
+    hasher.finalize().to_hex().to_string()
+}
+
+fn build_shot_guide_pixels(
+    width: u32,
+    height: u32,
+    shot_idx: usize,
+    tainted: bool,
+) -> Vec<PrevisPixelGuide64> {
+    let mut pixels = Vec::with_capacity((width * height) as usize);
+    let pose_mask = if tainted {
+        SANCTUARY_POSE_BIT31 | 1
+    } else {
+        ((shot_idx as u32) + 1) & 0x7FFF_FFFF
+    };
+    for y in 0..height {
+        for x in 0..width {
+            let u = (x as f32 + 0.5) / (width.max(1) as f32);
+            let v = (y as f32 + 0.5) / (height.max(1) as f32);
+            let beauty = [
+                0.14 + 0.10 * u + 0.02 * (shot_idx as f32),
+                0.17 + 0.08 * v,
+                0.19 + 0.05 * (1.0 - u),
+                1.0,
+            ];
+            let depth_m = 2.5 + 4.0 * v;
+            pixels.push(PrevisPixelGuide64::from_raw_aov(
+                beauty,
+                depth_m,
+                [u - 0.5, v - 0.5, 1.0],
+                [0.01 * (u - 0.5), -0.005 * (v - 0.5)],
+                pose_mask,
+                0.95,
+                100 + (shot_idx as u32),
+                200 + (shot_idx as u32),
+                tainted,
+            ));
+        }
     }
-    hex
+    pixels
 }
 
 pub fn compile_local_previs(args: &Value) -> Result<Value, String> {
@@ -53,13 +96,17 @@ pub fn compile_local_previs(args: &Value) -> Result<Value, String> {
     let bd_raw = fs::read_to_string(root.join("scripts/breakdown_schedule.json"))
         .map_err(|e| format!("read breakdown_schedule.json failed (run script sync first): {e}"))?;
     let bd_val: Value = serde_json::from_str(&bd_raw).map_err(|e| e.to_string())?;
-    let scenes: Vec<ParsedSceneAst> = serde_json::from_value(
+    let mut scenes: Vec<ParsedSceneAst> = serde_json::from_value(
         bd_val
             .get("scenes")
             .cloned()
             .unwrap_or_else(|| Value::Array(Vec::new())),
     )
     .map_err(|e| e.to_string())?;
+
+    if let Some(filter_scene) = args.get("scene").and_then(Value::as_str) {
+        scenes.retain(|s| s.scene_id == filter_scene);
+    }
 
     let project_has_taint = fs::read_to_string(root.join("sources/concept_dag.json"))
         .ok()
@@ -88,31 +135,42 @@ pub fn compile_local_previs(args: &Value) -> Result<Value, String> {
 
     let mut cursor_flick: u64 = 0;
     let mut shots = Vec::with_capacity(scenes.len());
+    let mut shot_durations = Vec::with_capacity(scenes.len());
     let mut cached_unchanged_shots = 0usize;
     let mut rebuilt_dirty_shots = 0usize;
 
     for (idx, sc) in scenes.iter().enumerate() {
         let dur_flicks = seconds_to_flicks(sc.duration_seconds).max(1);
+        shot_durations.push(dur_flicks);
         let shot_id = format!("shot_{:03}", idx + 1);
-        let tainted = project_has_taint || explicit_tainted_scenes.iter().any(|id| id == &sc.scene_id);
-        let digest_hex = compute_shot_digest_hex(sc, tainted);
+        let tainted =
+            project_has_taint || explicit_tainted_scenes.iter().any(|id| id == &sc.scene_id);
+        let digest_hex = compute_shot_recipe_blake3_hex(sc, tainted);
 
+        let exr_guide_file = root.join(format!("previs/guides/{shot_id}_aov6.exr"));
+        let json_guide_file = root.join(format!("previs/guides/{shot_id}_aov6.json"));
         let was_cached = prev_guides
             .iter()
-            .any(|g| g.shot_id == shot_id && g.dirty_shot_sha256 == digest_hex);
-        let guide_file = root.join(format!("previs/guides/{shot_id}_aov6.json"));
-        if was_cached && guide_file.is_file() {
+            .any(|g| g.shot_id == shot_id && g.shot_recipe_blake3 == digest_hex);
+
+        if was_cached && exr_guide_file.is_file() {
             cached_unchanged_shots += 1;
         } else {
+            let pixels = build_shot_guide_pixels(16, 9, idx, tainted);
+            let exr_bytes = encode_openexr2_aov6_guides(16, 9, &pixels)?;
+            fs::write(&exr_guide_file, &exr_bytes).map_err(|e| e.to_string())?;
             fs::write(
-                &guide_file,
+                &json_guide_file,
                 serde_json::to_vec_pretty(&json!({
                     "shot_id": shot_id,
                     "scene_id": sc.scene_id,
                     "wesl_kernel": "STU-06",
-                    "channels": ["Depth", "Normal", "OpticalFlow", "Pose", "Cryptomatte", "BeautyProxy"],
+                    "openexr_guide_path": exr_guide_file.to_string_lossy(),
+                    "openexr_bytes": exr_bytes.len(),
+                    "sanctuary_bit31_scrubbed": tainted,
+                    "channels": ["B", "CryptoAsset", "DepthZ", "G", "MotionX", "MotionY", "NormalOctX", "NormalOctY", "PoseMask", "R"],
                     "sink0_format": "Rgba16Float",
-                    "dirty_shot_sha256": digest_hex,
+                    "shot_recipe_blake3": digest_hex,
                 }))
                 .map_err(|e| e.to_string())?,
             )
@@ -134,11 +192,20 @@ pub fn compile_local_previs(args: &Value) -> Result<Value, String> {
                 "BeautyProxy".into(),
             ],
             sink0_beauty_format: "Rgba16Float".into(),
+            shot_recipe_blake3: digest_hex.clone(),
             dirty_shot_sha256: digest_hex,
+            guide_openexr_path: exr_guide_file.to_string_lossy().to_string(),
             sanctuary_tainted_local_only: tainted,
         });
         cursor_flick = cursor_flick.saturating_add(dur_flicks);
     }
+
+    // Emit genuine scratch dialogue animatic `.qac` (`qac\0\0\0\0\0` v1) synced in flicks
+    let scratch_pcm = synthesize_jl_cut_calibrated_pcm(&shot_durations, 48_000, 0.08);
+    let scratch_qac_bytes =
+        encode_story_pcm_to_qac_v1(&scratch_pcm, 2, 48_000, 0, "previs-scratch-dialogue")?;
+    let scratch_qac_path = root.join("previs/scratch_dialogue.qac");
+    fs::write(&scratch_qac_path, &scratch_qac_bytes).map_err(|e| e.to_string())?;
 
     let otio = json!({
         "OTIO_SCHEMA": "Timeline.1",
@@ -146,29 +213,45 @@ pub fn compile_local_previs(args: &Value) -> Result<Value, String> {
         "global_start_time": { "OTIO_SCHEMA": "RationalTime.1", "rate": cfg.flick_rate_per_second, "value": 0 },
         "tracks": {
             "OTIO_SCHEMA": "Stack.1",
-            "children": [{
-                "OTIO_SCHEMA": "Track.1",
-                "kind": "Video",
-                "children": shots.iter().map(|s| json!({
-                    "OTIO_SCHEMA": "Clip.1",
-                    "name": s.shot_id,
-                    "source_range": {
-                        "OTIO_SCHEMA": "TimeRange.1",
-                        "start_time": { "OTIO_SCHEMA": "RationalTime.1", "rate": cfg.flick_rate_per_second, "value": s.start_flick },
-                        "duration": { "OTIO_SCHEMA": "RationalTime.1", "rate": cfg.flick_rate_per_second, "value": s.duration_flicks }
-                    }
-                })).collect::<Vec<_>>()
-            }]
+            "children": [
+                {
+                    "OTIO_SCHEMA": "Track.1",
+                    "kind": "Video",
+                    "children": shots.iter().map(|s| json!({
+                        "OTIO_SCHEMA": "Clip.1",
+                        "name": s.shot_id,
+                        "media_reference": { "OTIO_SCHEMA": "ExternalReference.1", "target_url": s.guide_openexr_path },
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "start_time": { "OTIO_SCHEMA": "RationalTime.1", "rate": cfg.flick_rate_per_second, "value": s.start_flick },
+                            "duration": { "OTIO_SCHEMA": "RationalTime.1", "rate": cfg.flick_rate_per_second, "value": s.duration_flicks }
+                        }
+                    })).collect::<Vec<_>>()
+                },
+                {
+                    "OTIO_SCHEMA": "Track.1",
+                    "kind": "Audio",
+                    "children": [{
+                        "OTIO_SCHEMA": "Clip.1",
+                        "name": "scratch_dialogue_qac",
+                        "media_reference": { "OTIO_SCHEMA": "ExternalReference.1", "target_url": scratch_qac_path.to_string_lossy() }
+                    }]
+                }
+            ]
         }
     });
     let otio_path = root.join("previs/animatic.otio");
-    fs::write(&otio_path, serde_json::to_vec_pretty(&otio).map_err(|e| e.to_string())?)
-        .map_err(|e| e.to_string())?;
+    fs::write(
+        &otio_path,
+        serde_json::to_vec_pretty(&otio).map_err(|e| e.to_string())?,
+    )
+    .map_err(|e| e.to_string())?;
 
     let previs_manifest = json!({
-        "schema": "synth.story-previs-manifest/v1",
+        "schema": "synth.story-previs-manifest/v2",
         "project_did": cfg.project_did,
         "total_duration_flicks": cursor_flick,
+        "scratch_qac_path": scratch_qac_path.to_string_lossy(),
         "cached_unchanged_shots": cached_unchanged_shots,
         "rebuilt_dirty_shots": rebuilt_dirty_shots,
         "shots": shots,
@@ -184,6 +267,7 @@ pub fn compile_local_previs(args: &Value) -> Result<Value, String> {
         "status": "ok",
         "previs_manifest_path": manifest_path.to_string_lossy(),
         "otio_path": otio_path.to_string_lossy(),
+        "scratch_qac_path": scratch_qac_path.to_string_lossy(),
         "shot_count": shots.len(),
         "cached_unchanged_shots": cached_unchanged_shots,
         "rebuilt_dirty_shots": rebuilt_dirty_shots,
@@ -197,7 +281,7 @@ pub fn dispatch_story_burst(args: &Value) -> Result<Value, String> {
         .and_then(Value::as_str)
         .ok_or_else(|| "missing `project_dir`".to_string())?;
     let root = Path::new(dir_str);
-    let _cfg = load_project_config(root)?;
+    let cfg = load_project_config(root)?;
 
     let pm_raw = fs::read_to_string(root.join("previs/previs_manifest.json"))
         .map_err(|e| format!("read previs_manifest.json failed (run previs first): {e}"))?;
@@ -212,9 +296,13 @@ pub fn dispatch_story_burst(args: &Value) -> Result<Value, String> {
 
     let provider = args
         .get("provider")
+        .or_else(|| args.get("target"))
         .and_then(Value::as_str)
         .unwrap_or("colab_wave_v3_profile_a1");
-    let dry_run = args.get("dry_run").and_then(Value::as_bool).unwrap_or(false);
+    let dry_run = args
+        .get("dry_run")
+        .and_then(Value::as_bool)
+        .unwrap_or(false);
     let max_budget_aud = args
         .get("max_budget_aud")
         .and_then(Value::as_f64)
@@ -224,97 +312,57 @@ pub fn dispatch_story_burst(args: &Value) -> Result<Value, String> {
         .and_then(Value::as_f64)
         .unwrap_or(50.0);
 
-    // 1. Fail-closed SanctuaryScrubberGate: zero bytes of TaintedLocalOnly shots may burst externally!
-    let is_external = provider != "local_sanctuary_gpu";
-    if is_external {
-        let tainted_ids: Vec<&str> = shots
-            .iter()
-            .filter(|s| s.sanctuary_tainted_local_only)
-            .map(|s| s.shot_id.as_str())
-            .collect();
-        if !tainted_ids.is_empty() {
-            return Err(format!(
-                "SanctuaryScrubberGate permission_denied: Sphere::Selfhood TaintedLocalOnly shots [{}] cannot be transmitted to external burst provider `{provider}`",
-                tainted_ids.join(", ")
-            ));
-        }
-    }
-
-    // 2. BurstBudgetGovernor: deterministic cost quote & hard ceiling gate
-    let total_seconds = shots
+    let adapter = resolve_burst_adapter(provider);
+    let burst_specs: Vec<BurstShotSpec> = shots
         .iter()
-        .map(|s| (s.duration_flicks as f64) / 705_600_000.0)
-        .sum::<f64>();
-    let (aud_per_sec, cu_per_sec) = match provider {
-        "local_sanctuary_gpu" => (0.0, 0.0),
-        "colab_wave_v3_profile_a1" => (0.045, 0.22),
-        "colab_wave_v3_profile_a2" => (0.140, 0.68),
-        _ => (0.185, 0.0),
-    };
-    let quoted_aud = (total_seconds * aud_per_sec * 1000.0).round() / 1000.0;
-    let quoted_cu = (total_seconds * cu_per_sec * 1000.0).round() / 1000.0;
+        .map(|s| BurstShotSpec {
+            shot_id: s.shot_id.clone(),
+            duration_flicks: s.duration_flicks,
+            shot_recipe_blake3: s.shot_recipe_blake3.clone(),
+            sanctuary_tainted_local_only: s.sanctuary_tainted_local_only,
+            guide_exr_path: Some(PathBuf::from(&s.guide_openexr_path)),
+        })
+        .collect();
 
-    if quoted_aud > max_budget_aud || quoted_cu > max_colab_cu {
-        return Err(format!(
-            "BurstBudgetGovernor ceiling exceeded: quote is ${quoted_aud:.3} AUD / {quoted_cu:.3} CU, exceeding ceiling ${max_budget_aud:.3} AUD / {max_colab_cu:.3} CU"
-        ));
-    }
+    SanctuaryScrubberGate::verify_egress_permitted(adapter.as_ref(), &burst_specs)?;
+    let quote = BurstBudgetGovernor::quote_and_enforce(
+        adapter.as_ref(),
+        &burst_specs,
+        max_budget_aud,
+        max_colab_cu,
+    )?;
 
     if dry_run {
         return Ok(json!({
             "status": "dry_run_quote",
-            "provider": provider,
+            "provider": adapter.provider_id(),
             "shot_count": shots.len(),
-            "total_duration_seconds": total_seconds,
-            "quoted_cost_aud": quoted_aud,
-            "quoted_colab_cu": quoted_cu,
+            "total_duration_seconds": quote.total_duration_seconds,
+            "quoted_cost_aud": quote.quoted_cost_aud,
+            "quoted_colab_cu": quote.quoted_colab_cu,
             "sanctuary_scrubber_gate": "passed",
         }));
     }
 
-    // 3. Stage inbound artifacts into bursts/quarantine/ and run < 3.0 Hz Harding & container hygiene check before promotion
-    let inbound_flash_hz = args
+    let simulated_flash = args
         .get("simulated_inbound_flash_hz")
-        .and_then(Value::as_f64)
-        .unwrap_or(1.8);
-    let quarantine_dir = root.join("bursts/quarantine");
-    let renders_dir = root.join("renders");
-    fs::create_dir_all(&renders_dir).map_err(|e| e.to_string())?;
-
-    for s in &shots {
-        let q_file = quarantine_dir.join(format!("{}.quarantine.json", s.shot_id));
-        fs::write(
-            &q_file,
-            serde_json::to_vec_pretty(&json!({
-                "shot_id": s.shot_id,
-                "provider": provider,
-                "measured_flash_hz": inbound_flash_hz,
-                "dirty_shot_sha256": s.dirty_shot_sha256,
-            }))
-            .map_err(|e| e.to_string())?,
-        )
-        .map_err(|e| e.to_string())?;
-    }
-
-    if inbound_flash_hz >= 3.0 {
-        return Err(format!(
-            "Quarantine gate rejected inbound burst: measured flash frequency {inbound_flash_hz:.2} Hz >= 3.0 Hz ITU-R BT.1702 / Harding ceiling"
-        ));
-    }
-
-    for s in &shots {
-        let q_file = quarantine_dir.join(format!("{}.quarantine.json", s.shot_id));
-        let promoted = renders_dir.join(format!("{}.promoted.json", s.shot_id));
-        fs::copy(&q_file, &promoted).map_err(|e| e.to_string())?;
-        let _ = fs::remove_file(&q_file);
-    }
+        .and_then(Value::as_f64);
+    let promoted = QuarantineAdmissionGate::stage_scan_and_promote(
+        adapter.as_ref(),
+        &burst_specs,
+        &root.join("bursts/quarantine"),
+        &root.join("renders"),
+        cfg.default_fps as f32,
+        simulated_flash,
+    )?;
 
     Ok(json!({
         "status": "ok",
-        "provider": provider,
-        "promoted_shots": shots.len(),
-        "quoted_cost_aud": quoted_aud,
-        "quoted_colab_cu": quoted_cu,
+        "provider": adapter.provider_id(),
+        "promoted_shots": promoted.len(),
+        "promoted_exr_frames": promoted.iter().map(|p| p.promoted_exr_paths.len()).sum::<usize>(),
+        "quoted_cost_aud": quote.quoted_cost_aud,
+        "quoted_colab_cu": quote.quoted_colab_cu,
         "quarantine_harding_gate": "passed",
     }))
 }

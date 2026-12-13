@@ -164,7 +164,11 @@ emfWaveOptics:\n\
 }
 
 pub fn load_project_config(project_dir: &Path) -> Result<StoryProjectConfig, String> {
-    let raw = fs::read_to_string(project_dir.join("story_project.json"))
-        .map_err(|e| format!("load story_project.json in `{}` failed: {e}", project_dir.display()))?;
+    let raw = fs::read_to_string(project_dir.join("story_project.json")).map_err(|e| {
+        format!(
+            "load story_project.json in `{}` failed: {e}",
+            project_dir.display()
+        )
+    })?;
     serde_json::from_str(&raw).map_err(|e| format!("parse story_project.json failed: {e}"))
 }

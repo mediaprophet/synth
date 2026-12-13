@@ -8881,6 +8881,8 @@ dependencies = [
  "aether",
  "aether-native",
  "asset-production-vibe",
+ "blake3",
+ "etalon-render",
  "futures-timer",
  "qualia-anatomy-pack",
  "qualia-cooperative-core",
