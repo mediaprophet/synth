@@ -131,6 +131,25 @@ fn cli_and_mcp_expose_exact_eight_story_tools_and_execute_full_binary_pipeline()
         "single-algo consent without ML-DSA-87 must fail closed"
     );
 
+    let spoofed_bible = dispatch_story_mcp(
+        "synth_story_bible",
+        &json!({
+            "project_dir": dir_str,
+            "characters": [{
+                "id": "Actor_001",
+                "name": "Narrator",
+                "depicts_living_natural_person": true,
+                "qecp_ed25519_verified": true,
+                "qecp_ml_dsa_87_verified": true
+            }]
+        }),
+    )
+    .expect("matched");
+    assert!(
+        spoofed_bible.is_err(),
+        "caller-supplied verified booleans without cryptographic QECP-87 consent bundle must fail closed"
+    );
+
     let bible_res = dispatch_story_mcp(
         "synth_story_bible",
         &json!({
@@ -337,10 +356,16 @@ fn cli_and_mcp_expose_exact_eight_story_tools_and_execute_full_binary_pipeline()
     assert!(std::str::from_utf8(&epub_bytes[30..58])
         .unwrap()
         .starts_with("mimetypeapplication/epub+zip"));
+    assert!(
+        epub_bytes
+            .windows(b"OEBPS/audio/master.qac".len())
+            .any(|w| w == b"OEBPS/audio/master.qac"),
+        "EPUB 3.3 ZIP must pack OEBPS/audio/master.qac referenced by chapter1.smil"
+    );
 
     let pdf_bytes =
         std::fs::read(tmp.join("exports/creek-restoration-0x55_graphic_novel_pdfx4.pdf")).unwrap();
-    assert!(pdf_bytes.starts_with(b"%PDF-1.7"));
+    assert!(pdf_bytes.starts_with(b"%PDF-1.6"));
     assert!(pdf_bytes.ends_with(b"%%EOF\n"));
 
     let master_qac = std::fs::read(tmp.join("exports/creek-restoration-0x55_master.qac")).unwrap();

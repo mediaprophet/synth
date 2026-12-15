@@ -3,6 +3,10 @@
 //!
 //! Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
 
+pub mod colab_v3_client;
+pub mod external_http;
+pub mod scrubber;
+
 use etalon_render::studio_story::gate_story_v3::{
     evaluate_harding_itur_bt1702_sequence, HardingFlashReport,
 };

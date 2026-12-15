@@ -3,13 +3,21 @@
 //! Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
 
 pub mod assembler;
+pub mod audience_compiler;
+pub mod audio_pipeline;
 pub mod bible_and_script;
+pub mod bible_schema;
+pub mod breakdown_cube;
 pub mod epub_and_pdfx4;
 pub mod ingest_and_audience;
+pub mod multimodal_ingest;
 pub mod previs_and_burst;
+pub mod previs_gpu;
 pub mod project;
 pub mod qac_emf_hmc;
 pub mod script_sync;
+pub mod video_cmaf_muxer;
+pub mod wgsl_overlay_compositor;
 
 #[cfg(test)]
 mod tests;

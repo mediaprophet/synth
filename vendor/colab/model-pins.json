@@ -1,43 +1,90 @@
 {
   "schema": "synth.colab-model-pins/v3",
   "copyright": "Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0",
+  "license": "CC-BY-NC-ND-4.0",
   "wave_protocol": "synth.colab-wave/v3",
+  "pin_policy": {
+    "require_verified_sha256_before_load": true,
+    "reject_placeholder_digests": true,
+    "allow_unpinned_remote_download": false
+  },
   "models": {
     "wan2_2_i2v_14b": {
       "repo": "Wan-AI/Wan2.2-I2V-A14B",
+      "revision": "main",
+      "diffusers_pipeline": "WanImageToVideoPipeline",
+      "weight_relpath": "model_index.json",
       "spdx_license": "Apache-2.0",
       "commercial_allowed": true,
       "min_profile": "profile_a1_nvidia_l4_24gb",
       "min_vram_gib": 22,
       "conditioning_channels": ["Depth", "Normal", "OpticalFlow", "Pose", "Cryptomatte", "BeautyProxy"],
-      "sha256_manifest": "55aa00412301a14bcdef0123456789abcdef0123456789abcdef012345678901"
+      "pin_status": "requires_verified_digest_at_provision",
+      "sha256_manifest": null
     },
     "hunyuan_video_flf2v": {
       "repo": "tencent/HunyuanVideo-I2V",
+      "revision": "main",
+      "diffusers_pipeline": "HunyuanVideoImageToVideoPipeline",
+      "weight_relpath": "model_index.json",
       "spdx_license": "Tencent-Hunyuan-Community",
       "commercial_allowed": true,
       "min_profile": "profile_a2_nvidia_a100_h100_80gb",
       "min_vram_gib": 40,
       "conditioning_channels": ["FirstFrame", "LastFrame", "OpticalFlow", "BeautyProxy"],
-      "sha256_manifest": "55aa00412302b24bcdef0123456789abcdef0123456789abcdef012345678902"
+      "pin_status": "requires_verified_digest_at_provision",
+      "sha256_manifest": null
     },
     "trellis2_4b_ovoxel": {
       "repo": "microsoft/TRELLIS.2-4B",
+      "revision": "main",
+      "pipeline_class": "Trellis2ImageTo3DPipeline",
+      "weight_relpath": "pipeline.json",
       "spdx_license": "MIT",
       "commercial_allowed": true,
       "min_profile": "profile_a1_nvidia_l4_24gb",
       "min_vram_gib": 16,
       "conditioning_channels": ["BeautyProxy", "Depth", "Normal"],
-      "sha256_manifest": "55aa00412303c34bcdef0123456789abcdef0123456789abcdef012345678903"
+      "pin_status": "requires_verified_digest_at_provision",
+      "sha256_manifest": null
+    },
+    "partcrafter_decompose": {
+      "repo": "wgsxm/PartCrafter",
+      "revision": "main",
+      "pipeline_class": "PartCrafterPipeline",
+      "weight_relpath": "model_index.json",
+      "spdx_license": "MIT",
+      "commercial_allowed": true,
+      "min_profile": "profile_a1_nvidia_l4_24gb",
+      "min_vram_gib": 20,
+      "conditioning_channels": ["BeautyProxy", "Depth"],
+      "pin_status": "requires_verified_digest_at_provision",
+      "sha256_manifest": null
+    },
+    "unirig_auto_skeleton": {
+      "repo": "VAST-AI-Research/UniRig",
+      "revision": "main",
+      "pipeline_class": "UniRigPipeline",
+      "weight_relpath": "config.yaml",
+      "spdx_license": "MIT",
+      "commercial_allowed": true,
+      "min_profile": "profile_a1_nvidia_l4_24gb",
+      "min_vram_gib": 16,
+      "conditioning_channels": ["BeautyProxy", "Pose"],
+      "pin_status": "requires_verified_digest_at_provision",
+      "sha256_manifest": null
     },
     "qac64_spatial_foley_v3": {
       "repo": "qualiadb/qac64-spatial-foley-v3",
+      "revision": "main",
+      "weight_relpath": "qac64_spatial_foley_v3.safetensors",
       "spdx_license": "CC-BY-NC-ND-4.0",
       "commercial_allowed": false,
       "min_profile": "profile_a1_nvidia_l4_24gb",
       "min_vram_gib": 8,
       "requires_qecp_voice_consent_for_living_person": true,
-      "sha256_manifest": "55aa00412304d44bcdef0123456789abcdef0123456789abcdef012345678904"
+      "pin_status": "requires_verified_digest_at_provision",
+      "sha256_manifest": null
     }
   }
 }

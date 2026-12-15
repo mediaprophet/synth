@@ -12,6 +12,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::fs;
 use std::path::Path;
+use std::time::{SystemTime, UNIX_EPOCH};
 
 use super::ingest_and_audience::{to_q42_compiler_concepts, CausalConceptDagDocument};
 use super::project::load_project_config;
@@ -148,6 +149,11 @@ pub fn manage_story_bible(args: &Value) -> Result<Value, String> {
             .map(q_hash)
             .unwrap_or(project_hash);
 
+        let now_unix = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map(|d| d.as_secs())
+            .unwrap_or(1_800_000_000);
+
         if let Some(seed_hex) = &c.qecp_consent_seed_hex {
             let master_seed = decode_hex32(seed_hex)?;
             let (sk, _) = QecpSecretKey87::derive_from_master_seed(&master_seed, c.id.as_bytes());
@@ -155,8 +161,8 @@ pub fn manage_story_bible(args: &Value) -> Result<Value, String> {
                 principal_did_hash: q_hash(&c.id),
                 character_did_hash: q_hash(&c.id),
                 project_did_hash: scope_hash,
-                issued_at_unix: 1_760_000_000,
-                expires_at_unix: 1_950_000_000,
+                issued_at_unix: now_unix.saturating_sub(60),
+                expires_at_unix: now_unix.saturating_add(365 * 86_400),
                 scope_flags: CONSENT_SCOPE_VOICE_SYNTHESIS | CONSENT_SCOPE_LIKENESS_RENDER,
                 depicts_living_natural_person: c.depicts_living_natural_person,
                 typed_as_owl_thing_or_artifact: c.typed_as_owl_thing_or_artifact,
@@ -172,7 +178,7 @@ pub fn manage_story_bible(args: &Value) -> Result<Value, String> {
             c.qecp_consent_file = Some(qecp_file.to_string_lossy().to_string());
 
             let claim = signed.verify_to_consent_claim_zero_heap(
-                1_800_000_000,
+                now_unix,
                 CONSENT_SCOPE_VOICE_SYNTHESIS,
                 None,
             );
@@ -186,7 +192,7 @@ pub fn manage_story_bible(args: &Value) -> Result<Value, String> {
             let decoded = SignedVoiceConsentVaultEntry::decode_slice(&bytes)
                 .map_err(|e| format!("decode QECP-87 consent wire failed: {e:?}"))?;
             let claim = decoded.verify_to_consent_claim_zero_heap(
-                1_800_000_000,
+                now_unix,
                 CONSENT_SCOPE_VOICE_SYNTHESIS,
                 None,
             );
@@ -195,13 +201,17 @@ pub fn manage_story_bible(args: &Value) -> Result<Value, String> {
             cryptographic_qecp_count += 1;
             char_claims.push(claim);
         } else {
+            // Fail closed: never trust caller-supplied verification booleans without a
+            // cryptographically verified CNSA 2.0 QECP-87 consent bundle.
+            c.qecp_ed25519_verified = false;
+            c.qecp_ml_dsa_87_verified = false;
             char_claims.push(CharacterConsentClaim {
                 character_did_hash: q_hash(&c.id),
                 consent_scope_project_did_hash: scope_hash,
                 depicts_living_natural_person: c.depicts_living_natural_person,
                 typed_as_owl_thing_or_artifact: c.typed_as_owl_thing_or_artifact,
-                qecp_ed25519_verified: c.qecp_ed25519_verified,
-                qecp_ml_dsa_87_verified: c.qecp_ml_dsa_87_verified,
+                qecp_ed25519_verified: false,
+                qecp_ml_dsa_87_verified: false,
                 consent_revoked: c.consent_revoked,
                 _pad: [0; 3],
             });
