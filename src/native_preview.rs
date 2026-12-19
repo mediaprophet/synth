@@ -51,13 +51,72 @@ fn write_new(path: &Path, bytes: &[u8]) -> Result<(), String> {
     file.sync_all().map_err(|e| e.to_string())
 }
 
-pub fn run(args: &[String]) -> Result<(), String> {
-    if args.iter().any(|a| a == "--motion") {
-        return run_auto_motion(args);
+fn parse_aov_mode(raw: &str) -> Result<etalon_render::AovOutputMode, String> {
+    match raw.trim().to_ascii_lowercase().as_str() {
+        "beauty" => Ok(etalon_render::AovOutputMode::Beauty),
+        "albedo" => Ok(etalon_render::AovOutputMode::Albedo),
+        "normal" => Ok(etalon_render::AovOutputMode::Normal),
+        "orm" => Ok(etalon_render::AovOutputMode::Orm),
+        "ao" => Ok(etalon_render::AovOutputMode::Ao),
+        "shadow" => Ok(etalon_render::AovOutputMode::Shadow),
+        "indirect" => Ok(etalon_render::AovOutputMode::Indirect),
+        other => Err(format!(
+            "unsupported --aov mode '{other}'; expected beauty|albedo|normal|orm|ao|shadow|indirect"
+        )),
     }
-    if args.len() == 6 || args.len() == 10 { return run_shot(args); }
+}
+
+fn strip_aov_arg(args: &[String]) -> Result<(Vec<String>, Option<etalon_render::AovOutputMode>), String> {
+    let mut out = Vec::with_capacity(args.len());
+    let mut aov = None;
+    let mut i = 0;
+    while i < args.len() {
+        if args[i] == "--aov" {
+            let val = args
+                .get(i + 1)
+                .ok_or("--aov requires a mode (beauty|albedo|normal|orm|ao|shadow|indirect)")?;
+            aov = Some(parse_aov_mode(val)?);
+            i += 2;
+        } else {
+            out.push(args[i].clone());
+            i += 1;
+        }
+    }
+    if aov.is_none() {
+        if let Ok(env_aov) = std::env::var("ETALON_AOV_MODE") {
+            if !env_aov.trim().is_empty() {
+                aov = Some(parse_aov_mode(&env_aov)?);
+            }
+        }
+    }
+    Ok((out, aov))
+}
+
+fn create_offscreen_renderer(
+    side: u32,
+    aov: Option<etalon_render::AovOutputMode>,
+) -> Result<VolumetricRenderer, String> {
+    match aov {
+        None | Some(etalon_render::AovOutputMode::Beauty) => {
+            VolumetricRenderer::new_offscreen(side, side, 256)
+        }
+        Some(mode) => {
+            let mut gpu = qualia_core_db::render::gpu::PortalGpu::new_offscreen(side, side, 256)?;
+            gpu.set_aov_output_mode(mode);
+            Ok(VolumetricRenderer::from_portal_gpu(gpu))
+        }
+    }
+}
+
+pub fn run(args: &[String]) -> Result<(), String> {
+    let (args, aov_mode) = strip_aov_arg(args)?;
+    let args = args.as_slice();
+    if args.iter().any(|a| a == "--motion") {
+        return run_auto_motion(args, aov_mode);
+    }
+    if args.len() == 6 || args.len() == 10 { return run_shot(args, aov_mode); }
     if (args.len() != 4 && args.len() != 8) || args[0] != "--asset" || args[2] != "--out" || (args.len() == 8 && (args[4] != "--hmc" || args[6] != "--asset-key")) {
-        return Err("Usage: synth preview --asset FILE.10d --out NEW_DIR [--motion [--clip ID] [--fps N] [--duration S]] [--hmc FILE.hmc --asset-key KEY] [or --shot SHOT.json]".into());
+        return Err("Usage: synth preview --asset FILE.10d --out NEW_DIR [--aov MODE] [--motion [--clip ID] [--fps N] [--duration S]] [--hmc FILE.hmc --asset-key KEY] [or --shot SHOT.json]".into());
     }
     let requested_asset_path = PathBuf::from(&args[1]);
     if requested_asset_path.extension().and_then(|s| s.to_str()) != Some("10d") {
@@ -68,7 +127,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
         .canonicalize()
         .map_err(|e| format!("asset path: {e}"))?;
     let source_sha256 = hex(&Sha256::digest(&bytes));
-    let mut renderer = VolumetricRenderer::new_offscreen(PREVIEW_SIDE, PREVIEW_SIDE, 256)
+    let mut renderer = create_offscreen_renderer(PREVIEW_SIDE, aov_mode)
         .map_err(|e| format!("native offscreen renderer: {e}"))?;
     let explicit_hmc = if args.len() == 8 {
         Some((args[5].as_str(), args[7].as_str()))
@@ -156,7 +215,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
 }
 
 /// REQ-2.2: Auto-generate a motion preview shot (`--motion [--clip ID] [--fps N] [--duration S]`).
-fn run_auto_motion(args: &[String]) -> Result<(), String> {
+fn run_auto_motion(args: &[String], aov_mode: Option<etalon_render::AovOutputMode>) -> Result<(), String> {
     let mut asset = None;
     let mut out = None;
     let mut hmc = None;
@@ -206,15 +265,15 @@ fn run_auto_motion(args: &[String]) -> Result<(), String> {
     if let (Some(h), Some(k)) = (hmc, asset_key) {
         synthetic_args.extend(["--hmc".into(), h, "--asset-key".into(), k]);
     }
-    let res = run_shot(&synthetic_args);
+    let res = run_shot(&synthetic_args, aov_mode);
     let _ = fs::remove_file(tmp_shot);
     res
 }
 
 /// Render a caller-authored shot and optional digest-verified HMC textures.
-fn run_shot(args: &[String]) -> Result<(), String> {
+fn run_shot(args: &[String], aov_mode: Option<etalon_render::AovOutputMode>) -> Result<(), String> {
     if args[0] != "--asset" || args[2] != "--out" || args[4] != "--shot" || (args.len() == 10 && (args[6] != "--hmc" || args[8] != "--asset-key")) {
-        return Err("Usage: synth preview --asset FILE.10d --out NEW_DIR --shot SHOT.json [--hmc FILE.hmc --asset-key KEY]".into());
+        return Err("Usage: synth preview --asset FILE.10d --out NEW_DIR --shot SHOT.json [--aov MODE] [--hmc FILE.hmc --asset-key KEY]".into());
     }
     let requested_asset_path = PathBuf::from(&args[1]);
     if requested_asset_path.extension().and_then(|s| s.to_str()) != Some("10d") { return Err("--asset must use .10d".into()); }
@@ -233,7 +292,7 @@ fn run_shot(args: &[String]) -> Result<(), String> {
     if fs::symlink_metadata(&output_dir).is_ok() { return Err("--out must name a new directory".into()); }
     let parent = output_dir.parent().filter(|p| !p.as_os_str().is_empty()).unwrap_or(Path::new(".")).canonicalize().map_err(|_| "--out parent must already exist")?;
     let destination = parent.join(output_dir.file_name().ok_or("--out needs a directory name")?);
-    let mut renderer = VolumetricRenderer::new_offscreen(shot.side, shot.side, 256).map_err(|e| format!("native renderer: {e}"))?;
+    let mut renderer = create_offscreen_renderer(shot.side, aov_mode).map_err(|e| format!("native renderer: {e}"))?;
     let explicit_hmc = if args.len() == 10 {
         Some((args[7].as_str(), args[9].as_str()))
     } else {
