@@ -145,6 +145,9 @@ fn produce_files(asset: &AssetValue, context: &ProductionContext<'_>, collect_de
             }
             outputs.push(dependency);
         }
+        if collect_dependencies {
+            verify_10d_material_texture_integrity(&outputs)?;
+        }
         Ok(outputs)
 }
 
@@ -160,15 +163,31 @@ fn string<'a>(fields: &'a BTreeMap<String, AssetValue>, key: &str) -> Result<&'a
     }
 }
 
-/// Texture bytes remain original encoded payloads keyed by the MAT1 SHA-256 digest.
+fn find_handle_textures(handle: &AssetValue) -> Option<&AssetValue> {
+    let AssetValue::Record(rec) = handle else {
+        return None;
+    };
+    if let Some(textures) = rec.get("textures") {
+        return Some(textures);
+    }
+    for nested_key in ["container_10d", "asset", "assembly"] {
+        if let Some(nested) = rec.get(nested_key) {
+            if let Some(textures) = find_handle_textures(nested) {
+                return Some(textures);
+            }
+        }
+    }
+    None
+}
+
+/// Texture bytes remain original encoded payloads keyed by the MAT1/MAT4 SHA-256 digest.
 /// A shared digest is admitted once; conflicting metadata never silently wins.
 fn texture_dependencies(
     handle: &AssetValue,
     context: &ProductionContext<'_>,
     dependencies: &mut BTreeMap<String, Resource>,
 ) -> Result<(), String> {
-    let AssetValue::Record(handle) = handle else { return Ok(()); };
-    let Some(textures) = handle.get("textures") else { return Ok(()); };
+    let Some(textures) = find_handle_textures(handle) else { return Ok(()); };
     let AssetValue::List(textures) = textures else { return Err("Texture dependencies must be a list".into()); };
     if textures.len() > context.limits.resources { return Err("Texture dependency count exceeds budget".into()); }
     for texture in textures {
@@ -195,6 +214,106 @@ fn texture_dependencies(
             return Err("Texture dependency bytes exceed budget".into());
         }
         dependencies.insert(key.clone(), Resource { key, kind: mime_type.into(), bytes: resource.bytes.clone() });
+    }
+    Ok(())
+}
+
+pub(super) fn extract_10d_mat4_texture_digests(bytes: &[u8]) -> Result<Vec<[u8; 32]>, String> {
+    use qualia_core_db::container_10d::{
+        decode_material_section_into, material_section_counts, mesh_section::parse_mesh_header,
+        parse_section_table, Container10dHeader, MaterialRecord, SectionType, SubmeshRange,
+    };
+    let header = match Container10dHeader::parse(bytes) {
+        Ok(h) => h,
+        Err(_) => return Ok(Vec::new()),
+    };
+    let descriptors = parse_section_table(bytes, &header)
+        .map_err(|e| format!("10d section table: {e}"))?;
+    let Some(mat_desc) = descriptors
+        .iter()
+        .find(|d| d.typ() == Some(SectionType::Materials))
+    else {
+        return Ok(Vec::new());
+    };
+    let Some(mesh_desc) = descriptors
+        .iter()
+        .find(|d| d.typ() == Some(SectionType::QuantizedMesh))
+    else {
+        return Err("10d MAT4 section present without QuantizedMesh section".into());
+    };
+    let m_start = mesh_desc.byte_offset as usize;
+    let m_end = m_start
+        .checked_add(mesh_desc.byte_length as usize)
+        .filter(|&e| e <= bytes.len())
+        .ok_or("10d QuantizedMesh section out of bounds")?;
+    let (mesh_hdr, _) = parse_mesh_header(&bytes[m_start..m_end])
+        .map_err(|e| format!("10d mesh header: {e:?}"))?;
+    let index_count = mesh_hdr
+        .triangle_count
+        .checked_mul(3)
+        .ok_or("10d index count overflow")?;
+    let start = mat_desc.byte_offset as usize;
+    let end = start
+        .checked_add(mat_desc.byte_length as usize)
+        .filter(|&e| e <= bytes.len())
+        .ok_or("10d MAT4 section out of bounds")?;
+    let slice = &bytes[start..end];
+    let (mat_count, range_count) =
+        material_section_counts(slice).map_err(|e| format!("10d MAT4 counts: {e:?}"))?;
+    if mat_count == 0 {
+        return Ok(Vec::new());
+    }
+    let mut materials = vec![MaterialRecord::legacy_default(); mat_count];
+    let mut ranges = vec![
+        SubmeshRange {
+            first_index: 0,
+            index_count: 0,
+            material_id: 0,
+            semantic_id: 0,
+        };
+        range_count
+    ];
+    decode_material_section_into(slice, index_count, &mut materials, &mut ranges)
+        .map_err(|e| format!("10d MAT4 decode: {e:?}"))?;
+    let mut digests = std::collections::BTreeSet::new();
+    for m in &materials {
+        for hash in [
+            m.base_color_texture,
+            m.normal_texture,
+            m.metallic_roughness_texture,
+            m.occlusion_texture,
+            m.emissive_texture,
+            m.stylized_ramp_texture,
+        ] {
+            if hash != [0u8; 32] {
+                digests.insert(hash);
+            }
+        }
+    }
+    Ok(digests.into_iter().collect())
+}
+
+/// Fail-closed check ensuring every non-zero MAT4 texture SHA-256 digest in any produced `.10d`
+/// has a matching verified `textures/sha256/<digest>` resource in the output set.
+pub(super) fn verify_10d_material_texture_integrity(outputs: &[Resource]) -> Result<(), String> {
+    for output in outputs.iter().filter(|r| r.kind == "10d") {
+        let digests = extract_10d_mat4_texture_digests(&output.bytes)?;
+        for digest in digests {
+            let expected_key = qualia_core_db::render::asset_package::texture_hmc_key(&digest);
+            let digest_hex: String = digest.iter().map(|b| format!("{b:02x}")).collect();
+            let Some(tex_res) = outputs.iter().find(|r| r.key == expected_key) else {
+                return Err(format!(
+                    "HMC texture integrity violation: '{}' references MAT4 texture digest {} but '{}' is missing from outputs",
+                    output.key, digest_hex, expected_key
+                ));
+            };
+            if !tex_res.kind.starts_with("image/") || super::digest(&tex_res.bytes) != digest_hex {
+                return Err(format!(
+                    "HMC texture integrity violation: '{}' has mismatched MIME type or SHA-256 payload for '{}'",
+                    expected_key, output.key
+                ));
+            }
+        }
     }
     Ok(())
 }
@@ -302,4 +421,269 @@ mod tests {
         }
         assert!(texture_dependencies(&encoded, &context, &mut BTreeMap::new()).unwrap_err().contains("digest"));
     }
+
+    #[test]
+    fn chained_skl2_skin_eont_files_producer_preserves_textures_and_fails_closed_on_dangling() {
+        let limits = ProductionLimits::default();
+        let tool_limits = assets::tool_limits(&limits);
+        let cancel = AtomicBool::new(false);
+        let mut host = asset_production_vibe::AssetHost {
+            workspace: assets::AssetWorkspace::default(),
+            inputs: &[],
+            limits: &tool_limits,
+            cancel: &cancel,
+            work: 0,
+        };
+        let profile = host
+            .invoke(
+                "hypermedia.locus.construct",
+                &AssetValue::Record(BTreeMap::from([
+                    ("shape".into(), AssetValue::String("circle".into())),
+                    ("radius".into(), AssetValue::F64(1.0)),
+                ])),
+            )
+            .unwrap();
+        let mesh = host
+            .invoke(
+                "hypermedia.manifold.extrude",
+                &AssetValue::Record(BTreeMap::from([
+                    ("profile".into(), profile),
+                    (
+                        "path".into(),
+                        AssetValue::List(vec![
+                            AssetValue::List(vec![AssetValue::F64(0.0), AssetValue::F64(0.0), AssetValue::F64(0.0)]),
+                            AssetValue::List(vec![AssetValue::F64(0.0), AssetValue::F64(0.0), AssetValue::F64(2.0)]),
+                        ]),
+                    ),
+                ])),
+            )
+            .unwrap();
+        let unwrapped = host
+            .invoke(
+                "hypermedia.surface.unwrap_slim",
+                &AssetValue::Record(BTreeMap::from([("mesh".into(), mesh.clone())])),
+            )
+            .unwrap();
+        let AssetValue::Record(ref unwrapped_rec) = unwrapped else {
+            panic!("expected unwrap record");
+        };
+        let uv_c10d = unwrapped_rec.get("container_10d").unwrap().clone();
+        let uvs = unwrapped_rec.get("uvs").unwrap().clone();
+        let mikkt = host
+            .invoke(
+                "hypermedia.surface.compute_mikktspace",
+                &AssetValue::Record(BTreeMap::from([
+                    ("mesh".into(), mesh.clone()),
+                    ("uvs".into(), uvs),
+                ])),
+            )
+            .unwrap();
+        let AssetValue::Record(ref mikkt_rec) = mikkt else {
+            panic!("expected mikkt record");
+        };
+        let tangents = mikkt_rec.get("tangents").unwrap().clone();
+        let maps = host
+            .invoke(
+                "hypermedia.surface.synthesize_maps",
+                &AssetValue::Record(BTreeMap::from([
+                    ("side".into(), AssetValue::U64(32)),
+                    ("seed".into(), AssetValue::U64(77)),
+                ])),
+            )
+            .unwrap();
+        let AssetValue::Record(ref maps_rec) = maps else {
+            panic!("expected maps record");
+        };
+        let pbr_set = host
+            .invoke(
+                "hypermedia.surface.pack_pbr_set",
+                &AssetValue::Record(BTreeMap::from([
+                    ("colour".into(), maps_rec.get("colour").unwrap().clone()),
+                    ("normal".into(), maps_rec.get("normal").unwrap().clone()),
+                    ("orm".into(), maps_rec.get("orm").unwrap().clone()),
+                ])),
+            )
+            .unwrap();
+        let AssetValue::Record(ref pbr_rec) = pbr_set else {
+            panic!("expected pbr_set record");
+        };
+        let pbr_base = host
+            .invoke(
+                "hypermedia.manifold.compile_10d_pbr",
+                &AssetValue::Record(BTreeMap::from([
+                    ("mesh".into(), mesh),
+                    ("source_10d".into(), uv_c10d),
+                    ("tangents".into(), tangents),
+                    ("colour_map".into(), pbr_rec.get("colour").unwrap().clone()),
+                    ("normal_map".into(), pbr_rec.get("normal").unwrap().clone()),
+                    ("orm_map".into(), pbr_rec.get("orm").unwrap().clone()),
+                    ("entity_iri".into(), AssetValue::String("https://qualiadb.org/test/e2e-hmc".into())),
+                ])),
+            )
+            .unwrap();
+        let skl2 = host
+            .invoke(
+                "hypermedia.kinetics.compile_skl2_rig",
+                &AssetValue::Record(BTreeMap::from([
+                    ("source".into(), pbr_base),
+                    (
+                        "joints".into(),
+                        AssetValue::List(vec![AssetValue::Record(BTreeMap::from([
+                            ("iri".into(), AssetValue::String("https://qualiadb.org/test/e2e-hmc#root".into())),
+                            ("swing_twist_rad".into(), AssetValue::List(vec![AssetValue::F64(0.2), AssetValue::F64(0.2), AssetValue::F64(-0.1), AssetValue::F64(0.1)])),
+                            ("solver_regime".into(), AssetValue::U64(0)),
+                            ("bone_length_m".into(), AssetValue::F64(1.0)),
+                            ("segment_mass_kg".into(), AssetValue::F64(10.0)),
+                            ("epistemic_tier".into(), AssetValue::U64(1)),
+                            ("confidence_q8".into(), AssetValue::U64(250)),
+                        ]))]),
+                    ),
+                ])),
+            )
+            .unwrap();
+        let AssetValue::Record(ref skl2_rec) = skl2 else {
+            panic!("expected skl2 record");
+        };
+        let skl2_c10d = skl2_rec.get("container_10d").unwrap().clone();
+        let skl2_rig = skl2_rec.get("rig").unwrap().clone();
+        let binds = AssetValue::List(vec![AssetValue::Record(BTreeMap::from([
+            ("iri".into(), AssetValue::String("https://qualiadb.org/test/e2e-hmc#root".into())),
+            ("world_position_m".into(), AssetValue::List(vec![AssetValue::F64(0.0), AssetValue::F64(0.0), AssetValue::F64(0.0)])),
+            ("world_rotor_wxyz".into(), AssetValue::List(vec![AssetValue::F64(1.0), AssetValue::F64(0.0), AssetValue::F64(0.0), AssetValue::F64(0.0)])),
+        ]))]);
+        let skinned = host
+            .invoke(
+                "hypermedia.kinetics.bind_skin_and_morphs",
+                &AssetValue::Record(BTreeMap::from([
+                    ("source".into(), skl2_c10d.clone()),
+                    ("rig".into(), skl2_rig),
+                    ("binds".into(), binds),
+                    ("method".into(), AssetValue::String("envelope".into())),
+                    ("falloff_m".into(), AssetValue::F64(5.0)),
+                    ("actor_group_iri".into(), AssetValue::String("https://qualiadb.org/test/e2e-hmc#root".into())),
+                    ("context_iri".into(), AssetValue::String("https://qualiadb.org/test/e2e-hmc".into())),
+                ])),
+            )
+            .unwrap();
+        let AssetValue::Record(ref skin_rec) = skinned else {
+            panic!("expected skin record");
+        };
+        let skin_c10d = skin_rec.get("container_10d").unwrap().clone();
+        let skin_mesh = skin_rec.get("mesh").unwrap().clone();
+        let pheno_alt = host
+            .invoke(
+                "hypermedia.kinetics.step_cartoon_kinetics",
+                &AssetValue::Record(BTreeMap::from([
+                    ("source".into(), skin_mesh.clone()),
+                    ("steps".into(), AssetValue::U64(2)),
+                    ("step_s".into(), AssetValue::F64(0.02)),
+                    ("mass_kg".into(), AssetValue::F64(12.0)),
+                    ("rest_height_m".into(), AssetValue::F64(2.0)),
+                    ("pivot_m".into(), AssetValue::List(vec![AssetValue::F64(0.0), AssetValue::F64(0.0), AssetValue::F64(0.0)])),
+                    ("initial_spring_displacement_m".into(), AssetValue::F64(0.1)),
+                    ("initial_spring_velocity_m_s".into(), AssetValue::F64(0.0)),
+                ])),
+            )
+            .unwrap();
+        let AssetValue::Record(ref alt_rec) = pheno_alt else {
+            panic!("expected pheno_alt record");
+        };
+        let eont = host
+            .invoke(
+                "qualia.manifold.compile_ssm1_and_eont_affordances",
+                &AssetValue::Record(BTreeMap::from([
+                    ("source".into(), skl2_c10d),
+                    ("taxon_iri".into(), AssetValue::String("https://qualiadb.org/test/e2e-hmc".into())),
+                    (
+                        "envelope".into(),
+                        AssetValue::Record(BTreeMap::from([
+                            ("length_m".into(), AssetValue::List(vec![AssetValue::F64(0.5), AssetValue::F64(10.0)])),
+                            ("width_m".into(), AssetValue::List(vec![AssetValue::F64(0.5), AssetValue::F64(10.0)])),
+                            ("height_m".into(), AssetValue::List(vec![AssetValue::F64(0.5), AssetValue::F64(10.0)])),
+                            ("mass_kg".into(), AssetValue::List(vec![AssetValue::F64(1.0), AssetValue::F64(100.0)])),
+                        ])),
+                    ),
+                    ("frame_mass_kg".into(), AssetValue::F64(10.0)),
+                    (
+                        "phenotypes".into(),
+                        AssetValue::List(vec![
+                            AssetValue::Record(BTreeMap::from([
+                                ("mesh".into(), skin_mesh),
+                                ("mass_kg".into(), AssetValue::F64(10.0)),
+                            ])),
+                            AssetValue::Record(BTreeMap::from([
+                                ("mesh".into(), alt_rec.get("mesh").unwrap().clone()),
+                                ("mass_kg".into(), AssetValue::F64(12.0)),
+                            ])),
+                        ]),
+                    ),
+                    ("mode_count".into(), AssetValue::U64(1)),
+                    (
+                        "affordances".into(),
+                        AssetValue::List(vec![AssetValue::Record(BTreeMap::from([
+                            ("action_iri".into(), AssetValue::String("https://qualiadb.org/test/e2e-hmc#act".into())),
+                            ("anchor_joint_iri".into(), AssetValue::String("https://qualiadb.org/test/e2e-hmc#root".into())),
+                            ("capability_iri".into(), AssetValue::String("https://qualiadb.org/test/cap".into())),
+                            ("topic_iri".into(), AssetValue::String("https://qualiadb.org/test/topic".into())),
+                            ("category".into(), AssetValue::String("physical".into())),
+                        ]))]),
+                    ),
+                ])),
+            )
+            .unwrap();
+        let AssetValue::Record(ref eont_rec) = eont else {
+            panic!("expected eont record");
+        };
+        let eont_c10d = eont_rec.get("container_10d").unwrap().clone();
+
+        let asset = AssetValue::Record(BTreeMap::from([(
+            "files".into(),
+            AssetValue::List(vec![
+                AssetValue::Record(BTreeMap::from([
+                    ("key".into(), AssetValue::String("hero.10d".into())),
+                    ("resource".into(), eont_c10d.clone()),
+                ])),
+                AssetValue::Record(BTreeMap::from([
+                    ("key".into(), AssetValue::String("lods/lod0.10d".into())),
+                    ("resource".into(), skin_c10d),
+                ])),
+            ]),
+        )]));
+        let context = ProductionContext {
+            inputs: &[],
+            limits: &limits,
+            cancel: &cancel,
+            assets: &host.workspace,
+        };
+        let outputs = FilesProducer.produce(&asset, &context).expect("chained produce");
+        let texture_outputs: Vec<_> = outputs
+            .iter()
+            .filter(|r| r.key.starts_with("textures/sha256/"))
+            .collect();
+        assert_eq!(texture_outputs.len(), 3, "all 3 PBR textures must survive SKL2 -> skin -> EONT");
+        let bundle = super::super::package::build(&FilesProducer, &["chained".into()], &[], &outputs, &limits)
+            .expect("HMC build with all textures present");
+        let reader = qualia_core_db::bundle::BundleReader::parse(&bundle).unwrap();
+        super::super::package::verify_hmc_bundle_texture_integrity(&reader)
+            .expect("zero dangling MAT4 digests in HMC");
+
+        // Fail-closed check: stripping "textures" from the handle must cause FilesProducer to error!
+        let mut stripped = eont_c10d;
+        if let AssetValue::Record(ref mut rec) = stripped {
+            rec.remove("textures");
+        }
+        let broken_asset = AssetValue::Record(BTreeMap::from([(
+            "files".into(),
+            AssetValue::List(vec![AssetValue::Record(BTreeMap::from([
+                ("key".into(), AssetValue::String("hero.10d".into())),
+                ("resource".into(), stripped),
+            ]))]),
+        )]));
+        let err = FilesProducer.produce(&broken_asset, &context).unwrap_err();
+        assert!(
+            err.contains("HMC texture integrity violation"),
+            "expected fail-closed integrity error, got: {err}"
+        );
+    }
 }
+

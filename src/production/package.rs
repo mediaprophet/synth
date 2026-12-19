@@ -207,7 +207,33 @@ fn build_envelope(
     let bundle =
         BundleReader::parse_with_limits(&bytes, read_limits(limits)?).map_err(|e| e.to_string())?;
     open_semantic_model(&bundle).map_err(|e| format!("HMC semantic model: {e}"))?;
+    if producer.id() == "files" && producer.version() == "2" {
+        verify_hmc_bundle_texture_integrity(&bundle)?;
+    }
     Ok(bytes)
+}
+
+/// Fail-closed HMC integrity check: every non-zero MAT4 texture SHA-256 digest referenced by any
+/// `.10d` entry inside the bundle must resolve to a matching `textures/sha256/<digest>` entry.
+pub(super) fn verify_hmc_bundle_texture_integrity(bundle: &BundleReader<'_>) -> Result<(), String> {
+    for entry in bundle.entries().iter().filter(|e| e.kind == "10d") {
+        let Some(bytes) = bundle.get(&entry.key) else {
+            return Err(format!("HMC 10d entry missing bytes: {}", entry.key));
+        };
+        let digests = super::files::extract_10d_mat4_texture_digests(bytes)?;
+        for digest in digests {
+            qualia_core_db::render::asset_package::resolve_hmc_texture_resource(bundle, &digest)
+                .map_err(|e| {
+                    let expected =
+                        qualia_core_db::render::asset_package::texture_hmc_key(&digest);
+                    format!(
+                        "HMC texture integrity violation: '{}' references MAT4 digest '{}' which failed to resolve: {e}",
+                        entry.key, expected
+                    )
+                })?;
+        }
+    }
+    Ok(())
 }
 
 pub(super) fn reopen(
