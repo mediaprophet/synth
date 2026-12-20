@@ -899,6 +899,107 @@ pub fn verify_multi_format_outputs(args: Value) -> Result<Value, String> {
             .unwrap_or(path)
             .to_string_lossy()
             .replace('\\', "/");
+        if ext == "hmc" {
+            let meta_res = fs::metadata(path);
+            let file_len = match meta_res {
+                Ok(m) => m.len(),
+                Err(e) => {
+                    all_passed = false;
+                    format_checks.push(json!({
+                        "target": rel_name,
+                        "format": "hmc",
+                        "runtime_profile": "qbdl-hypermedia-bundle",
+                        "status": "fail",
+                        "metrics": { "error": format!("Failed to stat .hmc file: {e}") }
+                    }));
+                    continue;
+                }
+            };
+
+            let range_probe = crate::production::verify_hmc_ontological_index_file_if_present(
+                path,
+                crate::production::DEFAULT_ONTOLOGICAL_INDEX_MAX_BYTES,
+            );
+            let integrity: Result<
+                (
+                    Option<crate::production::HmcSvtIntegrityReport>,
+                    Option<crate::production::HmcOntologicalIndexReport>,
+                    bool,
+                ),
+                String,
+            > = range_probe.and_then(|onto_rep| {
+                if file_len <= crate::production::MAX_HMC_FULL_READ_BYTES {
+                    let hmc_bytes = fs::read(path)
+                        .map_err(|e| format!("Failed reading .hmc bytes for integrity check: {e}"))?;
+                    let bundle = qualia_core_db::bundle::BundleReader::parse(&hmc_bytes)
+                        .map_err(|e| e.to_string())?;
+                    if onto_rep.is_none()
+                        && bundle
+                            .entry(qualia_core_db::bundle::ONTOLOGICAL_INDEX_ENTRY_KEY)
+                            .is_some()
+                    {
+                        return Err(
+                            "HMC contains manifest/ontological_index.cborld that failed bounded byte-range admission"
+                                .to_string(),
+                        );
+                    }
+                    let svt_rep = crate::production::verify_hmc_bundle_integrity(&bundle)?;
+                    Ok((Some(svt_rep), onto_rep, false))
+                } else if onto_rep.is_some() {
+                    Ok((None, onto_rep, true))
+                } else {
+                    Err(format!(
+                        "Oversized .hmc ({file_len} B > {} B full-read budget) lacks verifiable manifest/ontological_index.cborld",
+                        crate::production::MAX_HMC_FULL_READ_BYTES
+                    ))
+                }
+            });
+
+            let (valid_hmc, metrics) = match integrity {
+                Ok((svt_rep, onto, skipped_full)) => {
+                    let onto_json = onto.map(|o| {
+                        json!({
+                            "chronicle_did": o.chronicle_did,
+                            "maturity_tier": o.maturity_tier,
+                            "bytes_read": o.bytes_read,
+                            "range_reads": o.range_reads,
+                            "entity_count": o.entity_count,
+                            "meronymy_link_count": o.meronymy_link_count,
+                            "tier_chunk_count": o.tier_chunk_count,
+                            "structural_cohort_count": o.structural_cohort_count,
+                            "waveband_coverage_count": o.waveband_coverage_count,
+                            "transduction_link_count": o.transduction_link_count,
+                            "page_aligned_4096": o.page_aligned_4096,
+                        })
+                    });
+                    (
+                        true,
+                        json!({
+                            "bytes": file_len,
+                            "mat4_texture_digests_verified": svt_rep.as_ref().map_or(0, |r| r.mat4_texture_digests_verified),
+                            "svt_ktx2_verified": svt_rep.as_ref().map_or(0, |r| r.svt_ktx2_verified),
+                            "exr_16bit_verified": svt_rep.as_ref().map_or(0, |r| r.exr_16bit_verified),
+                            "material_dag_verified": svt_rep.as_ref().map_or(0, |r| r.material_dag_verified),
+                            "full_bundle_scan_skipped_over_budget": skipped_full,
+                            "ontological_index": onto_json,
+                        }),
+                    )
+                }
+                Err(err) => (false, json!({ "bytes": file_len, "error": err })),
+            };
+            if !valid_hmc {
+                all_passed = false;
+            }
+            format_checks.push(json!({
+                "target": rel_name,
+                "format": "hmc",
+                "runtime_profile": "qbdl-hypermedia-bundle",
+                "status": if valid_hmc { "pass" } else { "fail" },
+                "metrics": metrics
+            }));
+            continue;
+        }
+
         let Ok(mut bytes) = fs::read(path) else {
             continue;
         };
@@ -1034,34 +1135,6 @@ pub fn verify_multi_format_outputs(args: Value) -> Result<Value, String> {
                     "runtime_profile": "qualia-nquin-vault",
                     "status": if valid_q42 { "pass" } else { "fail" },
                     "metrics": { "bytes": bytes.len() }
-                }));
-            }
-            "hmc" => {
-                let integrity = qualia_core_db::bundle::BundleReader::parse(&bytes)
-                    .map_err(|e| e.to_string())
-                    .and_then(|bundle| crate::production::verify_hmc_bundle_integrity(&bundle));
-                let (valid_hmc, metrics) = match integrity {
-                    Ok(rep) => (
-                        true,
-                        json!({
-                            "bytes": bytes.len(),
-                            "mat4_texture_digests_verified": rep.mat4_texture_digests_verified,
-                            "svt_ktx2_verified": rep.svt_ktx2_verified,
-                            "exr_16bit_verified": rep.exr_16bit_verified,
-                            "material_dag_verified": rep.material_dag_verified,
-                        }),
-                    ),
-                    Err(err) => (false, json!({ "bytes": bytes.len(), "error": err })),
-                };
-                if !valid_hmc {
-                    all_passed = false;
-                }
-                format_checks.push(json!({
-                    "target": rel_name,
-                    "format": "hmc",
-                    "runtime_profile": "qbdl-hypermedia-bundle",
-                    "status": if valid_hmc { "pass" } else { "fail" },
-                    "metrics": metrics
                 }));
             }
             "mp4" | "wav" | "qac" | "dxf" => {

@@ -7,11 +7,17 @@
 pub mod assets;
 mod atlas;
 mod files;
+pub mod ontological_verify;
 mod package;
 mod source;
 pub mod svt_cook;
 
 pub use files::FilesProducer;
+pub use ontological_verify::{
+    verify_hmc_ontological_index_file, verify_hmc_ontological_index_file_if_present,
+    verify_hmc_ontological_index_range, HmcOntologicalIndexReport,
+    DEFAULT_ONTOLOGICAL_INDEX_MAX_BYTES, MAX_HMC_FULL_READ_BYTES,
+};
 pub use package::{verify_hmc_bundle_integrity, HmcSvtIntegrityReport};
 pub use source::ProductionSession;
 use std::{
