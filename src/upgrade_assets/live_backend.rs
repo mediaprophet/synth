@@ -160,7 +160,10 @@ pub fn run_upgrade_assets_cli(args: &[String]) -> Result<(), String> {
         return Ok(());
     }
     let parsed = parse_upgrade_assets_args(args)?;
-    let backend = LiveAssetUpgradeBackend::default();
+    let backend = LiveAssetUpgradeBackend {
+        subject_domain: parsed.subject_domain,
+        ..LiveAssetUpgradeBackend::default()
+    };
     let summary = run_upgrade_assets_with_backend(&parsed, &backend)?;
     let json = serde_json::to_string_pretty(&summary)
         .map_err(|e| format!("Failed serializing migration summary: {e}"))?;

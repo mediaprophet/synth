@@ -36,11 +36,14 @@ pub const QAR_BACKUP_MAGIC: [u8; 4] = *b"QAR\0";
 
 static TMP_SEQ: AtomicU64 = AtomicU64::new(1);
 
+use asset_production_vibe::asset_upgrader::ManifestSubjectDomain;
+
 /// Parsed CLI options for `synth upgrade-assets`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct UpgradeAssetsArgs {
     pub root: PathBuf,
     pub dry_run: bool,
+    pub subject_domain: ManifestSubjectDomain,
     pub archive_dir: Option<PathBuf>,
     pub exclude_globs: Vec<String>,
     pub report_json: Option<PathBuf>,
@@ -49,14 +52,28 @@ pub struct UpgradeAssetsArgs {
 
 impl UpgradeAssetsArgs {
     pub fn help_text() -> &'static str {
-        "Usage: synth upgrade-assets --root <DIR> [--dry-run] [--archive-dir <DIR>] [--exclude-glob <GLOB>]... [--report-json <FILE>]"
+        "Usage: synth upgrade-assets --root <DIR> [--dry-run] [--subject-domain <living-taxon|manufactured-property>] [--archive-dir <DIR>] [--exclude-glob <GLOB>]... [--report-json <FILE>]"
+    }
+}
+
+/// Parse a CLI `--subject-domain` token into [`ManifestSubjectDomain`].
+pub fn parse_subject_domain(raw: &str) -> Result<ManifestSubjectDomain, String> {
+    match raw.trim().to_ascii_lowercase().as_str() {
+        "living-taxon" | "living_taxon" | "stem-e" | "stem_e" => {
+            Ok(ManifestSubjectDomain::LivingTaxon)
+        }
+        "manufactured-property" | "manufactured_property" | "engineered-twin"
+        | "engineered_twin" => Ok(ManifestSubjectDomain::ManufacturedProperty),
+        other => Err(format!(
+            "Unknown --subject-domain '{other}'. Expected 'living-taxon' or 'manufactured-property'."
+        )),
     }
 }
 
 /// Fail-closed CLI parser for `synth upgrade-assets`.
 pub fn parse_upgrade_assets_args(args: &[String]) -> Result<UpgradeAssetsArgs, String> {
-    let (mut root, mut dry_run, mut archive_dir, mut exclude_globs, mut report_json) =
-        (None, false, None, Vec::new(), None);
+    let (mut root, mut dry_run, mut subject_domain, mut archive_dir, mut exclude_globs, mut report_json) =
+        (None, false, ManifestSubjectDomain::LivingTaxon, None, Vec::new(), None);
     let mut i = 0usize;
     while i < args.len() {
         let next_val = |idx: usize, flag: &str| -> Result<&String, String> {
@@ -69,6 +86,10 @@ pub fn parse_upgrade_assets_args(args: &[String]) -> Result<UpgradeAssetsArgs, S
         match args[i].as_str() {
             "--root" => { root = Some(PathBuf::from(next_val(i, "--root")?)); i += 2; }
             "--dry-run" => { dry_run = true; i += 1; }
+            "--subject-domain" => {
+                subject_domain = parse_subject_domain(next_val(i, "--subject-domain")?)?;
+                i += 2;
+            }
             "--archive-dir" => { archive_dir = Some(PathBuf::from(next_val(i, "--archive-dir")?)); i += 2; }
             "--exclude-glob" => { exclude_globs.push(next_val(i, "--exclude-glob")?.clone()); i += 2; }
             "--report-json" => { report_json = Some(PathBuf::from(next_val(i, "--report-json")?)); i += 2; }
@@ -86,6 +107,7 @@ pub fn parse_upgrade_assets_args(args: &[String]) -> Result<UpgradeAssetsArgs, S
     let parsed = UpgradeAssetsArgs {
         root,
         dry_run,
+        subject_domain,
         archive_dir,
         exclude_globs,
         report_json,

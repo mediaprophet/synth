@@ -193,6 +193,7 @@ fn pre_mutation_collision_and_structural_hmc_check_work_fail_closed() {
     let nested_arch_args = UpgradeAssetsArgs {
         root: repo.clone(),
         dry_run: false,
+        subject_domain: ManifestSubjectDomain::LivingTaxon,
         archive_dir: Some(repo.join("nested_archive")),
         exclude_globs: Vec::new(),
         report_json: None,
@@ -204,6 +205,7 @@ fn pre_mutation_collision_and_structural_hmc_check_work_fail_closed() {
     let report_in_root_args = UpgradeAssetsArgs {
         root: repo.clone(),
         dry_run: false,
+        subject_domain: ManifestSubjectDomain::LivingTaxon,
         archive_dir: None,
         exclude_globs: Vec::new(),
         report_json: Some(repo.join("dist/report.json")),
@@ -268,6 +270,7 @@ fn dry_run_leaves_repo_untouched_and_real_run_archives_upgrades_and_rolls_back_o
     let dry_args = UpgradeAssetsArgs {
         root: repo.clone(),
         dry_run: true,
+        subject_domain: ManifestSubjectDomain::LivingTaxon,
         archive_dir: Some(archive.clone()),
         exclude_globs: Vec::new(),
         report_json: Some(report.clone()),
@@ -296,6 +299,7 @@ fn dry_run_leaves_repo_untouched_and_real_run_archives_upgrades_and_rolls_back_o
         &UpgradeAssetsArgs {
             root: rb_repo.clone(),
             dry_run: false,
+            subject_domain: ManifestSubjectDomain::LivingTaxon,
             archive_dir: None,
             exclude_globs: Vec::new(),
             report_json: None,
@@ -352,6 +356,7 @@ fn live_backend_upgrades_10d_hmc_q42_yaml_and_preserves_excluded_fixture() {
     let args = UpgradeAssetsArgs {
         root: repo.clone(),
         dry_run: false,
+        subject_domain: ManifestSubjectDomain::LivingTaxon,
         archive_dir: Some(archive.clone()),
         exclude_globs: Vec::new(),
         report_json: Some(report.clone()),
@@ -390,5 +395,40 @@ fn live_backend_upgrades_10d_hmc_q42_yaml_and_preserves_excluded_fixture() {
     }
     let qa = rescan.iter().find(|d| d.rel_path == "docs/qa/fixture.10d").unwrap();
     assert_eq!(qa.state, AssetAuditState::ExcludedFixtureOrPrimaryText);
+}
+
+#[test]
+fn parse_subject_domain_accepts_both_domains_and_rejects_unknown() {
+    let dir = UpgradeTempDir::new("subject-domain-parse");
+    let root = dir.path().display().to_string();
+
+    let default_parsed = parse_upgrade_assets_args(&["--root".into(), root.clone()]).unwrap();
+    assert_eq!(default_parsed.subject_domain, ManifestSubjectDomain::LivingTaxon);
+
+    let manufactured = parse_upgrade_assets_args(&[
+        "--root".into(),
+        root.clone(),
+        "--subject-domain".into(),
+        "manufactured-property".into(),
+    ])
+    .unwrap();
+    assert_eq!(manufactured.subject_domain, ManifestSubjectDomain::ManufacturedProperty);
+
+    let stem = parse_upgrade_assets_args(&[
+        "--root".into(),
+        root.clone(),
+        "--subject-domain".into(),
+        "stem-e".into(),
+    ])
+    .unwrap();
+    assert_eq!(stem.subject_domain, ManifestSubjectDomain::LivingTaxon);
+
+    assert!(parse_upgrade_assets_args(&[
+        "--root".into(),
+        root,
+        "--subject-domain".into(),
+        "digital-twin".into(),
+    ])
+    .is_err());
 }
 
