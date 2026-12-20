@@ -3,9 +3,11 @@
 #![recursion_limit = "256"]
 pub mod agent;
 pub mod agent_index;
+pub mod burst_offload;
 pub mod changelog_licensing;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod cli;
+pub mod h6_master_export;
 mod host;
 pub mod mcp_full;
 pub mod model_validation;

@@ -551,7 +551,7 @@ let thump_wav = capability.invoke("hypermedia.acoustics.encode_wav", {
 // 9. Zoological & Biomechanical Specification Dossier PDF
 let dossier_pdf = capability.invoke("hypermedia.discourse.compile_pdf", {
     title: "Wallabia bicolor — Portable 3-Layer Anatomical & Saltatorial Twin Dossier",
-    author: "Synth Sovereign Asset & Ontology Studio",
+    author: "Synth Sanctuary & Ontology Studio",
     pages: [
         {
             heading: "1. Species Taxonomy & Portable Scaffold Architecture",

@@ -154,8 +154,8 @@ let music_etude_wav = capability.invoke("hypermedia.acoustics.encode_wav", {
 
 // 2C. Fictional & Musicological Discourse Folio PDF
 let mind_chronicle_pdf = capability.invoke("hypermedia.discourse.compile_pdf", {
-    title: "World of Mind — Fictional Works, Acoustic Etudes & Sovereign Software Architecture",
-    author: "Synth Sovereign Asset & Ontology Studio",
+    title: "World of Mind — Fictional Works, Acoustic Etudes & Human-Agency Software Architecture",
+    author: "Synth Sanctuary & Ontology Studio",
     pages: [
         {
             heading: "1. World of Mind Taxonomy: Music, Fiction & Software",
@@ -168,7 +168,7 @@ let mind_chronicle_pdf = capability.invoke("hypermedia.discourse.compile_pdf", {
     ]
 });
 
-// 2D. Software Sub-Domain — Sovereign Runtime & Shader Pipeline Telemetry Chart
+// 2D. Software Sub-Domain — Sanctuary Runtime & Shader Pipeline Telemetry Chart
 let software_telemetry_svg = capability.invoke("hypermedia.discourse.render_chart_svg", {
     chart_type: "line",
     title: "World of Mind (Software) — WGSL Forge, NQuin48 Arena & VibeScript Morphism Telemetry",
