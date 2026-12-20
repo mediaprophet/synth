@@ -51,8 +51,8 @@ fn bundle_entry_key(producer: &dyn AssetProducer, prefix: &str, resource: &Resou
     if producer.id() == "files"
         && producer.version() == "2"
         && prefix == "outputs"
-        && resource.key.starts_with("textures/sha256/")
-        && resource.kind.starts_with("image/")
+        && ((resource.key.starts_with("textures/sha256/") && resource.kind.starts_with("image/"))
+            || is_canonical_svt_or_dag_key(&resource.key))
     {
         resource.key.clone()
     } else {
@@ -213,9 +213,23 @@ fn build_envelope(
     Ok(bytes)
 }
 
-/// Fail-closed HMC integrity check: every non-zero MAT4 texture SHA-256 digest referenced by any
-/// `.10d` entry inside the bundle must resolve to a matching `textures/sha256/<digest>` entry.
-pub(super) fn verify_hmc_bundle_texture_integrity(bundle: &BundleReader<'_>) -> Result<(), String> {
+/// Structured summary returned by fail-closed `.hmc` texture, SVT KTX2, OpenEXR 2.0,
+/// and Material DAG Master integrity verification.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct HmcSvtIntegrityReport {
+    pub mat4_texture_digests_verified: usize,
+    pub svt_ktx2_verified: usize,
+    pub exr_16bit_verified: usize,
+    pub material_dag_verified: usize,
+}
+
+/// Fail-closed HMC integrity check:
+/// 1. Every non-zero MAT4 texture SHA-256 digest referenced by any `.10d` resolves cleanly.
+/// 2. Every `textures/svt/<sha256>.ktx2`, `textures/exr/<sha256>.exr`, and
+///    `materials/dag/<sha256>.json` entry matches its SHA-256 address and passes strict
+///    format/header/schema decoding.
+pub fn verify_hmc_bundle_integrity(bundle: &BundleReader<'_>) -> Result<HmcSvtIntegrityReport, String> {
+    let mut report = HmcSvtIntegrityReport::default();
     for entry in bundle.entries().iter().filter(|e| e.kind == "10d") {
         let Some(bytes) = bundle.get(&entry.key) else {
             return Err(format!("HMC 10d entry missing bytes: {}", entry.key));
@@ -231,9 +245,36 @@ pub(super) fn verify_hmc_bundle_texture_integrity(bundle: &BundleReader<'_>) -> 
                         entry.key, expected
                     )
                 })?;
+            report.mat4_texture_digests_verified += 1;
         }
     }
-    Ok(())
+
+    for entry in bundle.entries() {
+        let normalized = entry.key.strip_prefix("outputs/").unwrap_or(&entry.key);
+        if !is_canonical_svt_or_dag_key(normalized) {
+            continue;
+        }
+        let Some(bytes) = bundle.get(&entry.key) else {
+            return Err(format!("HMC entry missing bytes: {}", entry.key));
+        };
+        if !bundle.verify_entry(&entry.key) {
+            return Err(format!("HMC bundle entry digest mismatch: {}", entry.key));
+        }
+        validate_svt_or_dag_entry(normalized, &entry.kind, bytes)?;
+        if normalized.starts_with("textures/svt/") {
+            report.svt_ktx2_verified += 1;
+        } else if normalized.starts_with("textures/exr/") {
+            report.exr_16bit_verified += 1;
+        } else if normalized.starts_with("materials/dag/") {
+            report.material_dag_verified += 1;
+        }
+    }
+    Ok(report)
+}
+
+/// Backwards-compatible wrapper used by `package::build` and tests.
+pub(super) fn verify_hmc_bundle_texture_integrity(bundle: &BundleReader<'_>) -> Result<(), String> {
+    verify_hmc_bundle_integrity(bundle).map(|_| ())
 }
 
 pub(super) fn reopen(

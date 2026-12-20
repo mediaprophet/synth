@@ -1037,7 +1037,22 @@ pub fn verify_multi_format_outputs(args: Value) -> Result<Value, String> {
                 }));
             }
             "hmc" => {
-                let valid_hmc = qualia_core_db::bundle::BundleReader::parse(&bytes).is_ok();
+                let integrity = qualia_core_db::bundle::BundleReader::parse(&bytes)
+                    .map_err(|e| e.to_string())
+                    .and_then(|bundle| crate::production::verify_hmc_bundle_integrity(&bundle));
+                let (valid_hmc, metrics) = match integrity {
+                    Ok(rep) => (
+                        true,
+                        json!({
+                            "bytes": bytes.len(),
+                            "mat4_texture_digests_verified": rep.mat4_texture_digests_verified,
+                            "svt_ktx2_verified": rep.svt_ktx2_verified,
+                            "exr_16bit_verified": rep.exr_16bit_verified,
+                            "material_dag_verified": rep.material_dag_verified,
+                        }),
+                    ),
+                    Err(err) => (false, json!({ "bytes": bytes.len(), "error": err })),
+                };
                 if !valid_hmc {
                     all_passed = false;
                 }
@@ -1046,7 +1061,7 @@ pub fn verify_multi_format_outputs(args: Value) -> Result<Value, String> {
                     "format": "hmc",
                     "runtime_profile": "qbdl-hypermedia-bundle",
                     "status": if valid_hmc { "pass" } else { "fail" },
-                    "metrics": { "bytes": bytes.len() }
+                    "metrics": metrics
                 }));
             }
             "mp4" | "wav" | "qac" | "dxf" => {
