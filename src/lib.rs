@@ -35,6 +35,7 @@ pub mod story;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod substrate_compiler;
 pub mod tray_env;
+pub mod upgrade_assets;
 pub mod vibe_runtime;
 pub mod wasm_lite;
 pub mod web_server;
