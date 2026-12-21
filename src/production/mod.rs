@@ -9,6 +9,7 @@ mod atlas;
 mod files;
 pub mod ontological_verify;
 mod package;
+pub mod qprod_pipeline;
 mod source;
 pub mod svt_cook;
 

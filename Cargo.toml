@@ -24,28 +24,28 @@ qualia-core-db = { workspace = true }
 webizen-render = { workspace = true, optional = true }
 vibe = { workspace = true }
 vibescript-abi = { workspace = true }
-qualia-cooperative-core = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "18f7e948eecb14114881f8cc2eac099ed5dce480" }
-qualia-mcp = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "18f7e948eecb14114881f8cc2eac099ed5dce480", default-features = false, features = ["authoring", "engine-tools"] }
+qualia-cooperative-core = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "eea13d91d25c0d52e89569b93e0d21852ac5723e" }
+qualia-mcp = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "eea13d91d25c0d52e89569b93e0d21852ac5723e", default-features = false, features = ["authoring", "engine-tools"] }
 serde = { workspace = true }
 serde_json = { workspace = true }
 sha2 = { workspace = true }
 blake3 = "1"
-etalon-render = { git = "https://github.com/mediaprophet/etalon.git", rev = "1a6335fa53033c4d9d538fe2ba123d923960d5c0", default-features = false, features = ["std"] }
+etalon-render = { git = "https://github.com/mediaprophet/etalon.git", rev = "12b1bdc672d9769ae811e8fb01d21a17bf52a309", default-features = false, features = ["std"] }
 ureq = { version = "2.12", default-features = false, features = ["tls", "gzip"] }
 rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "prefer-post-quantum", "std", "tls12"] }
 webpki-roots = "0.26"
-asset-production-vibe = { git = "https://github.com/mediaprophet/hypermedia-production.git", rev = "f76dfddf12e7d3372efa87bb02209f088eff84ec" }
+asset-production-vibe = { git = "https://github.com/mediaprophet/hypermedia-production.git", rev = "137d2937012de943aaede0714fe7eb8128f836f1" }
 qualia-anatomy-pack = { path = "../qualiaDB/crates/qualia-anatomy-pack", optional = true }
 
-aether-native = { git = "https://github.com/mediaprophet/Aether.git", rev = "67bbb813cc64bd12d3f64acf12214bb48f40b989", default-features = false, features = ["vello-cpu-softbuffer", "system-fonts", "clipboard", "accessibility"], optional = true }
+aether-native = { git = "https://github.com/mediaprophet/Aether.git", rev = "d0fec304cbf94b0664f1872ac54c01a63dbdf463", default-features = false, features = ["vello-cpu-softbuffer", "system-fonts", "clipboard", "accessibility"], optional = true }
 futures-timer = { version = "=3.0.4", optional = true }
 
 # Linux native-ui uses pure aether-native (no Wry/WebKit2GTK). Windows/macOS keep the desktop tray.
 [target.'cfg(not(target_os = "linux"))'.dependencies]
-aether = { git = "https://github.com/mediaprophet/Aether.git", rev = "67bbb813cc64bd12d3f64acf12214bb48f40b989", default-features = false, features = ["macro", "html", "signals", "hooks", "launch", "third-party-renderer", "desktop"], optional = true }
+aether = { git = "https://github.com/mediaprophet/Aether.git", rev = "d0fec304cbf94b0664f1872ac54c01a63dbdf463", default-features = false, features = ["macro", "html", "signals", "hooks", "launch", "third-party-renderer", "desktop"], optional = true }
 
 [target.'cfg(target_os = "linux")'.dependencies]
-aether = { git = "https://github.com/mediaprophet/Aether.git", rev = "67bbb813cc64bd12d3f64acf12214bb48f40b989", default-features = false, features = ["macro", "html", "signals", "hooks", "launch", "native"], optional = true }
+aether = { git = "https://github.com/mediaprophet/Aether.git", rev = "d0fec304cbf94b0664f1872ac54c01a63dbdf463", default-features = false, features = ["macro", "html", "signals", "hooks", "launch", "native"], optional = true }
 
 [build-dependencies]
 winresource = "0.1"
@@ -67,10 +67,10 @@ default-members = ["."]
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 sha2 = "0.10"
-qualia-core-db = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "18f7e948eecb14114881f8cc2eac099ed5dce480", default-features = false }
-vibe = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "18f7e948eecb14114881f8cc2eac099ed5dce480" }
-vibescript-abi = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "18f7e948eecb14114881f8cc2eac099ed5dce480" }
-webizen-render = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "18f7e948eecb14114881f8cc2eac099ed5dce480" }
+qualia-core-db = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "eea13d91d25c0d52e89569b93e0d21852ac5723e", default-features = false }
+vibe = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "eea13d91d25c0d52e89569b93e0d21852ac5723e" }
+vibescript-abi = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "eea13d91d25c0d52e89569b93e0d21852ac5723e" }
+webizen-render = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "eea13d91d25c0d52e89569b93e0d21852ac5723e" }
 
 [patch."https://github.com/mediaprophet/qualiaDB.git"]
 qualia-core-db = { path = "../qualiaDB/crates/qualia-core-db" }

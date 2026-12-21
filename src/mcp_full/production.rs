@@ -470,3 +470,11 @@ fn save_receipt(export: Option<&Path>, explicit: Option<&Path>, receipt: &Value)
     if let Some(path) = explicit { write_new(path, &bytes)?; }
     Ok(())
 }
+
+/// Expose the 9-stage `qprod:*` production pipeline action (`init|status|advance|accept|seal`)
+/// for MCP dispatch without altering existing `synth_produce_present` behavior.
+#[allow(dead_code)]
+pub(super) fn qprod_pipeline(args: Value) -> Result<Value, ToolError> {
+    crate::production::qprod_pipeline::dispatch_qprod_pipeline_json(args)
+        .map_err(|msg| ToolError::new("qprod_pipeline_error", msg))
+}
