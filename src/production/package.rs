@@ -67,7 +67,8 @@ pub(super) fn build(
     outputs: &[Resource],
     limits: &ProductionLimits,
 ) -> Result<Vec<u8>, String> {
-    build_envelope(producer, sources, inputs, outputs, limits, true)
+    let attach_toc_meta = producer.id() == "files" && producer.version() == "2";
+    build_envelope(producer, sources, inputs, outputs, limits, true, attach_toc_meta)
 }
 
 fn build_envelope(
@@ -77,6 +78,7 @@ fn build_envelope(
     outputs: &[Resource],
     limits: &ProductionLimits,
     entry_selectors: bool,
+    toc_capability_meta: bool,
 ) -> Result<Vec<u8>, String> {
     let manifest = Manifest {
         schema: SCHEMA.into(),
@@ -151,18 +153,30 @@ fn build_envelope(
         semantic_model = semantic_model
             .merge_resource_addressability(&resource.kind, &resource.bytes, iri, &content_digest)
             .map_err(|e| format!("HMC resource semantics for {}: {e}", resource.key))?;
+        let entry_key_for_meta = bundle_entry_key(producer, prefix, resource);
         semantic_model = if entry_selectors {
-            let key = bundle_entry_key(producer, prefix, resource);
-            semantic_model.add_package_entry_selector(&manifest_iri, &key, iri, &content_digest)
+            semantic_model.add_package_entry_selector(&manifest_iri, &entry_key_for_meta, iri, &content_digest)
         } else {
             semantic_model.add_package_entry(&manifest_iri, iri)
         }.map_err(|e| format!("HMC semantic model: {e}"))?;
-        entry_meta.push(
-            match &spatial {
-                Some(meta) => meta.encode(),
-                None => resource_identity_meta(iri),
-            }.map_err(|e| e.to_string())?,
-        );
+        let base_meta = match &spatial {
+            Some(meta) => meta.encode(),
+            None => resource_identity_meta(iri),
+        }
+        .map_err(|e| e.to_string())?;
+        let final_meta = if toc_capability_meta {
+            asset_production_vibe::hmc_toc_metadata::encode_enriched_hmc_entry_meta(
+                Some(&base_meta),
+                &entry_key_for_meta,
+                &resource.kind,
+                &resource.bytes,
+                None,
+            )?
+            .unwrap_or(base_meta)
+        } else {
+            base_meta
+        };
+        entry_meta.push(final_meta);
     }
     let semantic_meta = resource_identity_meta(&manifest_iri).map_err(|e| e.to_string())?;
     let metadata_bytes = entry_meta.iter().try_fold(semantic_meta.len(), |size, bytes| size.checked_add(bytes.len()))
@@ -364,9 +378,25 @@ pub(super) fn reopen(
         return Ok(session);
     }
     let compatible = if reader.entry(SEMANTIC_MODEL_KEY).is_some() {
-        // Reproduce the former root-only semantic envelope byte for byte.
-        build_envelope(session.producer.as_ref(), session.sources(), &session.inputs,
-            candidate.outputs(), &session.limits, false)? == bytes
+        // Reproduce historical pre-TOC-meta or former root-only semantic envelopes byte for byte.
+        build_envelope(
+            session.producer.as_ref(),
+            session.sources(),
+            &session.inputs,
+            candidate.outputs(),
+            &session.limits,
+            true,
+            false,
+        )? == bytes
+            || build_envelope(
+                session.producer.as_ref(),
+                session.sources(),
+                &session.inputs,
+                candidate.outputs(),
+                &session.limits,
+                false,
+                false,
+            )? == bytes
     } else {
         matches_legacy_replay(&reader, replay, bytes, &session.limits)?
     };
@@ -434,6 +464,7 @@ mod tests {
             &session.inputs,
             session.candidate().unwrap().outputs(),
             &limits,
+            false,
             false,
         ).unwrap();
         assert_ne!(root_only.as_slice(), current);

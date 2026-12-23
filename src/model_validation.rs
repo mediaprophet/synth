@@ -1112,16 +1112,22 @@ pub fn verify_multi_format_outputs(args: Value) -> Result<Value, String> {
                 }));
             }
             "m64" => {
-                let valid_m64 = bytes.len() >= 64;
+                let m64_res =
+                    asset_production_vibe::m64_domain_emitters::validate_domain_m64_bytes(&bytes, None);
+                let valid_m64 = m64_res.is_ok();
                 if !valid_m64 {
                     all_passed = false;
                 }
+                let mode = m64_res.as_ref().map(|s| s.chunk_record_mode).unwrap_or(0xFF);
                 format_checks.push(json!({
                     "target": rel_name,
                     "format": "m64",
                     "runtime_profile": "geodesy-matter-m64",
                     "status": if valid_m64 { "pass" } else { "fail" },
-                    "metrics": { "bytes": bytes.len() }
+                    "metrics": {
+                        "bytes": bytes.len(),
+                        "chunk_record_mode": mode
+                    }
                 }));
             }
             "q42" => {
