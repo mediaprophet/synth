@@ -60,20 +60,61 @@ fn canonical_did_for(rel_path: &str) -> String {
     format!("did:q42:synth-upgrade:{}", sanitize_slug(rel_path))
 }
 
+fn repo_root_from_asset(asset: &DiscoveredAsset) -> std::path::PathBuf {
+    let depth = asset
+        .rel_path
+        .replace('\\', "/")
+        .split('/')
+        .filter(|s| !s.is_empty())
+        .count();
+    let mut cur = asset.abs_path.as_path();
+    for _ in 0..depth {
+        if let Some(parent) = cur.parent() {
+            cur = parent;
+        }
+    }
+    cur.to_path_buf()
+}
+
 impl AssetUpgradeBackend for LiveAssetUpgradeBackend {
     fn upgrade_asset(
         &self,
         asset: &DiscoveredAsset,
         raw_bytes: &[u8],
     ) -> Result<UpgradeItemOutcome, String> {
+        use super::discover::{
+            find_repo_donor_flora_textures, find_repo_primary_aabb, infer_repo_org_and_slug,
+            is_lod_10d_rel_path,
+        };
+
         let entity_uri = canonical_iri_for(&asset.rel_path);
+        let repo_root = repo_root_from_asset(asset);
+        let (inferred_org, repo_slug) =
+            infer_repo_org_and_slug(&repo_root, Some(&asset.rel_path));
+        let org_effective = inferred_org.or_else(|| {
+            Some(match self.subject_domain {
+                ManifestSubjectDomain::LivingTaxon => "intenteco".to_string(),
+                ManifestSubjectDomain::ManufacturedProperty => "qualia-poiesis".to_string(),
+            })
+        });
+
         match asset.kind {
             AssetArtifactKind::Container10d => {
+                let donor_flora_textures = if self.subject_domain
+                    == ManifestSubjectDomain::LivingTaxon
+                    && is_lod_10d_rel_path(&asset.rel_path)
+                {
+                    find_repo_donor_flora_textures(&repo_root)
+                } else {
+                    None
+                };
                 let opts = Upgrade10dOptions {
                     entity_uri,
                     domain_id: u64::from(self.subject_domain == ManifestSubjectDomain::LivingTaxon),
                     epistemic: self.epistemic.clone(),
                     attach_uncalibrated_mm64_sidecar: self.attach_uncalibrated_mm64_sidecar,
+                    donor_flora_textures,
+                    seal_txvr_hints: true,
                     ..Upgrade10dOptions::default()
                 };
                 let res = upgrade_10d_bytes(raw_bytes, &opts)
@@ -97,6 +138,8 @@ impl AssetUpgradeBackend for LiveAssetUpgradeBackend {
                     subject_domain: self.subject_domain,
                     epistemic: self.epistemic.clone(),
                     attach_uncalibrated_mm64_sidecar: self.attach_uncalibrated_mm64_sidecar,
+                    org_hint: org_effective,
+                    repo_slug: Some(repo_slug),
                     ..UpgradeHmcOptions::default()
                 };
                 let res = upgrade_hmc_bytes(raw_bytes, &opts)
@@ -111,6 +154,52 @@ impl AssetUpgradeBackend for LiveAssetUpgradeBackend {
                     upgraded_bytes: (!res.audit.was_already_canonical).then_some(res.bytes),
                     assigned_maturity_tier: res.audit.assigned_maturity_tier,
                     transformations: transforms,
+                })
+            }
+            AssetArtifactKind::M64 => {
+                let expected_domain =
+                    asset_production_vibe::m64_domain_emitters::classify_m64_entity_domain(
+                        org_effective.as_deref(),
+                        Some(&repo_slug),
+                        None,
+                        None,
+                    )?;
+                if asset_production_vibe::m64_domain_emitters::validate_domain_m64_bytes(
+                    raw_bytes,
+                    Some(expected_domain),
+                )
+                .is_ok()
+                {
+                    return Ok(UpgradeItemOutcome {
+                        upgraded_bytes: None,
+                        assigned_maturity_tier: self
+                            .epistemic
+                            .requested_maturity
+                            .as_canonical_tag()
+                            .into(),
+                        transformations: Vec::new(),
+                    });
+                }
+                let (aabb_min, aabb_max) = find_repo_primary_aabb(&repo_root);
+                let rebuilt =
+                    asset_production_vibe::m64_domain_emitters::regenerate_domain_m64_bytes(
+                        expected_domain,
+                        &repo_slug,
+                        org_effective.as_deref(),
+                        aabb_min,
+                        aabb_max,
+                    )?;
+                Ok(UpgradeItemOutcome {
+                    upgraded_bytes: Some(rebuilt),
+                    assigned_maturity_tier: self
+                        .epistemic
+                        .requested_maturity
+                        .as_canonical_tag()
+                        .into(),
+                    transformations: vec![format!(
+                        "M64-DOMAIN-REGENERATE:{}:1",
+                        expected_domain.mode_tag()
+                    )],
                 })
             }
             AssetArtifactKind::ManifestQ42Yaml | AssetArtifactKind::OntologyN3 => {

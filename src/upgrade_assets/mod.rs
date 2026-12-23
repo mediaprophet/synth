@@ -368,6 +368,25 @@ fn process_upgradeable_asset(
             return entry;
         }
         Some(true)
+    } else if asset.kind == AssetArtifactKind::M64 {
+        if let Err(verify_err) =
+            asset_production_vibe::m64_domain_emitters::validate_domain_m64_bytes(&new_bytes, None)
+        {
+            let (out_tag, err_msg, post_sha) = match atomic_write_bytes(&asset.abs_path, &raw) {
+                Ok(()) => ("post_verify_failed_rolled_back", verify_err, asset.sha256_hex.clone()),
+                Err(rb_err) => (
+                    "post_verify_failed_rollback_failed",
+                    format!("post-verify failed: {verify_err}; rollback failed: {rb_err}"),
+                    sha256_hex(&new_bytes),
+                ),
+            };
+            let mut entry =
+                AssetMigrationEntry::unchanged(asset, out_tag, outcome.transformations, Some(err_msg));
+            entry.post_sha256_hex = post_sha;
+            entry.archive_backup_path = archive_backup_path;
+            return entry;
+        }
+        None
     } else {
         None
     };

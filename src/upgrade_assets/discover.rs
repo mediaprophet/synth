@@ -49,6 +49,7 @@ pub const DEFAULT_EXCLUDE_GLOBS: &[&str] = &[
 pub enum AssetArtifactKind {
     Container10d,
     BundleHmc,
+    M64,
     ManifestQ42Yaml,
     OntologyN3,
     VibeScript,
@@ -154,6 +155,8 @@ fn classify_artifact_kind(path: &Path) -> Option<AssetArtifactKind> {
         Some(AssetArtifactKind::Container10d)
     } else if name.ends_with(".hmc") {
         Some(AssetArtifactKind::BundleHmc)
+    } else if name.ends_with(".m64") || name.ends_with(".e64") {
+        Some(AssetArtifactKind::M64)
     } else if name.ends_with(".q42.yaml") || name.ends_with(".q42.yml") {
         Some(AssetArtifactKind::ManifestQ42Yaml)
     } else if name.ends_with(".n3") {
@@ -163,6 +166,178 @@ fn classify_artifact_kind(path: &Path) -> Option<AssetArtifactKind> {
     } else {
         None
     }
+}
+
+/// Return `true` when `rel_path` targets a `.10d` LOD file (`lods/`, `*-lod1.10d`, `*-aboveground-lod1.10d`, `*-lod2.10d`).
+pub fn is_lod_10d_rel_path(rel_path: &str) -> bool {
+    let lower = rel_path.replace('\\', "/").to_ascii_lowercase();
+    let fname = lower.rsplit('/').next().unwrap_or(lower.as_str());
+    lower.starts_with("lods/")
+        || lower.contains("/lods/")
+        || matches!(fname, "lod0.10d" | "lod1.10d" | "lod2.10d")
+        || fname.ends_with("-lod0.10d")
+        || fname.ends_with("-lod1.10d")
+        || fname.ends_with("-aboveground-lod1.10d")
+        || fname.ends_with("-lod2.10d")
+}
+
+/// Infer `(org_hint, repo_slug)` from a repository `root` directory and optional `rel_path`,
+/// consulting `plenum-manifest.json` / `manifest.q42.yaml` when present.
+pub fn infer_repo_org_and_slug(root: &Path, rel_path: Option<&str>) -> (Option<String>, String) {
+    let mut org_hint = root
+        .parent()
+        .and_then(|p| p.file_name())
+        .and_then(|n| n.to_str())
+        .map(|s| s.to_ascii_lowercase())
+        .filter(|s| {
+            matches!(
+                s.as_str(),
+                "intenteco"
+                    | "eco-intent"
+                    | "qualia-poiesis"
+                    | "poiesis"
+                    | "humancentrichealth"
+                    | "webcivics"
+            )
+        });
+    let mut slug = root
+        .file_name()
+        .and_then(|n| n.to_str())
+        .unwrap_or("asset")
+        .to_string();
+
+    if let Ok(plenum) = fs::read_to_string(root.join("plenum-manifest.json")) {
+        if let Ok(val) = serde_json::from_str::<serde_json::Value>(&plenum) {
+            if let Some(s) = val.get("slug").and_then(|v| v.as_str()).filter(|s| !s.is_empty()) {
+                slug = s.to_string();
+            }
+            if org_hint.is_none() {
+                if let Some(sr) = val.get("source_repo").and_then(|v| v.as_str()) {
+                    org_hint = Some(sr.to_ascii_lowercase());
+                } else if let Some(id) = val.get("@id").and_then(|v| v.as_str()) {
+                    let id_l = id.to_ascii_lowercase();
+                    if id_l.contains("humancentrichealth") {
+                        org_hint = Some("humancentrichealth".into());
+                    } else if id_l.contains("poiesis") {
+                        org_hint = Some("qualia-poiesis".into());
+                    } else if id_l.contains("ecopunk") || id_l.contains("intenteco") {
+                        org_hint = Some("intenteco".into());
+                    }
+                }
+            }
+        }
+    }
+
+    if matches!(slug.as_str(), "repo" | "dist" | "." | "") {
+        if let Some(rel) = rel_path {
+            let fname = rel.rsplit('/').next().unwrap_or(rel);
+            let stem = fname
+                .strip_suffix(".m64")
+                .or_else(|| fname.strip_suffix(".e64"))
+                .or_else(|| fname.strip_suffix(".hmc"))
+                .or_else(|| fname.strip_suffix(".10d"))
+                .unwrap_or(fname);
+            for suf in [
+                "-strata",
+                "-holo",
+                "-tissue",
+                "-shell",
+                "-geodetic",
+                "-pbr",
+                "-aboveground-lod1",
+                "-lod0",
+                "-lod1",
+                "-lod2",
+            ] {
+                if let Some(s) = stem.strip_suffix(suf) {
+                    if !s.is_empty() {
+                        slug = s.to_string();
+                        break;
+                    }
+                }
+            }
+            if matches!(slug.as_str(), "repo" | "dist" | "." | "") && !stem.is_empty() {
+                slug = stem.to_string();
+            }
+        }
+    }
+    (org_hint, slug)
+}
+
+/// Scan non-LOD `.10d` files (and `dist/textures/{bark,foliage}-*.png` if present) under `root`
+/// to collect sibling donor flora bark/foliage texture SHA-256 digests (`WP-03`, `WP-11`, `WP-49`).
+pub fn find_repo_donor_flora_textures(
+    root: &Path,
+) -> Option<asset_production_vibe::flora_lod_textures::FloraPbrTextureDigests> {
+    use asset_production_vibe::flora_lod_textures::{
+        extract_flora_textures_from_10d, FloraPbrTextureDigests,
+    };
+    let mut files = Vec::new();
+    let _ = collect_sorted_files(root, &mut files);
+    let mut combined = FloraPbrTextureDigests::default();
+
+    for path in &files {
+        let Ok(rel_os) = path.strip_prefix(root) else { continue; };
+        let rel = rel_os.to_string_lossy().replace('\\', "/");
+        if is_excluded_path(&rel, &[]) {
+            continue;
+        }
+        let lower = rel.to_ascii_lowercase();
+        if lower.ends_with(".10d") && !is_lod_10d_rel_path(&rel) {
+            if let Ok(bytes) = fs::read(path) {
+                if let Some(d) = extract_flora_textures_from_10d(&bytes) {
+                    combined.merge_missing_from(&d);
+                }
+            }
+        } else if lower.ends_with(".png") {
+            let fname = lower.rsplit('/').next().unwrap_or("");
+            let slot = match fname {
+                "bark-albedo.png" => Some(0),
+                "bark-normal.png" => Some(1),
+                "bark-orm.png" => Some(2),
+                "foliage-albedo.png" => Some(3),
+                "foliage-normal.png" => Some(4),
+                "foliage-orm.png" => Some(5),
+                _ => None,
+            };
+            if let Some(slot_idx) = slot {
+                if let Ok(bytes) = fs::read(path) {
+                    let digest: [u8; 32] = Sha256::digest(&bytes).into();
+                    match slot_idx {
+                        0 if combined.bark_albedo == [0; 32] => combined.bark_albedo = digest,
+                        1 if combined.bark_normal == [0; 32] => combined.bark_normal = digest,
+                        2 if combined.bark_orm == [0; 32] => combined.bark_orm = digest,
+                        3 if combined.foliage_albedo == [0; 32] => combined.foliage_albedo = digest,
+                        4 if combined.foliage_normal == [0; 32] => combined.foliage_normal = digest,
+                        5 if combined.foliage_orm == [0; 32] => combined.foliage_orm = digest,
+                        _ => {}
+                    }
+                }
+            }
+        }
+    }
+    combined.has_any().then_some(combined)
+}
+
+/// Extract primary non-LOD `.10d` mesh AABB bounds `[min, max]` from `root` for `.m64` regeneration.
+pub fn find_repo_primary_aabb(root: &Path) -> ([f32; 3], [f32; 3]) {
+    let mut files = Vec::new();
+    let _ = collect_sorted_files(root, &mut files);
+    for path in &files {
+        let Ok(rel_os) = path.strip_prefix(root) else { continue; };
+        let rel = rel_os.to_string_lossy().replace('\\', "/");
+        if rel.to_ascii_lowercase().ends_with(".10d")
+            && !is_lod_10d_rel_path(&rel)
+            && !is_excluded_path(&rel, &[])
+        {
+            if let Ok(bytes) = fs::read(path) {
+                if let Ok(m) = qualia_core_db::render::compile_10d::decode_10d_mesh(&bytes) {
+                    return (m.min, m.max);
+                }
+            }
+        }
+    }
+    ([-0.6, 0.0, -0.6], [0.6, 2.0, 0.6])
 }
 
 /// Deterministically discover and classify all candidate assets under `root` without following
@@ -179,6 +354,7 @@ pub fn discover_and_classify_repo(
     }
     let mut files = Vec::new();
     collect_sorted_files(root, &mut files)?;
+    let repo_donor_flora = find_repo_donor_flora_textures(root);
     let mut out = Vec::new();
     for abs_path in files {
         let Some(kind) = classify_artifact_kind(&abs_path) else {
@@ -203,7 +379,15 @@ pub fn discover_and_classify_repo(
             });
             continue;
         }
-        let (state, reasons) = inspect_asset_state(kind, &abs_path, &bytes, max_index_bytes);
+        let (state, reasons) = inspect_asset_state(
+            kind,
+            root,
+            &rel,
+            &abs_path,
+            &bytes,
+            max_index_bytes,
+            repo_donor_flora.as_ref(),
+        );
         out.push(DiscoveredAsset { rel_path: rel, abs_path, kind, state, reasons, sha256_hex: sha });
     }
     Ok(out)
@@ -244,21 +428,31 @@ fn collect_sorted_files(dir: &Path, out: &mut Vec<PathBuf>) -> Result<(), String
 
 fn inspect_asset_state(
     kind: AssetArtifactKind,
+    root: &Path,
+    rel_path: &str,
     abs_path: &Path,
     bytes: &[u8],
     max_index_bytes: u64,
+    repo_donor_flora: Option<&asset_production_vibe::flora_lod_textures::FloraPbrTextureDigests>,
 ) -> (AssetAuditState, Vec<String>) {
     match kind {
-        AssetArtifactKind::Container10d => inspect_10d_state(bytes),
-        AssetArtifactKind::BundleHmc => inspect_hmc_state(abs_path, bytes, max_index_bytes),
+        AssetArtifactKind::Container10d => {
+            inspect_10d_state_with_context(Some(rel_path), bytes, repo_donor_flora)
+        }
+        AssetArtifactKind::BundleHmc => inspect_hmc_state(root, rel_path, abs_path, bytes, max_index_bytes),
+        AssetArtifactKind::M64 => inspect_m64_state(root, rel_path, bytes),
         AssetArtifactKind::ManifestQ42Yaml => inspect_q42_yaml_state(bytes),
         AssetArtifactKind::OntologyN3 | AssetArtifactKind::VibeScript => inspect_text_state(bytes),
     }
 }
 
-/// Structural `.10d` validator aligned with `asset_upgrader::upgrade_10d_bytes` (`HOLO` `0x0306`
-/// in `MID2`, `PROC`, `PRV1`, and `MAT5` when materials are present; optional `MM64` sidecars live in `.hmc`).
-fn inspect_10d_state(bytes: &[u8]) -> (AssetAuditState, Vec<String>) {
+/// Structural `.10d` validator aligned with `asset_upgrader::upgrade_10d_bytes` (`HOLO` `0x0306`,
+/// `PROC`, `PRV1`, `MAT5`, `TXVR` `0x0412` when textured, and sibling donor flora LOD texture checks).
+fn inspect_10d_state_with_context(
+    rel_path: Option<&str>,
+    bytes: &[u8],
+    donor_flora: Option<&asset_production_vibe::flora_lod_textures::FloraPbrTextureDigests>,
+) -> (AssetAuditState, Vec<String>) {
     let header = match Container10dHeader::parse(bytes) {
         Ok(h) => h,
         Err(e) => return (AssetAuditState::ParseError, vec![format!("invalid_10d_header: {e}")]),
@@ -307,11 +501,65 @@ fn inspect_10d_state(bytes: &[u8]) -> (AssetAuditState, Vec<String>) {
     if !has_proc { missing.push("missing_PROC".into()); }
     if !has_prov { missing.push("missing_PRV1".into()); }
     if has_materials && !mat_is_mat5 { missing.push("missing_MAT5".into()); }
+
+    let untextured = asset_production_vibe::flora_lod_textures::container_10d_missing_material_textures(bytes);
+    if let Some(rel) = rel_path {
+        if is_lod_10d_rel_path(rel) && untextured && donor_flora.is_some_and(|d| d.has_any()) {
+            missing.push("missing_flora_lod_textures".into());
+        }
+    }
+    if !untextured && !asset_production_vibe::hmc_toc_metadata::has_10d_txvr_hints(bytes) {
+        missing.push("missing_TXVR_0x0412".into());
+    }
+
     if missing.is_empty() { (AssetAuditState::UpToDate, missing) } else { (AssetAuditState::NeedsUpgrade, missing) }
 }
 
-/// Structural `.hmc` validator aligned with `asset_upgrader::upgrade_hmc_bytes`.
-fn inspect_hmc_state(abs_path: &Path, bytes: &[u8], max_index_bytes: u64) -> (AssetAuditState, Vec<String>) {
+/// Standalone `.m64` validator checking domain-authentic record modes (`0x00`/`0x01`/`0x02`/`0x04`/`0x05`)
+/// against `(org_hint, repo_slug)` so wrong-mode `16,512 B` `Mode 0x02` stamps and subterranean
+/// `-301.5 m` `catchment-600m.m64` files are marked `NeedsUpgrade` (`WP-12`, `WP-14`, `WP-49`).
+fn inspect_m64_state(root: &Path, rel_path: &str, bytes: &[u8]) -> (AssetAuditState, Vec<String>) {
+    let (org_hint, slug) = infer_repo_org_and_slug(root, Some(rel_path));
+    let Ok(expected_domain) = asset_production_vibe::m64_domain_emitters::classify_m64_entity_domain(
+        org_hint.as_deref(),
+        Some(&slug),
+        None,
+        None,
+    ) else {
+        return (AssetAuditState::NeedsUpgrade, vec!["unclassified_domain_m64".into()]);
+    };
+    match asset_production_vibe::m64_domain_emitters::validate_domain_m64_bytes(
+        bytes,
+        Some(expected_domain),
+    ) {
+        Ok(_) => (AssetAuditState::UpToDate, Vec::new()),
+        Err(err) => (
+            AssetAuditState::NeedsUpgrade,
+            vec![format!("invalid_domain_m64({}): {err}", expected_domain.mode_tag())],
+        ),
+    }
+}
+
+/// Structural `.hmc` validator aligned with `asset_upgrader::upgrade_hmc_bytes` (`WP-49`):
+/// verifies 4 KB page alignment, `OntologicalIndex`, CBOR TOC `BundleEntry.meta` (`.emf`
+/// `inline_envelope` + `.ktx2` `mip_prefix_lengths`), uncooked PNG/JPEG detection, embedded
+/// `.10d` (`HOLO` v2 + `MAT5` + `TXVR` + flora LOD textures), and embedded `.m64` domain validity.
+fn inspect_hmc_state(
+    root: &Path,
+    rel_path: &str,
+    abs_path: &Path,
+    bytes: &[u8],
+    max_index_bytes: u64,
+) -> (AssetAuditState, Vec<String>) {
+    use asset_production_vibe::asset_upgrader::ktx2_hmc_cooker::{
+        collect_10d_material_texture_semantics, cooked_ktx2_hmc_key, is_canonical_hmc_ktx2_key,
+        is_cookable_raster_entry,
+    };
+    use asset_production_vibe::flora_lod_textures::{
+        extract_flora_textures_from_10d, FloraPbrTextureDigests,
+    };
+    use asset_production_vibe::hmc_toc_metadata::{compute_ktx2_mip_prefixes, decode_hmc_entry_meta};
+
     if bytes.len() >= 4 && &bytes[0..4] == b"PK\x03\x04" {
         return (
             AssetAuditState::NeedsUpgrade,
@@ -333,28 +581,114 @@ fn inspect_hmc_state(abs_path: &Path, bytes: &[u8], max_index_bytes: u64) -> (As
         Ok(_) => missing.push("missing_manifest_ontological_index".into()),
         Err(e) => return (AssetAuditState::ParseError, vec![format!("ontological_index_error: {e}")]),
     }
+
+    let (org_hint, repo_slug) = infer_repo_org_and_slug(root, Some(rel_path));
+    let expected_m64_dom = asset_production_vibe::m64_domain_emitters::classify_m64_entity_domain(
+        org_hint.as_deref(),
+        Some(&repo_slug),
+        None,
+        None,
+    )
+    .ok();
+
+    let mut hmc_donor_flora = FloraPbrTextureDigests::default();
+    let mut referenced_mat_digests = std::collections::BTreeMap::new();
+    let mut logical_ktx2_ids = std::collections::BTreeSet::new();
+
     for entry in bundle.entries() {
         let lower = entry.key.to_ascii_lowercase();
-        if lower.ends_with(".ktx2") && !entry.key.starts_with("textures/svt/") {
-            missing.push("legacy_unkeyed_ktx2_texture".into());
-            break;
-        }
-        if lower.ends_with(".exr") && !entry.key.starts_with("textures/exr/") {
-            missing.push("legacy_unkeyed_exr_texture".into());
-            break;
+        if lower.ends_with(".10d") || entry.kind == "10d" {
+            if let Some(sub_bytes) = bundle.get(&entry.key) {
+                collect_10d_material_texture_semantics(sub_bytes, &mut referenced_mat_digests);
+                if !is_lod_10d_rel_path(&entry.key) {
+                    if let Some(d) = extract_flora_textures_from_10d(sub_bytes) {
+                        hmc_donor_flora.merge_missing_from(&d);
+                    }
+                }
+            }
         }
     }
+
+    let mut missing_unkeyed_tex = false;
+    let mut missing_ktx2_prefixes = false;
+    let mut missing_emf_envelope = false;
+    let mut invalid_embedded_m64 = false;
+    let mut legacy_embedded_10d = false;
+
     for entry in bundle.entries() {
-        if entry.key.to_ascii_lowercase().ends_with(".10d") || entry.kind == "10d" {
+        let lower = entry.key.to_ascii_lowercase();
+        if lower.ends_with(".ktx2") || entry.kind == "image/ktx2" {
+            if !is_canonical_hmc_ktx2_key(&entry.key) {
+                missing_unkeyed_tex = true;
+            }
+            let decoded_meta = entry.meta.as_deref().and_then(|m| decode_hmc_entry_meta(m).ok());
+            if let Some(ref dm) = decoded_meta {
+                if let Some(ref lid) = dm.logical_texture_id {
+                    logical_ktx2_ids.insert(lid.clone());
+                }
+            }
             if let Some(sub_bytes) = bundle.get(&entry.key) {
-                let (sub_state, _) = inspect_10d_state(sub_bytes);
+                if compute_ktx2_mip_prefixes(sub_bytes).is_ok()
+                    && !decoded_meta.is_some_and(|m| !m.mip_prefix_lengths.is_empty())
+                {
+                    missing_ktx2_prefixes = true;
+                }
+            }
+        } else if lower.ends_with(".exr") && !entry.key.starts_with("textures/exr/") {
+            missing_unkeyed_tex = true;
+        } else if lower.ends_with(".emf") || entry.kind == "emf" {
+            let has_env = entry
+                .meta
+                .as_deref()
+                .and_then(|m| decode_hmc_entry_meta(m).ok())
+                .is_some_and(|m| m.inline_envelope.is_some());
+            if !has_env {
+                missing_emf_envelope = true;
+            }
+        } else if lower.ends_with(".m64") || entry.kind == "m64" {
+            if let Some(sub_bytes) = bundle.get(&entry.key) {
+                if asset_production_vibe::m64_domain_emitters::validate_domain_m64_bytes(
+                    sub_bytes,
+                    expected_m64_dom,
+                )
+                .is_err()
+                {
+                    invalid_embedded_m64 = true;
+                }
+            }
+        } else if lower.ends_with(".10d") || entry.kind == "10d" {
+            if let Some(sub_bytes) = bundle.get(&entry.key) {
+                let donor = hmc_donor_flora.has_any().then_some(&hmc_donor_flora);
+                let (sub_state, _) = inspect_10d_state_with_context(Some(&entry.key), sub_bytes, donor);
                 if sub_state != AssetAuditState::UpToDate {
-                    missing.push("legacy_embedded_10d".into());
+                    legacy_embedded_10d = true;
+                }
+            }
+        }
+    }
+
+    let mut has_uncooked_png = false;
+    for entry in bundle.entries() {
+        if let Some(sub_bytes) = bundle.get(&entry.key) {
+            let sha: [u8; 32] = Sha256::digest(sub_bytes).into();
+            if is_cookable_raster_entry(&entry.key, &entry.kind, &sha, &referenced_mat_digests) {
+                let sha_hex = sha256_hex(sub_bytes);
+                let expected_ktx_key = cooked_ktx2_hmc_key(&sha_hex);
+                if bundle.entry(&expected_ktx_key).is_none() && !logical_ktx2_ids.contains(&sha_hex) {
+                    has_uncooked_png = true;
                     break;
                 }
             }
         }
     }
+
+    if missing_unkeyed_tex { missing.push("legacy_unkeyed_ktx2_texture".into()); }
+    if missing_ktx2_prefixes { missing.push("missing_ktx2_toc_mip_prefixes".into()); }
+    if has_uncooked_png { missing.push("uncooked_png_texture_missing_ktx2_pyramid".into()); }
+    if missing_emf_envelope { missing.push("missing_emf_toc_inline_envelope".into()); }
+    if invalid_embedded_m64 { missing.push("invalid_embedded_domain_m64".into()); }
+    if legacy_embedded_10d { missing.push("legacy_embedded_10d".into()); }
+
     if missing.is_empty() { (AssetAuditState::UpToDate, missing) } else { (AssetAuditState::NeedsUpgrade, missing) }
 }
 
