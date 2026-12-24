@@ -181,6 +181,11 @@ pub fn is_lod_10d_rel_path(rel_path: &str) -> bool {
         || fname.ends_with("-lod2.10d")
 }
 
+/// Return `true` when `rel_path` targets an aboveground flora LOD `.10d` (excluding underground `*rhizosphere*` root meshes).
+pub fn is_aboveground_flora_lod_10d_rel_path(rel_path: &str) -> bool {
+    is_lod_10d_rel_path(rel_path) && !rel_path.to_ascii_lowercase().contains("rhizosphere")
+}
+
 /// Infer `(org_hint, repo_slug)` from a repository `root` directory and optional `rel_path`,
 /// consulting `plenum-manifest.json` / `manifest.q42.yaml` when present.
 pub fn infer_repo_org_and_slug(root: &Path, rel_path: Option<&str>) -> (Option<String>, String) {
@@ -354,7 +359,23 @@ pub fn discover_and_classify_repo(
     }
     let mut files = Vec::new();
     collect_sorted_files(root, &mut files)?;
-    let repo_donor_flora = find_repo_donor_flora_textures(root);
+    let (repo_org_hint, repo_slug) = infer_repo_org_and_slug(root, None);
+    let repo_m64_dom = asset_production_vibe::m64_domain_emitters::classify_m64_entity_domain(
+        repo_org_hint.as_deref(),
+        Some(&repo_slug),
+        None,
+        None,
+    )
+    .ok();
+    let repo_donor_flora = if repo_m64_dom
+        == Some(asset_production_vibe::m64_domain_emitters::M64EntityDomain::Flora)
+    {
+        find_repo_donor_flora_textures(root)
+    } else {
+        None
+    };
+    let strip_static_skeleton = repo_m64_dom
+        == Some(asset_production_vibe::m64_domain_emitters::M64EntityDomain::GeologicalTerrain);
     let mut out = Vec::new();
     for abs_path in files {
         let Some(kind) = classify_artifact_kind(&abs_path) else {
@@ -387,6 +408,7 @@ pub fn discover_and_classify_repo(
             &bytes,
             max_index_bytes,
             repo_donor_flora.as_ref(),
+            strip_static_skeleton,
         );
         out.push(DiscoveredAsset { rel_path: rel, abs_path, kind, state, reasons, sha256_hex: sha });
     }
@@ -434,11 +456,15 @@ fn inspect_asset_state(
     bytes: &[u8],
     max_index_bytes: u64,
     repo_donor_flora: Option<&asset_production_vibe::flora_lod_textures::FloraPbrTextureDigests>,
+    strip_static_skeleton: bool,
 ) -> (AssetAuditState, Vec<String>) {
     match kind {
-        AssetArtifactKind::Container10d => {
-            inspect_10d_state_with_context(Some(rel_path), bytes, repo_donor_flora)
-        }
+        AssetArtifactKind::Container10d => inspect_10d_state_with_context(
+            Some(rel_path),
+            bytes,
+            repo_donor_flora,
+            strip_static_skeleton,
+        ),
         AssetArtifactKind::BundleHmc => inspect_hmc_state(root, rel_path, abs_path, bytes, max_index_bytes),
         AssetArtifactKind::M64 => inspect_m64_state(root, rel_path, bytes),
         AssetArtifactKind::ManifestQ42Yaml => inspect_q42_yaml_state(bytes),
@@ -452,6 +478,7 @@ fn inspect_10d_state_with_context(
     rel_path: Option<&str>,
     bytes: &[u8],
     donor_flora: Option<&asset_production_vibe::flora_lod_textures::FloraPbrTextureDigests>,
+    strip_static_skeleton: bool,
 ) -> (AssetAuditState, Vec<String>) {
     let header = match Container10dHeader::parse(bytes) {
         Ok(h) => h,
@@ -469,8 +496,14 @@ fn inspect_10d_state_with_context(
         }
     };
 
-    let (mut has_holo_v2, mut has_proc, mut has_prov, mut has_materials, mut mat_is_mat5) =
-        (false, false, false, false, false);
+    let (
+        mut has_holo_v2,
+        mut has_proc,
+        mut has_prov,
+        mut has_materials,
+        mut mat_is_mat5,
+        mut has_skeletal_animation,
+    ) = (false, false, false, false, false, false);
     for desc in sections {
         let Some(sec_end) = desc.byte_offset.checked_add(desc.byte_length) else { continue; };
         let Some(sec) = bytes.get(desc.byte_offset as usize..sec_end as usize) else { continue; };
@@ -481,6 +514,7 @@ fn inspect_10d_state_with_context(
             }
             Some(SectionType::ProceduralSynthesis) => has_proc = true,
             Some(SectionType::ProvenanceSidecar) => has_prov = true,
+            Some(SectionType::SkeletalAnimation) => has_skeletal_animation = true,
             Some(SectionType::ManifoldIdentityV2) => {
                 let mut fields = [TypedFieldRecord::default(); MANIFOLD_IDENTITY_V2_MAX_FIELDS];
                 if let Ok((_, count)) = decode_manifold_identity_v2(sec, &[], &mut fields) {
@@ -501,10 +535,16 @@ fn inspect_10d_state_with_context(
     if !has_proc { missing.push("missing_PROC".into()); }
     if !has_prov { missing.push("missing_PRV1".into()); }
     if has_materials && !mat_is_mat5 { missing.push("missing_MAT5".into()); }
+    if strip_static_skeleton && has_skeletal_animation {
+        missing.push("unexpected_static_terrain_or_water_skeleton".into());
+    }
 
     let untextured = asset_production_vibe::flora_lod_textures::container_10d_missing_material_textures(bytes);
     if let Some(rel) = rel_path {
-        if is_lod_10d_rel_path(rel) && untextured && donor_flora.is_some_and(|d| d.has_any()) {
+        if is_aboveground_flora_lod_10d_rel_path(rel)
+            && untextured
+            && donor_flora.is_some_and(|d| d.has_any())
+        {
             missing.push("missing_flora_lod_textures".into());
         }
     }
@@ -591,6 +631,11 @@ fn inspect_hmc_state(
     )
     .ok();
 
+    let is_flora_hmc = expected_m64_dom
+        == Some(asset_production_vibe::m64_domain_emitters::M64EntityDomain::Flora);
+    let strip_static_skeleton = expected_m64_dom
+        == Some(asset_production_vibe::m64_domain_emitters::M64EntityDomain::GeologicalTerrain);
+
     let mut hmc_donor_flora = FloraPbrTextureDigests::default();
     let mut referenced_mat_digests = std::collections::BTreeMap::new();
     let mut logical_ktx2_ids = std::collections::BTreeSet::new();
@@ -600,7 +645,7 @@ fn inspect_hmc_state(
         if lower.ends_with(".10d") || entry.kind == "10d" {
             if let Some(sub_bytes) = bundle.get(&entry.key) {
                 collect_10d_material_texture_semantics(sub_bytes, &mut referenced_mat_digests);
-                if !is_lod_10d_rel_path(&entry.key) {
+                if is_flora_hmc && !is_lod_10d_rel_path(&entry.key) {
                     if let Some(d) = extract_flora_textures_from_10d(sub_bytes) {
                         hmc_donor_flora.merge_missing_from(&d);
                     }
@@ -658,8 +703,13 @@ fn inspect_hmc_state(
             }
         } else if lower.ends_with(".10d") || entry.kind == "10d" {
             if let Some(sub_bytes) = bundle.get(&entry.key) {
-                let donor = hmc_donor_flora.has_any().then_some(&hmc_donor_flora);
-                let (sub_state, _) = inspect_10d_state_with_context(Some(&entry.key), sub_bytes, donor);
+                let donor = (is_flora_hmc && hmc_donor_flora.has_any()).then_some(&hmc_donor_flora);
+                let (sub_state, _) = inspect_10d_state_with_context(
+                    Some(&entry.key),
+                    sub_bytes,
+                    donor,
+                    strip_static_skeleton,
+                );
                 if sub_state != AssetAuditState::UpToDate {
                     legacy_embedded_10d = true;
                 }

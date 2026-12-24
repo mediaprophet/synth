@@ -84,7 +84,7 @@ impl AssetUpgradeBackend for LiveAssetUpgradeBackend {
     ) -> Result<UpgradeItemOutcome, String> {
         use super::discover::{
             find_repo_donor_flora_textures, find_repo_primary_aabb, infer_repo_org_and_slug,
-            is_lod_10d_rel_path,
+            is_aboveground_flora_lod_10d_rel_path,
         };
 
         let entity_uri = canonical_iri_for(&asset.rel_path);
@@ -97,12 +97,23 @@ impl AssetUpgradeBackend for LiveAssetUpgradeBackend {
                 ManifestSubjectDomain::ManufacturedProperty => "qualia-poiesis".to_string(),
             })
         });
+        let repo_m64_dom =
+            asset_production_vibe::m64_domain_emitters::classify_m64_entity_domain(
+                org_effective.as_deref(),
+                Some(&repo_slug),
+                None,
+                None,
+            )
+            .ok();
+        let is_flora_repo = repo_m64_dom
+            == Some(asset_production_vibe::m64_domain_emitters::M64EntityDomain::Flora);
+        let strip_static_skeleton = repo_m64_dom
+            == Some(asset_production_vibe::m64_domain_emitters::M64EntityDomain::GeologicalTerrain);
 
         match asset.kind {
             AssetArtifactKind::Container10d => {
-                let donor_flora_textures = if self.subject_domain
-                    == ManifestSubjectDomain::LivingTaxon
-                    && is_lod_10d_rel_path(&asset.rel_path)
+                let donor_flora_textures = if is_flora_repo
+                    && is_aboveground_flora_lod_10d_rel_path(&asset.rel_path)
                 {
                     find_repo_donor_flora_textures(&repo_root)
                 } else {
@@ -115,6 +126,7 @@ impl AssetUpgradeBackend for LiveAssetUpgradeBackend {
                     attach_uncalibrated_mm64_sidecar: self.attach_uncalibrated_mm64_sidecar,
                     donor_flora_textures,
                     seal_txvr_hints: true,
+                    strip_skeletal_animation: strip_static_skeleton,
                     ..Upgrade10dOptions::default()
                 };
                 let res = upgrade_10d_bytes(raw_bytes, &opts)
