@@ -1,6 +1,8 @@
 //! General-purpose VibeScript authoring, pluggable asset production and native HMC packaging.
 //! Domain-specific generators implement [`production::AssetProducer`].
 #![recursion_limit = "256"]
+#[cfg(not(target_arch = "wasm32"))]
+pub mod auto_realism;
 pub mod agent;
 pub mod agent_index;
 pub mod burst_offload;
@@ -16,6 +18,8 @@ pub mod my_agents_provenance;
 pub mod native_ui;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod operator;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod pipeline_bridges;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod pq_tls;
 pub mod present;

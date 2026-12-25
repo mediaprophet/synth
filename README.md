@@ -1,4 +1,4 @@
-# Webizen AI Synth (`v0.0.41.34`)
+# Webizen AI Synth (`v0.0.41.35`)
 
 Webizen AI Synth is the general-purpose VibeScript asset-production, spectral wave-optics studio, and multi-scene storytelling **development tool** (`produce`, `preview`, `compile`, `story`, `colab`, `mcp`, `operator`, `serve`). `QualiaPortal` plus the native/WASM world host is the visitor runtime.
 
@@ -12,7 +12,7 @@ Tagged, CNSA 2.0 hybrid post-quantum signed installers and portable binaries are
 
 - **Windows (`x86_64`):** `WebizenAI-Synth-Setup-windows-x86_64.exe` (portable: `synth-windows-x86_64.exe`)
 - **macOS (`aarch64` Apple Silicon):** `WebizenAI-Synth-macos-aarch64.dmg` (portable: `synth-macos-aarch64`)
-- **Debian Bookworm Linux (`amd64` & `arm64`, `glibc <= 2.36`):** `webizen-ai-synth_0.0.41.34_amd64.deb` / `webizen-ai-synth_0.0.41.34_arm64.deb` (portable: `synth-linux-x86_64` / `synth-linux-aarch64`)
+- **Debian Bookworm Linux (`amd64` & `arm64`, `glibc <= 2.36`):** `webizen-ai-synth_0.0.41.35_amd64.deb` / `webizen-ai-synth_0.0.41.35_arm64.deb` (portable: `synth-linux-x86_64` / `synth-linux-aarch64`)
 
 Every release artifact ships with `.sha256` and `.sig` sidecars signed using **QualiaDB `QECP-87` (`Ed25519 + ML-DSA-87`)** (`7,321`-byte `QECP\x01\x87` dual signature bundle under context `synth.release.sha256.v1`):
 
@@ -76,14 +76,27 @@ All **256 WESL shader archetypes (`0x00..0xFF`)** specialize across Anvil `H0`�
 
 | Step | CLI Subcommand | MCP Tool | Responsibility & Binary Deliverables |
 | --- | --- | --- | --- |
-| 1 | `synth story ingest-research` | `synth_story_ingest_research` | `SanctuaryScrubberGate` zero-raw-PII ingress (`<= 42 MiB` Prolog Sentinel) & source citation intake |
-| 2 | `synth story audience-adapt` | `synth_story_audience_adapt` | Audience register, cultural/civic framing, and WCAG accessibility profile |
-| 3 | `synth story compile-bible` | `synth_story_compile_bible` | Seals binary `story_bible.q42` (`Q42\0` v1) with SHACL continuity & zero-heap `QECP-87` natural-person voice/likeness consent verification |
-| 4 | `synth story previs-plan` | `synth_story_previs_plan` | Multi-scene shot blocking, camera trajectories, timing, and WESL shader archetype bindings |
-| 5 | `synth story colab-shot-batch` | `synth_story_colab_shot_batch` | Resumable Google Colab Ultra Wave v3 per-shot Drive checkpointing (`TRELLIS.2-4B`, `Hunyuan3D-2.1`, `PartCrafter`, `UniRig`, High-RAM `.q42`) |
-| 6 | `synth story synthesize-shot` | `synth_story_synthesize_shot` | Emits real binary `OpenEXR 2.0` HDR16F frames, `.qac` v1 Ambisonic HOA audio (EBU R128 `-14`/`-23` LUFS + ITU-R BS.1770-4 true-peak), `Q42EMF64` v4 `.emf`, and `HOLO 0x0306` `.10d` |
-| 7 | `synth story assemble-master` | `synth_story_assemble_master` | Seals `QBDL` v1 `StoryMaster.hmc`, unified `.q42`, frame-sequence ITU-R BT.1702 Harding PSE flash/red QC, and `QECP-87` signed C2PA / Permissive Commons (`PC-PAYDOWN-1.0`) receipt |
-| 8 | `synth story export-derivatives` | `synth_story_export_derivatives` | Emits ISO-BMFF CMAF `.m4s` streaming segments, `EPUB 3.3` + SMIL 3.0 Media Overlays (`application/epub+zip`), and `PDF/X-4` print masters |
+| 1 | `synth story init` | `synth_story_init` | Initialize multi-scene storytelling workspace with `yaml-ld-q42` v2 manifest (`L0`–`L6QuantumPhysics`), `1/705,600,000 s` integer flick timebase, and QualiaDB Story Bible SHACL ontologies |
+| 2 | `synth story ingest` | `synth_story_ingest` | Ingest research claims or sources (`--source`) into a 5-Track Epistemic `CausalConceptDAG` + binary `concept_dag.q42` with uncertain residual isolation, Branch A/B counterfactuals, QUDT units, and zero-heap Sentinel validation |
+| 3 | `synth story adapt-audience` | `synth_story_adapt_audience` | Adapt `CausalConceptDAG` to a 5-axis `AudienceAdaptationProfile` (`EarlyChildhood`, `Citizen_Explainer`, `Practitioner_Technician`, `Executive_Brief`, `Trauma_Safe`) enforcing zero-heap SHACL causal proportionality and `< 3.0 Hz` Harding flash duty-of-care (`OUT-05`) |
+| 4 | `synth story bible` | `synth_story_bible` | Seal `CharacterSpec` (cryptographic CNSA 2.0 `QECP` `Ed25519 + ML-DSA-87` living-person voice/likeness consent vault, zero `owl:Thing`), parametric `.emf` `StyleBibleSpec`, `LocationChronotopeSpec`, and binary `story_bible.q42` |
+| 5 | `synth story script` | `synth_story_script` | Bidirectionally synchronize Fountain / Final Draft `.fdx` and `.vibe` staging script ASTs (`fountain_to_vibe` or `vibe_to_fountain`), preserving custom `.vibe` camera blocking and `STU-09` 180-degree line-of-action continuity |
+| 6 | `synth story previs` | `synth_story_previs` | Compile local Previs animatics (`.otio` in flicks, `scratch_dialogue.qac` v1) and binary 6-channel `OpenEXR 2.0` Conditioning Guides (`Depth`, `Normal`, `OpticalFlow`, `Pose`, `Cryptomatte`, Sink 0 `Rgba16Float` `BeautyProxy`) with BLAKE3 dirty-shot caching |
+| 7 | `synth story burst` | `synth_story_burst` | Quote (`--dry-run`) or dispatch Colab Wave v3.0 / external burst synthesis behind the fail-closed `SanctuaryScrubberGate`, `BurstBudgetGovernor` ceilings, and binary `OpenEXR` `< 3.0 Hz` Harding quarantine validation |
+| 8 | `synth story assemble` | `synth_story_assemble` | Run cross-shot Reinhard-Oklab continuity harmonization (`DeltaE00 < 1.2`), J/L-cut `.qac` v1 audio mix, `gate_story_v3` (`< 3.0 Hz` Harding + `-23 LUFS` BS.1770), Haar DWT Anchor92 watermark, 6 binary delivery masters (`OpenEXR`, `CMAF`, `9:16 EXR`, `QBDL .hmc`, `EPUB 3.3`, `PDF/X-4`), and `QECP-87`-signed `C2PA 2.1` receipt |
+
+### 5. SOTA Production & Migration Pipeline (`0.0.41.6` CLI & MCP)
+
+| CLI Command | MCP Tool | Role & Contracts |
+| --- | --- | --- |
+| `synth qprod` | `synth_qprod` | 9-stage v1.9 `DISCOVER -> SEAL-STREAM` ledger (`WP-V19-04`) for Characterized Form, Characterized Place, Chronicle & Weave |
+| `synth cook-dag` | `synth_cook_dag` | Read-only `H0`–`H6` procedural Material DAG tile cooker emitting SVT KTX2 pyramids / 16-bit `OpenEXR` without mutating the Master `.hmc` |
+| `synth upgrade-assets` | `synth_upgrade_assets` | Batch `.10d`/`.hmc`/`.m64` migration with provisional `.qar` backups, `PNG->KTX2` cooking, domain-scoped flora/terrain fixes, and `M0`–`M3` `OntologicalIndex` verification (MCP defaults `dry_run=true`) |
+| `synth build-cotter-watercourse` | `synth_build_cotter_watercourse` | Emit deterministic 610 m Cotter River spline-ribbon `.hmc` and optional Cotter Bend catchment `.m64` |
+| `synth burst-offload` | `synth_burst_offload` | Read-only Master burst dispatch and derived-cache verification with CNSA 2.0 `QECP-87` provenance receipt (`WP-SOTA-20`) |
+| `synth h6-master-export` | `synth_h6_master_export` | N-tile 16-bit `OpenEXR` export with `< 1 LSB` seam gate, `OUT-05` Harding `< 3.0 Hz` gate, CMAF manifest, and HOA/WFS `.qac` spatial audio master (`WP-SOTA-22`) |
+| `synth hero-materials` | `synth_hero_materials` | 32-material hero catalog validate/compile & Phase 3 vertical slice packager (`WP-SOTA-19`) |
+| `synth auto-realism` | `synth_auto_realism` | Zero-prompt 36-technique PBR/spectral/cinematography & 11-guild biosphere pipeline: all global foliage types, ferns, conifers, monocots, succulents, bryophytes, lichens, kelp, and fungi (`AgX` over `ACES`, anti-*Liquidambar* guard, chitin-glucan fungal BSSRDF + bioluminescence, `MAT5` + `MM64` + `KTX2`) |
 
 ---
 

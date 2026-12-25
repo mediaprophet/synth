@@ -119,7 +119,7 @@ pub fn format_bytes_human(bytes: u64) -> String {
 }
 
 /// Renders the HTML sections for the admitted ontology,
-/// MCP Tool Suite (94 tools), Etalon-Vibe SDK (11 providers), Living-World & Cosmic,
+/// MCP Tool Suite (133 tools), Etalon-Vibe SDK (11 providers), Living-World & Cosmic,
 /// and Local LLM Vault (`C:\LLM_files`).
 pub fn render_capabilities_panels_html(snap: &FullCapabilitiesSnapshot) -> String {
     let mut out = String::with_capacity(64 * 1024);
@@ -142,12 +142,13 @@ pub fn render_capabilities_panels_html(snap: &FullCapabilitiesSnapshot) -> Strin
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div>
         <div class="text-xs font-mono uppercase text-[var(--muted-foreground)]">hypermedia.categorical-ontology/v1 · {nquin_count} NQuin48 Triples</div>
-        <h2 class="text-base font-semibold">12 Canonical Categories &amp; {morph_count} Admitted Morphisms</h2>
+        <h2 class="text-base font-semibold">{cat_count} Canonical Categories &amp; {morph_count} Admitted Morphisms</h2>
       </div>
       <input id="morph-search" oninput="filterMorphisms()" type="search" placeholder="Search morphisms, domains, codomains, IRIs..." class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] w-72" />
     </div>
     <div class="flex flex-wrap gap-1.5 pt-1">
       <button onclick="setMorphCategory('all')" class="morph-cat-btn px-2.5 py-1 rounded text-xs font-mono border border-emerald-500/60 bg-emerald-950/40" data-cat="all">All ({morph_count})</button>"#,
+        cat_count = cat_list.len(),
         morph_count = morph_list.len(),
         nquin_count = nquin_count
     );
@@ -216,7 +217,7 @@ pub fn render_capabilities_panels_html(snap: &FullCapabilitiesSnapshot) -> Strin
     }
     out.push_str("</div></section>");
 
-    // 2. MCP Suite Panel (94 tools + Live Executor)
+    // 2. MCP Suite Panel (live tool count + Live Executor)
     let _ = write!(
         &mut out,
         r#"<section id="tab-mcp" class="studio-tab hidden space-y-4">
@@ -226,7 +227,7 @@ pub fn render_capabilities_panels_html(snap: &FullCapabilitiesSnapshot) -> Strin
         <div class="text-xs font-mono uppercase text-[var(--muted-foreground)]">synth.comprehensive-mcp/v1 · JSON-RPC 2.0 (2025-11-25) · FastMCP Identifier-Safe</div>
         <h2 class="text-base font-semibold">{tool_count} Unified QualiaDB 0.0.41 + Synth MCP Tools</h2>
       </div>
-      <input id="mcp-search" oninput="filterMcpTools()" type="search" placeholder="Search 94 MCP tools..." class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] w-64" />
+      <input id="mcp-search" oninput="filterMcpTools()" type="search" placeholder="Search {tool_count} MCP tools..." class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] w-64" />
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-2 pt-2 border-t border-[var(--border)]">
       <div>

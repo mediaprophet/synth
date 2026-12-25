@@ -1,6 +1,6 @@
 # Antigravity adapter for Webizen AI Synth
 
-Wires Google Antigravity (IDE, App, CLI, and the Python SDK) to the local Synth MCP server. Synth is the development tool (produce / preview / compile). QualiaPortal is the visitor runtime. Catalog: **150** morphisms. Canonical contract: `C:\github\synth\AGENTS.md`. Always-on digest: `C:\github\synth\GEMINI.md`. Category tables: `C:\github\synth\agent-instructions\<category>.md`.
+Wires Google Antigravity (IDE, App, CLI, and the Python SDK) to the local Synth MCP server. Synth is the development tool (produce / preview / compile). QualiaPortal is the visitor runtime. Catalog: **1,186** morphisms (`150` base + `1,036` expansion across `84` categories). Canonical contract: `C:\github\synth\AGENTS.md`. Always-on digest: `C:\github\synth\GEMINI.md`. Category tables: `C:\github\synth\agent-instructions\<category>.md`.
 
 This directory is the adapter. The SDK source is `vendor/antigravity-sdk-python` (also installable as `google-antigravity`). The modeller stays in Hypermedia; Antigravity calls it.
 

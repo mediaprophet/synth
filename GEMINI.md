@@ -4,7 +4,7 @@ Read `AGENTS.md` in this directory before claiming a tool is missing or writing 
 
 **Morphism tables live in `agent-instructions/<category>.md`.** Open only the file you need. Index: `agent-instructions/README.md`. Do not load every category file.
 
-**Webizen AI Synth 0.0.41.34 is the development tool** (produce, preview, compile). QualiaPortal plus the world host is the visitor runtime. Do not mint a per-scene Rust file. Do not treat Synth as the player.
+**Webizen AI Synth 0.0.41.35 is the development tool** (produce, preview, compile). QualiaPortal plus the world host is the visitor runtime. Do not mint a per-scene Rust file. Do not treat Synth as the player.
 
 ## First session
 
@@ -34,6 +34,8 @@ Spawn `C:\github\synth\target-prod\debug\synth-mcp.exe mcp` with `SYNTH_INPUT_RO
 | Verify sealed outputs | `synth_verify_outputs` (`export_dir`) |
 | Convert 3D (`.glb`/`.obj`/`.stl` -> `.10d` v2 + license `.q42`) | `synth_convert_3d` |
 | Colab Ultra Burst (`TRELLIS.2-4B` / `Hunyuan3D-2.1` / `PartCrafter` / `UniRig` / High-RAM `.q42`) | `synth_colab` (`action=routines` for decision guide) |
+| Storytelling (8-step pipeline) | `synth_story_init`, `synth_story_ingest`, `synth_story_adapt_audience`, `synth_story_bible`, `synth_story_script`, `synth_story_previs`, `synth_story_burst`, `synth_story_assemble` (CLI `synth story ...`) |
+| SOTA Production & Migration | `synth_qprod` (`qprod`), `synth_cook_dag` (`cook-dag`), `synth_upgrade_assets` (`upgrade-assets`), `synth_build_cotter_watercourse` (`build-cotter-watercourse`), `synth_burst_offload` (`burst-offload`), `synth_h6_master_export` (`h6-master-export`), `synth_hero_materials` (`hero-materials`), `synth_auto_realism` (`auto-realism`: 36-technique PBR/cinematography & 11-guild foliage/flora/fungi/lichen/bryophyte/kelp pipeline) |
 | BioPortal OWL | `synth_bioportal` |
 | GPU adapter | `synth_gpu` |
 | Function registry | grep `C:\github\hypermedia-production\audit-docs\FUNCTIONS.md` |

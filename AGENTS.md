@@ -16,7 +16,7 @@ Read this file before claiming a tool is missing, before re-auditing the kernel,
 
 **Category morphism tables live in `agent-instructions/<category>.md`.** This file is the index. Open only the category file you need. Directory index: [`agent-instructions/README.md`](agent-instructions/README.md).
 
-**Webizen AI Synth 0.0.41.34 is the development tool** (produce, preview, compile). QualiaPortal plus the world host is the visitor runtime. Do not mint a per-scene Rust file. Do not treat Synth as the player.
+**Webizen AI Synth 0.0.41.35 is the development tool** (produce, preview, compile). QualiaPortal plus the world host is the visitor runtime. Do not mint a per-scene Rust file. Do not treat Synth as the player.
 
 **Find work with `synth_find`.** Pass `q=xpbd`, `q=nla`, `q=ik`, `q=navmesh`, `q=camera`, `q=input`, `q=gis`, `q=osm`, `q=n3`, `q=sparql`, `q=hmc`. CLI: `synth find xpbd`. MCP: `synth_find` (Grok names it `synth__synth_find`). The **1,186 morphisms** (`460` pre-session baseline [`150` legacy seed + `250` WP-00..WP-40 + `60` Waves 3B–3E] + `726` Four-Volume expansion = `150` seed + `1,036` expansion across `84` categories and `3,558` `NQuin48` contract facts) are QualiaDB + Etalon + Hypermedia; they are not a third engine.
 
@@ -85,7 +85,7 @@ Do not tell the user a catalog morphism or a rust-audit-indexed function does no
 
 ## First session
 
-1. Confirm product: MCP `synth_capabilities` or CLI `synth capabilities`. Role is development tool, version `0.0.41.34`, **1,186 morphisms** (`150` legacy seed + `1,036` expansion across `84` categories).
+1. Confirm product: MCP `synth_capabilities` or CLI `synth capabilities`. Role is development tool, version `0.0.41.35`, **1,186 morphisms** (`150` legacy seed + `1,036` expansion across `84` categories).
 2. Search: `synth_find` / `synth find <keyword>`.
 3. Open `agent-instructions/<category>.md` for that id (table below). Mapping table in this file is the DCC-name index.
 4. Check `synth_operation_contracts` (`id=` or `q=`) for the typed output recipe. Do not guess encoders from a namespace.
@@ -133,6 +133,8 @@ Grok prefixes names `synth__`. Antigravity, Codex, and `synth mcp-tools` use the
 | `synth_sessions` | Multi-agent admission slots (`SYNTH_OUTPUT_ROOT/.synth/slots.json`) and GPU runtime profile. |
 | `synth_changelog_license` | Signed changelog + dual-regime license contract. `action=inspect\|set_license`. |
 | `synth_colab` | Google Colab Ultra heavy-compute burst extension (`trellis2_image_to_3d`, `trellis2_multiview_to_3d`, `hunyuan3d_shape_and_pbr`, `partcrafter_decompose_3d`, `unirig_auto_skeleton`, `ontology_compile_q42`) with `action="routines"` decision matrix, over HTTPS tunnel or Google Drive queue, automatically sealing `.10d` v2 (`HOLO` `0x0306` + `PRV1` + `.ovoxel.json` `M64HoloRecord`/`VOX0`) and `.q42` locally. |
+| `synth_story_init` / `synth_story_ingest` / `synth_story_adapt_audience` / `synth_story_bible` / `synth_story_script` / `synth_story_previs` / `synth_story_burst` / `synth_story_assemble` | 8-tool multi-scene storytelling pipeline (`yaml-ld-q42` v2 + flicks, 5-track `CausalConceptDAG`, 5-axis `< 3.0 Hz` audience adaptation, `QECP-87` consent Story Bible, Fountain/`.fdx`<->`.vibe` sync, 6-ch `OpenEXR` previs, gated burst, `QBDL`/CMAF/EPUB/PDFX-4/`C2PA` assembly). |
+| `synth_qprod` / `synth_cook_dag` / `synth_upgrade_assets` / `synth_build_cotter_watercourse` / `synth_burst_offload` / `synth_h6_master_export` / `synth_hero_materials` / `synth_auto_realism` | `0.0.41.6` SOTA production & migration suite: 9-stage `DISCOVER->SEAL-STREAM` `qprod` ledger, read-only `H0`–`H6` Material DAG SVT KTX2/EXR cooker, batch `.qar`-backed asset upgrader (`dry_run=true` default), 610 m Cotter River `.hmc`/`.m64` builder, `QECP-87` read-only burst offload/verify, `H6-Master` EXR/Harding/CMAF/HOA-WFS `.qac` exporter, 32-material hero slice packager, and zero-prompt 36-technique PBR/cinematography + 11-guild biosphere foliage/flora/fungi/lichen/bryophyte/kelp pipeline (`AgX` over `ACES`, anti-*Liquidambar* guard, chitin-glucan fungal BSSRDF + bioluminescence). |
 | `synth_update` | `check\|upgrade\|verify\|apply` signed GitHub Releases. Never overwrites a locked exe. |
 | `synth_environment_bootstrap` | Tray/studio bootstrap + LLM vault scan. |
 | `query_sparql` / `query_graph` / `ingest_ontology` / `parse_rdf` / `parse_json` / `parse_csv` / `serialize_rdf` / `get_graph_stats` / `list_ontologies` | QualiaDB graph on this same server. Internal SPARQL over admitted Q42 ontologies. No public SPARQL HTTP server. |
@@ -169,6 +171,8 @@ synth convert-3d --input SCENE.glb --out-10d OUT.10d [--out-q42 OUT.q42] --licen
 synth gpu status | list | set
 synth changelog inspect | set-license
 synth colab status | routines | configure | export-notebook | submit | poll | ingest | list
+synth story init | ingest | adapt-audience | bible | script | previs | burst | assemble
+synth qprod <init|status|advance|accept|seal> | cook-dag | upgrade-assets | build-cotter-watercourse | burst-offload | h6-master-export | hero-materials | auto-realism
 synth update check | upgrade | verify | apply
 ```
 

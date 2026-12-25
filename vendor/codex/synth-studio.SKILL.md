@@ -5,7 +5,7 @@ description: Author and review local VibeScript assets with Synth, Hypermedia, Q
 
 # Local Synth production
 
-Read `C:\github\synth\AGENTS.md` before claiming a tool is absent or authoring a `.vibe`. Category tables live in `C:\github\synth\agent-instructions/<category>.md`. The **400-operation catalog** (`150` baseline + `250` expansion across `58` categories and `1,200` `NQuin48` triples) and Hypermedia's `audit-docs/FUNCTIONS.md` are authoritative. QualiaDB owns codecs and geometry; Hypermedia is the studio; Synth is the producer; Etalon supplies render and signal providers. Reuse the existing operation that performs the requested work. Find with `synth_find`.
+Read `C:\github\synth\AGENTS.md` before claiming a tool is absent or authoring a `.vibe`. Category tables live in `C:\github\synth\agent-instructions/<category>.md`. Webizen AI Synth `0.0.41.35` exposes the **1,186-morphism catalog** (`150` base + `1,036` expansion across `84` categories and `3,558` `NQuin48` triples) and Hypermedia's `audit-docs/FUNCTIONS.md` are authoritative. QualiaDB owns codecs and geometry; Hypermedia is the studio; Synth is the producer; Etalon supplies render and signal providers. Reuse the existing operation that performs the requested work. Find with `synth_find`.
 
 - **Holographic 10D v2 Primacy (`HOLO` `0x0306`):** Every sealed `.10d` carries `FIELD_KIND_HOLOGRAPHIC_PHASE_SPACE` (`0x0306`, `M64HoloRecord` + `EulerianWavefieldRecord`), scale-space harmonic LODs $k=0..K$, Hamiltonian stationary-action trajectories ($\delta S = 0$), and two-tier scene constituency (`AREF`/`IOVR`/`INST`).
 - **7-Layer Hierarchy (`L0`–`L6`) & No-ASCII:** `yaml-ld-q42` v2 manifests map across `L0`–`L6` (`L6` = `L6QuantumPhysics`, encompassing quantum dynamics, quantum physics, and quantum chemistry). Use UTF-8/UTF-16 text and CBOR-LD (`CBLD`) binary sections.
@@ -17,7 +17,7 @@ Read `C:\github\synth\AGENTS.md` before claiming a tool is absent or authoring a
 
 Do not overwrite or kill live MCP binaries under `target` or `target-studio`. This integration selects `C:\github\synth\target-prod\debug\synth-mcp.exe`. Check the executable identity and runtime `operations`, `mcp-tools`, and `capabilities`; counts in older documentation do not establish missing functions.
 
-Use `synth_find`, then `synth_operations`, `synth_ontology_morphisms` and `synth_operation_contracts` to discover execution host, argument contracts, output recipes and handle lifetime. Hypermedia execution belongs to `synth_produce_present` / CLI `produce`. Generic Poet `vibe_invoke` is a different execution host and may return an explicit production routing error. Never infer an encoder from an operation namespace.
+Use `synth_find`, then `synth_operations`, `synth_ontology_morphisms` and `synth_operation_contracts` to discover execution host, argument contracts, output recipes and handle lifetime. Also available: the 8-step storytelling tools (`synth_story_init`, `synth_story_ingest`, `synth_story_adapt_audience`, `synth_story_bible`, `synth_story_script`, `synth_story_previs`, `synth_story_burst`, `synth_story_assemble`) and the SOTA pipeline tools (`synth_qprod`, `synth_cook_dag`, `synth_upgrade_assets`, `synth_build_cotter_watercourse`, `synth_burst_offload`, `synth_h6_master_export`, `synth_hero_materials`, `synth_auto_realism` — 36-technique PBR/cinematography & 11-guild foliage/flora/fungi/lichen/bryophyte/kelp pipeline). Hypermedia execution belongs to `synth_produce_present` / CLI `produce`. Generic Poet `vibe_invoke` is a different execution host and may return an explicit production routing error. Never infer an encoder from an operation namespace.
 
 ## Produce with retained inputs
 
@@ -33,7 +33,7 @@ $synth = 'C:\github\synth\target-prod\debug\synth.exe'
 C:\github\synth\scripts\invoke-asset.ps1 -Source <FILE.vibe> -InputManifest <INPUTS.json> -Preview
 ```
 
-`preview` is the default bounded production profile. `production16` raises explicit resource/work budgets and supports the retained RGBA16 UNORM path; it does not promise arbitrary HDR floats or unlimited raster sizes. Unsupported precision-changing operations refuse rather than silently quantize. The `png-sequence` capture profile packages exact-rational timing, colour interpretation and leaf PNG/WAV resources.
+`production16` is the default bounded production profile (`preview` is the conservative legacy profile).. `production16` raises explicit resource/work budgets and supports the retained RGBA16 UNORM path; it does not promise arbitrary HDR floats or unlimited raster sizes. Unsupported precision-changing operations refuse rather than silently quantize. The `png-sequence` capture profile packages exact-rational timing, colour interpretation and leaf PNG/WAV resources.
 
 ## Preserve data during revisions
 

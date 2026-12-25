@@ -24,7 +24,7 @@ let mut asset = {files:[{key:"image.png",resource:png}]};"#;
     #[test]
     fn native_resources_and_package_are_replayed_without_html() {
         let body = serde_json::to_vec(&json!({"source":SOURCE,"include_html":false,"include_resources":true,"include_package":true})).unwrap();
-        let first = super::super::handle_produce(&body);
+        let first = super::super::handlers::handle_produce(&body);
         assert_eq!(first["ok"], true, "{first}");
         assert_eq!(first["strict_replay_verified"], true);
         assert!(first.get("cards_html").is_none());
@@ -34,7 +34,7 @@ let mut asset = {files:[{key:"image.png",resource:png}]};"#;
         assert!(first["resources"][0]["byte_length"].as_u64().unwrap() > 8);
         assert_eq!(first["resources"][0]["sha256"].as_str().unwrap().len(), 64);
         assert!(!first["package_base64"].as_str().unwrap().is_empty());
-        let second = super::super::handle_produce(&body);
+        let second = super::super::handlers::handle_produce(&body);
         assert_eq!(first["package_sha256"], second["package_sha256"]);
         assert_eq!(first["resources"], second["resources"]);
     }
@@ -42,7 +42,7 @@ let mut asset = {files:[{key:"image.png",resource:png}]};"#;
     #[test]
     fn existing_html_client_contract_is_preserved() {
         let body = serde_json::to_vec(&json!({"source":SOURCE})).unwrap();
-        let result = super::super::handle_produce(&body);
+        let result = super::super::handlers::handle_produce(&body);
         assert_eq!(result["ok"], true, "{result}");
         assert!(result["cards_html"].as_str().unwrap().contains("image.png"));
         assert!(result.get("resources").is_none());

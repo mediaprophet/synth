@@ -24,28 +24,29 @@ qualia-core-db = { workspace = true }
 webizen-render = { workspace = true, optional = true }
 vibe = { workspace = true }
 vibescript-abi = { workspace = true }
-qualia-cooperative-core = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "eea13d91d25c0d52e89569b93e0d21852ac5723e" }
-qualia-mcp = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "eea13d91d25c0d52e89569b93e0d21852ac5723e", default-features = false, features = ["authoring", "engine-tools"] }
+qualia-cooperative-core = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "a60fa5b18e557f7c9e24025cd813e3beec1b5734" }
+qualia-mcp = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "a60fa5b18e557f7c9e24025cd813e3beec1b5734", default-features = false, features = ["authoring", "engine-tools"] }
 serde = { workspace = true }
 serde_json = { workspace = true }
+serde_yaml = "0.9"
 sha2 = { workspace = true }
 blake3 = "1"
-etalon-render = { git = "https://github.com/mediaprophet/etalon.git", rev = "08692d68dfcf3017c57196ddb680480165305b47", default-features = false, features = ["std"] }
+etalon-render = { git = "https://github.com/mediaprophet/etalon.git", rev = "42b9698349358c40a68bad88a2f5ffd127e07b5d", default-features = false, features = ["std"] }
 ureq = { version = "2.12", default-features = false, features = ["tls", "gzip"] }
 rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "prefer-post-quantum", "std", "tls12"] }
 webpki-roots = "0.26"
-asset-production-vibe = { git = "https://github.com/mediaprophet/hypermedia-production.git", rev = "137d2937012de943aaede0714fe7eb8128f836f1" }
+asset-production-vibe = { git = "https://github.com/mediaprophet/hypermedia-production.git", rev = "9c3f0203cc38e4ec6efe0d90fd603ca3459c9e12" }
 qualia-anatomy-pack = { path = "../qualiaDB/crates/qualia-anatomy-pack", optional = true }
 
-aether-native = { git = "https://github.com/mediaprophet/Aether.git", rev = "d0fec304cbf94b0664f1872ac54c01a63dbdf463", default-features = false, features = ["vello-cpu-softbuffer", "system-fonts", "clipboard", "accessibility"], optional = true }
+aether-native = { git = "https://github.com/mediaprophet/Aether.git", rev = "7d159eae51d2dc41cc07227352ad49e3b40f90bd", default-features = false, features = ["vello-cpu-softbuffer", "system-fonts", "clipboard", "accessibility"], optional = true }
 futures-timer = { version = "=3.0.4", optional = true }
 
 # Linux native-ui uses pure aether-native (no Wry/WebKit2GTK). Windows/macOS keep the desktop tray.
 [target.'cfg(not(target_os = "linux"))'.dependencies]
-aether = { git = "https://github.com/mediaprophet/Aether.git", rev = "d0fec304cbf94b0664f1872ac54c01a63dbdf463", default-features = false, features = ["macro", "html", "signals", "hooks", "launch", "third-party-renderer", "desktop"], optional = true }
+aether = { git = "https://github.com/mediaprophet/Aether.git", rev = "7d159eae51d2dc41cc07227352ad49e3b40f90bd", default-features = false, features = ["macro", "html", "signals", "hooks", "launch", "third-party-renderer", "desktop"], optional = true }
 
 [target.'cfg(target_os = "linux")'.dependencies]
-aether = { git = "https://github.com/mediaprophet/Aether.git", rev = "d0fec304cbf94b0664f1872ac54c01a63dbdf463", default-features = false, features = ["macro", "html", "signals", "hooks", "launch", "native"], optional = true }
+aether = { git = "https://github.com/mediaprophet/Aether.git", rev = "7d159eae51d2dc41cc07227352ad49e3b40f90bd", default-features = false, features = ["macro", "html", "signals", "hooks", "launch", "native"], optional = true }
 
 [build-dependencies]
 winresource = "0.1"
@@ -67,10 +68,10 @@ default-members = ["."]
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 sha2 = "0.10"
-qualia-core-db = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "eea13d91d25c0d52e89569b93e0d21852ac5723e", default-features = false }
-vibe = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "eea13d91d25c0d52e89569b93e0d21852ac5723e" }
-vibescript-abi = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "eea13d91d25c0d52e89569b93e0d21852ac5723e" }
-webizen-render = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "eea13d91d25c0d52e89569b93e0d21852ac5723e" }
+qualia-core-db = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "a60fa5b18e557f7c9e24025cd813e3beec1b5734", default-features = false }
+vibe = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "a60fa5b18e557f7c9e24025cd813e3beec1b5734" }
+vibescript-abi = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "a60fa5b18e557f7c9e24025cd813e3beec1b5734" }
+webizen-render = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "a60fa5b18e557f7c9e24025cd813e3beec1b5734" }
 
 [patch."https://github.com/mediaprophet/qualiaDB.git"]
 qualia-core-db = { path = "../qualiaDB/crates/qualia-core-db" }
@@ -106,7 +107,7 @@ vector-hybrid-renderer = { path = "../hypermedia-production/crates/vector-hybrid
 vector-hybrid-shaders = { path = "../hypermedia-production/crates/vector-hybrid-shaders" }
 vector-skia-render-adapter = { path = "../hypermedia-production/crates/vector-skia-render-adapter" }
 
-# Aether a6b5fe1 native-dom uses extra Blitz event types (Resize, COUNT,
+# Aether d0fec304 native-dom uses extra Blitz event types (Resize, COUNT,
 # BeforeInput, …) that crates.io blitz 0.3.0-beta.4 does not export.
 # Aether's own [patch.crates-io] is ignored when Synth consumes Aether as a
 # git crate; consumers must opt in at this workspace root. Release CI
@@ -117,11 +118,9 @@ blitz-traits = { path = "../Aether/vendor/blitz/blitz-traits" }
 blitz-dom = { path = "../Aether/vendor/blitz/blitz-dom" }
 
 # Linux aether `native` enables aether-native/vello-hybrid, which type-checks
-# etalon::Device against gpu-device-context's Device. Aether pins 575bab54;
-# hypermedia 0.0.40.8.1 pins 8e8ab6c; sibling pixel-buffer-output pins
-# a8f12b3f; QualiaDB pins d4a6af1. Aether's workspace patches are ignored
-# for git consumers. Path-unify onto the sibling etalon tree (CI checkouts
-# mediaprophet/etalon at 27a3f2a, branch 0.0.41.3).
+# etalon::Device against gpu-device-context's Device. Aether's workspace patches
+# are ignored for git consumers. Path-unify onto the sibling etalon tree (CI
+# checkouts mediaprophet/etalon at 42b9698349358c40a68bad88a2f5ffd127e07b5d).
 [patch."https://github.com/mediaprophet/etalon.git"]
 prism = { path = "../etalon/prism" }
 prism-types = { path = "../etalon/prism-types" }
@@ -154,6 +153,10 @@ etalon-model-io = { path = "../etalon/crates/etalon-model-io" }
 etalon-inference-lab = { path = "../etalon/crates/etalon-inference-lab" }
 etalon-vibe = { path = "../etalon/crates/etalon-vibe" }
 etalon-sense-core = { path = "../etalon/crates/etalon-sense-core" }
+
+[patch."https://github.com/mediaprophet/anvil.git"]
+anvil-core = { path = "../anvil/crates/anvil-core" }
+anvil-gpu = { path = "../anvil/crates/anvil-gpu" }
 
 [profile.dev]
 debug = 0

@@ -5,5 +5,5 @@
     "url": "https://www.linkedin.com/in/ubiquitous/"
   },
   "repository": "https://github.com/mediaprophet/synth",
-  "description": "Webizen AI Synth 0.0.41.23 MCP: 432 morphisms (150 base + 282 expansion, 1,296 NQuin48 triples), synth_find, produce/preview/compile, convert-3d, synth_colab (Google Colab Ultra TRELLIS.2-4B O-Voxel & High-RAM .q42 burst), validate-model. House rules AGENTS.md; digest GEMINI.md; category tables agent-instructions/."
+  "description": "Webizen AI Synth 0.0.41.35 MCP: 1,186 morphisms (150 base + 1,036 expansion across 84 categories, 3,558 NQuin48 triples), synth_find, produce/preview/compile, convert-3d, synth_colab (Google Colab Ultra TRELLIS.2-4B O-Voxel & High-RAM .q42 burst), validate-model (flora, herbs, ferns, monocots, succulents, bryophytes, lichens, kelp, fungi/mycelium, fauna/anatomy), synth_story_* (8-step storytelling), and SOTA pipeline tools (synth_qprod, synth_cook_dag, synth_upgrade_assets, synth_build_cotter_watercourse, synth_burst_offload, synth_h6_master_export, synth_hero_materials, synth_auto_realism 36-technique/11-guild biosphere pipeline). House rules AGENTS.md; digest GEMINI.md; category tables agent-instructions/."
 }

@@ -1,0 +1,409 @@
+// Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+// Human-rights, human-dignity, human-agency, and Permissive Commons vocabulary exclusively.
+
+//! Fail-closed, non-destructive `.10d` automated realism enrichment pipeline.
+//!
+//! Upgrades an immutable master `.10d` to Holographic 10D v2 (`HOLO 0x0306` + `MAT5`), fills
+//! missing `MAT5` optical parameters non-destructively, cooks bounded procedural `KTX2` SVT mip
+//! pyramids (plus optional 16-bit `OpenEXR 2.0` layers), seals `TXVR` (`0x0412`) hints, emits a
+//! calibrated `MM64` sidecar, `realism_rig.q42.yaml` (`yaml-ld-q42/v2`), `realism_rig.vibe`,
+//! and `.q42.yaml` SVT DAG recipes, verifying master SHA-256 immutability.
+
+use crate::auto_realism::biosphere_guilds::{
+    apply_biosphere_guild_mat5, resolve_biosphere_guild_strict, BiosphereGuild,
+    BiosphereGuildProfile,
+};
+use crate::auto_realism::ecosystem_emit::{
+    encode_dag_recipe_yaml_ld, encode_realism_rig_vibe, encode_realism_rig_yaml_ld,
+};
+use crate::auto_realism::presets::{
+    apply_archetype_mat5_defaults, build_procedural_dag_recipe, infer_archetype,
+    recommend_scene_rig, technique_catalog, wave_matter_preset_name, RealismArchetype,
+};
+use crate::auto_realism::sclerophyll::{
+    apply_foliage_cutout_and_sclerophyll_mat5, foliage_card_coverage_stats,
+    rasterize_falcate_sprig_alpha_rgba8, AustralianSclerophyllProfile, FoliageCardCoverageStats,
+};
+use crate::upgrade_assets::discover::{paths_overlap, sha256_hex};
+use asset_production_vibe::asset_upgrader::{upgrade_10d_bytes, Upgrade10dOptions};
+use asset_production_vibe::hmc_toc_metadata::seal_10d_txvr_hints;
+use asset_production_vibe::svt_dag_cook::{
+    cook_exr_16bit_layer, cook_svt_ktx2_pyramid, SvtPbrChannel,
+};
+use asset_production_vibe::svt_dag_recipe::HardwareDensityTier;
+use qualia_core_db::container_10d::{
+    compute_whole_file_crc32c, decode_material_section_into, encode_container,
+    encode_mat5_matter_emf_sidecar, encode_mat5_section, encoded_len_mat5,
+    mat5_matter_emf_encoded_len, material_section_counts, parse_mesh_header, parse_section_table,
+    seal_whole_file_crc32c, AlignmentTier, Container10dHeader, Mat5MatterEmfBinding,
+    MaterialRecord, SectionInput, SectionTableError, SectionType, SubmeshRange, WaveMatterPreset,
+};
+use serde::Serialize;
+use sha2::{Digest, Sha256};
+use std::collections::BTreeSet;
+use std::fs::{self, OpenOptions};
+use std::io::{Read, Write};
+use std::path::{Path, PathBuf};
+
+const MAX_INPUT_10D_BYTES: u64 = 128 * 1024 * 1024;
+
+/// Configuration for [`enrich_10d_file`].
+#[derive(Clone, Debug)]
+pub struct AutoRealismOptions {
+    pub input_path: PathBuf,
+    pub out_dir: PathBuf,
+    pub preset: RealismArchetype,
+    pub tier: HardwareDensityTier,
+    pub entity_uri: Option<String>,
+    pub emit_exr_16bit: bool,
+    pub sclerophyll_guild: Option<String>,
+}
+
+/// Structured enrichment receipt emitted by [`enrich_10d_file`].
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct AutoRealismReport {
+    pub schema: String,
+    pub input_sha256_before: String,
+    pub input_sha256_after: String,
+    pub master_immutable: bool,
+    pub enriched_10d_path: PathBuf,
+    pub mm64_sidecar_path: Option<PathBuf>,
+    pub realism_rig_path: PathBuf,
+    pub realism_rig_vibe_path: PathBuf,
+    pub materials_processed: usize,
+    pub archetypes_applied: Vec<String>,
+    pub fields_auto_populated: Vec<String>,
+    pub cooked_ktx2_files: Vec<PathBuf>,
+    pub cooked_exr_files: Vec<PathBuf>,
+    pub cooked_dag_recipes: Vec<PathBuf>,
+    pub biosphere_profile: Option<BiosphereGuildProfile>,
+    pub sclerophyll_profile: Option<AustralianSclerophyllProfile>,
+    pub foliage_card_stats: Option<FoliageCardCoverageStats>,
+    pub techniques_active: usize,
+}
+
+#[inline]
+fn is_zero_digest(d: &[u8; 32]) -> bool {
+    d.iter().all(|&b| b == 0)
+}
+
+fn read_validated_input_10d(path: &Path) -> Result<Vec<u8>, String> {
+    if path.as_os_str().is_empty() { return Err("input_path must be non-empty".into()); }
+    let meta = fs::symlink_metadata(path).map_err(|e| format!("Failed accessing '{}': {e}", path.display()))?;
+    if !meta.is_file() || meta.file_type().is_symlink() {
+        return Err(format!("input '{}' must be a regular non-symlink file", path.display()));
+    }
+    if !path.extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case("10d")) {
+        return Err(format!("input '{}' must have a .10d extension", path.display()));
+    }
+    if meta.len() == 0 || meta.len() > MAX_INPUT_10D_BYTES {
+        return Err(format!("input '{}' size {} out of bounds (1..={MAX_INPUT_10D_BYTES})", path.display(), meta.len()));
+    }
+    let mut bytes = Vec::with_capacity(meta.len() as usize);
+    fs::File::open(path).map_err(|e| format!("Failed opening '{}': {e}", path.display()))?
+        .take(MAX_INPUT_10D_BYTES + 1).read_to_end(&mut bytes)
+        .map_err(|e| format!("Failed reading '{}': {e}", path.display()))?;
+    if bytes.is_empty() || bytes.len() as u64 > MAX_INPUT_10D_BYTES {
+        return Err(format!("input '{}' exceeded size limit while reading", path.display()));
+    }
+    Ok(bytes)
+}
+
+fn ensure_new_file(path: &Path, label: &str) -> Result<(), String> {
+    if fs::symlink_metadata(path).is_ok() {
+        return Err(format!("Refusing to overwrite existing {label}: '{}'", path.display()));
+    }
+    Ok(())
+}
+
+fn write_create_only(path: &Path, bytes: &[u8]) -> Result<(), String> {
+    ensure_new_file(path, "output file")?;
+    if let Some(parent) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
+        fs::create_dir_all(parent).map_err(|e| format!("Failed creating dir '{}': {e}", parent.display()))?;
+    }
+    let mut file = OpenOptions::new().write(true).create_new(true).open(path)
+        .map_err(|e| format!("Refusing to write '{}': {e}", path.display()))?;
+    file.write_all(bytes).and_then(|_| file.sync_all())
+        .map_err(|e| format!("Failed writing '{}': {e}", path.display()))
+}
+
+fn write_cas(path: &Path, bytes: &[u8], seen: &mut BTreeSet<PathBuf>) -> Result<bool, String> {
+    if seen.contains(path) { return Ok(false); }
+    write_create_only(path, bytes)?;
+    seen.insert(path.to_path_buf());
+    Ok(true)
+}
+
+fn tier_cook_dims(tier: HardwareDensityTier) -> (u32, u32) {
+    match tier {
+        HardwareDensityTier::H0 | HardwareDensityTier::H1 | HardwareDensityTier::H2 => (64, 64),
+        HardwareDensityTier::H3 => (128, 64),
+        HardwareDensityTier::H4 | HardwareDensityTier::H5 | HardwareDensityTier::H6 => (256, 128),
+    }
+}
+
+fn extract_mesh_and_materials(container: &[u8]) -> Result<(u32, Vec<MaterialRecord>, Vec<SubmeshRange>, bool), String> {
+    let header = Container10dHeader::parse(container).map_err(|e| format!("10d header: {e:?}"))?;
+    let descs = parse_section_table(container, &header).map_err(|e| format!("10d table: {e:?}"))?;
+    let (mut mesh_index_count, mut mat_slice) = (0u32, None);
+    for desc in descs {
+        let s = desc.byte_offset as usize;
+        let e = s.checked_add(desc.byte_length as usize).filter(|&end| end <= container.len())
+            .ok_or("10d section bounds overflow")?;
+        match desc.typ() {
+            Some(SectionType::QuantizedMesh) => {
+                let (mh, _) = parse_mesh_header(&container[s..e]).map_err(|e| format!("10d mesh: {e:?}"))?;
+                mesh_index_count = mh.triangle_count.checked_mul(3).ok_or("10d index overflow")?;
+            }
+            Some(SectionType::Materials) => mat_slice = Some(&container[s..e]),
+            _ => {}
+        }
+    }
+    if let Some(mslice) = mat_slice {
+        let (mc, rc) = material_section_counts(mslice).map_err(|e| format!("10d material counts: {e:?}"))?;
+        let mut mats = vec![MaterialRecord::legacy_default(); mc];
+        let mut ranges = vec![SubmeshRange { first_index: 0, index_count: 0, material_id: 0, semantic_id: 0 }; rc];
+        let (gm, gr) = decode_material_section_into(mslice, mesh_index_count, &mut mats, &mut ranges)
+            .map_err(|e| format!("10d material decode: {e:?}"))?;
+        mats.truncate(gm);
+        ranges.truncate(gr);
+        Ok((mesh_index_count, mats, ranges, true))
+    } else {
+        let mat = MaterialRecord::legacy_default();
+        let ranges = if mesh_index_count >= 3 && mesh_index_count % 3 == 0 {
+            vec![SubmeshRange { first_index: 0, index_count: mesh_index_count, material_id: mat.id, semantic_id: 0 }]
+        } else {
+            Vec::new()
+        };
+        Ok((mesh_index_count, vec![mat], ranges, false))
+    }
+}
+
+fn rebuild_10d_with_mat5(
+    container: &[u8], mats: &[MaterialRecord], ranges: &[SubmeshRange], mesh_index_count: u32,
+) -> Result<Vec<u8>, String> {
+    let header = Container10dHeader::parse(container).map_err(|e| format!("10d header: {e:?}"))?;
+    let descs = parse_section_table(container, &header).map_err(|e| format!("10d table: {e:?}"))?;
+    let mat5_len = encoded_len_mat5(mats.len(), ranges.len()).ok_or("MAT5 size overflow")?;
+    let mut mat5_bytes = vec![0u8; mat5_len];
+    let written = encode_mat5_section(mats, ranges, mesh_index_count, &mut mat5_bytes)
+        .map_err(|e| format!("MAT5 encode: {e:?}"))?;
+    mat5_bytes.truncate(written);
+
+    let mut inputs: Vec<SectionInput<'_>> = Vec::with_capacity(descs.len() + 1);
+    let mut replaced = false;
+    for desc in descs {
+        let st = desc.typ().ok_or("10d undefined section type")?;
+        let tier = desc.tier().ok_or("10d undefined alignment tier")?;
+        if st == SectionType::Materials {
+            inputs.push(SectionInput {
+                section_type: SectionType::Materials, alignment_tier: AlignmentTier::CacheLine,
+                stride: 0, element_count: 0, payload: &mat5_bytes,
+            });
+            replaced = true;
+        } else {
+            let s = desc.byte_offset as usize;
+            let e = s.checked_add(desc.byte_length as usize).filter(|&end| end <= container.len())
+                .ok_or("10d section bounds overflow")?;
+            inputs.push(SectionInput {
+                section_type: st, alignment_tier: tier,
+                stride: desc.stride, element_count: desc.element_count, payload: &container[s..e],
+            });
+        }
+    }
+    if !replaced {
+        inputs.push(SectionInput {
+            section_type: SectionType::Materials, alignment_tier: AlignmentTier::CacheLine,
+            stride: 0, element_count: 0, payload: &mat5_bytes,
+        });
+    }
+    let needed = match encode_container(&header, &inputs, &mut []) {
+        Err(SectionTableError::OutputBufferTooSmall { needed, .. }) => needed,
+        Ok(n) => n,
+        Err(e) => return Err(format!("10d size probe: {e:?}")),
+    };
+    let mut out = vec![0u8; needed];
+    let total = encode_container(&header, &inputs, &mut out).map_err(|e| format!("10d encode: {e:?}"))?;
+    out.truncate(total);
+    seal_whole_file_crc32c(&mut out);
+    Ok(out)
+}
+
+/// Non-destructively enrich a master `.10d` into a distinct `out_dir` across all 36 techniques and 11 biosphere guilds.
+pub fn enrich_10d_file(opts: &AutoRealismOptions) -> Result<AutoRealismReport, String> {
+    if opts.out_dir.as_os_str().is_empty() { return Err("out_dir must be non-empty".into()); }
+    if paths_overlap(&opts.input_path, &opts.out_dir) {
+        return Err(format!(
+            "Refusing overlapping paths: out_dir ('{}') must not equal, sit inside, or enclose input_path ('{}')",
+            opts.out_dir.display(), opts.input_path.display()
+        ));
+    }
+    if let Ok(meta) = fs::symlink_metadata(&opts.out_dir) {
+        if meta.file_type().is_symlink() || !meta.is_dir() {
+            return Err(format!("out_dir '{}' must be a regular directory", opts.out_dir.display()));
+        }
+    }
+    if let Some(ref uri) = opts.entity_uri {
+        if uri.trim().is_empty() || uri.chars().any(char::is_control) {
+            return Err("entity_uri must be a clean non-empty IRI".into());
+        }
+    }
+    let input_bytes = read_validated_input_10d(&opts.input_path)?;
+    let input_sha256_before = sha256_hex(&input_bytes);
+    let stem = opts.input_path.file_stem().and_then(|s| s.to_str()).filter(|s| !s.is_empty()).unwrap_or("asset");
+    let canonical_uri = opts.entity_uri.clone().unwrap_or_else(|| format!("urn:sha256:{input_sha256_before}"));
+    let infer_hint = opts.entity_uri.as_deref().map_or_else(|| stem.to_string(), |u| format!("{u} {stem}"));
+    let biosphere_profile = resolve_biosphere_guild_strict(&infer_hint, opts.sclerophyll_guild.as_deref())?;
+    let sclerophyll_profile = biosphere_profile.as_ref().and_then(|b| b.sclerophyll_profile.clone());
+    let mut foliage_card_stats = None;
+
+    let enriched_10d_path = opts.out_dir.join(format!("{stem}.enriched.10d"));
+    let mm64_path = opts.out_dir.join(format!("{stem}.mm64"));
+    let rig_path = opts.out_dir.join("realism_rig.q42.yaml");
+    let rig_vibe_path = opts.out_dir.join("realism_rig.vibe");
+    ensure_new_file(&enriched_10d_path, "enriched .10d")?;
+    ensure_new_file(&mm64_path, "MM64 sidecar")?;
+    ensure_new_file(&rig_path, "realism_rig.q42.yaml")?;
+    ensure_new_file(&rig_vibe_path, "realism_rig.vibe")?;
+
+    let upgraded = upgrade_10d_bytes(&input_bytes, &Upgrade10dOptions {
+        entity_uri: canonical_uri.clone(), seal_txvr_hints: true, ..Upgrade10dOptions::default()
+    }).map_err(|e| format!("Holographic 10D v2 upgrade failed: {e}"))?;
+    let (mesh_index_count, mut mats, ranges, had_materials) = extract_mesh_and_materials(&upgraded.bytes)?;
+
+    let (base_res, tile_size) = tier_cook_dims(opts.tier);
+    let (target_res, tier_profile) = (opts.tier.target_resolution(), opts.tier.tier_profile());
+    let (mut archetypes_applied, mut fields_auto_populated) = (Vec::with_capacity(mats.len()), Vec::new());
+    let (mut cooked_ktx2_files, mut cooked_exr_files, mut cooked_dag_recipes) = (Vec::new(), Vec::new(), Vec::new());
+    let (mut mm64_bindings, mut written_cas) = (Vec::with_capacity(mats.len()), BTreeSet::new());
+    let mut primary_archetype = RealismArchetype::ManufacturedPainted;
+
+    for (idx, mat) in mats.iter_mut().enumerate() {
+        let arch = infer_archetype(opts.preset, &infer_hint, mat);
+        if idx == 0 { primary_archetype = arch; }
+        archetypes_applied.push(arch.as_str().to_string());
+        let is_foliar = arch == RealismArchetype::FoliageBotanical || mat.wind_animated;
+        let apply_generic_mat5 = if let Some(ref bp) = biosphere_profile {
+            if bp.guild == BiosphereGuild::AustralianSclerophyll {
+                for field in apply_foliage_cutout_and_sclerophyll_mat5(bp.sclerophyll_profile.as_ref(), is_foliar, mat) {
+                    fields_auto_populated.push(format!("mat[{idx}].{field}"));
+                }
+                if is_foliar && foliage_card_stats.is_none() {
+                    if let Some(ref sp) = bp.sclerophyll_profile {
+                        let sprig = rasterize_falcate_sprig_alpha_rgba8(64, 64, sp.leaf_habit, mat.id);
+                        foliage_card_stats = Some(foliage_card_coverage_stats(64, 64, sp.leaf_habit, &sprig));
+                    }
+                }
+                true
+            } else {
+                for field in apply_biosphere_guild_mat5(bp, mat) {
+                    fields_auto_populated.push(format!("mat[{idx}].{field}"));
+                }
+                false
+            }
+        } else {
+            if is_foliar {
+                for field in apply_foliage_cutout_and_sclerophyll_mat5(None, true, mat) {
+                    fields_auto_populated.push(format!("mat[{idx}].{field}"));
+                }
+            }
+            true
+        };
+        if apply_generic_mat5 {
+            for field in apply_archetype_mat5_defaults(arch, mat) {
+                fields_auto_populated.push(format!("mat[{idx}].{field}"));
+            }
+        }
+        let (need_base, need_normal, need_orm) = (
+            is_zero_digest(&mat.base_color_texture),
+            is_zero_digest(&mat.normal_texture),
+            is_zero_digest(&mat.metallic_roughness_texture),
+        );
+        if need_base || need_normal || need_orm {
+            let recipe = build_procedural_dag_recipe(arch, mat, mat.id)?;
+            let recipe_bytes = recipe.to_canonical_json_bytes()?;
+            let recipe_sha = sha256_hex(&recipe_bytes);
+            let dag_yaml = encode_dag_recipe_yaml_ld(&recipe_bytes, &recipe_sha)?;
+            let dag_path = opts.out_dir.join("materials").join("dag").join(format!("{recipe_sha}.q42.yaml"));
+            if write_cas(&dag_path, &dag_yaml, &mut written_cas)? { cooked_dag_recipes.push(dag_path); }
+
+            for (ch, bind_slot, field_name) in [
+                (SvtPbrChannel::Albedo, need_base, "base_color_texture"),
+                (SvtPbrChannel::NormalHeight, need_normal, "normal_texture"),
+                (SvtPbrChannel::Orm, need_orm, "metallic_roughness_texture"),
+            ] {
+                let ktx = cook_svt_ktx2_pyramid(&recipe, base_res, target_res, target_res, tile_size, tier_profile, ch)?;
+                let digest: [u8; 32] = Sha256::digest(&ktx).into();
+                let ktx_path = opts.out_dir.join("textures").join("svt").join(format!("{}.ktx2", sha256_hex(&ktx)));
+                if write_cas(&ktx_path, &ktx, &mut written_cas)? { cooked_ktx2_files.push(ktx_path); }
+                if bind_slot {
+                    match ch {
+                        SvtPbrChannel::Albedo => mat.base_color_texture = digest,
+                        SvtPbrChannel::NormalHeight => mat.normal_texture = digest,
+                        SvtPbrChannel::Orm => mat.metallic_roughness_texture = digest,
+                    }
+                    fields_auto_populated.push(format!("mat[{idx}].{field_name}"));
+                }
+            }
+            if opts.emit_exr_16bit {
+                let exr = cook_exr_16bit_layer(&recipe, base_res, base_res, tile_size, 0, 0)?;
+                let exr_path = opts.out_dir.join("textures").join("exr").join(format!("{}.exr", sha256_hex(&exr)));
+                if write_cas(&exr_path, &exr, &mut written_cas)? { cooked_exr_files.push(exr_path); }
+            }
+        }
+        if mat.height_scale > 0.0 && !is_zero_digest(&mat.normal_texture) && !mat.occlusion_red_height && !mat.normal_alpha_height {
+            mat.normal_alpha_height = true;
+            fields_auto_populated.push(format!("mat[{idx}].normal_alpha_height"));
+        }
+        let pname = biosphere_profile.as_ref().map_or_else(|| wave_matter_preset_name(arch), |bp| bp.mm64_preset);
+        let preset = WaveMatterPreset::by_name(pname).ok_or_else(|| format!("Unknown WaveMatterPreset '{pname}'"))?;
+        mm64_bindings.push(Mat5MatterEmfBinding::from_preset(mat.id, &preset));
+    }
+
+    let mut final_10d = if had_materials || (!ranges.is_empty() && mesh_index_count > 0) {
+        rebuild_10d_with_mat5(&upgraded.bytes, &mats, &ranges, mesh_index_count)?
+    } else {
+        upgraded.bytes
+    };
+    match seal_10d_txvr_hints(&final_10d, base_res as u16) {
+        Ok((sealed, count)) => {
+            if count > 0 { final_10d = sealed; }
+        }
+        Err(e) => {
+            return Err(format!("Failed sealing TXVR (0x0412) hints on enriched .10d: {e}"));
+        }
+    }
+    let final_hdr = Container10dHeader::parse(&final_10d).map_err(|e| format!("post-enrichment header: {e:?}"))?;
+    if compute_whole_file_crc32c(&final_10d) != final_hdr.header_crc32c {
+        return Err("post-enrichment 10d whole-file CRC-32C mismatch".into());
+    }
+    write_create_only(&enriched_10d_path, &final_10d)?;
+
+    let mm64_len = mat5_matter_emf_encoded_len(mm64_bindings.len()).ok_or("MM64 size overflow")?;
+    let mut mm64_bytes = vec![0u8; mm64_len];
+    let mm64_written = encode_mat5_matter_emf_sidecar(&mm64_bindings, &mut mm64_bytes)
+        .map_err(|e| format!("MM64 encode: {e:?}"))?;
+    mm64_bytes.truncate(mm64_written);
+    write_create_only(&mm64_path, &mm64_bytes)?;
+
+    let rig = recommend_scene_rig(primary_archetype, opts.tier);
+    let rig_bytes = encode_realism_rig_yaml_ld(&canonical_uri, &rig)?;
+    write_create_only(&rig_path, &rig_bytes)?;
+    let rig_vibe_bytes = encode_realism_rig_vibe(&rig);
+    write_create_only(&rig_vibe_path, &rig_vibe_bytes)?;
+
+    let input_sha256_after = sha256_hex(&fs::read(&opts.input_path).map_err(|e| format!("re-read input: {e}"))?);
+    let master_immutable = input_sha256_after == input_sha256_before;
+    if !master_immutable { return Err("Source master .10d SHA-256 changed during enrichment".into()); }
+
+    Ok(AutoRealismReport {
+        schema: "qualia.synth.auto-realism.report/v1".into(),
+        input_sha256_before, input_sha256_after, master_immutable,
+        enriched_10d_path, mm64_sidecar_path: Some(mm64_path), realism_rig_path: rig_path,
+        realism_rig_vibe_path: rig_vibe_path,
+        materials_processed: mats.len(), archetypes_applied, fields_auto_populated,
+        cooked_ktx2_files, cooked_exr_files, cooked_dag_recipes,
+        biosphere_profile, sclerophyll_profile, foliage_card_stats,
+        techniques_active: technique_catalog().len(),
+    })
+}

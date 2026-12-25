@@ -5,13 +5,13 @@ description: Produce Synth / Hypermedia assets from Antigravity. Use when making
 
 # Synth Studio for Antigravity
 
-Webizen AI Synth 0.0.41.23 is the development tool (produce / preview / compile). QualiaPortal plus the world host is the visitor runtime. Hypermedia is the studio. A `.vibe` names the work. Do not add a Rust compiler per species or organ.
+Webizen AI Synth 0.0.41.35 is the development tool (produce / preview / compile). QualiaPortal plus the world host is the visitor runtime. Hypermedia is the studio. A `.vibe` names the work. Do not add a Rust compiler per species or organ.
 
 Always-on digest: `C:\github\synth\GEMINI.md`. House rules: `C:\github\synth\AGENTS.md`. **Category tables:** `C:\github\synth\agent-instructions/<category>.md` (index `agent-instructions/README.md`). Open only the category you are producing.
 
 **Find work with `synth_find`** (`q=xpbd`, `nla`, `ik`, `navmesh`, `camera`, `input`, `gis`, `osm`, `n3`, `sparql`, `hmc`). CLI: `synth find xpbd`. Then open the matching category file. Function-level index: `C:\github\hypermedia-production\audit-docs\FUNCTIONS.md`.
 
-Counts must match: `OPERATIONS.len() == ontology::MORPHISMS.len() == 432` (`150` baseline + `282` expansion, `ONTOLOGY_NQUINS.len() == 1296`). Trust `AGENTS.md` over a connected MCP binary whose tool description still says 114, 148, 150, 390, or 400.
+Counts must match: `OPERATIONS.len() == ontology::MORPHISMS.len() == 1186` (`150` base + `1,036` expansion across `84` categories, `ONTOLOGY_NQUINS.len() == 3558`). Trust `AGENTS.md` over a connected MCP binary whose tool description still says 114, 148, 150, 390, 400, or 432.
 
 Author logic as N3 (N3Logic + SHACL). Add scene assets as external HMC / `.10d` / `.q42` files; the host does not rebuild.
 - **Holographic 10D v2 Primacy (`HOLO` `0x0306`):** Every sealed `.10d` carries `FIELD_KIND_HOLOGRAPHIC_PHASE_SPACE` (`0x0306`, `M64HoloRecord` + `EulerianWavefieldRecord`), scale-space harmonic LODs $k=0..K$, Hamiltonian stationary-action trajectories ($\delta S = 0$), and two-tier constituency (`AREF`/`IOVR`/`INST`). Analytic `.10d` containers without explicit triangle soup synthesize a 12-triangle proxy lens on decode for Etalon's `< 32`-step raymarcher.
@@ -25,7 +25,7 @@ Author logic as N3 (N3Logic + SHACL). Add scene assets as external HMC / `.10d` 
 
 Workspace config: `.agents/mcp_config.json`. Plugin: `.agents/plugins/synth-qualia/`. SDK: `vendor/antigravity/synth_local.py`. Global: `~/.gemini/config/mcp_config.json`.
 
-Start with `synth_find`. Also: `synth_ontology_morphisms`, `synth_operations`, `synth_operation_contracts` (paged: `category`, `id`, `q`, `offset`, `limit`, `detail=ids|summary|full`; default 40 summaries), `synth_produce_present`, `synth_compile_q42`, `synth_operator_status`, `synth_production_rules`, `synth_bookmarks`, `synth_jobs`, `synth_capabilities`, `vibe_invoke`, `vibe_catalog`, and QualiaDB graph tools (`query_sparql`, `query_graph`, `ingest_ontology`, `parse_rdf`).
+Start with `synth_find`. Also: `synth_ontology_morphisms`, `synth_operations`, `synth_operation_contracts` (paged: `category`, `id`, `q`, `offset`, `limit`, `detail=ids|summary|full`; default 40 summaries), `synth_produce_present`, `synth_compile_q42`, `synth_operator_status`, `synth_production_rules`, `synth_bookmarks`, `synth_jobs`, `synth_capabilities`, `synth_story_*` (`init`, `ingest`, `adapt_audience`, `bible`, `script`, `previs`, `burst`, `assemble`), pipeline tools (`synth_qprod`, `synth_cook_dag`, `synth_upgrade_assets`, `synth_build_cotter_watercourse`, `synth_burst_offload`, `synth_h6_master_export`, `synth_hero_materials`, `synth_auto_realism` — 36-technique PBR/cinematography & 11-guild foliage/flora/fungi/lichen/bryophyte/kelp pipeline), `vibe_invoke`, `vibe_catalog`, and QualiaDB graph tools (`query_sparql`, `query_graph`, `ingest_ontology`, `parse_rdf`).
 
 Asset morphisms run through `capability.invoke` inside `synth_produce_present` (production AssetHost). `vibe_invoke` / `vibe_catalog` use a generic Poet snapshot.
 
@@ -49,7 +49,7 @@ New-Item -ItemType Directory -Force -Path (Split-Path $run) | Out-Null
 
 ## Modelling
 
-The catalog is **400** morphisms (`150` base + `250` expansion across `58` categories). Call `synth_find`, then open `agent-instructions/<category>.md` (and `agent-instructions/README.md`). Grep `audit-docs/FUNCTIONS.md` before saying a function does not exist.
+The catalog is **1,186** morphisms (`150` base + `1,036` expansion across `84` categories and `3,558` `NQuin48` triples). Call `synth_find`, then open `agent-instructions/<category>.md` (and `agent-instructions/README.md`). Grep `audit-docs/FUNCTIONS.md` before saying a function does not exist.
 
 A named organ (heart, lung, eye) is a vibe that lofts/revolves/booleans those parts. Do not call `hypermedia.manifold.compile_vertebrate_anatomy_10d` for a recognisable organ. That morphism currently emits an ellipsoid.
 

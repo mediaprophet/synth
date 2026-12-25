@@ -54,31 +54,31 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/qualiaDB
-          ref: d0527edeece4824e078e6af6561c91626b32065b
+          ref: a60fa5b18e557f7c9e24025cd813e3beec1b5734
           path: qualiaDB
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/anvil
-          ref: 1280ad7640b85444279f9ce16eb7c94c6635b820
+          ref: 4f41c2907a5ef433ab8c28d8d160a275f82c632f
           path: anvil
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/hypermedia-production
-          ref: 967db6b0fcbf7e7c93a2126041c3a5b35d42ae13
+          ref: 9c3f0203cc38e4ec6efe0d90fd603ca3459c9e12
           path: hypermedia-production
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/Aether
-          ref: 67bbb813cc64bd12d3f64acf12214bb48f40b989
+          ref: 7d159eae51d2dc41cc07227352ad49e3b40f90bd
           path: Aether
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/etalon
-          ref: 7559e32d4c4802a7cfcb3cb165d9355c1a35e379
+          ref: 42b9698349358c40a68bad88a2f5ffd127e07b5d
           path: etalon
 
       - name: Install Rust toolchain
@@ -142,6 +142,7 @@ jobs:
             - **1,186-Morphism Studio (`84` Categories, `3,558` `NQuin48` Triples):** Holographic 10D v2 (`HOLO` `0x0306`), two-tier `AREF`/`IOVR`/`INST` constituency, 7-layer `L0`–`L6` (`L6QuantumPhysics`) manifests, `ShEx -> N3Logic -> SHACL` anatomical/pathological topology validation, and fail-closed `source-asset-licensing.n3` 3D conversion.
             - **4-Layer `.emf` Spectral Wave-Optics WESL Pipeline (`Q42EMF64` v4):** 4-wavelength Hero Wavelength Spectral Sampling, Cauchy/Sellmeier dispersion & polarized complex Fresnel Stokes transport, 3-tier boundary collapse (`Rgba16Float` `CIE 1931 XYZ -> Rec.2020 -> AgX`, `[UV, PAR, NIR, Thermal_LWIR]` ecological irradiance, offline `OpenEXR 2.0` / `.emf`), 256 WESL archetypes (`H0`–`H5` + Mobile WebGL2 ES 3.00).
             - **8-Tool Multi-Scene Storytelling Pipeline (`synth story` CLI & `synth_story_*` MCP):** `SanctuaryScrubberGate` zero-raw-PII ingress, binary `story_bible.q42` SHACL continuity + `QECP-87` natural-person voice/likeness consent vault, Colab Wave v3 per-shot resumable checkpoints, `OpenEXR 2.0` HDR16F, `.qac` v1 Ambisonic HOA + EBU R128 + ITU-R BS.1770-4, `QBDL` v1 `StoryMaster.hmc`, frame-sequence ITU-R BT.1702 Harding PSE QC, CMAF `.m4s`, `EPUB 3.3` + SMIL 3.0, and `PDF/X-4`.
+            - **WP-SOTA-01..23 & v1.9 Production Pipeline:** Executable 9-stage `qprod` (`WP-V19-04`), read-only `cook-dag` (`H0`–`H6` SVT KTX2/EXR), batch `upgrade-assets` (`.qar` cold-backup + `M0`–`M3` `OntologicalIndex` + domain-scoped flora/terrain migration), `burst-offload` (`QECP-87` derived-cache provenance), `h6-master-export` (N-tile EXR + `< 1 LSB` seam gate + Harding `< 3 Hz` + HOA/WFS `.qac`), `hero-materials` (32-material catalog & Phase 3 vertical slice), `build-cotter-watercourse`, and `Aether` `WP-SOTA-18` look-dev/hospitality lens controls.
 
             ### Installers (Preferred for First Install)
             - Windows (`x86_64`): `WebizenAI-Synth-Setup-windows-x86_64.exe`
@@ -207,36 +208,37 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/qualiaDB
-          ref: d0527edeece4824e078e6af6561c91626b32065b
+          ref: a60fa5b18e557f7c9e24025cd813e3beec1b5734
           path: qualiaDB
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/anvil
-          ref: 1280ad7640b85444279f9ce16eb7c94c6635b820
+          ref: 4f41c2907a5ef433ab8c28d8d160a275f82c632f
           path: anvil
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/hypermedia-production
-          ref: 967db6b0fcbf7e7c93a2126041c3a5b35d42ae13
+          ref: 9c3f0203cc38e4ec6efe0d90fd603ca3459c9e12
           path: hypermedia-production
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/qap-compiler
+          ref: eeb980c5b191478b4052a37d85c40109368b1558
           path: qap-compiler
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/Aether
-          ref: 67bbb813cc64bd12d3f64acf12214bb48f40b989
+          ref: 7d159eae51d2dc41cc07227352ad49e3b40f90bd
           path: Aether
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/etalon
-          ref: 7559e32d4c4802a7cfcb3cb165d9355c1a35e379
+          ref: 42b9698349358c40a68bad88a2f5ffd127e07b5d
           path: etalon
 
       - name: Install Rust toolchain

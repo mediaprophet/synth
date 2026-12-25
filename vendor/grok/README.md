@@ -2,7 +2,7 @@
 
 Antigravity’s SDK is `vendor/antigravity-sdk-python`. This directory is the Grok equivalent: MCP wiring, a Grok skill, and a JSON invoke helper. It does not add a modeller. Hypermedia morphisms stay in Synth; Grok calls them.
 
-Catalog: **1,186** morphisms (`OPERATIONS.len() == ontology::MORPHISMS.len() == 1186`, 150 legacy seed + 1,036 expansion across 84 categories, 3,558 NQuin48). Canonical contract: `C:\github\synth\AGENTS.md`. Public identity: **0.0.41.23**.
+Catalog: **1,186** morphisms (`OPERATIONS.len() == ontology::MORPHISMS.len() == 1186`, 150 legacy seed + 1,036 expansion across 84 categories, 3,558 NQuin48). Canonical contract: `C:\github\synth\AGENTS.md`. Public identity: **0.0.41.35**.
 
 ## What this gives Grok
 
@@ -36,7 +36,7 @@ C:\github\synth\target-studio\debug\synth.exe
 Do not rebuild into `target` or `target-studio`. Default command in `config.toml` is the isolated preview CLI, measured 2026-11-17:
 
 ```
-C:\github\synth\target-prod\debug\synth-mcp-04123.exe mcp
+C:\github\synth\target-prod\debug\synth-mcp.exe mcp
 ```
 
 `synth operations` on that binary reports `"count": 1186`. `target-studio` is the locked live Studio process.
