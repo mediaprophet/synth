@@ -9,7 +9,7 @@ pub fn run() {
     crate::session_admission::init_gpu_policy_on_startup();
     let args: Vec<String> = std::env::args().skip(1).collect();
     let result = if args.is_empty() || args.as_slice() == ["--help"] {
-        println!("Synth commands:\n  find            Search QualiaDB/Etalon/Hypermedia morphisms and MCP tools (synth find xpbd)\n  capabilities    Inspect the admitted Vibe SDK providers and the product card (development tool)\n  ontology        Inspect the category-theoretic ontology taxonomy and morphisms\n  operations      List shared-library asset operations and ontological contracts\n  profiles        List available production profiles\n  mcp             Run the comprehensive QualiaDB + Synth MCP JSON-RPC 2.0 server over stdio\n  mcp-tools       Print the unified QualiaDB + Synth MCP tool catalogue as JSON\n  story           Multi-scene storytelling pipeline (init, ingest, adapt-audience, bible, script, previs, burst, assemble)\n  env             Bootstrap and inspect Synth's self-produced tray & studio environment\n  serve           Run the local Synth Studio HTTP workbench (default: 8787)\n  operator        Webizen AI Synth operator at /operator\n  workspace       Configure external production output root (e.g. C:\\synth-output), project/run layout, and garbage cleanup\n  gpu             Inspect or select GPU adapter preference (discrete-only, discrete, integrated, name:<gpu>) and backend (vulkan, cuda, dx12, metal, gl)\n  bookmark        Semantic datasource bookmarks in .synth/\n  colab           Google Colab Ultra heavy-compute burst extension (TRELLIS.2-4B 3D O-Voxel & High-RAM .q42 compilation)\n  job             Download / wrap / compile jobs with a scheduler\n  compile         Compile an ontology/RDF file (.owl/.rdf/.xml/.n3/.ttl/.nt/.nq/.trig/.jsonld/.yaml) into a .q42 volume via QualiaDB\n  sparql          Query a .q42 volume, resident graph, or remote/bookmarked SPARQL endpoint\n  update          Check GitHub tags; verify/apply a signed release\n  convert-3d      Convert an existing 3D file (.glb/.gltf, .obj, .stl, legacy .10d) to Holographic .10d v2 + license contract\n  validate-model  Run computational model form validation (REQ-8.1)\n  verify-outputs  Run multi-format output & render verification (REQ-9.1)\n  changelog       Inspect or update signed SVN-style changelog & dual-regime license contract (REQ-6)\n  sessions        Inspect multi-agent resource admission slots & GPU runtime profile (REQ-4 & REQ-5)\n  tray            Launch the Webizen AI Synth resident tray & studio (requires native-ui feature)\n  produce         Generate or strictly reopen an asset HMC\n  present         Generate a self-contained HTML showcase for Antigravity / Browser Preview\n  preview         Render .10d PNGs and interactive HTML turntable/motion scrubber");
+        println!("Synth commands:\n  find            Search QualiaDB/Etalon/Hypermedia morphisms and MCP tools (synth find xpbd)\n  capabilities    Inspect the admitted Vibe SDK providers and the product card (development tool)\n  ontology        Inspect the category-theoretic ontology taxonomy and morphisms\n  operations      List shared-library asset operations and ontological contracts\n  profiles        List available production profiles\n  mcp             Run the comprehensive QualiaDB + Synth MCP JSON-RPC 2.0 server over stdio\n  mcp-tools       Print the unified QualiaDB + Synth MCP tool catalogue as JSON\n  story           Multi-scene storytelling pipeline (init, ingest, adapt-audience, bible, script, previs, burst, assemble)\n  env             Bootstrap and inspect Synth's self-produced tray & studio environment\n  serve           Run the local Synth Studio HTTP workbench (default: 8787)\n  operator        Webizen AI Synth operator at /operator\n  workspace       Configure external production output root (e.g. C:\\synth-output), project/run layout, and garbage cleanup\n  gpu             Inspect or select GPU adapter preference (discrete-only, discrete, integrated, name:<gpu>) and backend (vulkan, cuda, dx12, metal, gl)\n  bookmark        Semantic datasource bookmarks in .synth/\n  colab           Google Colab Ultra heavy-compute burst extension (TRELLIS.2-4B 3D O-Voxel & High-RAM .q42 compilation)\n  job             Download / wrap / compile jobs with a scheduler\n  compile         Compile an ontology/RDF file (.owl/.rdf/.xml/.n3/.ttl/.nt/.nq/.trig/.jsonld/.yaml) into a .q42 volume via QualiaDB\n  sparql          Query a .q42 volume, resident graph, or remote/bookmarked SPARQL endpoint\n  update          Check GitHub tags; verify/apply a signed release\n  convert-3d      Convert an existing 3D file (.glb/.gltf, .obj, .stl, legacy .10d) to Holographic .10d v2 + license contract\n  validate-model  Run computational model form validation (REQ-8.1)\n  verify-outputs  Run multi-format output & render verification (REQ-9.1)\n  changelog       Inspect or update signed SVN-style changelog & dual-regime license contract (REQ-6)\n  sessions        Inspect multi-agent resource admission slots & GPU runtime profile (REQ-4 & REQ-5)\n  scaffold        Transpile SceneIR JSON into Etalon VibeScript + NQuins and verify 4-view parity (p64-forge)\n  forge           Emit dual Path C1/C2 P64 compilation jobs and verify Qwen4 <-> Gemma 4 retargeting (p64-forge)\n  arena           Run all 5 Section 7.1 P64 acceptance gates before ML-DSA-65 cartridge signing (p64-forge)\n  tray            Launch the Webizen AI Synth resident tray & studio (requires native-ui feature)\n  produce         Generate or strictly reopen an asset HMC\n  present         Generate a self-contained HTML showcase for Antigravity / Browser Preview\n  preview         Render .10d PNGs and interactive HTML turntable/motion scrubber");
         asset_cli::run(&["--help".into()])
     } else if args.first().is_some_and(|arg| arg == "story") {
         crate::story::run_story_cli(&args[1..])
@@ -346,6 +346,8 @@ pub fn run() {
         {
             Err("Native `.10d` preview requires a native build with --features preview".to_owned())
         }
+    } else if args.first().is_some_and(|arg| matches!(arg.as_str(), "scaffold" | "forge" | "arena")) {
+        run_p64_forge_subcommand(&args)
     } else {
         asset_cli::run(&args)
     };
@@ -736,3 +738,74 @@ fn run_bioportal_cli(args: &[String]) -> Result<(), String> {
     );
     Ok(())
 }
+
+fn run_p64_forge_subcommand(args: &[String]) -> Result<(), String> {
+    let cmd = args.first().map(String::as_str).unwrap_or("");
+    if args[1..].iter().any(|a| a == "--help" || a == "-h") {
+        let usage = match cmd {
+            "scaffold" => "Usage: synth scaffold --scene-ir SCENE_IR.json [--parity-report PARITY.json]",
+            "forge" => "Usage: synth forge --bundle BUNDLE.json [--host qwen4|gemma4|qwen35|micro] [--retarget-gemma4] [--sample-out TEXT]",
+            _ => "Usage: synth arena --input ARENA_INPUT.json",
+        };
+        println!("{usage}");
+        return Ok(());
+    }
+    #[cfg(not(feature = "p64-forge"))]
+    {
+        let _ = cmd;
+        Err("`synth scaffold|forge|arena` requires building with `--features p64-forge` (or run `cargo test -p synth-p64-forge`)".to_owned())
+    }
+    #[cfg(feature = "p64-forge")]
+    {
+        run_p64_forge_enabled(cmd, &args[1..])
+    }
+}
+
+#[cfg(feature = "p64-forge")]
+fn run_p64_forge_enabled(cmd: &str, args: &[String]) -> Result<(), String> {
+    let flag_val = |flag: &str| -> Option<String> {
+        args.windows(2).find(|w| w[0] == flag).map(|w| w[1].clone())
+    };
+    match cmd {
+        "scaffold" => {
+            let scene_path = flag_val("--scene-ir").ok_or("Usage: synth scaffold --scene-ir SCENE_IR.json [--parity-report PARITY.json]")?;
+            let scene_raw = std::fs::read_to_string(&scene_path).map_err(|e| e.to_string())?;
+            let parity_raw = match flag_val("--parity-report") {
+                Some(p) => Some(std::fs::read_to_string(&p).map_err(|e| e.to_string())?),
+                None => None,
+            };
+            let res = synth_p64_forge::run_scaffold(&scene_raw, parity_raw.as_deref()).map_err(|e| e.to_string())?;
+            println!("{}", serde_json::to_string_pretty(&res).map_err(|e| e.to_string())?);
+            Ok(())
+        }
+        "forge" => {
+            let bundle_path = flag_val("--bundle").ok_or("Usage: synth forge --bundle BUNDLE.json [--host qwen4|gemma4|qwen35|micro] [--retarget-gemma4] [--sample-out TEXT]")?;
+            let bundle_raw = std::fs::read_to_string(&bundle_path).map_err(|e| e.to_string())?;
+            let bundle: synth_p64_forge::forge::ForgeDomainBundle = serde_json::from_str(&bundle_raw).map_err(|e| e.to_string())?;
+            let host = match flag_val("--host").as_deref().unwrap_or("qwen4") {
+                "gemma4" => synth_p64_forge::forge::HostArchTag::Gemma4UnifiedMoe.to_runtime(),
+                "qwen35" => synth_p64_forge::forge::HostArchTag::Qwen35CompactVlm.to_runtime(),
+                "micro" => synth_p64_forge::forge::HostArchTag::QualiaMicroP64.to_runtime(),
+                _ => synth_p64_forge::forge::HostArchTag::Qwen4HybridGdnMoe.to_runtime(),
+            };
+            let retarget = if args.iter().any(|a| a == "--retarget-gemma4") { Some([0x44u8; 32]) } else { None };
+            let sample = flag_val("--sample-out").unwrap_or_else(|| "direction aura canopy_ambient { target_cohort_id: 0 }".to_owned());
+            let out = synth_p64_forge::forge::run_forge(&bundle, host, [0x40u8; 32], retarget, &sample).map_err(|e| e.to_string())?;
+            println!("{}", serde_json::to_string_pretty(&out).map_err(|e| e.to_string())?);
+            Ok(())
+        }
+        "arena" => {
+            let input_path = flag_val("--input").ok_or("Usage: synth arena --input ARENA_INPUT.json")?;
+            let raw = std::fs::read_to_string(&input_path).map_err(|e| e.to_string())?;
+            let input: synth_p64_forge::arena::ArenaInput = serde_json::from_str(&raw).map_err(|e| e.to_string())?;
+            let rep = synth_p64_forge::arena::run_arena_with_seed(&input, [0x42u8; 32]).map_err(|e| e.to_string())?;
+            println!("{}", serde_json::to_string_pretty(&rep).map_err(|e| e.to_string())?);
+            if !rep.all_gates_passed {
+                return Err("synth arena acceptance gates failed (ML-DSA-65 signing blocked)".to_owned());
+            }
+            Ok(())
+        }
+        _ => Err(format!("Unknown p64-forge command: {cmd}")),
+    }
+}
+

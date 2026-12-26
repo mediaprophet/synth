@@ -1,0 +1,148 @@
+# Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0 during active development, transitioning to finite-recoupment commercial licensing (https://github.com/mediaprophet/license — free for natural persons; preserving moral and material interests under UDHR Art. 27(2) and ICESCR Art. 15(1)(c)).
+
+import "vibe:0.3/nquin" as nquin;
+requires [
+    capability("capability.invoke"),
+    capability("aura.validate"),
+    capability("pulse.publish", topic: "monaro/alpine_clearing/alerts")
+];
+
+// Canonical Section 2.3 AlpineRidgeClearing Pilot Cartridge (Monaro Snow Gum Clearing)
+let parity = nquin.wire.compute_wire_parity([77, 111, 110, 97, 114, 111]);
+
+let scene_ontology_bindings = {
+    "dcterms:title": "Monaro Snow Gum Alpine Ridge Clearing (Section 2.3)",
+    "prov:wasAttributedTo": "did:qualia:person:timothy-charles-holborn",
+    "env:maturityLevel": "env:ComputedVerified",
+    "lic:usageFramework": "https://github.com/mediaprophet/license",
+    "fauna:behaviouralModel": "<https://qualia.org/models/AlpineRidgeClearing#p64>",
+    "fauna:lodPolicy": "env:MatryoshkaProgressiveLoD",
+    "coordinate_system": "y_up_etalon",
+    "trunk_uri": "qualia://p64/fundamentals-qwen4/v5",
+    "leaf_uri": "qualia://p64/monaro-flora-qwen4/v5"
+};
+
+cohort SnowGumCohort {
+    cohort_id: 2,
+    name: "SnowGumCohort",
+    taxon_or_species: "Eucalyptus pauciflora",
+    taxon_uri: "http://purl.obolibrary.org/obo/NCBITaxon_87675",
+    biological_class: "46,XX",
+    diameter_min_m: 0.018,
+    diameter_max_m: 0.072,
+    matter_id: 4,
+    asset_uri: "qualia://assets/eucalyptus_pauciflora_snow_gum.m64",
+    traits: ["PendulousFalcateLanceolate", "DoubleSidedAlphaCutoutTranslucency", "SmoothRibboningMottled"],
+    wind_coupled: true,
+    emf_vec4_0: [0.220000, 0.680000, 0.920000, 0.040000],
+    emf_vec4_1: [1520.000000, 0.160000, 4.100000, 285.150000]
+}
+
+cohort EasternGreyMob {
+    cohort_id: 3,
+    name: "EasternGreyMob",
+    taxon_or_species: "Macropus giganteus",
+    taxon_uri: "http://purl.obolibrary.org/obo/NCBITaxon_9317",
+    behavioural_model_uri: "qualia://assets/macropus_giganteus_v1.hmc#p64",
+    lod_policy: "env:MatryoshkaProgressiveLoD",
+    ethology_cartridge_uri: "qualia://p64/macropus-giganteus-ethology/v5",
+    individuals: [
+        { id: "doe_alpha_01", biological_class: "46,XX", initial_lod: 2, posture_id: 0 },
+        { id: "buck_sentinel_02", biological_class: "46,XY", initial_lod: 1, posture_id: 1 },
+        { id: "doe_forager_03", biological_class: "46,XX", initial_lod: 3, posture_id: 0 }
+    ],
+    cue_cadence_hz_range: [0.1, 0.5],
+    kinematic_tick_hz: 60
+}
+
+direction aura monaro_ridge_breeze {
+    origin: [0.000000, 4.500000, 0.000000],
+    influence_radius: 48.000000,
+    wind_vector: [4.200000, 0.150000, 0.800000],
+    gust_hz: 0.450000,
+    phase_rad: 0.000000,
+    target_cohort_id: 2
+}
+
+direction pulse WesterlyGustAndAcousticAlert {
+    origin: [-14.000000, 2.200000, 0.000000],
+    influence_radius: 42.000000,
+    wind_vector: [11.500000, 0.400000, 1.250000],
+    gust_hz: 1.350000,
+    phase_rad: 1.570796,
+    target_cohort_id: 3,
+    acoustic_asset_uri: "qualia://assets/macropus_alarm_thump.qac",
+    trigger_posture_id: 1,
+    flight_threshold_ms: 9.500000
+}
+
+let etalon_nodes = [
+    {
+        id: "GraniteOutcrop",
+        asset_uri: "qualia://assets/monaro_granite_outcrop.hmc",
+        ontology_uri: "http://purl.obolibrary.org/obo/ENVO_01000253",
+        position: [3.400000, 0.000000, -1.800000],
+        quat_xyzw: [0.000000, 0.173648, 0.000000, 0.984808],
+        scale: [1.000000, 1.000000, 1.000000],
+        aabb_min: [1.200000, 0.000000, -3.600000],
+        aabb_max: [5.600000, 1.850000, 0.100000],
+        emf_vec4_0: [0.340000, 0.560000, 0.910000, 0.000000],
+        emf_vec4_1: [790.000000, 0.080000, 4.900000, 286.150000],
+        inline_vertex_count: 0
+    },
+    {
+        id: "SnowGumCanopyHero",
+        asset_uri: "qualia://assets/eucalyptus_pauciflora_snow_gum.m64",
+        ontology_uri: "http://purl.obolibrary.org/obo/NCBITaxon_87675",
+        biological_class: "46,XX",
+        morphology_traits: ["PendulousFalcateLanceolate", "DoubleSidedAlphaCutoutTranslucency", "SmoothRibboningMottled"],
+        position: [-2.100000, 0.000000, 1.400000],
+        quat_xyzw: [0.000000, 0.382683, 0.000000, 0.923880],
+        scale: [1.000000, 1.000000, 1.000000],
+        aabb_min: [-4.600000, 0.000000, -1.100000],
+        aabb_max: [0.400000, 6.400000, 3.900000],
+        emf_vec4_0: [0.220000, 0.680000, 0.920000, 0.040000],
+        emf_vec4_1: [1520.000000, 0.160000, 4.100000, 285.150000],
+        inline_vertex_count: 0
+    },
+    {
+        id: "EasternGreyMobAnchor",
+        asset_uri: "qualia://assets/macropus_giganteus_v1.hmc#p64",
+        ontology_uri: "http://purl.obolibrary.org/obo/NCBITaxon_9317",
+        biological_class: "46,XY",
+        position: [0.600000, 0.000000, 3.200000],
+        quat_xyzw: [0.000000, -0.258819, 0.000000, 0.965926],
+        scale: [1.000000, 1.000000, 1.000000],
+        aabb_min: [-1.400000, 0.000000, 1.600000],
+        aabb_max: [2.600000, 1.650000, 4.800000],
+        emf_vec4_0: [0.280000, 0.640000, 0.950000, 0.010000],
+        emf_vec4_1: [3470.000000, 0.220000, 5.200000, 309.650000],
+        inline_vertex_count: 0
+    }
+];
+
+let etalon_lights = [
+    { id: "monaro_alpine_sun", position: [18.0, 28.0, 14.0], direction: [-0.45, -0.80, -0.39], irradiance_wm2: 1040.0, decay: 2 }
+];
+
+let alarm_thump_qac = capability.invoke("hypermedia.acoustics.synthesize_tone", {
+    frequency: 92.0,
+    sample_rate: 48000,
+    frames: 14400,
+    amplitude: 0.65
+});
+
+effect fn emit_gust_acoustic_alert(wind_ms: f64) budget(steps: 12000) -> Result<Receipt, string> {
+    if wind_ms < 9.5 {
+        return Ok(receipt_empty());
+    }
+    aura.validate(monaro_ridge_breeze, AlpineRidgeClearingShape)?;
+    effect pulse.publish("monaro/alpine_clearing/alerts", {
+        event: "WesterlyGustAndAcousticAlert",
+        target_cohort_id: 3,
+        target_posture_id: 1,
+        wind_speed_ms: wind_ms,
+        wire_parity: parity
+    })?;
+    return Ok(receipt_empty());
+}

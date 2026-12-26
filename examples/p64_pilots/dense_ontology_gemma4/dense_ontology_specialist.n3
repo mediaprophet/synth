@@ -1,0 +1,94 @@
+# Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0 during active development, transitioning to finite-recoupment commercial licensing (https://github.com/mediaprophet/license — free for natural persons; preserving moral and material interests under UDHR Art. 27(2) and ICESCR Art. 15(1)(c)).
+
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix odrl:    <http://www.w3.org/ns/odrl/2/> .
+@prefix log:     <http://www.w3.org/2000/10/swap/log#> .
+@prefix math:    <http://www.w3.org/2000/10/swap/math#> .
+@prefix p64:     <https://ns.qualia.org/p64#> .
+@prefix q42:     <https://ns.qualia.org/q42#> .
+@prefix env:     <https://ns.qualia.org/environment#> .
+@prefix lic:     <https://ns.qualia.org/license#> .
+@prefix pc:      <https://ns.webcivics.net/permissive-commons/> .
+@prefix values:  <https://ns.webcivics.net/values/> .
+
+# =============================================================================
+# Pilot Cartridge 2: Dense Ontology Formal Deduction Leaf (Gemma 4 26B-A4B)
+# Orthogonal leaf rank r=16 stacked onto fundamentals-gemma4.p64 trunk (r=64).
+# Shares exact canonical seed corpus root with Qwen4 via SymbolicBusFrame.
+# =============================================================================
+
+<qualia://p64/dense-ontology-gemma4/v5>
+    a p64:SpecialistLeafCartridge ;
+    dcterms:title "Dense Ontology Formal Deduction Specialist (Gemma 4 26B-A4B)" ;
+    prov:wasAttributedTo <did:qualia:person:timothy-charles-holborn> ;
+    env:maturityLevel env:ComputedVerified ;
+    lic:usageFramework <https://github.com/mediaprophet/license> ;
+    p64:executionModality p64:HostLoRaStack ;
+    p64:hostFamilyArch p64:Gemma4UnifiedMoe ;
+    p64:parentTrunk <qualia://p64/fundamentals-gemma4/v5> ;
+    p64:orthogonalLeafRank 16 ;
+    p64:symbolicBusParityHost p64:Qwen4HybridGdnMoe .
+
+q42:DenseDeductionEpisode a rdfs:Class , sh:NodeShape ;
+    rdfs:label "Formal SHACL and N3Logic Deduction Episode" .
+
+q42:DenseDeductionShape a sh:NodeShape ;
+    sh:targetClass q42:DenseDeductionEpisode ;
+    sh:property q42:Ded-nquinCount , q42:Ded-arenaLimit , q42:Ded-maturity , q42:Ded-cborTag ;
+    sh:not q42:Ded-notNaturalPerson ;
+    sh:message "Formal deduction episodes require bounded NQuin fanout within the 42 MiB SLG arena, CBOR-LD 0xD90501 framing, and explicit maturity." .
+
+q42:Ded-notNaturalPerson a sh:NodeShape ;
+    sh:class values:NaturalPerson ;
+    sh:message "Formal deduction state MUST NOT reify a living NaturalPerson as a thing." .
+
+q42:Ded-nquinCount a sh:PropertyShape ;
+    sh:path q42:nquinRecordCount ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 873813 .
+q42:Ded-arenaLimit a sh:PropertyShape ;
+    sh:path q42:arenaBudgetBytes ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:datatype xsd:integer ; sh:maxInclusive 44040192 .
+q42:Ded-maturity a sh:PropertyShape ;
+    sh:path env:maturityLevel ; sh:minCount 1 ;
+    sh:in ( env:DraftScaffold env:ComputedVerified env:HumanAttested ) .
+q42:Ded-cborTag a sh:PropertyShape ;
+    sh:path q42:cborLdTagHex ; sh:hasValue "0xD90501" ; sh:minCount 1 .
+
+# --- Formal Epistemic Abstention & Cross-Host Symbolic Closure Rules ---------
+
+{
+    ?ep a q42:DenseDeductionEpisode ;
+        env:maturityLevel env:DraftScaffold .
+} => {
+    ?ep p64:deductionVerdict p64:AbstainUnverified ;
+        p64:emitBusFrame p64:NQuinAssertion .
+} .
+
+{
+    ?ep a q42:DenseDeductionEpisode ;
+        env:maturityLevel ?m ;
+        q42:cborLdTagHex "0xD90501" ;
+        q42:arenaBudgetBytes ?bytes .
+    ?m log:notEqualTo env:DraftScaffold .
+    ?bytes math:notGreaterThan 44040192 .
+} => {
+    ?ep p64:deductionVerdict p64:AdmittedWithin42MiB ;
+        p64:symbolicBusTarget p64:Qwen4HybridGdnMoe .
+} .
+
+# --- Permissive Commons Discharge & 4-Class Pool Conservation Deduction ------
+
+{
+    ?ledger a lic:CartridgeRecoupmentLedger ;
+            pc:amountCompensated ?paid ;
+            pc:obligationCost ?cap .
+    ?paid math:notLessThan ?cap .
+} => {
+    ?ledger pc:obligationStatus pc:Discharged ;
+            p64:recoupmentPhase p64:Phase2PermissiveCommons .
+} .
