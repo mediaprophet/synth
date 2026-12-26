@@ -3,10 +3,6 @@
 version = 4
 
 [[package]]
-name = "anvil-core"
-version = "0.1.0"
-
-[[package]]
 name = "arrayvec"
 version = "0.7.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -421,7 +417,6 @@ dependencies = [
 name = "qualia-p64-runtime"
 version = "0.0.41"
 dependencies = [
- "anvil-core",
  "blake3",
  "hmc-kit",
  "ml-dsa",
