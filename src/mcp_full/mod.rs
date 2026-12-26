@@ -193,7 +193,7 @@ impl AuthoringBackend for StandaloneSynthMcp {
 
 /// Bounded standalone transport for the combined tool and full operation catalog.
 /// Authoring admits result objects at one eighth of the wire budget before making
-/// text+structured copies. The 1,186-morphism operation catalog (with full explicit
+/// text+structured copies. The 1,300-morphism operation catalog (with full explicit
 /// `ParamSpec` and QUDT v3.5.3 bounds) fits comfortably inside a 48 MiB wire budget
 /// (6 MiB single-result ceiling at 1/8 framing) while keeping smaller test budgets
 /// (such as 2 MiB) cleanly enforced.

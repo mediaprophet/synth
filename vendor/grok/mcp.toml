@@ -1,7 +1,7 @@
 # Snippet for Grok project config. Merge into .grok/config.toml
 # Tools appear as synth__<tool>, e.g. synth__synth_produce_present
 #
-# Isolated binary: target-prod (1,186 morphisms). Do not rebuild into
+# Isolated binary: target-prod (1,300 morphisms). Do not rebuild into
 # target or target-studio. Grok MCP uses sidecar synth-mcp-04123.exe because
 # Windows locks synth-mcp.exe while a previous stdio child is alive.
 

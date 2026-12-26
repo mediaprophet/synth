@@ -5,7 +5,7 @@
 # Grok spawns a new stdio `synth mcp` child. Do not rebuild into
 # C:\github\synth\target or target-studio (those binaries stay locked).
 # Isolated produce/MCP binary is target-prod. Grok MCP uses sidecar
-# synth-mcp.exe (0.0.41.35 / 1,186 morphisms). Produce CLI uses
+# synth-mcp.exe (0.0.41.35 / 1,300 morphisms). Produce CLI uses
 # synth.exe. Copy synth.exe over synth-mcp.exe after any lock drops.
 
 [mcp_servers.synth]
