@@ -1,0 +1,84 @@
+# Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0 during active development, transitioning to finite-recoupment commercial licensing (https://github.com/mediaprophet/license — free for natural persons; preserving moral and material interests under UDHR Art. 27(2) and ICESCR Art. 15(1)(c)).
+
+import "vibe:0.3/nquin" as nquin;
+requires [capability("capability.invoke")];
+
+let preset_id = 4;
+let ontology_iri = "https://ns.civics.au/qualiadb/tokens#FiscalEscrowSeal";
+let tier_a_budget_bytes = 16384;
+let checksum = nquin.wire.compute_wire_parity([4, 3, 12, 16]);
+
+let phase_states = [
+    { q: 0, label: "TaxEscrowed", accent: [180, 128, 36, 255] },
+    { q: 1, label: "RemittedAndSettled", accent: [46, 134, 193, 255] },
+    { q: 2, label: "TreatyOrHumanitarianExempt", accent: [92, 184, 132, 255] },
+    { q: 3, label: "AuditedAndArchived", accent: [132, 146, 166, 255] }
+];
+
+let seal_shield = capability.invoke("synth.profile.create", {
+    shape: "rectangle",
+    width: 120,
+    height: 140,
+    radius: 22,
+    segments: 16
+});
+let seal_mesh = capability.invoke("synth.mesh.extrude", {
+    profile: seal_shield,
+    path: [[0, 0, 0], [0, 0, 12]],
+    caps: true
+});
+let encoded_10d = capability.invoke("synth.mesh.encode", {
+    mesh: seal_mesh,
+    format: "10d_v2",
+    section_tag: 774,
+    max_bytes: tier_a_budget_bytes,
+    calm_reduced_motion: true,
+    max_wgsl_steps: 64,
+    lipschitz_q8_8: 256
+});
+
+let spectra_q42emf64 = capability.invoke("hypermedia.electromagnetics.compile_emf", {
+    origin: [-1.0, -1.0, -1.0],
+    voxel_size: 0.25,
+    grid_dims: [2, 2, 2],
+    sources: [
+        { position: [0.0, 0.0, 0.6], e_amplitude: [14.0, 2.0, 0.0], wavelength_nm: 580.0 }
+    ],
+    interpretation: {
+        colour: { model: "Q42EMF64_statutory_foil" },
+        hilbert_order: 2,
+        spectral_bands_nm: [460.0, 540.0, 580.0, 630.0]
+    }
+});
+
+let seal_svg = capability.invoke("synth.profile.svg", {
+    profile: seal_shield,
+    fill: [180, 128, 36, 255],
+    padding: 6
+});
+
+let descriptor = {
+    template: "fiscal_treaty_seal",
+    preset_code: preset_id,
+    ontology_iri: ontology_iri,
+    container_tier: "TierA_10d_v2",
+    max_bytes: tier_a_budget_bytes,
+    calm_reduced_motion: true,
+    anchor128: {
+        domain: "FiscalSeal",
+        domain_id: 3,
+        domain_tag: "qualia-anchor128/fiscal-seal/v1",
+        rs_parity_codec: "GF256_RS_16_12",
+        wire_checksum: checksum
+    },
+    phase_states: phase_states
+};
+
+let mut asset = {
+    metadata: descriptor,
+    files: [
+        { key: "fiscal_treaty_seal.10d", resource: encoded_10d },
+        { key: "fiscal_treaty_seal.emf", resource: spectra_q42emf64 },
+        { key: "fiscal_treaty_seal.svg", resource: seal_svg }
+    ]
+};

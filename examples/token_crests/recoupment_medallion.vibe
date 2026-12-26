@@ -1,0 +1,88 @@
+# Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0 during active development, transitioning to finite-recoupment commercial licensing (https://github.com/mediaprophet/license — free for natural persons; preserving moral and material interests under UDHR Art. 27(2) and ICESCR Art. 15(1)(c)).
+
+import "vibe:0.3/nquin" as nquin;
+requires [capability("capability.invoke")];
+
+let preset_id = 1;
+let ontology_iri = "https://ns.civics.au/qualiadb/tokens#SoftwareRecoupmentMedallion";
+let tier_a_budget_bytes = 16384;
+let checksum = nquin.wire.compute_wire_parity([1, 2, 4, 8, 16]);
+
+let phase_states = [
+    { q: 0, label: "ActiveRecoupment", film_nm: 485.0, accent: [36, 154, 180, 255] },
+    { q: 1, label: "NearCapThreshold", film_nm: 540.0, accent: [212, 175, 55, 255] },
+    { q: 2, label: "RecoupedPermissiveCommons", film_nm: 590.0, accent: [88, 214, 141, 255] },
+    { q: 3, label: "RetiredOrSuperseded", film_nm: 640.0, accent: [148, 163, 184, 255] }
+];
+
+let outer_ring = capability.invoke("synth.profile.create", {
+    shape: "circle",
+    radius: 64,
+    segments: 48
+});
+let inner_disc = capability.invoke("synth.profile.create", {
+    shape: "circle",
+    radius: 42,
+    segments: 36
+});
+let medallion_mesh = capability.invoke("synth.mesh.revolve", {
+    points: [[0, 0], [42, 0], [48, 4], [64, 4], [64, 10], [44, 10], [36, 6], [0, 6]],
+    segments: 48
+});
+let encoded_10d = capability.invoke("synth.mesh.encode", {
+    mesh: medallion_mesh,
+    format: "10d_v2",
+    section_tag: 774,
+    max_bytes: tier_a_budget_bytes,
+    calm_reduced_motion: true,
+    max_wgsl_steps: 64,
+    lipschitz_q8_8: 256
+});
+
+let spectra_q42emf64 = capability.invoke("hypermedia.electromagnetics.compile_emf", {
+    origin: [-1.0, -1.0, -1.0],
+    voxel_size: 0.25,
+    grid_dims: [2, 2, 2],
+    sources: [
+        { position: [0.0, 0.0, 0.5], e_amplitude: [12.0, 0.0, 0.0], wavelength_nm: 485.0 },
+        { position: [0.0, 0.0, -0.5], e_amplitude: [0.0, 12.0, 0.0], wavelength_nm: 590.0 }
+    ],
+    interpretation: {
+        colour: { model: "Q42EMF64_thin_film" },
+        hilbert_order: 2,
+        thin_film_refractive_index: 1.46,
+        thin_film_thickness_nm: 320.0,
+        spectral_bands_nm: [450.0, 520.0, 590.0, 650.0]
+    }
+});
+
+let crest_svg = capability.invoke("synth.profile.svg", {
+    profile: outer_ring,
+    fill: [36, 154, 180, 255],
+    padding: 4
+});
+
+let descriptor = {
+    template: "recoupment_medallion",
+    preset_code: preset_id,
+    ontology_iri: ontology_iri,
+    container_tier: "TierA_10d_v2",
+    max_bytes: tier_a_budget_bytes,
+    calm_reduced_motion: true,
+    anchor128: {
+        domain: "DidQ42",
+        domain_tag: "qualia-anchor128/did:q42/v1",
+        rs_parity_codec: "GF256_RS_16_12",
+        wire_checksum: checksum
+    },
+    phase_states: phase_states
+};
+
+let mut asset = {
+    metadata: descriptor,
+    files: [
+        { key: "recoupment_medallion.10d", resource: encoded_10d },
+        { key: "recoupment_medallion.emf", resource: spectra_q42emf64 },
+        { key: "recoupment_medallion.svg", resource: crest_svg }
+    ]
+};

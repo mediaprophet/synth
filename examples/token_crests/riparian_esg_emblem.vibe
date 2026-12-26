@@ -1,0 +1,89 @@
+# Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0 during active development, transitioning to finite-recoupment commercial licensing (https://github.com/mediaprophet/license — free for natural persons; preserving moral and material interests under UDHR Art. 27(2) and ICESCR Art. 15(1)(c)).
+
+import "vibe:0.3/nquin" as nquin;
+requires [capability("capability.invoke")];
+
+let preset_id = 3;
+let ontology_iri = "https://ns.civics.au/qualiadb/tokens#BioregionalStewardshipRipple";
+let tier_a_budget_bytes = 16384;
+let k_anonymity_min = 25;
+let checksum = nquin.wire.compute_wire_parity([3, 6, 15, 25]);
+
+let phase_states = [
+    { q: 0, label: "ActiveRiparianStewardship", relief_status: "Active", accent: [28, 128, 98, 255] },
+    { q: 1, label: "CohortAuditPending", relief_status: "EpochVerification", accent: [56, 168, 156, 255] },
+    { q: 2, label: "RetiredEcologicalRelief", relief_status: "RetiredRelief", accent: [140, 230, 186, 255] },
+    { q: 3, label: "SupersededTelemetry", relief_status: "Archived", accent: [120, 140, 134, 255] }
+];
+
+let ripple_outer = capability.invoke("synth.profile.create", {
+    shape: "circle",
+    radius: 62,
+    segments: 48
+});
+let riparian_loft = capability.invoke("synth.mesh.loft", {
+    a: [[-32, 0, 0], [0, 16, 4], [32, 0, 0]],
+    b: [[-20, 0, 10], [0, 24, 12], [20, 0, 10]]
+});
+let encoded_10d = capability.invoke("synth.mesh.encode", {
+    mesh: riparian_loft,
+    format: "10d_v2",
+    section_tag: 774,
+    max_bytes: tier_a_budget_bytes,
+    calm_reduced_motion: true,
+    max_wgsl_steps: 64,
+    lipschitz_q8_8: 256
+});
+
+let spectra_q42emf64 = capability.invoke("hypermedia.electromagnetics.compile_emf", {
+    origin: [-1.0, -1.0, -1.0],
+    voxel_size: 0.25,
+    grid_dims: [2, 2, 2],
+    sources: [
+        { position: [0.0, 0.25, 0.4], e_amplitude: [10.0, 4.0, 0.0], wavelength_nm: 532.0 },
+        { position: [0.0, -0.25, 0.4], e_amplitude: [0.0, 8.0, 6.0], wavelength_nm: 680.0 }
+    ],
+    interpretation: {
+        colour: { model: "Q42EMF64_botanical_riparian" },
+        hilbert_order: 2,
+        chlorophyll_edge_nm: 680.0,
+        riparian_reflectance_bands_nm: [490.0, 532.0, 560.0, 680.0]
+    }
+});
+
+let emblem_svg = capability.invoke("synth.profile.svg", {
+    profile: ripple_outer,
+    fill: [28, 128, 98, 255],
+    padding: 4
+});
+
+let descriptor = {
+    template: "riparian_esg_emblem",
+    preset_code: preset_id,
+    ontology_iri: ontology_iri,
+    container_tier: "TierA_10d_v2",
+    max_bytes: tier_a_budget_bytes,
+    calm_reduced_motion: true,
+    esg_cohort: {
+        sdg_goals: ["SDG-6", "SDG-13", "SDG-15"],
+        k_anonymity_min: k_anonymity_min,
+        suppress_below_k: true,
+        bioregion_scheme: "CB-USRI"
+    },
+    anchor128: {
+        domain: "DidQ42",
+        domain_tag: "qualia-anchor128/did:q42/v1",
+        rs_parity_codec: "GF256_RS_16_12",
+        wire_checksum: checksum
+    },
+    phase_states: phase_states
+};
+
+let mut asset = {
+    metadata: descriptor,
+    files: [
+        { key: "riparian_esg_emblem.10d", resource: encoded_10d },
+        { key: "riparian_esg_emblem.emf", resource: spectra_q42emf64 },
+        { key: "riparian_esg_emblem.svg", resource: emblem_svg }
+    ]
+};
