@@ -1,4 +1,12 @@
-# Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0 during active development, transitioning to finite-recoupment commercial licensing (https://github.com/mediaprophet/license — free for natural persons; preserving moral and material interests under UDHR Art. 27(2) and ICESCR Art. 15(1)(c)).
+// Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0 during active development, transitioning to finite-recoupment commercial licensing (https://github.com/mediaprophet/license — free for natural persons; preserving moral and material interests under UDHR Art. 27(2) and ICESCR Art. 15(1)(c)).
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix env:     <https://ns.webcivics.net/qualia/environment#> .
+@prefix lic:     <https://ns.webcivics.net/license#> .
+@prefix flora:   <https://ns.webcivics.net/biosphere/flora#> .
+@prefix fauna:   <https://ns.webcivics.net/biosphere/fauna#> .
+@prefix bio:     <https://ns.webcivics.net/biosphere/biology#> .
 
 import "vibe:0.3/nquin" as nquin;
 requires [
@@ -8,14 +16,36 @@ requires [
 ];
 
 // Canonical Section 2.3 AlpineRidgeClearing Pilot Cartridge (Monaro Snow Gum Clearing)
-let parity = nquin.wire.compute_wire_parity([77, 111, 110, 97, 114, 111]);
+pure cell parity := nquin.wire.compute_wire_parity([77, 111, 110, 97, 114, 111]);
 
-let scene_ontology_bindings = {
+aura AlpineRidgeClearing {
+    dcterms:title "Snow Gum Clearing — Thermal Microclimate & Macropod Foraging Study"@en-AU ;
+    prov:wasAttributedTo <did:qualia:person:timothy-charles-holborn> ;
+    env:maturityLevel env:ComputedVerified ;
+    lic:usageFramework <https://github.com/mediaprophet/license#HumanCentricFairTerms> ;
+    env:spatialBoundsMeters [ 64.0, 22.0, 64.0 ] ;
+    env:solarIrradianceWm2 690.0 ;
+    env:emfTensor [ 0.22, 0.68, 0.92, 0.04, 1520.0, 0.16, 4.10, 285.15 ] ;
+    env:matterContainer <q42://hmc/geology/weathered_granite_tor_04.hmc#m64> ;
+    env:qacProfile <q42://hmc/acoustics/dense_silicate_rock.qac#profile> ;
+    flora:leafMorphology flora:PendulousFalcateLanceolate ;
+    flora:crownOpticalMode flora:DoubleSidedAlphaCutoutTranslucency ;
+    flora:barkMorphology flora:SmoothRibboningMottled ;
+    flora:surfaceFinish flora:GlaucousFinish ;
+    bio:karyotype "2n=22" ;
+    env:cohortInstances <q42://hmc/scenes/ridge_04/snowgum_placements.m64#instances> ;
+    fauna:behaviouralModel <q42://cartridges/ethology/macropus_giganteus_v1.hmc#p64> ;
+    fauna:locomotionGait fauna:BipedalSaltatoryPentapedalWalk ;
+    fauna:mobInstances <q42://hmc/scenes/ridge_04/macropod_mob_instances.m64#state64> ;
+    fauna:lodPolicy env:MatryoshkaProgressiveLoD ;
+}
+
+pure cell scene_ontology_bindings := {
     "dcterms:title": "Monaro Snow Gum Alpine Ridge Clearing (Section 2.3)",
     "prov:wasAttributedTo": "did:qualia:person:timothy-charles-holborn",
     "env:maturityLevel": "env:ComputedVerified",
     "lic:usageFramework": "https://github.com/mediaprophet/license",
-    "fauna:behaviouralModel": "<https://qualia.org/models/AlpineRidgeClearing#p64>",
+    "fauna:behaviouralModel": "<q42://cartridges/ethology/macropus_giganteus_v1.hmc#p64>",
     "fauna:lodPolicy": "env:MatryoshkaProgressiveLoD",
     "coordinate_system": "y_up_etalon",
     "trunk_uri": "qualia://p64/fundamentals-qwen4/v5",
@@ -27,12 +57,14 @@ cohort SnowGumCohort {
     name: "SnowGumCohort",
     taxon_or_species: "Eucalyptus pauciflora",
     taxon_uri: "http://purl.obolibrary.org/obo/NCBITaxon_87675",
-    biological_class: "46,XX",
+    karyotype: "2n=22",
     diameter_min_m: 0.018,
     diameter_max_m: 0.072,
     matter_id: 4,
-    asset_uri: "qualia://assets/eucalyptus_pauciflora_snow_gum.m64",
-    traits: ["PendulousFalcateLanceolate", "DoubleSidedAlphaCutoutTranslucency", "SmoothRibboningMottled"],
+    asset_uri: "q42://hmc/flora/au/eucalyptus_pauciflora_mature.hmc#m64",
+    instances_uri: "q42://hmc/scenes/ridge_04/snowgum_placements.m64#instances",
+    acoustics_uri: "q42://hmc/acoustics/sclerophyll_canopy_rustle.qac#profile",
+    traits: ["PendulousFalcateLanceolate", "DoubleSidedAlphaCutoutTranslucency", "SmoothRibboningMottled", "GlaucousFinish"],
     wind_coupled: true,
     emf_vec4_0: [0.220000, 0.680000, 0.920000, 0.040000],
     emf_vec4_1: [1520.000000, 0.160000, 4.100000, 285.150000]
@@ -43,13 +75,15 @@ cohort EasternGreyMob {
     name: "EasternGreyMob",
     taxon_or_species: "Macropus giganteus",
     taxon_uri: "http://purl.obolibrary.org/obo/NCBITaxon_9317",
-    behavioural_model_uri: "qualia://assets/macropus_giganteus_v1.hmc#p64",
+    karyotype: "2n=16",
+    behavioural_model_uri: "q42://cartridges/ethology/macropus_giganteus_v1.hmc#p64",
+    state_instances_uri: "q42://hmc/scenes/ridge_04/macropod_mob_instances.m64#state64",
     lod_policy: "env:MatryoshkaProgressiveLoD",
     ethology_cartridge_uri: "qualia://p64/macropus-giganteus-ethology/v5",
     individuals: [
-        { id: "doe_alpha_01", biological_class: "46,XX", initial_lod: 2, posture_id: 0 },
-        { id: "buck_sentinel_02", biological_class: "46,XY", initial_lod: 1, posture_id: 1 },
-        { id: "doe_forager_03", biological_class: "46,XX", initial_lod: 3, posture_id: 0 }
+        { id: "doe_alpha_01", karyotype: "2n=16", sex_chromosomes: "XX", initial_lod: 2, posture_id: 0 },
+        { id: "buck_sentinel_02", karyotype: "2n=16", sex_chromosomes: "XY", initial_lod: 1, posture_id: 1 },
+        { id: "doe_forager_03", karyotype: "2n=16", sex_chromosomes: "XX", initial_lod: 3, posture_id: 0 }
     ],
     cue_cadence_hz_range: [0.1, 0.5],
     kinematic_tick_hz: 60
@@ -71,15 +105,16 @@ direction pulse WesterlyGustAndAcousticAlert {
     gust_hz: 1.350000,
     phase_rad: 1.570796,
     target_cohort_id: 3,
-    acoustic_asset_uri: "qualia://assets/macropus_alarm_thump.qac",
+    acoustic_asset_uri: "q42://hmc/acoustics/macropus_alarm_thump.qac#profile",
     trigger_posture_id: 1,
-    flight_threshold_ms: 9.500000
+    flight_threshold_mm_s: 9500
 }
 
-let etalon_nodes = [
+pure cell etalon_nodes := [
     {
         id: "GraniteOutcrop",
-        asset_uri: "qualia://assets/monaro_granite_outcrop.hmc",
+        asset_uri: "q42://hmc/geology/weathered_granite_tor_04.hmc#m64",
+        qac_profile: "q42://hmc/acoustics/dense_silicate_rock.qac#profile",
         ontology_uri: "http://purl.obolibrary.org/obo/ENVO_01000253",
         position: [3.400000, 0.000000, -1.800000],
         quat_xyzw: [0.000000, 0.173648, 0.000000, 0.984808],
@@ -92,10 +127,12 @@ let etalon_nodes = [
     },
     {
         id: "SnowGumCanopyHero",
-        asset_uri: "qualia://assets/eucalyptus_pauciflora_snow_gum.m64",
+        asset_uri: "q42://hmc/flora/au/eucalyptus_pauciflora_mature.hmc#m64",
+        instances_uri: "q42://hmc/scenes/ridge_04/snowgum_placements.m64#instances",
+        qac_profile: "q42://hmc/acoustics/sclerophyll_canopy_rustle.qac#profile",
         ontology_uri: "http://purl.obolibrary.org/obo/NCBITaxon_87675",
-        biological_class: "46,XX",
-        morphology_traits: ["PendulousFalcateLanceolate", "DoubleSidedAlphaCutoutTranslucency", "SmoothRibboningMottled"],
+        karyotype: "2n=22",
+        morphology_traits: ["PendulousFalcateLanceolate", "DoubleSidedAlphaCutoutTranslucency", "SmoothRibboningMottled", "GlaucousFinish"],
         position: [-2.100000, 0.000000, 1.400000],
         quat_xyzw: [0.000000, 0.382683, 0.000000, 0.923880],
         scale: [1.000000, 1.000000, 1.000000],
@@ -107,9 +144,11 @@ let etalon_nodes = [
     },
     {
         id: "EasternGreyMobAnchor",
-        asset_uri: "qualia://assets/macropus_giganteus_v1.hmc#p64",
+        asset_uri: "q42://hmc/fauna/au/macropus_giganteus_kinematic.hmc#m64",
+        state_instances_uri: "q42://hmc/scenes/ridge_04/macropod_mob_instances.m64#state64",
+        behavioural_model: "q42://cartridges/ethology/macropus_giganteus_v1.hmc#p64",
         ontology_uri: "http://purl.obolibrary.org/obo/NCBITaxon_9317",
-        biological_class: "46,XY",
+        karyotype: "2n=16",
         position: [0.600000, 0.000000, 3.200000],
         quat_xyzw: [0.000000, -0.258819, 0.000000, 0.965926],
         scale: [1.000000, 1.000000, 1.000000],
@@ -121,27 +160,27 @@ let etalon_nodes = [
     }
 ];
 
-let etalon_lights = [
+pure cell etalon_lights := [
     { id: "monaro_alpine_sun", position: [18.0, 28.0, 14.0], direction: [-0.45, -0.80, -0.39], irradiance_wm2: 1040.0, decay: 2 }
 ];
 
-let alarm_thump_qac = capability.invoke("hypermedia.acoustics.synthesize_tone", {
+effect cell alarm_thump_qac := capability.invoke("hypermedia.acoustics.synthesize_tone", {
     frequency: 92.0,
     sample_rate: 48000,
     frames: 14400,
     amplitude: 0.65
 });
 
-effect fn emit_gust_acoustic_alert(wind_ms: f64) budget(steps: 12000) -> Result<Receipt, string> {
-    if wind_ms < 9.5 {
+effect fn emit_gust_acoustic_alert(wind_mm_s: u64) budget(steps: 12000) -> Result<Receipt, string> {
+    if wind_mm_s < 9500 {
         return Ok(receipt_empty());
     }
-    aura.validate(monaro_ridge_breeze, AlpineRidgeClearingShape)?;
+    aura.validate(AlpineRidgeClearing, AlpineRidgeClearingShape)?;
     effect pulse.publish("monaro/alpine_clearing/alerts", {
         event: "WesterlyGustAndAcousticAlert",
         target_cohort_id: 3,
         target_posture_id: 1,
-        wind_speed_ms: wind_ms,
+        wind_speed_mm_s: wind_mm_s,
         wire_parity: parity
     })?;
     return Ok(receipt_empty());

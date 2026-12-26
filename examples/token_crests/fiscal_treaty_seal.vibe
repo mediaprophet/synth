@@ -1,41 +1,46 @@
-# Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0 during active development, transitioning to finite-recoupment commercial licensing (https://github.com/mediaprophet/license — free for natural persons; preserving moral and material interests under UDHR Art. 27(2) and ICESCR Art. 15(1)(c)).
+// Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0 during active development, transitioning to finite-recoupment commercial licensing (https://github.com/mediaprophet/license — free for natural persons; preserving moral and material interests under UDHR Art. 27(2) and ICESCR Art. 15(1)(c)).
 
-import "vibe:0.3/nquin" as nquin;
+// Analytic SDFB (0x0307) / HOLO (0x0306) VibeScript preset 4: FiscalEscrowSeal.
+// Zero polygon mesh ops; uses 3D symplectic cubic Hermite Hamiltonian attractors and
+// declarative Anchor128 derivation under AnchorDomain::FiscalSeal.
+
 requires [capability("capability.invoke")];
 
 let preset_id = 4;
 let ontology_iri = "https://ns.civics.au/qualiadb/tokens#FiscalEscrowSeal";
 let tier_a_budget_bytes = 16384;
-let checksum = nquin.wire.compute_wire_parity([4, 3, 12, 16]);
 
 let phase_states = [
-    { q: 0, label: "TaxEscrowed", accent: [180, 128, 36, 255] },
-    { q: 1, label: "RemittedAndSettled", accent: [46, 134, 193, 255] },
-    { q: 2, label: "TreatyOrHumanitarianExempt", accent: [92, 184, 132, 255] },
-    { q: 3, label: "AuditedAndArchived", accent: [132, 146, 166, 255] }
+    { q: 0, label: "Active", relief_mode: "ActiveSheen", film_nm: 580.0, accent: [180, 128, 36, 255] },
+    { q: 1, label: "RemittedAndSettled", relief_mode: "ActiveSheen", film_nm: 530.0, accent: [46, 134, 193, 255] },
+    { q: 2, label: "RetiredRelief", relief_mode: "MattedRelief", film_nm: 565.0, accent: [92, 184, 132, 255] },
+    { q: 3, label: "Archived", relief_mode: "ArchivedMatte", film_nm: 635.0, accent: [132, 146, 166, 255] }
 ];
 
-let seal_shield = capability.invoke("synth.profile.create", {
-    shape: "rectangle",
-    width: 120,
-    height: 140,
-    radius: 22,
-    segments: 16
-});
-let seal_mesh = capability.invoke("synth.mesh.extrude", {
-    profile: seal_shield,
-    path: [[0, 0, 0], [0, 0, 12]],
-    caps: true
-});
-let encoded_10d = capability.invoke("synth.mesh.encode", {
-    mesh: seal_mesh,
-    format: "10d_v2",
-    section_tag: 774,
-    max_bytes: tier_a_budget_bytes,
-    calm_reduced_motion: true,
+let analytic_sdfb_0307 = {
+    section_tag_hex: "0x0307",
+    section_tag_dec: 775,
+    primitive: "AnalyticEscrowShield",
+    sdf_expr: "max(abs(max(abs(p.x) - 0.52, abs(p.y) - 0.52)) - 0.05, abs(p.z) - 0.09)",
     max_wgsl_steps: 64,
-    lipschitz_q8_8: 256
-});
+    hardware_min_profile: 2,
+    lipschitz_q8_8: 256,
+    calm_reduced_motion: true,
+    inline_fourier_thumb: { symmetry_fold: 4, base_radius_q8: 138, stroke_q8: 13, k4_q7: -22 }
+};
+
+let holo_0306_hamiltonian = {
+    section_tag_hex: "0x0306",
+    section_tag_dec: 774,
+    integrator: "SymplecticCubicHermite3D",
+    omega_active: 1.1,
+    omega_settled: 0.4,
+    damping_gamma: 0.20,
+    attractors: [
+        { q0: [0.0, 0.0, -0.04], p0: [0.03, 0.03, 0.05], q1: [0.0, 0.0, 0.04], p1: [-0.03, 0.02, -0.05] },
+        { q0: [0.0, 0.0, 0.04], p0: [-0.03, 0.02, -0.05], q1: [0.0, 0.0, -0.04], p1: [0.03, 0.03, 0.05] }
+    ]
+};
 
 let spectra_q42emf64 = capability.invoke("hypermedia.electromagnetics.compile_emf", {
     origin: [-1.0, -1.0, -1.0],
@@ -47,14 +52,8 @@ let spectra_q42emf64 = capability.invoke("hypermedia.electromagnetics.compile_em
     interpretation: {
         colour: { model: "Q42EMF64_statutory_foil" },
         hilbert_order: 2,
-        spectral_bands_nm: [460.0, 540.0, 580.0, 630.0]
+        spectral_bands_nm: [420.0, 460.0, 495.0, 530.0, 565.0, 600.0, 635.0, 670.0]
     }
-});
-
-let seal_svg = capability.invoke("synth.profile.svg", {
-    profile: seal_shield,
-    fill: [180, 128, 36, 255],
-    padding: 6
 });
 
 let descriptor = {
@@ -63,13 +62,18 @@ let descriptor = {
     ontology_iri: ontology_iri,
     container_tier: "TierA_10d_v2",
     max_bytes: tier_a_budget_bytes,
+    max_wgsl_steps: 64,
+    lipschitz_q8_8: 256,
     calm_reduced_motion: true,
+    sdfb_0307: analytic_sdfb_0307,
+    holo_0306: holo_0306_hamiltonian,
     anchor128: {
+        derivation: "BLAKE3_DOMAIN_TAG_RS_16_12",
         domain: "FiscalSeal",
         domain_id: 3,
         domain_tag: "qualia-anchor128/fiscal-seal/v1",
-        rs_parity_codec: "GF256_RS_16_12",
-        wire_checksum: checksum
+        rs_parity_codec: "GF256_RS_16_12_T1_CORR",
+        binds_fields: ["domain_id", "branch_q", "ontology_qhash", "subject_digest"]
     },
     phase_states: phase_states
 };
@@ -77,8 +81,8 @@ let descriptor = {
 let mut asset = {
     metadata: descriptor,
     files: [
-        { key: "fiscal_treaty_seal.10d", resource: encoded_10d },
-        { key: "fiscal_treaty_seal.emf", resource: spectra_q42emf64 },
-        { key: "fiscal_treaty_seal.svg", resource: seal_svg }
+        { key: "fiscal_treaty_seal.sdfb.json", resource: analytic_sdfb_0307 },
+        { key: "fiscal_treaty_seal.holo.json", resource: holo_0306_hamiltonian },
+        { key: "fiscal_treaty_seal.emf", resource: spectra_q42emf64 }
     ]
 };

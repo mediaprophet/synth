@@ -1,43 +1,46 @@
-# Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0 during active development, transitioning to finite-recoupment commercial licensing (https://github.com/mediaprophet/license — free for natural persons; preserving moral and material interests under UDHR Art. 27(2) and ICESCR Art. 15(1)(c)).
+// Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0 during active development, transitioning to finite-recoupment commercial licensing (https://github.com/mediaprophet/license — free for natural persons; preserving moral and material interests under UDHR Art. 27(2) and ICESCR Art. 15(1)(c)).
 
-import "vibe:0.3/nquin" as nquin;
+// Analytic SDFB (0x0307) / HOLO (0x0306) VibeScript preset 1: SoftwareRecoupmentMedallion.
+// Zero polygon mesh ops; uses 3D symplectic cubic Hermite Hamiltonian attractors and
+// declarative Anchor128 derivation (compiled & RS(16,12)-encoded by qualia-token-media).
+
 requires [capability("capability.invoke")];
 
 let preset_id = 1;
 let ontology_iri = "https://ns.civics.au/qualiadb/tokens#SoftwareRecoupmentMedallion";
 let tier_a_budget_bytes = 16384;
-let checksum = nquin.wire.compute_wire_parity([1, 2, 4, 8, 16]);
 
 let phase_states = [
-    { q: 0, label: "ActiveRecoupment", film_nm: 485.0, accent: [36, 154, 180, 255] },
-    { q: 1, label: "NearCapThreshold", film_nm: 540.0, accent: [212, 175, 55, 255] },
-    { q: 2, label: "RecoupedPermissiveCommons", film_nm: 590.0, accent: [88, 214, 141, 255] },
-    { q: 3, label: "RetiredOrSuperseded", film_nm: 640.0, accent: [148, 163, 184, 255] }
+    { q: 0, label: "Active", relief_mode: "ActiveSheen", film_nm: 485.0, accent: [36, 154, 180, 255] },
+    { q: 1, label: "NearCapThreshold", relief_mode: "ActiveSheen", film_nm: 540.0, accent: [212, 175, 55, 255] },
+    { q: 2, label: "RetiredRelief", relief_mode: "MattedRelief", film_nm: 590.0, accent: [88, 214, 141, 255] },
+    { q: 3, label: "Archived", relief_mode: "ArchivedMatte", film_nm: 640.0, accent: [148, 163, 184, 255] }
 ];
 
-let outer_ring = capability.invoke("synth.profile.create", {
-    shape: "circle",
-    radius: 64,
-    segments: 48
-});
-let inner_disc = capability.invoke("synth.profile.create", {
-    shape: "circle",
-    radius: 42,
-    segments: 36
-});
-let medallion_mesh = capability.invoke("synth.mesh.revolve", {
-    points: [[0, 0], [42, 0], [48, 4], [64, 4], [64, 10], [44, 10], [36, 6], [0, 6]],
-    segments: 48
-});
-let encoded_10d = capability.invoke("synth.mesh.encode", {
-    mesh: medallion_mesh,
-    format: "10d_v2",
-    section_tag: 774,
-    max_bytes: tier_a_budget_bytes,
-    calm_reduced_motion: true,
+let analytic_sdfb_0307 = {
+    section_tag_hex: "0x0307",
+    section_tag_dec: 775,
+    primitive: "AnalyticTorusMedallion",
+    sdf_expr: "max(abs(length(p.xy) - 0.60) - 0.09, abs(p.z) - 0.08)",
     max_wgsl_steps: 64,
-    lipschitz_q8_8: 256
-});
+    hardware_min_profile: 2,
+    lipschitz_q8_8: 256,
+    calm_reduced_motion: true,
+    inline_fourier_thumb: { symmetry_fold: 2, base_radius_q8: 154, stroke_q8: 23, k2_q7: 10, k4_q7: -4 }
+};
+
+let holo_0306_hamiltonian = {
+    section_tag_hex: "0x0306",
+    section_tag_dec: 774,
+    integrator: "SymplecticCubicHermite3D",
+    omega_active: 1.8,
+    omega_settled: 0.8,
+    damping_gamma: 0.15,
+    attractors: [
+        { q0: [0.0, 0.0, -0.04], p0: [0.06, 0.03, 0.08], q1: [0.02, 0.0, 0.04], p1: [-0.04, 0.02, -0.05] },
+        { q0: [0.02, 0.0, 0.04], p0: [-0.04, 0.02, -0.05], q1: [0.0, 0.0, -0.04], p1: [0.06, 0.03, 0.08] }
+    ]
+};
 
 let spectra_q42emf64 = capability.invoke("hypermedia.electromagnetics.compile_emf", {
     origin: [-1.0, -1.0, -1.0],
@@ -52,14 +55,8 @@ let spectra_q42emf64 = capability.invoke("hypermedia.electromagnetics.compile_em
         hilbert_order: 2,
         thin_film_refractive_index: 1.46,
         thin_film_thickness_nm: 320.0,
-        spectral_bands_nm: [450.0, 520.0, 590.0, 650.0]
+        spectral_bands_nm: [420.0, 460.0, 495.0, 530.0, 565.0, 600.0, 635.0, 670.0]
     }
-});
-
-let crest_svg = capability.invoke("synth.profile.svg", {
-    profile: outer_ring,
-    fill: [36, 154, 180, 255],
-    padding: 4
 });
 
 let descriptor = {
@@ -68,12 +65,18 @@ let descriptor = {
     ontology_iri: ontology_iri,
     container_tier: "TierA_10d_v2",
     max_bytes: tier_a_budget_bytes,
+    max_wgsl_steps: 64,
+    lipschitz_q8_8: 256,
     calm_reduced_motion: true,
+    sdfb_0307: analytic_sdfb_0307,
+    holo_0306: holo_0306_hamiltonian,
     anchor128: {
+        derivation: "BLAKE3_DOMAIN_TAG_RS_16_12",
         domain: "DidQ42",
+        domain_id: 1,
         domain_tag: "qualia-anchor128/did:q42/v1",
-        rs_parity_codec: "GF256_RS_16_12",
-        wire_checksum: checksum
+        rs_parity_codec: "GF256_RS_16_12_T1_CORR",
+        binds_fields: ["domain_id", "branch_q", "ontology_qhash", "subject_digest"]
     },
     phase_states: phase_states
 };
@@ -81,8 +84,8 @@ let descriptor = {
 let mut asset = {
     metadata: descriptor,
     files: [
-        { key: "recoupment_medallion.10d", resource: encoded_10d },
-        { key: "recoupment_medallion.emf", resource: spectra_q42emf64 },
-        { key: "recoupment_medallion.svg", resource: crest_svg }
+        { key: "recoupment_medallion.sdfb.json", resource: analytic_sdfb_0307 },
+        { key: "recoupment_medallion.holo.json", resource: holo_0306_hamiltonian },
+        { key: "recoupment_medallion.emf", resource: spectra_q42emf64 }
     ]
 };

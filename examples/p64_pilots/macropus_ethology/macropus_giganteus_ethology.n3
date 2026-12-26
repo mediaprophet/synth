@@ -8,16 +8,17 @@
 @prefix prov:    <http://www.w3.org/ns/prov#> .
 @prefix log:     <http://www.w3.org/2000/10/swap/log#> .
 @prefix math:    <http://www.w3.org/2000/10/swap/math#> .
-@prefix p64:     <https://ns.qualia.org/p64#> .
-@prefix env:     <https://ns.qualia.org/environment#> .
-@prefix lic:     <https://ns.qualia.org/license#> .
-@prefix bio:     <https://ns.qualia.org/biology#> .
-@prefix fauna:   <https://ns.qualia.org/fauna#> .
+@prefix p64:     <https://ns.webcivics.net/qualia/p64#> .
+@prefix env:     <https://ns.webcivics.net/qualia/environment#> .
+@prefix lic:     <https://ns.webcivics.net/license#> .
+@prefix bio:     <https://ns.webcivics.net/biosphere/biology#> .
+@prefix fauna:   <https://ns.webcivics.net/biosphere/fauna#> .
 
 # =============================================================================
 # Pilot Cartridge 3: Macropus giganteus Standalone Behavioural Micro-Model
 # 100M-500M QualiaMicroP64 Matryoshka LoD 3 (15 MiB) -> LoD 0 (300 MiB).
 # Shared read-only weight image across up to 256 InstanceState64 individuals.
+# Karyotype: 2n=16 (Macropus giganteus diploid complement).
 # =============================================================================
 
 <qualia://p64/macropus-giganteus-ethology/v5>
@@ -30,12 +31,17 @@
     p64:hostFamilyArch p64:QualiaMicroP64 ;
     p64:hasHostBackbone 0 ;
     fauna:speciesTaxon <http://purl.obolibrary.org/obo/NCBITaxon_9317> ;
-    fauna:behaviouralModel <qualia://assets/macropus_giganteus_v1.hmc#p64> ;
+    bio:karyotype "2n=16" ;
+    fauna:behaviouralModel <q42://cartridges/ethology/macropus_giganteus_v1.hmc#p64> ;
     fauna:lodPolicy env:MatryoshkaProgressiveLoD ;
     p64:lod3NominalBytes 15728640 ;
     p64:lod0NominalBytes 314572800 ;
     fauna:maxMobIndividuals 256 ;
-    fauna:kinematicTickMs 16 .
+    fauna:kinematicTickMs 16 ;
+    p64:maxPostureId 7 ;
+    p64:maxSpeedQ16 131072 ;
+    p64:maxTurnQ16 65536 ;
+    p64:maxAccelQ16 32768 .
 
 # --- Posture Catalog (0..7) & Biomechanical Envelope -------------------------
 
@@ -54,8 +60,8 @@ fauna:Posture7MobCohesionVigilance a fauna:MacropusPosture ; fauna:postureId 7 .
 fauna:ActiveCue64Shape a sh:NodeShape ;
     sh:targetClass fauna:ActiveCue64 ;
     sh:property fauna:Cue-postureId , fauna:Cue-intervalMs ,
-                fauna:Cue-horizonMs , fauna:Cue-speedQ16 , fauna:Cue-turnQ16 ;
-    sh:message "ActiveCue64 must obey 0.1-0.5 Hz cadence (2000..10000 ms), posture 0..7, and Q16.16 biomechanical speed/turn limits." .
+                fauna:Cue-horizonMs , fauna:Cue-speedQ16 , fauna:Cue-turnQ16 , fauna:Cue-accelQ16 ;
+    sh:message "ActiveCue64 must obey 0.1-0.5 Hz cadence (2000..10000 ms), validHorizonMs 16..30000, posture 0..7, and Q16.16 biomechanical speed/turn/accel limits (131072/65536/32768)." .
 
 fauna:Cue-postureId a sh:PropertyShape ;
     sh:path fauna:targetPostureId ; sh:minCount 1 ; sh:maxCount 1 ;
@@ -65,25 +71,31 @@ fauna:Cue-intervalMs a sh:PropertyShape ;
     sh:datatype xsd:integer ; sh:minInclusive 2000 ; sh:maxInclusive 10000 .
 fauna:Cue-horizonMs a sh:PropertyShape ;
     sh:path fauna:validHorizonMs ; sh:minCount 1 ; sh:maxCount 1 ;
-    sh:datatype xsd:integer ; sh:minInclusive 16 .
+    sh:datatype xsd:integer ; sh:minInclusive 16 ; sh:maxInclusive 30000 .
 fauna:Cue-speedQ16 a sh:PropertyShape ;
     sh:path fauna:absSpeedQ16 ; sh:minCount 1 ; sh:maxCount 1 ;
-    sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 1179648 .
+    sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 131072 .
 fauna:Cue-turnQ16 a sh:PropertyShape ;
     sh:path fauna:absTurnQ16 ; sh:minCount 1 ; sh:maxCount 1 ;
-    sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 262144 .
+    sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 65536 .
+fauna:Cue-accelQ16 a sh:PropertyShape ;
+    sh:path fauna:absAccelQ16 ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 32768 .
 
 fauna:InstanceState64Shape a sh:NodeShape ;
     sh:targetClass fauna:InstanceState64 ;
-    sh:property fauna:Inst-lodTier , fauna:Inst-biologicalClass ;
-    sh:message "InstanceState64 requires Matryoshka LoD tier 0..3 and preserved 46,XX / 46,XY dimorphism." .
+    sh:property fauna:Inst-lodTier , fauna:Inst-karyotype , fauna:Inst-biologicalClass ;
+    sh:message "InstanceState64 requires Matryoshka LoD tier 0..3 and Macropus giganteus 2n=16 karyotype dimorphism (16,XX / 16,XY)." .
 
 fauna:Inst-lodTier a sh:PropertyShape ;
     sh:path fauna:activeLodTier ; sh:minCount 1 ; sh:maxCount 1 ;
     sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 3 .
+fauna:Inst-karyotype a sh:PropertyShape ;
+    sh:path bio:karyotype ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:hasValue "2n=16" .
 fauna:Inst-biologicalClass a sh:PropertyShape ;
     sh:path bio:biologicalClass ; sh:minCount 1 ; sh:maxCount 1 ;
-    sh:in ( "46,XX" "46,XY" ) .
+    sh:in ( "16,XX" "16,XY" ) .
 
 # --- LoD 3 <-> LoD 0 Continuity & Acoustic Alarm Propagation -----------------
 
@@ -101,9 +113,22 @@ fauna:Inst-biologicalClass a sh:PropertyShape ;
 
 {
     ?cue a fauna:ActiveCue64 ;
-         fauna:acousticCallUri <qualia://assets/macropus_alarm_thump.qac> ;
-         fauna:targetPostureId 1 .
+         fauna:acousticCallUri <q42://hmc/acoustics/macropus_alarm_thump.qac#profile> ;
+         fauna:targetPostureId 1 ;
+         fauna:validHorizonMs ?horizon ;
+         fauna:absSpeedQ16 ?speed ;
+         fauna:absTurnQ16 ?turn ;
+         fauna:absAccelQ16 ?accel .
+    ?horizon math:notLessThan 16 .
+    ?horizon math:notGreaterThan 30000 .
+    ?speed math:notLessThan 0 .
+    ?speed math:notGreaterThan 131072 .
+    ?turn math:notLessThan 0 .
+    ?turn math:notGreaterThan 65536 .
+    ?accel math:notLessThan 0 .
+    ?accel math:notGreaterThan 32768 .
 } => {
     ?cue p64:mobPropagationMode p64:AlertVigilanceCascade ;
-         fauna:nextSafeLocomotionPosture 4 .
+         fauna:nextSafeLocomotionPosture 4 ;
+         fauna:cueIntervalMs 2000 .
 } .

@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0 during active development, transitioning to finite-recoupment commercial licensing (https://github.com/mediaprophet/license — free for natural persons; preserving moral and material interests under UDHR Art. 27(2) and ICESCR Art. 15(1)(c)).
+
 //! Shared CLI entry point for `synth` and `synth-atlas` binaries.
 #[path = "asset_cli.rs"]
 mod asset_cli;
@@ -740,147 +742,18 @@ fn run_bioportal_cli(args: &[String]) -> Result<(), String> {
 }
 
 fn run_p64_forge_subcommand(args: &[String]) -> Result<(), String> {
-    let cmd = args.first().map(String::as_str).unwrap_or("");
-    if args[1..].iter().any(|a| a == "--help" || a == "-h") {
-        let usage = match cmd {
-            "scaffold" => "Usage: synth scaffold --scene-ir SCENE_IR.json [--parity-report PARITY.json]",
-            "forge" => "Usage: synth forge --bundle BUNDLE.json [--host qwen4|gemma4|qwen35|micro] [--retarget-gemma4] [--sample-out TEXT]",
-            _ => "Usage: synth arena --input ARENA_INPUT.json (--seed-hex-env VAR | --seed-file PATH)",
-        };
-        println!("{usage}");
-        return Ok(());
-    }
     #[cfg(not(feature = "p64-forge"))]
     {
-        let _ = cmd;
+        let _ = args;
         Err("`synth scaffold|forge|arena` requires building with `--features p64-forge` (or run `cargo test -p synth-p64-forge`)".to_owned())
     }
     #[cfg(feature = "p64-forge")]
     {
-        run_p64_forge_enabled(cmd, &args[1..])
+        let cmd = args.first().map(String::as_str).unwrap_or("");
+        if args.get(1..).is_some_and(|rest| synth_p64_forge::cli::has_help_flag(cmd, rest)) {
+            println!("{}", synth_p64_forge::cli::usage_for(cmd)?);
+            return Ok(());
+        }
+        synth_p64_forge::cli::run_p64_subcommand(args)
     }
 }
-
-#[cfg(feature = "p64-forge")]
-fn run_p64_forge_enabled(cmd: &str, args: &[String]) -> Result<(), String> {
-    let flag_val = |flag: &str| -> Option<String> {
-        args.windows(2).find(|w| w[0] == flag).map(|w| w[1].clone())
-    };
-    match cmd {
-        "scaffold" => {
-            let scene_path = flag_val("--scene-ir").ok_or("Usage: synth scaffold --scene-ir SCENE_IR.json [--parity-report PARITY.json]")?;
-            let scene_raw = std::fs::read_to_string(&scene_path).map_err(|e| e.to_string())?;
-            let parity_raw = match flag_val("--parity-report") {
-                Some(p) => Some(std::fs::read_to_string(&p).map_err(|e| e.to_string())?),
-                None => None,
-            };
-            let res = synth_p64_forge::run_scaffold(&scene_raw, parity_raw.as_deref()).map_err(|e| e.to_string())?;
-            println!("{}", serde_json::to_string_pretty(&res).map_err(|e| e.to_string())?);
-            Ok(())
-        }
-        "forge" => {
-            let bundle_path = flag_val("--bundle").ok_or("Usage: synth forge --bundle BUNDLE.json [--host qwen4|gemma4|qwen35|micro] [--retarget-gemma4] [--sample-out TEXT]")?;
-            let bundle_raw = std::fs::read_to_string(&bundle_path).map_err(|e| e.to_string())?;
-            let bundle: synth_p64_forge::forge::ForgeDomainBundle = serde_json::from_str(&bundle_raw).map_err(|e| e.to_string())?;
-            let host = match flag_val("--host").as_deref().unwrap_or("qwen4") {
-                "gemma4" => synth_p64_forge::forge::HostArchTag::Gemma4UnifiedMoe.to_runtime(),
-                "qwen35" => synth_p64_forge::forge::HostArchTag::Qwen35CompactVlm.to_runtime(),
-                "micro" => synth_p64_forge::forge::HostArchTag::QualiaMicroP64.to_runtime(),
-                _ => synth_p64_forge::forge::HostArchTag::Qwen4HybridGdnMoe.to_runtime(),
-            };
-            let retarget = if args.iter().any(|a| a == "--retarget-gemma4") { Some([0x44u8; 32]) } else { None };
-            let sample = flag_val("--sample-out").unwrap_or_else(|| "direction aura canopy_ambient { target_cohort_id: 0 }".to_owned());
-            let out = synth_p64_forge::forge::run_forge(&bundle, host, [0x40u8; 32], retarget, &sample).map_err(|e| e.to_string())?;
-            println!("{}", serde_json::to_string_pretty(&out).map_err(|e| e.to_string())?);
-            Ok(())
-        }
-        "arena" => {
-            let input_path = flag_val("--input").ok_or("Usage: synth arena --input ARENA_INPUT.json (--seed-hex-env VAR | --seed-file PATH)")?;
-            let seed = load_arena_seed(args)?;
-            let raw = std::fs::read_to_string(&input_path).map_err(|e| e.to_string())?;
-            let input: synth_p64_forge::arena::ArenaInput = serde_json::from_str(&raw).map_err(|e| e.to_string())?;
-            let rep = synth_p64_forge::arena::run_arena_with_seed(&input, seed).map_err(|e| e.to_string())?;
-            println!("{}", serde_json::to_string_pretty(&rep).map_err(|e| e.to_string())?);
-            if !rep.all_gates_passed {
-                return Err("synth arena acceptance gates failed (ML-DSA-65 signing blocked)".to_owned());
-            }
-            Ok(())
-        }
-        _ => Err(format!("Unknown p64-forge command: {cmd}")),
-    }
-}
-
-#[cfg(feature = "p64-forge")]
-fn decode_seed_hex32(raw: &str, source: &str) -> Result<[u8; 32], String> {
-    let trimmed = raw.trim();
-    let hex_str = trimmed
-        .strip_prefix("0x")
-        .or_else(|| trimmed.strip_prefix("0X"))
-        .unwrap_or(trimmed);
-    let bytes = hex_str.as_bytes();
-    if bytes.len() != 64 {
-        return Err(format!(
-            "invalid ML-DSA-65 signing seed from {source}: expected 64 hex chars (32 bytes), got {}",
-            bytes.len()
-        ));
-    }
-    let hex_nibble = |b: u8| -> Option<u8> {
-        match b {
-            b'0'..=b'9' => Some(b - b'0'),
-            b'a'..=b'f' => Some(b - b'a' + 10),
-            b'A'..=b'F' => Some(b - b'A' + 10),
-            _ => None,
-        }
-    };
-    let mut seed = [0u8; 32];
-    for (dst, pair) in seed.iter_mut().zip(bytes.chunks_exact(2)) {
-        let hi = hex_nibble(pair[0]).ok_or_else(|| {
-            format!("invalid ML-DSA-65 signing seed from {source}: non-hex character")
-        })?;
-        let lo = hex_nibble(pair[1]).ok_or_else(|| {
-            format!("invalid ML-DSA-65 signing seed from {source}: non-hex character")
-        })?;
-        *dst = (hi << 4) | lo;
-    }
-    Ok(seed)
-}
-
-#[cfg(feature = "p64-forge")]
-fn load_arena_seed(args: &[String]) -> Result<[u8; 32], String> {
-    let flag_val = |flag: &str| -> Result<Option<String>, String> {
-        let Some(pos) = args.iter().position(|a| a == flag) else {
-            return Ok(None);
-        };
-        let Some(val) = args.get(pos + 1) else {
-            return Err(format!("missing value for {flag}"));
-        };
-        if val.starts_with("--") {
-            return Err(format!("missing value for {flag}"));
-        }
-        Ok(Some(val.clone()))
-    };
-    let seed_env = flag_val("--seed-hex-env")?;
-    let seed_file = flag_val("--seed-file")?;
-    match (seed_env, seed_file) {
-        (Some(_), Some(_)) => Err(
-            "specify exactly one of --seed-hex-env <VAR_NAME> or --seed-file <PATH>".to_owned(),
-        ),
-        (Some(var_name), None) => {
-            let raw = std::env::var(&var_name).map_err(|_| {
-                format!("ML-DSA-65 signing seed env var `{var_name}` is unset or not valid UTF-8")
-            })?;
-            decode_seed_hex32(&raw, &format!("env `{var_name}`"))
-        }
-        (None, Some(path)) => {
-            let raw = std::fs::read_to_string(&path).map_err(|e| {
-                format!("failed to read ML-DSA-65 signing seed file `{path}`: {e}")
-            })?;
-            decode_seed_hex32(&raw, &format!("file `{path}`"))
-        }
-        (None, None) => Err(
-            "missing ML-DSA-65 signing seed: pass --seed-hex-env <VAR_NAME> or --seed-file <PATH>"
-                .to_owned(),
-        ),
-    }
-}
-

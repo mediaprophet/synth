@@ -1,39 +1,48 @@
-# Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0 during active development, transitioning to finite-recoupment commercial licensing (https://github.com/mediaprophet/license — free for natural persons; preserving moral and material interests under UDHR Art. 27(2) and ICESCR Art. 15(1)(c)).
+// Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0 during active development, transitioning to finite-recoupment commercial licensing (https://github.com/mediaprophet/license — free for natural persons; preserving moral and material interests under UDHR Art. 27(2) and ICESCR Art. 15(1)(c)).
 
-import "vibe:0.3/nquin" as nquin;
+// Analytic SDFB (0x0307) / HOLO (0x0306) VibeScript preset 5: OpenMedicineHelix.
+// Visual crest stays strictly Tier-A <= 16 KiB / max_wgsl_steps <= 64 (Vol III §5.5).
+// Companion bio-brick stream 0x26 (<= 16 MiB) resides in a separate container validated
+// via qualia-token-media::validate_bio_brick_hmc (never inside a visual crest).
+
 requires [capability("capability.invoke")];
 
 let preset_id = 5;
 let ontology_iri = "https://ns.civics.au/qualiadb/tokens#OpenMedicineHelix";
 let tier_a_budget_bytes = 16384;
-let stream_id_bio_pocket_m64 = 38;
-let checksum = nquin.wire.compute_wire_parity([5, 21, 38, 64]);
+let companion_bio_brick_stream_dec = 38;
 
 let phase_states = [
-    { q: 0, label: "OpenScreeningCandidate", accent: [62, 168, 224, 255] },
-    { q: 1, label: "QuboPocketValidated", accent: [110, 198, 240, 255] },
-    { q: 2, label: "OpenCommonsPublication", accent: [96, 224, 176, 255] },
-    { q: 3, label: "WithdrawnOrSuperseded", accent: [152, 162, 179, 255] }
+    { q: 0, label: "Active", relief_mode: "ActiveSheen", film_nm: 495.0, accent: [62, 168, 224, 255] },
+    { q: 1, label: "QuboPocketValidated", relief_mode: "ActiveSheen", film_nm: 530.0, accent: [110, 198, 240, 255] },
+    { q: 2, label: "RetiredRelief", relief_mode: "MattedRelief", film_nm: 565.0, accent: [96, 224, 176, 255] },
+    { q: 3, label: "Archived", relief_mode: "ArchivedMatte", film_nm: 635.0, accent: [152, 162, 179, 255] }
 ];
 
-let helix_frame = capability.invoke("synth.profile.create", {
-    shape: "circle",
-    radius: 56,
-    segments: 48
-});
-let helix_strand = capability.invoke("synth.mesh.loft", {
-    a: [[-18, -24, 0], [0, 0, 12], [18, 24, 24]],
-    b: [[18, -24, 0], [0, 0, 12], [-18, 24, 24]]
-});
-let encoded_10d = capability.invoke("synth.mesh.encode", {
-    mesh: helix_strand,
-    format: "10d_v2",
-    section_tag: 774,
-    max_bytes: tier_a_budget_bytes,
+let analytic_sdfb_0307 = {
+    section_tag_hex: "0x0307",
+    section_tag_dec: 775,
+    primitive: "DoubleHelixHamiltonianAttractor",
+    sdf_expr: "let sx=0.16*sin(p.y*4.5); let helix=max(min(abs(p.x-sx)*0.78-0.05,abs(p.x+sx)*0.78-0.05),abs(p.y)-0.62); max(min(helix,abs(length(p.xy)-0.78)-0.04),abs(p.z)-0.10)",
+    max_wgsl_steps: 64,
+    hardware_min_profile: 2,
+    lipschitz_q8_8: 256,
     calm_reduced_motion: true,
-    max_wgsl_steps: 128,
-    lipschitz_q8_8: 256
-});
+    inline_fourier_thumb: { symmetry_fold: 2, base_radius_q8: 158, stroke_q8: 13, k2_q7: 28, k6_q7: 10, helix_cross: true }
+};
+
+let holo_0306_hamiltonian = {
+    section_tag_hex: "0x0306",
+    section_tag_dec: 774,
+    integrator: "SymplecticCubicHermite3D",
+    omega_active: 1.6,
+    omega_settled: 0.75,
+    damping_gamma: 0.15,
+    attractors: [
+        { q0: [-0.16, -0.45, -0.05], p0: [0.08, 0.20, 0.06], q1: [0.16, 0.45, 0.05], p1: [-0.08, 0.20, -0.06] },
+        { q0: [0.16, -0.45, 0.05], p0: [-0.08, 0.20, -0.06], q1: [-0.16, 0.45, -0.05], p1: [0.08, 0.20, 0.06] }
+    ]
+};
 
 let spectra_q42emf64 = capability.invoke("hypermedia.electromagnetics.compile_emf", {
     origin: [-1.0, -1.0, -1.0],
@@ -45,14 +54,8 @@ let spectra_q42emf64 = capability.invoke("hypermedia.electromagnetics.compile_em
     interpretation: {
         colour: { model: "Q42EMF64_open_medicine_helix" },
         hilbert_order: 2,
-        spectral_bands_nm: [445.0, 495.0, 535.0, 610.0]
+        spectral_bands_nm: [420.0, 460.0, 495.0, 530.0, 565.0, 600.0, 635.0, 670.0]
     }
-});
-
-let badge_svg = capability.invoke("synth.profile.svg", {
-    profile: helix_frame,
-    fill: [62, 168, 224, 255],
-    padding: 4
 });
 
 let descriptor = {
@@ -64,22 +67,31 @@ let descriptor = {
     attractor_model: "DoubleHelixHamiltonian",
     container_tier: "TierA_10d_v2",
     max_bytes: tier_a_budget_bytes,
+    max_wgsl_steps: 64,
+    lipschitz_q8_8: 256,
     calm_reduced_motion: true,
-    tier_b_stream: {
+    companion_bio_brick_ref: {
+        container_tier: "TierB_hmc_v1_1_bio_brick",
         stream_name: "STREAM_ID_BIO_POCKET_OR_QUBO_M64",
         stream_id_hex: "0x26",
-        stream_id_dec: stream_id_bio_pocket_m64
+        stream_id_dec: companion_bio_brick_stream_dec,
+        max_bytes: 16777216,
+        validator: "qualia_token_media::validate_bio_brick_hmc"
     },
     privacy_badge: {
         zero_phi: true,
         no_personally_identifiable_health_data: true,
         k_anonymity_min: 25
     },
+    sdfb_0307: analytic_sdfb_0307,
+    holo_0306: holo_0306_hamiltonian,
     anchor128: {
+        derivation: "BLAKE3_DOMAIN_TAG_RS_16_12",
         domain: "DidQ42",
+        domain_id: 1,
         domain_tag: "qualia-anchor128/did:q42/v1",
-        rs_parity_codec: "GF256_RS_16_12",
-        wire_checksum: checksum
+        rs_parity_codec: "GF256_RS_16_12_T1_CORR",
+        binds_fields: ["domain_id", "branch_q", "ontology_qhash", "subject_digest"]
     },
     phase_states: phase_states
 };
@@ -87,8 +99,8 @@ let descriptor = {
 let mut asset = {
     metadata: descriptor,
     files: [
-        { key: "open_medicine_helix.10d", resource: encoded_10d },
-        { key: "open_medicine_helix.emf", resource: spectra_q42emf64 },
-        { key: "open_medicine_helix.svg", resource: badge_svg }
+        { key: "open_medicine_helix.sdfb.json", resource: analytic_sdfb_0307 },
+        { key: "open_medicine_helix.holo.json", resource: holo_0306_hamiltonian },
+        { key: "open_medicine_helix.emf", resource: spectra_q42emf64 }
     ]
 };

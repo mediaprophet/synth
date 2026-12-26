@@ -1,39 +1,47 @@
-# Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0 during active development, transitioning to finite-recoupment commercial licensing (https://github.com/mediaprophet/license — free for natural persons; preserving moral and material interests under UDHR Art. 27(2) and ICESCR Art. 15(1)(c)).
+// Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0 during active development, transitioning to finite-recoupment commercial licensing (https://github.com/mediaprophet/license — free for natural persons; preserving moral and material interests under UDHR Art. 27(2) and ICESCR Art. 15(1)(c)).
 
-import "vibe:0.3/nquin" as nquin;
+// Analytic SDFB (0x0307) / HOLO (0x0306) VibeScript preset 3: BioregionalStewardshipRipple.
+// Zero polygon mesh ops; uses 3D symplectic cubic Hermite Hamiltonian attractors,
+// k >= 25 cohort disclosure gate, and declarative Anchor128 derivation.
+
 requires [capability("capability.invoke")];
 
 let preset_id = 3;
 let ontology_iri = "https://ns.civics.au/qualiadb/tokens#BioregionalStewardshipRipple";
 let tier_a_budget_bytes = 16384;
 let k_anonymity_min = 25;
-let checksum = nquin.wire.compute_wire_parity([3, 6, 15, 25]);
 
 let phase_states = [
-    { q: 0, label: "ActiveRiparianStewardship", relief_status: "Active", accent: [28, 128, 98, 255] },
-    { q: 1, label: "CohortAuditPending", relief_status: "EpochVerification", accent: [56, 168, 156, 255] },
-    { q: 2, label: "RetiredEcologicalRelief", relief_status: "RetiredRelief", accent: [140, 230, 186, 255] },
-    { q: 3, label: "SupersededTelemetry", relief_status: "Archived", accent: [120, 140, 134, 255] }
+    { q: 0, label: "Active", relief_mode: "ActiveSheen", film_nm: 532.0, accent: [28, 128, 98, 255] },
+    { q: 1, label: "EpochVerification", relief_mode: "ActiveSheen", film_nm: 560.0, accent: [56, 168, 156, 255] },
+    { q: 2, label: "RetiredRelief", relief_mode: "MattedRelief", film_nm: 590.0, accent: [140, 230, 186, 255] },
+    { q: 3, label: "Archived", relief_mode: "ArchivedMatte", film_nm: 635.0, accent: [120, 140, 134, 255] }
 ];
 
-let ripple_outer = capability.invoke("synth.profile.create", {
-    shape: "circle",
-    radius: 62,
-    segments: 48
-});
-let riparian_loft = capability.invoke("synth.mesh.loft", {
-    a: [[-32, 0, 0], [0, 16, 4], [32, 0, 0]],
-    b: [[-20, 0, 10], [0, 24, 12], [20, 0, 10]]
-});
-let encoded_10d = capability.invoke("synth.mesh.encode", {
-    mesh: riparian_loft,
-    format: "10d_v2",
-    section_tag: 774,
-    max_bytes: tier_a_budget_bytes,
-    calm_reduced_motion: true,
+let analytic_sdfb_0307 = {
+    section_tag_hex: "0x0307",
+    section_tag_dec: 775,
+    primitive: "AnalyticConcentricRipple",
+    sdf_expr: "let r=length(p.xy); max(min(abs(r - 0.36) - 0.04, abs(r - 0.66) - 0.04), abs(p.z) - 0.06)",
     max_wgsl_steps: 64,
-    lipschitz_q8_8: 256
-});
+    hardware_min_profile: 2,
+    lipschitz_q8_8: 256,
+    calm_reduced_motion: true,
+    inline_fourier_thumb: { symmetry_fold: 0, base_radius_q8: 169, stroke_q8: 10, secondary_radius_q8: 92, double_ripple: true }
+};
+
+let holo_0306_hamiltonian = {
+    section_tag_hex: "0x0306",
+    section_tag_dec: 774,
+    integrator: "SymplecticCubicHermite3D",
+    omega_active: 1.2,
+    omega_settled: 0.5,
+    damping_gamma: 0.12,
+    attractors: [
+        { q0: [0.0, 0.0, -0.03], p0: [0.04, 0.02, 0.06], q1: [0.0, 0.0, 0.03], p1: [-0.04, 0.02, -0.04] },
+        { q0: [0.0, 0.0, 0.03], p0: [-0.04, 0.02, -0.04], q1: [0.0, 0.0, -0.03], p1: [0.04, 0.02, 0.06] }
+    ]
+};
 
 let spectra_q42emf64 = capability.invoke("hypermedia.electromagnetics.compile_emf", {
     origin: [-1.0, -1.0, -1.0],
@@ -41,20 +49,14 @@ let spectra_q42emf64 = capability.invoke("hypermedia.electromagnetics.compile_em
     grid_dims: [2, 2, 2],
     sources: [
         { position: [0.0, 0.25, 0.4], e_amplitude: [10.0, 4.0, 0.0], wavelength_nm: 532.0 },
-        { position: [0.0, -0.25, 0.4], e_amplitude: [0.0, 8.0, 6.0], wavelength_nm: 680.0 }
+        { position: [0.0, -0.25, 0.4], e_amplitude: [0.0, 8.0, 6.0], wavelength_nm: 670.0 }
     ],
     interpretation: {
         colour: { model: "Q42EMF64_botanical_riparian" },
         hilbert_order: 2,
-        chlorophyll_edge_nm: 680.0,
-        riparian_reflectance_bands_nm: [490.0, 532.0, 560.0, 680.0]
+        chlorophyll_edge_nm: 670.0,
+        spectral_bands_nm: [420.0, 460.0, 495.0, 530.0, 565.0, 600.0, 635.0, 670.0]
     }
-});
-
-let emblem_svg = capability.invoke("synth.profile.svg", {
-    profile: ripple_outer,
-    fill: [28, 128, 98, 255],
-    padding: 4
 });
 
 let descriptor = {
@@ -63,6 +65,8 @@ let descriptor = {
     ontology_iri: ontology_iri,
     container_tier: "TierA_10d_v2",
     max_bytes: tier_a_budget_bytes,
+    max_wgsl_steps: 64,
+    lipschitz_q8_8: 256,
     calm_reduced_motion: true,
     esg_cohort: {
         sdg_goals: ["SDG-6", "SDG-13", "SDG-15"],
@@ -70,11 +74,15 @@ let descriptor = {
         suppress_below_k: true,
         bioregion_scheme: "CB-USRI"
     },
+    sdfb_0307: analytic_sdfb_0307,
+    holo_0306: holo_0306_hamiltonian,
     anchor128: {
+        derivation: "BLAKE3_DOMAIN_TAG_RS_16_12",
         domain: "DidQ42",
+        domain_id: 1,
         domain_tag: "qualia-anchor128/did:q42/v1",
-        rs_parity_codec: "GF256_RS_16_12",
-        wire_checksum: checksum
+        rs_parity_codec: "GF256_RS_16_12_T1_CORR",
+        binds_fields: ["domain_id", "branch_q", "ontology_qhash", "subject_digest"]
     },
     phase_states: phase_states
 };
@@ -82,8 +90,8 @@ let descriptor = {
 let mut asset = {
     metadata: descriptor,
     files: [
-        { key: "riparian_esg_emblem.10d", resource: encoded_10d },
-        { key: "riparian_esg_emblem.emf", resource: spectra_q42emf64 },
-        { key: "riparian_esg_emblem.svg", resource: emblem_svg }
+        { key: "riparian_esg_emblem.sdfb.json", resource: analytic_sdfb_0307 },
+        { key: "riparian_esg_emblem.holo.json", resource: holo_0306_hamiltonian },
+        { key: "riparian_esg_emblem.emf", resource: spectra_q42emf64 }
     ]
 };

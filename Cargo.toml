@@ -62,7 +62,7 @@ gpu-vbd-contact = ["asset-production-vibe/gpu-vbd-contact"]
 
 [workspace]
 resolver = "2"
-members = ["."]
+members = [".", "crates/synth-p64-forge"]
 default-members = ["."]
 
 [workspace.dependencies]

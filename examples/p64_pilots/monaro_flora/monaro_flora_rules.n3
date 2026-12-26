@@ -8,17 +8,19 @@
 @prefix prov:    <http://www.w3.org/ns/prov#> .
 @prefix log:     <http://www.w3.org/2000/10/swap/log#> .
 @prefix math:    <http://www.w3.org/2000/10/swap/math#> .
-@prefix p64:     <https://ns.qualia.org/p64#> .
-@prefix vibe:    <https://ns.qualia.org/vibescript#> .
-@prefix env:     <https://ns.qualia.org/environment#> .
-@prefix lic:     <https://ns.qualia.org/license#> .
-@prefix emf:     <https://ns.qualia.org/emf#> .
-@prefix bio:     <https://ns.qualia.org/biology#> .
-@prefix fauna:   <https://ns.qualia.org/fauna#> .
+@prefix p64:     <https://ns.webcivics.net/qualia/p64#> .
+@prefix vibe:    <https://ns.webcivics.net/qualia/vibescript#> .
+@prefix env:     <https://ns.webcivics.net/qualia/environment#> .
+@prefix lic:     <https://ns.webcivics.net/license#> .
+@prefix emf:     <https://ns.webcivics.net/qualia/emf#> .
+@prefix bio:     <https://ns.webcivics.net/biosphere/biology#> .
+@prefix flora:   <https://ns.webcivics.net/biosphere/flora#> .
+@prefix fauna:   <https://ns.webcivics.net/biosphere/fauna#> .
 
 # =============================================================================
 # Pilot Cartridge 1: Monaro Flora O-LoRA Leaf (Qwen4-35B-A3B HostLoRaStack)
 # Orthogonal leaf rank r=16 stacked onto fundamentals-qwen4.p64 trunk (r=64).
+# Botanical karyotype: Eucalyptus pauciflora 2n=22.
 # =============================================================================
 
 <qualia://p64/monaro-flora-qwen4/v5>
@@ -31,20 +33,42 @@
     p64:hostFamilyArch p64:Qwen4HybridGdnMoe ;
     p64:parentTrunk <qualia://p64/fundamentals-qwen4/v5> ;
     p64:orthogonalLeafRank 16 ;
-    p64:canonicalSceneUri <https://qualia.org/models/AlpineRidgeClearing#p64> ;
+    p64:canonicalSceneUri <https://ns.webcivics.net/qualia/models/AlpineRidgeClearing#p64> ;
     p64:lodPolicy env:MatryoshkaProgressiveLoD .
 
-# --- Monaro Snow Gum (Eucalyptus pauciflora) & Granite Outcrop Shapes --------
+# --- Monaro Snow Gum (Eucalyptus pauciflora, 2n=22) & Granite Outcrop Shapes -
+
+flora:AlpineRidgeClearingShape a sh:NodeShape ;
+    sh:targetClass flora:AlpineRidgeClearing ;
+    sh:property bio:Monaro-taxon , bio:Monaro-karyotype , bio:Monaro-bioClass ,
+                bio:Monaro-trait-leaf , bio:Monaro-trait-optical , bio:Monaro-trait-bark ,
+                bio:Monaro-trait-glaucous , bio:Monaro-langTag , bio:Monaro-canopyRadiative ;
+    p64:forbiddenSubstitution "Pinaceae" , "Pinus" , "Conifer" , "46,XX" , "46,XY" ;
+    sh:message "AlpineRidgeClearing requires Eucalyptus pauciflora (2n=22), all four canopy/bark traits, @en-AU provenance, and rejects conifer or human-karyotype substitutions." .
 
 bio:MonaroSnowGumCohortShape a sh:NodeShape ;
-    sh:targetClass bio:MonaroSnowGumCohort ;
-    sh:property bio:Monaro-taxon , bio:Monaro-karyotype , bio:Monaro-canopyRadiative ;
-    sh:message "SnowGumCohort must bind NCBITaxon_87675, preserve 46,XX/46,XY biological class, and obey Eucalyptus anti-substitution." .
+    sh:targetClass flora:EucalyptusPaucifloraCohort ;
+    sh:property bio:Monaro-taxon , bio:Monaro-karyotype , bio:Monaro-bioClass ,
+                bio:Monaro-trait-leaf , bio:Monaro-trait-optical , bio:Monaro-trait-bark ,
+                bio:Monaro-trait-glaucous , bio:Monaro-langTag , bio:Monaro-canopyRadiative ;
+    sh:message "SnowGumCohort must bind NCBITaxon_87675, botanical karyotype 2n=22, all four Eucalyptus morphology traits, and obey anti-substitution." .
 
 bio:Monaro-taxon a sh:PropertyShape ;
     sh:path bio:taxonUri ; sh:hasValue <http://purl.obolibrary.org/obo/NCBITaxon_87675> ; sh:minCount 1 .
 bio:Monaro-karyotype a sh:PropertyShape ;
-    sh:path bio:biologicalClass ; sh:in ( "46,XX" "46,XY" ) ; sh:minCount 1 .
+    sh:path bio:karyotype ; sh:hasValue "2n=22" ; sh:minCount 1 ; sh:maxCount 1 .
+bio:Monaro-bioClass a sh:PropertyShape ;
+    sh:path bio:biologicalClass ; sh:hasValue "2n=22" ; sh:minCount 1 .
+bio:Monaro-trait-leaf a sh:PropertyShape ;
+    sh:path bio:morphologyTrait ; sh:hasValue "PendulousFalcateLanceolate" ; sh:minCount 1 .
+bio:Monaro-trait-optical a sh:PropertyShape ;
+    sh:path bio:morphologyTrait ; sh:hasValue "DoubleSidedAlphaCutoutTranslucency" ; sh:minCount 1 .
+bio:Monaro-trait-bark a sh:PropertyShape ;
+    sh:path bio:morphologyTrait ; sh:hasValue "SmoothRibboningMottled" ; sh:minCount 1 .
+bio:Monaro-trait-glaucous a sh:PropertyShape ;
+    sh:path bio:morphologyTrait ; sh:hasValue "GlaucousFinish" ; sh:minCount 1 .
+bio:Monaro-langTag a sh:PropertyShape ;
+    sh:path env:languageTag ; sh:hasValue "@en-AU" ; sh:minCount 1 .
 bio:Monaro-canopyRadiative a sh:PropertyShape ;
     sh:path emf:radiativeTensor ; sh:class emf:RadiativeTensor ; sh:minCount 1 .
 
@@ -69,11 +93,11 @@ env:Granite-grounded a sh:PropertyShape ;
 } => {
     ?pulse p64:emitBusFrame p64:EthologyCue ;
            fauna:targetPostureId 1 ;
-           fauna:acousticCueUri <qualia://assets/macropus_alarm_thump.qac> .
+           fauna:acousticCueUri <q42://hmc/acoustics/macropus_alarm_thump.qac#profile> .
 } .
 
 {
-    ?node a bio:MonaroSnowGumCohort ;
+    ?node a flora:EucalyptusPaucifloraCohort ;
           emf:albedoBps ?alb ;
           emf:absorptivityBps ?abs ;
           emf:transmissivityBps ?tr .

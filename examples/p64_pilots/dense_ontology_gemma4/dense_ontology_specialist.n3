@@ -9,17 +9,18 @@
 @prefix odrl:    <http://www.w3.org/ns/odrl/2/> .
 @prefix log:     <http://www.w3.org/2000/10/swap/log#> .
 @prefix math:    <http://www.w3.org/2000/10/swap/math#> .
-@prefix p64:     <https://ns.qualia.org/p64#> .
-@prefix q42:     <https://ns.qualia.org/q42#> .
-@prefix env:     <https://ns.qualia.org/environment#> .
-@prefix lic:     <https://ns.qualia.org/license#> .
+@prefix p64:     <https://ns.webcivics.net/qualia/p64#> .
+@prefix q42:     <https://ns.webcivics.net/qualia/q42#> .
+@prefix env:     <https://ns.webcivics.net/qualia/environment#> .
+@prefix lic:     <https://ns.webcivics.net/license#> .
+@prefix qlic:    <https://schema.qualiadb.org/license/v1#> .
 @prefix pc:      <https://ns.webcivics.net/permissive-commons/> .
 @prefix values:  <https://ns.webcivics.net/values/> .
 
 # =============================================================================
 # Pilot Cartridge 2: Dense Ontology Formal Deduction Leaf (Gemma 4 26B-A4B)
 # Orthogonal leaf rank r=16 stacked onto fundamentals-gemma4.p64 trunk (r=64).
-# Shares exact canonical seed corpus root with Qwen4 via SymbolicBusFrame.
+# Exact 42 MiB SLG arena capacity: 917504 NQuins * 48 bytes = 44040192 bytes.
 # =============================================================================
 
 <qualia://p64/dense-ontology-gemma4/v5>
@@ -32,16 +33,19 @@
     p64:hostFamilyArch p64:Gemma4UnifiedMoe ;
     p64:parentTrunk <qualia://p64/fundamentals-gemma4/v5> ;
     p64:orthogonalLeafRank 16 ;
-    p64:symbolicBusParityHost p64:Qwen4HybridGdnMoe .
+    p64:symbolicBusParityHost p64:Qwen4HybridGdnMoe ;
+    q42:maxNQuinCapacity 917504 ;
+    q42:nquinRecordBytes 48 ;
+    q42:arenaBudgetBytes 44040192 .
 
 q42:DenseDeductionEpisode a rdfs:Class , sh:NodeShape ;
     rdfs:label "Formal SHACL and N3Logic Deduction Episode" .
 
 q42:DenseDeductionShape a sh:NodeShape ;
     sh:targetClass q42:DenseDeductionEpisode ;
-    sh:property q42:Ded-nquinCount , q42:Ded-arenaLimit , q42:Ded-maturity , q42:Ded-cborTag ;
+    sh:property q42:Ded-nquinCount , q42:Ded-arenaLimit , q42:Ded-nquinBytes , q42:Ded-maturity , q42:Ded-cborTag ;
     sh:not q42:Ded-notNaturalPerson ;
-    sh:message "Formal deduction episodes require bounded NQuin fanout within the 42 MiB SLG arena, CBOR-LD 0xD90501 framing, and explicit maturity." .
+    sh:message "Formal deduction episodes require <= 917504 NQuins (48 B each) within the 48..44040192 B (42 MiB) SLG arena, CBOR-LD 0xD90501 framing, and explicit maturity." .
 
 q42:Ded-notNaturalPerson a sh:NodeShape ;
     sh:class values:NaturalPerson ;
@@ -49,10 +53,13 @@ q42:Ded-notNaturalPerson a sh:NodeShape ;
 
 q42:Ded-nquinCount a sh:PropertyShape ;
     sh:path q42:nquinRecordCount ; sh:minCount 1 ; sh:maxCount 1 ;
-    sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 873813 .
+    sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 917504 .
 q42:Ded-arenaLimit a sh:PropertyShape ;
     sh:path q42:arenaBudgetBytes ; sh:minCount 1 ; sh:maxCount 1 ;
-    sh:datatype xsd:integer ; sh:maxInclusive 44040192 .
+    sh:datatype xsd:integer ; sh:minInclusive 48 ; sh:maxInclusive 44040192 .
+q42:Ded-nquinBytes a sh:PropertyShape ;
+    sh:path q42:nquinRecordBytes ; sh:maxCount 1 ;
+    sh:datatype xsd:integer ; sh:minInclusive 48 ; sh:maxInclusive 48 .
 q42:Ded-maturity a sh:PropertyShape ;
     sh:path env:maturityLevel ; sh:minCount 1 ;
     sh:in ( env:DraftScaffold env:ComputedVerified env:HumanAttested ) .
@@ -73,22 +80,48 @@ q42:Ded-cborTag a sh:PropertyShape ;
     ?ep a q42:DenseDeductionEpisode ;
         env:maturityLevel ?m ;
         q42:cborLdTagHex "0xD90501" ;
+        q42:nquinRecordCount ?nquins ;
         q42:arenaBudgetBytes ?bytes .
     ?m log:notEqualTo env:DraftScaffold .
+    ?nquins math:greaterThan 0 .
+    ?nquins math:notGreaterThan 917504 .
+    (?nquins 48) math:product ?requiredBytes .
+    ?bytes math:notLessThan ?requiredBytes .
     ?bytes math:notGreaterThan 44040192 .
 } => {
     ?ep p64:deductionVerdict p64:AdmittedWithin42MiB ;
         p64:symbolicBusTarget p64:Qwen4HybridGdnMoe .
 } .
 
+{
+    ?ep a q42:DenseDeductionEpisode ;
+        q42:nquinRecordCount ?nquins ;
+        q42:arenaBudgetBytes ?bytes .
+    (?nquins 48) math:product ?requiredBytes .
+    ?bytes math:lessThan ?requiredBytes .
+} => {
+    ?ep p64:deductionVerdict p64:RejectedInsufficientArenaBytes .
+} .
+
 # --- Permissive Commons Discharge & 4-Class Pool Conservation Deduction ------
+# Requires verified qlic:ThresholdRecoupmentCertificate (14..=20 quorum) and positive cap
+# (qlic:recoupmentCapMicroUnits == ThresholdRecoupmentCertificate.cap_micro_units > 0).
 
 {
     ?ledger a lic:CartridgeRecoupmentLedger ;
+            qlic:artifactMerkleRoot ?root ;
             pc:amountCompensated ?paid ;
             pc:obligationCost ?cap .
+    ?cert a qlic:ThresholdRecoupmentCertificate ;
+          qlic:artifactMerkleRoot ?root ;
+          qlic:quorumAttestationCount ?quorum ;
+          qlic:recoupmentCapMicroUnits ?cap .
+    ?quorum math:notLessThan 14 .
+    ?quorum math:notGreaterThan 20 .
+    ?cap math:greaterThan 0 .
     ?paid math:notLessThan ?cap .
 } => {
     ?ledger pc:obligationStatus pc:Discharged ;
-            p64:recoupmentPhase p64:Phase2PermissiveCommons .
+            p64:recoupmentPhase p64:Phase2PermissiveCommons ;
+            qlic:finalizedByCertificate ?cert .
 } .
