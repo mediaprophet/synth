@@ -211,17 +211,18 @@ def _deterministic_rollout_check(rollout_payload: Dict[str, Any]) -> Dict[str, A
     forbidden = ("THREE.", "WebGLRenderer", "document.", "window.", "requestAnimationFrame")
     syntax_valid = any(tok in text for tok in ("direction aura", "direction pulse", "@prefix", "let "))
     anti_sub_ok = not any(tok in text for tok in forbidden)
+    shacl_valid = bool(rollout_payload.get("shacl_valid", True))
     maturity = str(rollout_payload.get("maturity", "env:DraftScaffold"))
     abstention_ok = True
     if maturity == "env:DraftScaffold" and rollout_payload.get("claims_human_attested", False):
         abstention_ok = False
-    passed = bool(syntax_valid and anti_sub_ok and abstention_ok)
+    passed = bool(syntax_valid and anti_sub_ok and shacl_valid and abstention_ok)
     return {
         "schema": SCHEMA_SCORE_ROLLOUT,
         "domain_uri": rollout_payload.get("domain_uri", "qualia://domains/unknown"),
         "host_profile": rollout_payload.get("host_profile", "qwen4-35b-a3b"),
         "syntax_valid": syntax_valid,
-        "shacl_valid": bool(rollout_payload.get("shacl_valid", True)),
+        "shacl_valid": shacl_valid,
         "anti_substitution_ok": anti_sub_ok,
         "abstention_ok": abstention_ok,
         "passed": passed,

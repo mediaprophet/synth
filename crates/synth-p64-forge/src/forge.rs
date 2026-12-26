@@ -250,6 +250,11 @@ pub fn retarget_bundle(
     if from == to {
         return Err(ForgeError::InvalidHostTransition("source and target host architectures must differ".into()));
     }
+    if ct_eq_32(&new_host_backbone_sha256, &config.host_backbone_sha256) {
+        return Err(ForgeError::InvalidHostTransition(
+            "new_host_backbone_sha256 must differ from source config host_backbone_sha256".into(),
+        ));
+    }
     let cloned_bundle = bundle.clone();
     let path = if to == HostFamilyArch::QualiaMicroP64 { CompilePath::PathC2StandaloneMicroP64 } else { CompilePath::PathC1OLoRaStack };
     let mut next_cfg = config.clone();
@@ -351,5 +356,31 @@ mod tests {
         assert_eq!(ret.symbolic_bus_frame_bytes.len(), 152);
         assert!(out.stage_d_score.passed);
         assert!(matches!(emit_compile_job(&bundle, CompilePath::PathC1OLoRaStack, HostFamilyArch::Qwen4HybridGdnMoe, &ForgeJobConfig::c1_default([0u8; 32])), Err(ForgeError::InvalidConfig(_))));
+    }
+
+    #[test]
+    fn retarget_bundle_rejects_same_host_backbone_sha256() {
+        let bundle = ForgeDomainBundle::from_raw_artifacts(
+            "qualia://domains/alpine-ridge", b"facts_q42_v1", b"rules_q42_v1", b"episodes_q42_v1", 42, 7, 12,
+        ).unwrap();
+        let src_sha = [0x40u8; 32];
+        let cfg = ForgeJobConfig::c1_default(src_sha);
+        let err = retarget_bundle(
+            &bundle,
+            HostFamilyArch::Qwen4HybridGdnMoe,
+            HostFamilyArch::Gemma4UnifiedMoe,
+            src_sha,
+            &cfg,
+        );
+        assert!(matches!(err, Err(ForgeError::InvalidHostTransition(_))));
+        let zero_cfg = ForgeJobConfig::c2_default(true);
+        let zero_err = retarget_bundle(
+            &bundle,
+            HostFamilyArch::QualiaMicroP64,
+            HostFamilyArch::Gemma4UnifiedMoe,
+            [0u8; 32],
+            &zero_cfg,
+        );
+        assert!(matches!(zero_err, Err(ForgeError::InvalidHostTransition(_))));
     }
 }

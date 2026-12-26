@@ -83,6 +83,16 @@ fn gate(id: ArenaGateId, passed: bool, detail: impl Into<String>) -> GateOutcome
     GateOutcome { gate: id, passed, detail: detail.into() }
 }
 
+fn encode_hex_lower(bytes: &[u8]) -> String {
+    const HEX: &[u8; 16] = b"0123456789abcdef";
+    let mut out = String::with_capacity(bytes.len() * 2);
+    for &b in bytes {
+        out.push(HEX[(b >> 4) as usize] as char);
+        out.push(HEX[(b & 0x0f) as usize] as char);
+    }
+    out
+}
+
 fn gate1_zero_shot_js_suppression(input: &ArenaInput) -> GateOutcome {
     const FORBIDDEN_LEGACY: &[&str] = &[
         "THREE.", "Three.js", "WebGLRenderer", "WebGL", "document.", "window.",
@@ -265,7 +275,7 @@ pub fn run_arena(
         verify_p64_cartridge_manifest(&signed_hdr, &sig, issuer_vk, &pk_digest)
             .map_err(|e| ForgeError::Runtime(format!("{e:?}")))?;
         Some(SignedManifestArtifact {
-            cartridge_sha256_hex: blake3_hex(&signed_hdr.cartridge_sha256),
+            cartridge_sha256_hex: encode_hex_lower(&signed_hdr.cartridge_sha256),
             issuer_pk_digest_hex: blake3_hex(&pk_digest),
             signing_digest_hex: blake3_hex(&signed_hdr.signing_digest()),
             mldsa65_sig_len: sig.len(),
@@ -328,7 +338,9 @@ mod tests {
     #[test]
     fn all_five_gates_pass_and_sign_mldsa65_manifest() {
         let (sk, vk) = test_keys();
-        let rep = run_arena(&base_arena_input(), &sk, &vk).unwrap();
+        let input = base_arena_input();
+        let expected_cartridge_hex = encode_hex_lower(&input.compile_job.cartridge_sha256);
+        let rep = run_arena(&input, &sk, &vk).unwrap();
         assert!(rep.all_gates_passed);
         assert_eq!(rep.gates.len(), 5);
         assert!(rep.gates.iter().all(|g| g.passed));
@@ -336,6 +348,8 @@ mod tests {
         let sig = rep.signed_manifest.expect("ML-DSA-65 manifest signed");
         assert!(sig.verified);
         assert_eq!(sig.mldsa65_sig_len, ML_DSA_65_SIG_LEN);
+        assert_eq!(sig.cartridge_sha256_hex, expected_cartridge_hex);
+        assert_ne!(sig.cartridge_sha256_hex, blake3_hex(&input.compile_job.cartridge_sha256));
     }
 
     #[test]
