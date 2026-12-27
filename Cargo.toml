@@ -37,6 +37,7 @@ rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", 
 webpki-roots = "0.26"
 asset-production-vibe = { git = "https://github.com/mediaprophet/hypermedia-production.git", rev = "214cfbb7d06c8560d28a1fb452f45e8465f5e8fb" }
 qualia-anatomy-pack = { path = "../qualiaDB/crates/qualia-anatomy-pack", optional = true }
+synth-p64-forge = { path = "crates/synth-p64-forge", optional = true }
 
 aether-native = { git = "https://github.com/mediaprophet/Aether.git", rev = "7d159eae51d2dc41cc07227352ad49e3b40f90bd", default-features = false, features = ["vello-cpu-softbuffer", "system-fonts", "clipboard", "accessibility"], optional = true }
 futures-timer = { version = "=3.0.4", optional = true }
@@ -57,11 +58,12 @@ preview = ["dep:webizen-render"]
 cuda = ["qualia-core-db/cuda"]
 native-ui = ["dep:aether", "dep:aether-native", "dep:futures-timer"]
 atlas = ["dep:qualia-anatomy-pack"]
+p64-forge = ["dep:synth-p64-forge"]
 gpu-vbd-contact = ["asset-production-vibe/gpu-vbd-contact"]
 
 [workspace]
 resolver = "2"
-members = ["."]
+members = [".", "crates/synth-p64-forge"]
 default-members = ["."]
 
 [workspace.dependencies]

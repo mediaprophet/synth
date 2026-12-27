@@ -1,0 +1,96 @@
+// Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0 during active development, transitioning to finite-recoupment commercial licensing (https://github.com/mediaprophet/license — free for natural persons; preserving moral and material interests under UDHR Art. 27(2) and ICESCR Art. 15(1)(c)).
+
+// Analytic SDFB (0x0307) / HOLO (0x0306) VibeScript preset 2: EsgContributionCrystal.
+// Zero polygon mesh ops; uses 3D symplectic cubic Hermite Hamiltonian attractors,
+// k >= 25 cohort disclosure gate, and declarative Anchor128 derivation.
+
+requires [capability("capability.invoke")];
+
+let preset_id = 2;
+let ontology_iri = "https://ns.civics.au/qualiadb/tokens#EsgContributionCrystal";
+let tier_a_budget_bytes = 16384;
+let k_anonymity_min = 25;
+
+let phase_states = [
+    { q: 0, label: "Active", relief_mode: "ActiveSheen", film_nm: 532.0, accent: [38, 140, 107, 255] },
+    { q: 1, label: "EpochVerification", relief_mode: "ActiveSheen", film_nm: 515.0, accent: [64, 178, 142, 255] },
+    { q: 2, label: "RetiredRelief", relief_mode: "MattedRelief", film_nm: 565.0, accent: [132, 224, 182, 255] },
+    { q: 3, label: "Archived", relief_mode: "ArchivedMatte", film_nm: 600.0, accent: [132, 148, 142, 255] }
+];
+
+let analytic_sdfb_0307 = {
+    section_tag_hex: "0x0307",
+    section_tag_dec: 775,
+    primitive: "AnalyticOctahedralCrystal",
+    sdf_expr: "max((abs(p.x) + abs(p.y)) * 0.7071 - 0.58, abs(p.z) - 0.12)",
+    max_wgsl_steps: 64,
+    hardware_min_profile: 2,
+    lipschitz_q8_8: 256,
+    calm_reduced_motion: true,
+    inline_fourier_thumb: { symmetry_fold: 4, base_radius_q8: 148, stroke_q8: 20, k4_q7: 36 }
+};
+
+let holo_0306_hamiltonian = {
+    section_tag_hex: "0x0306",
+    section_tag_dec: 774,
+    integrator: "SymplecticCubicHermite3D",
+    omega_active: 1.5,
+    omega_settled: 0.6,
+    damping_gamma: 0.18,
+    attractors: [
+        { q0: [0.0, 0.0, -0.05], p0: [0.05, 0.05, 0.07], q1: [0.0, 0.03, 0.05], p1: [-0.05, -0.02, -0.06] },
+        { q0: [0.0, 0.03, 0.05], p0: [-0.05, -0.02, -0.06], q1: [0.0, 0.0, -0.05], p1: [0.05, 0.05, 0.07] }
+    ]
+};
+
+let spectra_q42emf64 = capability.invoke("hypermedia.electromagnetics.compile_emf", {
+    origin: [-1.0, -1.0, -1.0],
+    voxel_size: 0.25,
+    grid_dims: [2, 2, 2],
+    sources: [
+        { position: [0.0, 0.2, 0.5], e_amplitude: [2.0, 11.0, 7.0], wavelength_nm: 532.0 },
+        { position: [0.0, -0.2, 0.5], e_amplitude: [0.0, 6.0, 10.0], wavelength_nm: 495.0 }
+    ],
+    interpretation: {
+        colour: { model: "Q42EMF64_esg_crystal" },
+        hilbert_order: 2,
+        thin_film_refractive_index: 1.52,
+        spectral_bands_nm: [420.0, 460.0, 495.0, 530.0, 565.0, 600.0, 635.0, 670.0]
+    }
+});
+
+let descriptor = {
+    template: "esg_contribution_crystal",
+    preset_code: preset_id,
+    ontology_iri: ontology_iri,
+    container_tier: "TierA_10d_v2",
+    max_bytes: tier_a_budget_bytes,
+    max_wgsl_steps: 64,
+    lipschitz_q8_8: 256,
+    calm_reduced_motion: true,
+    esg_cohort: {
+        k_anonymity_min: k_anonymity_min,
+        suppress_below_k: true,
+        bioregion_scheme: "CB-USRI"
+    },
+    sdfb_0307: analytic_sdfb_0307,
+    holo_0306: holo_0306_hamiltonian,
+    anchor128: {
+        derivation: "BLAKE3_DOMAIN_TAG_RS_16_12",
+        domain: "DidQ42",
+        domain_id: 1,
+        domain_tag: "qualia-anchor128/did:q42/v1",
+        rs_parity_codec: "GF256_RS_16_12_T1_CORR",
+        binds_fields: ["domain_id", "branch_q", "ontology_qhash", "subject_digest"]
+    },
+    phase_states: phase_states
+};
+
+let mut asset = {
+    metadata: descriptor,
+    files: [
+        { key: "esg_contribution_crystal.sdfb.json", resource: analytic_sdfb_0307 },
+        { key: "esg_contribution_crystal.holo.json", resource: holo_0306_hamiltonian },
+        { key: "esg_contribution_crystal.emf", resource: spectra_q42emf64 }
+    ]
+};

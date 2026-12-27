@@ -1,0 +1,89 @@
+// Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0 during active development, transitioning to finite-recoupment commercial licensing (https://github.com/mediaprophet/license — free for natural persons; preserving moral and material interests under UDHR Art. 27(2) and ICESCR Art. 15(1)(c)).
+
+// Analytic SDFB (0x0307) / HOLO (0x0306) VibeScript preset 6: GuildPatronageEmblem.
+// Zero polygon mesh ops; uses 3D symplectic cubic Hermite Hamiltonian attractors and
+// declarative Anchor128 derivation under AnchorDomain::GuildPatronage.
+
+requires [capability("capability.invoke")];
+
+let preset_id = 6;
+let ontology_iri = "https://ns.civics.au/qualiadb/tokens#GuildPatronageEmblem";
+let tier_a_budget_bytes = 16384;
+
+let phase_states = [
+    { q: 0, label: "Active", relief_mode: "ActiveSheen", film_nm: 545.0, accent: [61, 117, 138, 255] },
+    { q: 1, label: "CharterVerified", relief_mode: "ActiveSheen", film_nm: 530.0, accent: [92, 164, 186, 255] },
+    { q: 2, label: "RetiredRelief", relief_mode: "MattedRelief", film_nm: 565.0, accent: [142, 206, 178, 255] },
+    { q: 3, label: "Archived", relief_mode: "ArchivedMatte", film_nm: 635.0, accent: [140, 152, 160, 255] }
+];
+
+let analytic_sdfb_0307 = {
+    section_tag_hex: "0x0307",
+    section_tag_dec: 775,
+    primitive: "AnalyticSixSectorGuildRing",
+    sdf_expr: "let hex=max(abs(p.x)*0.866+abs(p.y)*0.5,abs(p.y))-0.64; max(min(abs(hex)-0.045,abs(length(p.xy)-0.28)-0.04),abs(p.z)-0.08)",
+    max_wgsl_steps: 64,
+    hardware_min_profile: 2,
+    lipschitz_q8_8: 256,
+    calm_reduced_motion: true,
+    inline_fourier_thumb: { symmetry_fold: 6, base_radius_q8: 164, stroke_q8: 12, k6_q7: 26, secondary_radius_q8: 72 }
+};
+
+let holo_0306_hamiltonian = {
+    section_tag_hex: "0x0306",
+    section_tag_dec: 774,
+    integrator: "SymplecticCubicHermite3D",
+    omega_active: 1.4,
+    omega_settled: 0.65,
+    damping_gamma: 0.14,
+    attractors: [
+        { q0: [0.0, 0.0, -0.04], p0: [0.05, 0.03, 0.06], q1: [0.0, 0.0, 0.04], p1: [-0.05, -0.03, -0.05] },
+        { q0: [0.0, 0.0, 0.04], p0: [-0.05, -0.03, -0.05], q1: [0.0, 0.0, -0.04], p1: [0.05, 0.03, 0.06] }
+    ]
+};
+
+let spectra_q42emf64 = capability.invoke("hypermedia.electromagnetics.compile_emf", {
+    origin: [-1.0, -1.0, -1.0],
+    voxel_size: 0.25,
+    grid_dims: [2, 2, 2],
+    sources: [
+        { position: [0.0, 0.0, 0.5], e_amplitude: [6.0, 10.0, 12.0], wavelength_nm: 545.0 }
+    ],
+    interpretation: {
+        colour: { model: "Q42EMF64_guild_enamel" },
+        hilbert_order: 2,
+        spectral_bands_nm: [420.0, 460.0, 495.0, 530.0, 565.0, 600.0, 635.0, 670.0]
+    }
+});
+
+let descriptor = {
+    template: "guild_patronage_emblem",
+    preset_code: preset_id,
+    ontology_iri: ontology_iri,
+    work_package: "WP-22",
+    container_tier: "TierA_10d_v2",
+    max_bytes: tier_a_budget_bytes,
+    max_wgsl_steps: 64,
+    lipschitz_q8_8: 256,
+    calm_reduced_motion: true,
+    sdfb_0307: analytic_sdfb_0307,
+    holo_0306: holo_0306_hamiltonian,
+    anchor128: {
+        derivation: "BLAKE3_DOMAIN_TAG_RS_16_12",
+        domain: "GuildPatronage",
+        domain_id: 4,
+        domain_tag: "qualia-anchor128/guild-patronage/v1",
+        rs_parity_codec: "GF256_RS_16_12_T1_CORR",
+        binds_fields: ["domain_id", "branch_q", "ontology_qhash", "subject_digest"]
+    },
+    phase_states: phase_states
+};
+
+let mut asset = {
+    metadata: descriptor,
+    files: [
+        { key: "guild_patronage_emblem.sdfb.json", resource: analytic_sdfb_0307 },
+        { key: "guild_patronage_emblem.holo.json", resource: holo_0306_hamiltonian },
+        { key: "guild_patronage_emblem.emf", resource: spectra_q42emf64 }
+    ]
+};
