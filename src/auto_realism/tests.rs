@@ -19,9 +19,9 @@ use crate::upgrade_assets::discover::sha256_hex;
 use asset_production_vibe::svt_dag_recipe::HardwareDensityTier;
 use qualia_core_db::container_10d::{
     compute_whole_file_crc32c, decode_manifold_identity_v2, decode_mat5_matter_emf_sidecar_into,
-    parse_section_table, Container10dHeader, Mat5MatterEmfBinding, MaterialRecord, OpacityMode,
-    SectionType, TypedFieldRecord, WaveMatterPreset, FIELD_KIND_HOLOGRAPHIC_PHASE_SPACE,
-    MAGIC_MAT5, MAGIC_MM64, MANIFOLD_IDENTITY_V2_MAX_FIELDS,
+    decode_material_section_into, parse_section_table, Container10dHeader, Mat5MatterEmfBinding,
+    MaterialRecord, OpacityMode, SectionType, SubmeshRange, TypedFieldRecord, WaveMatterPreset,
+    FIELD_KIND_HOLOGRAPHIC_PHASE_SPACE, MAGIC_MAT5, MAGIC_MM64, MANIFOLD_IDENTITY_V2_MAX_FIELDS,
 };
 use qualia_core_db::render::assets::Mesh;
 use qualia_core_db::render::compile_10d::compile_mesh_to_10d;
@@ -189,13 +189,22 @@ fn enrich_10d_file_roundtrips_and_rejects_overlapping_paths() {
     assert_eq!(report.materials_processed, 1);
     assert_eq!(report.archetypes_applied, vec!["foliage_botanical"]);
     assert_eq!(report.cooked_ktx2_files.len(), 3);
+    assert_eq!(report.cooked_png_files.len(), 3);
     assert_eq!(report.cooked_dag_recipes.len(), 1);
     assert!(report.cooked_ktx2_files.iter().all(|p| p.exists()));
+    assert!(report.cooked_png_files.iter().all(|p| p.exists()));
     assert!(report.cooked_dag_recipes.iter().all(|p| p.exists() && p.to_string_lossy().ends_with(".q42.yaml")));
     assert!(report.realism_rig_path.to_string_lossy().ends_with("realism_rig.q42.yaml"));
     assert!(report.realism_rig_vibe_path.to_string_lossy().ends_with("realism_rig.vibe"));
     assert!(report.realism_rig_path.exists());
     assert!(report.realism_rig_vibe_path.exists());
+
+    // Validate that cooked KTX2 texture for foliage cards has >= 1024x1024 resolution
+    let ktx_info = asset_production_vibe::svt_ktx2::decode_and_validate_svt_ktx2(
+        &fs::read(&report.cooked_ktx2_files[0]).expect("read cooked ktx2"),
+    ).expect("validate cooked ktx2");
+    assert!(ktx_info.pixel_width >= 1024);
+    assert!(ktx_info.pixel_height >= 1024);
 
     let enriched_bytes = fs::read(&report.enriched_10d_path).expect("read enriched .10d");
     let hdr = Container10dHeader::parse(&enriched_bytes).expect("valid 10d header");
@@ -208,6 +217,19 @@ fn enrich_10d_file_roundtrips_and_rejects_overlapping_paths() {
         let slice = &enriched_bytes[d.byte_offset as usize..(d.byte_offset + d.byte_length) as usize];
         if d.typ() == Some(SectionType::Materials) {
             has_mat5 = slice.starts_with(&MAGIC_MAT5);
+            let mut mats = vec![MaterialRecord::legacy_default(); 1];
+            let mut ranges = vec![SubmeshRange { first_index: 0, index_count: 0, material_id: 0, semantic_id: 0 }; 1];
+            let (gm, _) = decode_material_section_into(slice, 3, &mut mats, &mut ranges).expect("decode MAT5");
+            assert_eq!(gm, 1);
+            let m = &mats[0];
+            // Foliage optics gate flags: op=Mask (1), ds=true, wind=true (SHD-11)
+            assert_eq!(m.opacity_mode, OpacityMode::Mask);
+            assert!(m.double_sided);
+            assert!(m.wind_animated);
+            assert!(m.thin_walled);
+            // Unit-factor material lock: base_color = [1, 1, 1, 1], roughness = 1.0 (SHD-12)
+            assert_eq!(m.base_color, [1.0, 1.0, 1.0, 1.0]);
+            assert_eq!(m.roughness, 1.0);
         } else if d.typ() == Some(SectionType::ManifoldIdentityV2) {
             let mut fields = [TypedFieldRecord::default(); MANIFOLD_IDENTITY_V2_MAX_FIELDS];
             let (_, cnt) = decode_manifold_identity_v2(slice, &[], &mut fields).expect("decode MID2");
@@ -344,6 +366,20 @@ fn sclerophyll_guard_normals_and_dilated_sprig_work() {
     let stats = foliage_card_coverage_stats(64, 64, FoliageLeafHabit::AdultFalcateLanceolatePendulous, &px);
     assert!(stats.opaque_pixels > 100 && stats.transparent_pixels > 100);
     assert_eq!(stats.zero_rgb_transparent_pixels, 0);
+
+    // High-resolution 1024x1024 sprig card rasterization with cutouts and non-flat std > 10
+    let px_1024 = rasterize_falcate_sprig_alpha_rgba8(1024, 1024, FoliageLeafHabit::AdultFalcateLanceolatePendulous, 7);
+    let stats_1024 = foliage_card_coverage_stats(1024, 1024, FoliageLeafHabit::AdultFalcateLanceolatePendulous, &px_1024);
+    assert!(stats_1024.opaque_pixels > 1000);
+    assert!(stats_1024.transparent_pixels > 1000);
+    assert_eq!(stats_1024.zero_rgb_transparent_pixels, 0);
+
+    let opaque_greens: Vec<f64> = px_1024.iter().filter(|p| p[3] > 0).map(|p| p[1] as f64).collect();
+    assert!(!opaque_greens.is_empty());
+    let mean = opaque_greens.iter().sum::<f64>() / opaque_greens.len() as f64;
+    let variance = opaque_greens.iter().map(|&g| (g - mean).powi(2)).sum::<f64>() / opaque_greens.len() as f64;
+    let std_dev = variance.sqrt();
+    assert!(std_dev > 10.0, "foliage sprig green channel std_dev {std_dev} <= 10.0");
 }
 
 #[test]

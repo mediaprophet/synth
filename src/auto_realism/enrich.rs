@@ -1,14 +1,18 @@
-// Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+// Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0
 // Human-rights, human-dignity, human-agency, and Permissive Commons vocabulary exclusively.
 
 //! Fail-closed, non-destructive `.10d` automated realism enrichment pipeline.
 //!
 //! Upgrades an immutable master `.10d` to Holographic 10D v2 (`HOLO 0x0306` + `MAT5`), fills
-//! missing `MAT5` optical parameters non-destructively, cooks bounded procedural `KTX2` SVT mip
-//! pyramids (plus optional 16-bit `OpenEXR 2.0` layers), seals `TXVR` (`0x0412`) hints, emits a
-//! calibrated `MM64` sidecar, `realism_rig.q42.yaml` (`yaml-ld-q42/v2`), `realism_rig.vibe`,
-//! and `.q42.yaml` SVT DAG recipes, verifying master SHA-256 immutability.
+//! missing `MAT5` optical parameters non-destructively, bakes tier-appropriate high-resolution
+//! (`512` / `1024` / `2048`) procedural `KTX2` SVT mip pyramids alongside `PNG` open masters,
+//! binds `>= 1024×1024` alpha-masked venation/normal/ORM+SSS sprig cards onto foliage (`SHD-11`),
+//! enforces unit-factor material locks (`SHD-12`), seals `TXVR` (`0x0412`) hints, and emits
+//! `MM64`, `realism_rig.q42.yaml` (`yaml-ld-q42/v2`), and `realism_rig.vibe`.
 
+mod sprig_bake;
+
+use self::sprig_bake::{bake_foliage_sprig_material_maps, bake_solid_dag_material_maps};
 use crate::auto_realism::biosphere_guilds::{
     apply_biosphere_guild_mat5, resolve_biosphere_guild_strict, BiosphereGuild,
     BiosphereGuildProfile,
@@ -21,22 +25,21 @@ use crate::auto_realism::presets::{
     recommend_scene_rig, technique_catalog, wave_matter_preset_name, RealismArchetype,
 };
 use crate::auto_realism::sclerophyll::{
-    apply_foliage_cutout_and_sclerophyll_mat5, foliage_card_coverage_stats,
-    rasterize_falcate_sprig_alpha_rgba8, AustralianSclerophyllProfile, FoliageCardCoverageStats,
+    apply_foliage_cutout_and_sclerophyll_mat5, AustralianSclerophyllProfile,
+    FoliageCardCoverageStats,
 };
 use crate::upgrade_assets::discover::{paths_overlap, sha256_hex};
 use asset_production_vibe::asset_upgrader::{upgrade_10d_bytes, Upgrade10dOptions};
 use asset_production_vibe::hmc_toc_metadata::seal_10d_txvr_hints;
-use asset_production_vibe::svt_dag_cook::{
-    cook_exr_16bit_layer, cook_svt_ktx2_pyramid, SvtPbrChannel,
-};
+use asset_production_vibe::svt_dag_cook::SvtPbrChannel;
 use asset_production_vibe::svt_dag_recipe::HardwareDensityTier;
 use qualia_core_db::container_10d::{
     compute_whole_file_crc32c, decode_material_section_into, encode_container,
     encode_mat5_matter_emf_sidecar, encode_mat5_section, encoded_len_mat5,
     mat5_matter_emf_encoded_len, material_section_counts, parse_mesh_header, parse_section_table,
     seal_whole_file_crc32c, AlignmentTier, Container10dHeader, Mat5MatterEmfBinding,
-    MaterialRecord, SectionInput, SectionTableError, SectionType, SubmeshRange, WaveMatterPreset,
+    MaterialRecord, OpacityMode, SectionInput, SectionTableError, SectionType, SubmeshRange,
+    WaveMatterPreset,
 };
 use serde::Serialize;
 use sha2::{Digest, Sha256};
@@ -74,6 +77,7 @@ pub struct AutoRealismReport {
     pub archetypes_applied: Vec<String>,
     pub fields_auto_populated: Vec<String>,
     pub cooked_ktx2_files: Vec<PathBuf>,
+    pub cooked_png_files: Vec<PathBuf>,
     pub cooked_exr_files: Vec<PathBuf>,
     pub cooked_dag_recipes: Vec<PathBuf>,
     pub biosphere_profile: Option<BiosphereGuildProfile>,
@@ -134,11 +138,13 @@ fn write_cas(path: &Path, bytes: &[u8], seen: &mut BTreeSet<PathBuf>) -> Result<
     Ok(true)
 }
 
-fn tier_cook_dims(tier: HardwareDensityTier) -> (u32, u32) {
+/// Resident PBR bake resolution and SVT tile size `(base_res, tile_size)` for `tier`:
+/// `512×512` (`H0–H2`), `1024×1024` (`H3`), `2048×2048` (`H4–H6`).
+pub fn tier_cook_dims(tier: HardwareDensityTier) -> (u32, u32) {
     match tier {
-        HardwareDensityTier::H0 | HardwareDensityTier::H1 | HardwareDensityTier::H2 => (64, 64),
-        HardwareDensityTier::H3 => (128, 64),
-        HardwareDensityTier::H4 | HardwareDensityTier::H5 | HardwareDensityTier::H6 => (256, 128),
+        HardwareDensityTier::H0 | HardwareDensityTier::H1 | HardwareDensityTier::H2 => (512, 256),
+        HardwareDensityTier::H3 => (1024, 256),
+        HardwareDensityTier::H4 | HardwareDensityTier::H5 | HardwareDensityTier::H6 => (2048, 256),
     }
 }
 
@@ -229,6 +235,51 @@ fn rebuild_10d_with_mat5(
     Ok(out)
 }
 
+fn enforce_shd11_foliage_card_flags(idx: usize, mat: &mut MaterialRecord, out: &mut Vec<String>) {
+    if mat.opacity_mode != OpacityMode::Mask {
+        mat.opacity_mode = OpacityMode::Mask;
+        out.push(format!("mat[{idx}].opacity_mode"));
+    }
+    if (mat.alpha_cutoff - 0.5).abs() <= 1e-6 || mat.alpha_cutoff <= 0.0 || mat.alpha_cutoff >= 1.0 {
+        mat.alpha_cutoff = 0.42;
+        out.push(format!("mat[{idx}].alpha_cutoff"));
+    }
+    if !mat.double_sided {
+        mat.double_sided = true;
+        out.push(format!("mat[{idx}].double_sided"));
+    }
+    if !mat.wind_animated {
+        mat.wind_animated = true;
+        out.push(format!("mat[{idx}].wind_animated"));
+    }
+    if !mat.thin_walled {
+        mat.thin_walled = true;
+        out.push(format!("mat[{idx}].thin_walled"));
+    }
+}
+
+fn enforce_shd12_unit_factor_lock(
+    idx: usize,
+    mat: &mut MaterialRecord,
+    baked_orm: bool,
+    out: &mut Vec<String>,
+) {
+    if !is_zero_digest(&mat.base_color_texture) && mat.base_color != [1.0, 1.0, 1.0, 1.0] {
+        mat.base_color = [1.0, 1.0, 1.0, 1.0];
+        out.push(format!("mat[{idx}].base_color_unit_factor_lock"));
+    }
+    if !is_zero_digest(&mat.metallic_roughness_texture) && (mat.roughness - 1.0).abs() > 1e-6 {
+        mat.roughness = 1.0;
+        out.push(format!("mat[{idx}].roughness_unit_factor_lock"));
+    }
+    if baked_orm && !is_zero_digest(&mat.metallic_roughness_texture)
+        && mat.metallic > 0.0 && (mat.metallic - 1.0).abs() > 1e-6
+    {
+        mat.metallic = 1.0;
+        out.push(format!("mat[{idx}].metallic_unit_factor_lock"));
+    }
+}
+
 /// Non-destructively enrich a master `.10d` into a distinct `out_dir` across all 36 techniques and 11 biosphere guilds.
 pub fn enrich_10d_file(opts: &AutoRealismOptions) -> Result<AutoRealismReport, String> {
     if opts.out_dir.as_os_str().is_empty() { return Err("out_dir must be non-empty".into()); }
@@ -273,8 +324,10 @@ pub fn enrich_10d_file(opts: &AutoRealismOptions) -> Result<AutoRealismReport, S
 
     let (base_res, tile_size) = tier_cook_dims(opts.tier);
     let (target_res, tier_profile) = (opts.tier.target_resolution(), opts.tier.tier_profile());
+    let mut max_cooked_res = base_res;
     let (mut archetypes_applied, mut fields_auto_populated) = (Vec::with_capacity(mats.len()), Vec::new());
-    let (mut cooked_ktx2_files, mut cooked_exr_files, mut cooked_dag_recipes) = (Vec::new(), Vec::new(), Vec::new());
+    let (mut cooked_ktx2_files, mut cooked_png_files, mut cooked_exr_files, mut cooked_dag_recipes) =
+        (Vec::new(), Vec::new(), Vec::new(), Vec::new());
     let (mut mm64_bindings, mut written_cas) = (Vec::with_capacity(mats.len()), BTreeSet::new());
     let mut primary_archetype = RealismArchetype::ManufacturedPainted;
 
@@ -282,17 +335,13 @@ pub fn enrich_10d_file(opts: &AutoRealismOptions) -> Result<AutoRealismReport, S
         let arch = infer_archetype(opts.preset, &infer_hint, mat);
         if idx == 0 { primary_archetype = arch; }
         archetypes_applied.push(arch.as_str().to_string());
-        let is_foliar = arch == RealismArchetype::FoliageBotanical || mat.wind_animated;
+        let is_foliar = arch == RealismArchetype::FoliageBotanical
+            || mat.wind_animated
+            || mat.opacity_mode == OpacityMode::Mask;
         let apply_generic_mat5 = if let Some(ref bp) = biosphere_profile {
             if bp.guild == BiosphereGuild::AustralianSclerophyll {
                 for field in apply_foliage_cutout_and_sclerophyll_mat5(bp.sclerophyll_profile.as_ref(), is_foliar, mat) {
                     fields_auto_populated.push(format!("mat[{idx}].{field}"));
-                }
-                if is_foliar && foliage_card_stats.is_none() {
-                    if let Some(ref sp) = bp.sclerophyll_profile {
-                        let sprig = rasterize_falcate_sprig_alpha_rgba8(64, 64, sp.leaf_habit, mat.id);
-                        foliage_card_stats = Some(foliage_card_coverage_stats(64, 64, sp.leaf_habit, &sprig));
-                    }
                 }
                 true
             } else {
@@ -314,6 +363,14 @@ pub fn enrich_10d_file(opts: &AutoRealismOptions) -> Result<AutoRealismReport, S
                 fields_auto_populated.push(format!("mat[{idx}].{field}"));
             }
         }
+
+        let guild_allows_cutout = biosphere_profile.as_ref().is_none_or(|bp| bp.use_alpha_cutout);
+        let is_alpha_foliage_card = mat.opacity_mode == OpacityMode::Mask
+            || (is_foliar && guild_allows_cutout && arch != RealismArchetype::BarkTimber);
+        if is_alpha_foliage_card {
+            enforce_shd11_foliage_card_flags(idx, mat, &mut fields_auto_populated);
+        }
+
         let (need_base, need_normal, need_orm) = (
             is_zero_digest(&mat.base_color_texture),
             is_zero_digest(&mat.normal_texture),
@@ -327,30 +384,54 @@ pub fn enrich_10d_file(opts: &AutoRealismOptions) -> Result<AutoRealismReport, S
             let dag_path = opts.out_dir.join("materials").join("dag").join(format!("{recipe_sha}.q42.yaml"));
             if write_cas(&dag_path, &dag_yaml, &mut written_cas)? { cooked_dag_recipes.push(dag_path); }
 
-            for (ch, bind_slot, field_name) in [
-                (SvtPbrChannel::Albedo, need_base, "base_color_texture"),
-                (SvtPbrChannel::NormalHeight, need_normal, "normal_texture"),
-                (SvtPbrChannel::Orm, need_orm, "metallic_roughness_texture"),
+            let baked = if is_alpha_foliage_card {
+                bake_foliage_sprig_material_maps(
+                    mat, biosphere_profile.as_ref(), base_res, target_res,
+                    tile_size, tier_profile, &recipe_sha, opts.emit_exr_16bit,
+                )?
+            } else {
+                bake_solid_dag_material_maps(
+                    &recipe, &recipe_sha, base_res, target_res,
+                    tile_size, tier_profile, opts.emit_exr_16bit,
+                )?
+            };
+            max_cooked_res = max_cooked_res.max(baked.resolution);
+            if foliage_card_stats.is_none() {
+                foliage_card_stats = baked.foliage_stats;
+            }
+
+            for (ch, bind_slot, field_name, pair) in [
+                (SvtPbrChannel::Albedo, need_base, "base_color_texture", &baked.albedo),
+                (SvtPbrChannel::NormalHeight, need_normal, "normal_texture", &baked.normal),
+                (SvtPbrChannel::Orm, need_orm, "metallic_roughness_texture", &baked.orm),
             ] {
-                let ktx = cook_svt_ktx2_pyramid(&recipe, base_res, target_res, target_res, tile_size, tier_profile, ch)?;
-                let digest: [u8; 32] = Sha256::digest(&ktx).into();
-                let ktx_path = opts.out_dir.join("textures").join("svt").join(format!("{}.ktx2", sha256_hex(&ktx)));
-                if write_cas(&ktx_path, &ktx, &mut written_cas)? { cooked_ktx2_files.push(ktx_path); }
+                let digest: [u8; 32] = Sha256::digest(&pair.ktx2_bytes).into();
+                let ktx_path = opts.out_dir.join("textures").join("svt").join(format!("{}.ktx2", sha256_hex(&pair.ktx2_bytes)));
+                if write_cas(&ktx_path, &pair.ktx2_bytes, &mut written_cas)? { cooked_ktx2_files.push(ktx_path); }
+                let png_path = opts.out_dir.join("textures").join("png").join(format!("{}.png", sha256_hex(&pair.png_bytes)));
+                if write_cas(&png_path, &pair.png_bytes, &mut written_cas)? { cooked_png_files.push(png_path); }
                 if bind_slot {
                     match ch {
                         SvtPbrChannel::Albedo => mat.base_color_texture = digest,
                         SvtPbrChannel::NormalHeight => mat.normal_texture = digest,
-                        SvtPbrChannel::Orm => mat.metallic_roughness_texture = digest,
+                        SvtPbrChannel::Orm => {
+                            mat.metallic_roughness_texture = digest;
+                            if is_zero_digest(&mat.occlusion_texture) && !mat.occlusion_red_height {
+                                mat.occlusion_texture = digest;
+                            }
+                        }
                     }
                     fields_auto_populated.push(format!("mat[{idx}].{field_name}"));
                 }
             }
-            if opts.emit_exr_16bit {
-                let exr = cook_exr_16bit_layer(&recipe, base_res, base_res, tile_size, 0, 0)?;
+            if let Some(exr) = baked.exr_16bit {
                 let exr_path = opts.out_dir.join("textures").join("exr").join(format!("{}.exr", sha256_hex(&exr)));
                 if write_cas(&exr_path, &exr, &mut written_cas)? { cooked_exr_files.push(exr_path); }
             }
         }
+
+        enforce_shd12_unit_factor_lock(idx, mat, need_orm, &mut fields_auto_populated);
+
         if mat.height_scale > 0.0 && !is_zero_digest(&mat.normal_texture) && !mat.occlusion_red_height && !mat.normal_alpha_height {
             mat.normal_alpha_height = true;
             fields_auto_populated.push(format!("mat[{idx}].normal_alpha_height"));
@@ -365,13 +446,9 @@ pub fn enrich_10d_file(opts: &AutoRealismOptions) -> Result<AutoRealismReport, S
     } else {
         upgraded.bytes
     };
-    match seal_10d_txvr_hints(&final_10d, base_res as u16) {
-        Ok((sealed, count)) => {
-            if count > 0 { final_10d = sealed; }
-        }
-        Err(e) => {
-            return Err(format!("Failed sealing TXVR (0x0412) hints on enriched .10d: {e}"));
-        }
+    match seal_10d_txvr_hints(&final_10d, max_cooked_res.min(u16::MAX as u32) as u16) {
+        Ok((sealed, count)) => { if count > 0 { final_10d = sealed; } }
+        Err(e) => return Err(format!("Failed sealing TXVR (0x0412) hints on enriched .10d: {e}")),
     }
     let final_hdr = Container10dHeader::parse(&final_10d).map_err(|e| format!("post-enrichment header: {e:?}"))?;
     if compute_whole_file_crc32c(&final_10d) != final_hdr.header_crc32c {
@@ -387,10 +464,8 @@ pub fn enrich_10d_file(opts: &AutoRealismOptions) -> Result<AutoRealismReport, S
     write_create_only(&mm64_path, &mm64_bytes)?;
 
     let rig = recommend_scene_rig(primary_archetype, opts.tier);
-    let rig_bytes = encode_realism_rig_yaml_ld(&canonical_uri, &rig)?;
-    write_create_only(&rig_path, &rig_bytes)?;
-    let rig_vibe_bytes = encode_realism_rig_vibe(&rig);
-    write_create_only(&rig_vibe_path, &rig_vibe_bytes)?;
+    write_create_only(&rig_path, &encode_realism_rig_yaml_ld(&canonical_uri, &rig)?)?;
+    write_create_only(&rig_vibe_path, &encode_realism_rig_vibe(&rig))?;
 
     let input_sha256_after = sha256_hex(&fs::read(&opts.input_path).map_err(|e| format!("re-read input: {e}"))?);
     let master_immutable = input_sha256_after == input_sha256_before;
@@ -402,7 +477,7 @@ pub fn enrich_10d_file(opts: &AutoRealismOptions) -> Result<AutoRealismReport, S
         enriched_10d_path, mm64_sidecar_path: Some(mm64_path), realism_rig_path: rig_path,
         realism_rig_vibe_path: rig_vibe_path,
         materials_processed: mats.len(), archetypes_applied, fields_auto_populated,
-        cooked_ktx2_files, cooked_exr_files, cooked_dag_recipes,
+        cooked_ktx2_files, cooked_png_files, cooked_exr_files, cooked_dag_recipes,
         biosphere_profile, sclerophyll_profile, foliage_card_stats,
         techniques_active: technique_catalog().len(),
     })

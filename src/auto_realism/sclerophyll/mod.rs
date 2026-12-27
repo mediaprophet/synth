@@ -1,21 +1,33 @@
-// Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+// Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0
 // Human-rights, human-dignity, human-agency, and Permissive Commons vocabulary exclusively.
 
 //! Australian sclerophyll bark guilds, anti-Sweetgum taxonomic guard, non-destructive foliage
-//! cutout `MAT5` defaults, spherical-blended canopy normals, and dilated-border falcate sprigs.
+//! cutout `MAT5` defaults, and spherical-blended canopy normals.
+
+mod sprig_raster;
+
+pub use sprig_raster::{
+    default_linear_foliage_rgb, foliage_card_coverage_stats, rasterize_falcate_sprig_alpha_rgba8,
+    rasterize_falcate_sprig_pbr_maps, FoliageCardCoverageStats, SprigPbrMaps,
+};
 
 use qualia_core_db::container_10d::{MaterialRecord, OpacityMode};
 use serde::{Deserialize, Serialize};
-use std::collections::VecDeque;
 
 /// Ten canonical Australian sclerophyll bark guilds spanning *Eucalyptus*, *Corymbia*,
 /// *Angophora*, *Melaleuca*, *Acacia*, and *Banksia* morphologies.
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum SclerophyllBarkGuild {
-    GhostSmoothDecorticatingRibbon, ScribblyMothTrackSmooth, StringybarkLongFibrous,
-    IronbarkKinoCorrugatedBlack, BoxTessellatedHalfStocking, BloodwoodScalyKino,
-    MalleeMultiStemmedLignotuber, PaperbarkMelaleucaLaminated, AcaciaSmoothPhyllode,
+    GhostSmoothDecorticatingRibbon,
+    ScribblyMothTrackSmooth,
+    StringybarkLongFibrous,
+    IronbarkKinoCorrugatedBlack,
+    BoxTessellatedHalfStocking,
+    BloodwoodScalyKino,
+    MalleeMultiStemmedLignotuber,
+    PaperbarkMelaleucaLaminated,
+    AcaciaSmoothPhyllode,
     BanksiaSerratedRugose,
 }
 
@@ -84,18 +96,6 @@ pub struct AustralianSclerophyllProfile {
     pub alpha_cutoff: f32,
     pub wind_note: &'static str,
     pub botanical_note: &'static str,
-}
-
-/// Coverage and border-dilation diagnostics for a rasterized foliage alpha sprig.
-#[derive(Clone, Debug, PartialEq, Serialize)]
-pub struct FoliageCardCoverageStats {
-    pub width: u32,
-    pub height: u32,
-    pub habit: FoliageLeafHabit,
-    pub opaque_pixels: usize,
-    pub transparent_pixels: usize,
-    pub zero_rgb_transparent_pixels: usize,
-    pub coverage_ratio: f32,
 }
 
 const WIND_4FREQ: &str = "4-frequency hierarchical Euler-Bernoulli trunk/branch/branchlet/petiole sway with pendulous leaf flutter";
@@ -249,7 +249,7 @@ pub fn apply_foliage_cutout_and_sclerophyll_mat5(
     changed
 }
 
-fn norm3(v: [f32; 3], fallback: [f32; 3]) -> [f32; 3] {
+fn norm3_sph(v: [f32; 3], fallback: [f32; 3]) -> [f32; 3] {
     let l2 = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
     if l2.is_finite() && l2 > 1e-12 {
         let inv = 1.0 / l2.sqrt();
@@ -265,130 +265,8 @@ pub fn compute_spherical_blended_cluster_normals(
 ) -> Vec<[f32; 3]> {
     let w = if spherical_weight.is_finite() { spherical_weight.clamp(0.0, 1.0) } else { 0.70 };
     positions.iter().enumerate().map(|(i, p)| {
-        let sph = norm3([p[0] - cluster_center[0], p[1] - cluster_center[1], p[2] - cluster_center[2]], [0.0, 1.0, 0.0]);
-        let loc = norm3(face_normals.get(i).copied().unwrap_or(sph), sph);
-        norm3([sph[0] * w + loc[0] * (1.0 - w), sph[1] * w + loc[1] * (1.0 - w), sph[2] * w + loc[2] * (1.0 - w)], sph)
+        let sph = norm3_sph([p[0] - cluster_center[0], p[1] - cluster_center[1], p[2] - cluster_center[2]], [0.0, 1.0, 0.0]);
+        let loc = norm3_sph(face_normals.get(i).copied().unwrap_or(sph), sph);
+        norm3_sph([sph[0] * w + loc[0] * (1.0 - w), sph[1] * w + loc[1] * (1.0 - w), sph[2] * w + loc[2] * (1.0 - w)], sph)
     }).collect()
-}
-
-fn hash_u64(mut x: u64) -> f32 {
-    x = x.wrapping_add(0x9e37_79b9_7f4a_7c15);
-    x = (x ^ (x >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
-    x = (x ^ (x >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
-    ((x ^ (x >> 31)) as f64 / u64::MAX as f64) as f32
-}
-
-/// Deterministically rasterize an RGBA8 sclerophyll foliage sprig with exact BFS RGB alpha-border dilation.
-pub fn rasterize_falcate_sprig_alpha_rgba8(
-    width: u32, height: u32, habit: FoliageLeafHabit, seed: u64,
-) -> Vec<[u8; 4]> {
-    let (w, h) = (width.max(1) as usize, height.max(1) as usize);
-    let mut px = vec![[0u8; 4]; w * h];
-    let leaf_rgb = match habit {
-        FoliageLeafHabit::JuvenileHeteroblasticGlaucousOrbicular => [118u8, 146, 134],
-        FoliageLeafHabit::AcaciaPhyllodeFalcate => [128, 144, 96],
-        FoliageLeafHabit::CasuarinaCladodeNeedle => [96, 126, 98],
-        FoliageLeafHabit::BanksiaSerratedSclerophyll => [92, 124, 86],
-        FoliageLeafHabit::AdultFalcateLanceolatePendulous => [108, 138, 102],
-    };
-    let stem_rgb = [104u8, 92, 74];
-    let mut blades: Vec<(f32, f32, f32, f32, f32, f32)> = Vec::new();
-    let count = match habit {
-        FoliageLeafHabit::CasuarinaCladodeNeedle => 9,
-        FoliageLeafHabit::BanksiaSerratedSclerophyll => 5,
-        _ => 7,
-    };
-    for i in 0..count {
-        let t = (i as f32 + 0.5) / count as f32;
-        let side = if i % 2 == 0 { -1.0 } else { 1.0 };
-        let j = (hash_u64(seed.wrapping_add(i as u64 * 17)) - 0.5) * 0.08;
-        let (ax, ay) = (0.50 + 0.04 * (t * 3.14).sin(), 0.08 + t * 0.62);
-        let (len, wid, curve) = match habit {
-            FoliageLeafHabit::AdultFalcateLanceolatePendulous => (0.28 + 0.05 * (1.0 - t), 0.055, side * 0.14),
-            FoliageLeafHabit::JuvenileHeteroblasticGlaucousOrbicular => (0.19, 0.13, side * 0.04),
-            FoliageLeafHabit::AcaciaPhyllodeFalcate => (0.25, 0.040, side * 0.16),
-            FoliageLeafHabit::CasuarinaCladodeNeedle => (0.32, 0.016, side * 0.06),
-            FoliageLeafHabit::BanksiaSerratedSclerophyll => (0.27, 0.068, side * 0.05),
-        };
-        blades.push((ax, ay, side * (0.16 + j), len, wid, curve));
-    }
-    let (mut sum_r, mut sum_g, mut sum_b, mut opaque_n) = (0u64, 0u64, 0u64, 0u64);
-    for y in 0..h {
-        let v = (y as f32 + 0.5) / h as f32;
-        for x in 0..w {
-            let u = (x as f32 + 0.5) / w as f32;
-            let stem_x = 0.50 + 0.04 * (v * 3.14).sin();
-            if v >= 0.04 && v <= 0.80 && (u - stem_x).abs() < 0.012 {
-                px[y * w + x] = [stem_rgb[0], stem_rgb[1], stem_rgb[2], 255];
-                sum_r += stem_rgb[0] as u64; sum_g += stem_rgb[1] as u64; sum_b += stem_rgb[2] as u64; opaque_n += 1;
-                continue;
-            }
-            for &(ax, ay, dx, len, wid, curve) in &blades {
-                let s = (v - ay) / len;
-                if !(0.0..=1.0).contains(&s) { continue; }
-                let cx = ax + dx * s + curve * s * s;
-                let mut half = match habit {
-                    FoliageLeafHabit::JuvenileHeteroblasticGlaucousOrbicular => wid * (s * std::f32::consts::PI).sin().sqrt(),
-                    _ => wid * (s * std::f32::consts::PI).sin() * (1.0 - 0.35 * s),
-                };
-                if habit == FoliageLeafHabit::BanksiaSerratedSclerophyll {
-                    half *= 0.78 + 0.22 * (s * 24.0).sin().abs();
-                }
-                let dist = (u - cx).abs();
-                if dist <= half {
-                    let midrib = if dist < (half * 0.14).max(0.004) { 18i16 } else { 0 };
-                    let shade = (1.0 - 0.18 * (dist / half.max(1e-4))) * (0.94 + 0.08 * (1.0 - s));
-                    let c = [
-                        ((leaf_rgb[0] as f32 * shade) as i16 + midrib).clamp(1, 255) as u8,
-                        ((leaf_rgb[1] as f32 * shade) as i16 + midrib).clamp(1, 255) as u8,
-                        ((leaf_rgb[2] as f32 * shade) as i16 + midrib).clamp(1, 255) as u8,
-                        255,
-                    ];
-                    px[y * w + x] = c;
-                    sum_r += c[0] as u64; sum_g += c[1] as u64; sum_b += c[2] as u64; opaque_n += 1;
-                    break;
-                }
-            }
-        }
-    }
-    let avg = if opaque_n > 0 { [(sum_r / opaque_n) as u8, (sum_g / opaque_n) as u8, (sum_b / opaque_n) as u8] } else { leaf_rgb };
-    // BFS 8-neighbor RGB dilation into all transparent pixels to prevent black mip fringes.
-    let mut visited = vec![false; w * h];
-    let mut q = VecDeque::new();
-    for (idx, p) in px.iter().enumerate() {
-        if p[3] > 0 { visited[idx] = true; q.push_back(idx); }
-    }
-    if q.is_empty() {
-        for p in &mut px { p[0] = avg[0]; p[1] = avg[1]; p[2] = avg[2]; }
-    } else {
-        while let Some(cur) = q.pop_front() {
-            let (cx, cy, rgb) = ((cur % w) as i32, (cur / w) as i32, [px[cur][0], px[cur][1], px[cur][2]]);
-            for dy in -1..=1 {
-                for dx in -1..=1 {
-                    let (nx, ny) = (cx + dx, cy + dy);
-                    if (dx != 0 || dy != 0) && nx >= 0 && ny >= 0 && (nx as usize) < w && (ny as usize) < h {
-                        let ni = ny as usize * w + nx as usize;
-                        if !visited[ni] { visited[ni] = true; px[ni][0] = rgb[0]; px[ni][1] = rgb[1]; px[ni][2] = rgb[2]; q.push_back(ni); }
-                    }
-                }
-            }
-        }
-    }
-    px
-}
-
-/// Summarize alpha coverage and verify zero black-fringe transparent pixels on a foliage sprig card.
-pub fn foliage_card_coverage_stats(width: u32, height: u32, habit: FoliageLeafHabit, pixels: &[[u8; 4]]) -> FoliageCardCoverageStats {
-    let (mut opaque_pixels, mut transparent_pixels, mut zero_rgb_transparent_pixels) = (0usize, 0usize, 0usize);
-    for p in pixels {
-        if p[3] > 0 { opaque_pixels += 1; } else {
-            transparent_pixels += 1;
-            if p[0] == 0 && p[1] == 0 && p[2] == 0 { zero_rgb_transparent_pixels += 1; }
-        }
-    }
-    let total = pixels.len().max(1) as f32;
-    FoliageCardCoverageStats {
-        width, height, habit, opaque_pixels, transparent_pixels,
-        zero_rgb_transparent_pixels, coverage_ratio: opaque_pixels as f32 / total,
-    }
 }
