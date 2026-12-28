@@ -228,7 +228,7 @@ pub fn cook_slim_runtime_10d_from_hmc_or_path(
 ) -> Result<Vec<CookDagSlim10dReport>, String> {
     let raw = std::fs::read(input_path)
         .map_err(|e| format!("Failed to read '{}': {e}", input_path.display()))?;
-    let is_10d = raw.starts_with(b"10D\0")
+    let is_10d = raw.starts_with(b"10d\0")
         || input_path
             .extension()
             .and_then(|e| e.to_str())
