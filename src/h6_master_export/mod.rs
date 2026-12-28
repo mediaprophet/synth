@@ -1,12 +1,13 @@
+//! Copyright (c) 2026 Timothy Charles Holborn. CC BY-NC-ND 4.0.
 //! `WP-SOTA-22` Phase 2c (`H6-Master`): Arbitrary-resolution / N-tile lossless 16-bit
 //! spectral OpenEXR (`HALF`), `OUT-05` Harding `< 3 Hz` ITU-R BT.1702 safety gate,
-//! CMAF multi-tile segmented master manifest, and arbitrary-channel `.qac` Higher-Order
-//! Ambisonics / Wave Field Synthesis spatial audio exporter.
-//!
-//! Copyright (c) 2026 Timothy Charles Holborn. CC BY-NC-ND 4.0.
+//! CMAF multi-tile segmented master manifest, arbitrary-channel `.qac` Higher-Order
+//! Ambisonics / Wave Field Synthesis spatial audio exporter, and `SOTA-12` slim-wire
+//! runtime `.10d` + open-master archive packaging.
 
 pub mod exr_cmaf;
 pub mod harding_gate;
+pub mod open_master_packaging;
 pub mod qac_spatial;
 pub mod tile_plan;
 
@@ -24,6 +25,9 @@ pub use exr_cmaf::{
 pub use harding_gate::{
     evaluate_harding_flash_gate, HardingGateMode, HardingSafetyReport, TemporalFrameStats,
     HARDING_LUMA_DELTA_THRESHOLD, HARDING_MAX_FLASHES_PER_SECOND, HARDING_RED_DELTA_THRESHOLD,
+};
+pub use open_master_packaging::{
+    export_h6_open_master_and_slim_runtime, H6OpenMasterRuntimeReport,
 };
 pub use qac_spatial::{
     export_qac_spatial_master, hoa_acn_sn3d_weights, make_wfs_ring_speakers,

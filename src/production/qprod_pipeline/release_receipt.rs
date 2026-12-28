@@ -1,0 +1,211 @@
+// Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0
+
+//! Fail-closed Stage-9 release receipt emitter and verifier binding:
+//! 1. `synth qprod` `STAGE-9:SEAL-STREAM` 4 KB-aligned `QBDL` v1 Chronicle seal
+//! 2. `synth-p64-forge` 4-view parity (`FrontElevation`, `Isometric34`, `OrthoTopDown`, `HeroCloseUp`)
+//! 3. `h6-master-export` ITU-R BT.1702 / `OUT-05` Harding `< 3.0 Hz` photosensitive safety
+
+use super::acceptance_gate::{verify_and_seal_chronicle_stage9, SealStreamReport};
+pub use super::parity_harding_verify::{
+    parse_non_zero_sha256_value, verify_four_view_parity_json, verify_harding_safety_json,
+    FourViewParityReceiptSummary, HardingFlashReceiptSummary, HARDING_STRICT_CEILING_HZ,
+    PARITY_MIN_DEPTH_IOU_BPS, PARITY_MIN_MS_SSIM_BPS, PARITY_MIN_SILHOUETTE_IOU_BPS,
+};
+use super::parity_harding_verify::sha256_hex;
+use super::stages::{QprodPipelineLedger, QprodStage};
+use serde::{Deserialize, Serialize};
+use serde_json::{json, Value};
+use std::path::Path;
+
+/// Canonical schema tag for a combined Stage-9 + 4-view parity + Harding `< 3.0 Hz` receipt.
+pub const QPROD_STAGE9_RELEASE_RECEIPT_SCHEMA: &str = "qprod.stage9-release-receipt/v1.9";
+
+/// Combined `synth qprod` Stage-9 + 4-view parity + Harding `< 3.0 Hz` release gate receipt.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct QprodStage9ReleaseReceipt {
+    pub schema: String,
+    pub chronicle_did: String,
+    pub title: String,
+    pub current_stage: String,
+    pub acceptance_passed: bool,
+    pub acceptance_digest_sha256: String,
+    pub stage9_seal: SealStreamReport,
+    pub four_view_parity: FourViewParityReceiptSummary,
+    pub harding_safety: HardingFlashReceiptSummary,
+    pub art_approval: String,
+    pub gate_passed: bool,
+    pub receipt_sha256: String,
+}
+
+fn compute_release_receipt_digest(
+    chronicle_did: &str,
+    acceptance_digest_sha256: &str,
+    seal: &SealStreamReport,
+    parity: &FourViewParityReceiptSummary,
+    harding: &HardingFlashReceiptSummary,
+    art_approval: &str,
+) -> String {
+    let material = json!({
+        "schema": QPROD_STAGE9_RELEASE_RECEIPT_SCHEMA,
+        "chronicle_did": chronicle_did,
+        "acceptance_digest_sha256": acceptance_digest_sha256,
+        "stage9_hmc_sha256": seal.hmc_sha256,
+        "stage9_page_aligned_4096": seal.page_aligned_4096,
+        "stage9_total_bundle_bytes": seal.total_bundle_bytes,
+        "parity_receipt_sha256": parity.parity_receipt_sha256,
+        "harding_receipt_sha256": harding.harding_receipt_sha256,
+        "general_flashes_peak_per_sec": format!("{:.6}", harding.general_flashes_peak_per_sec),
+        "red_flashes_peak_per_sec": format!("{:.6}", harding.red_flashes_peak_per_sec),
+        "art_approval": art_approval,
+    });
+    sha256_hex(material.to_string().as_bytes())
+}
+
+/// Emit a fail-closed [`QprodStage9ReleaseReceipt`] combining Stage-9 seal,
+/// 4-view parity, and ITU-R BT.1702 Harding `< 3.0 Hz` receipts.
+pub fn emit_stage9_release_receipt(
+    ledger: &mut QprodPipelineLedger,
+    hmc_override: Option<&Path>,
+    parity_json_path: &Path,
+    harding_json_path: &Path,
+    max_index_bytes: Option<u64>,
+    actor: impl Into<String>,
+) -> Result<QprodStage9ReleaseReceipt, String> {
+    if let Some(reason) = &ledger.safeguard_halt_reason {
+        return Err(format!("Pipeline is paused under safeguard_halt: {reason}"));
+    }
+    if !ledger.acceptance_passed {
+        return Err("Stage-9 release receipt requires STAGE-7:ACCEPT pass".into());
+    }
+    let accept_sha = ledger
+        .acceptance_digest_sha256
+        .clone()
+        .filter(|s| s.len() == 64 && s.bytes().all(|b| b.is_ascii_hexdigit()))
+        .ok_or("Pipeline ledger missing valid 64-hex acceptance_digest_sha256")?;
+
+    let resolved_hmc = match hmc_override {
+        Some(p) => p.to_path_buf(),
+        None => ledger
+            .sealed_hmc_path
+            .as_deref()
+            .map(std::path::PathBuf::from)
+            .ok_or("No --hmc path supplied and ledger has no sealed_hmc_path")?,
+    };
+    let seal = verify_and_seal_chronicle_stage9(ledger, &resolved_hmc, max_index_bytes, actor)?;
+    if ledger.current_stage != QprodStage::Stage9SealAndStream || !seal.page_aligned_4096 {
+        return Err("Stage-9 seal failed to reach 4 KB-aligned STAGE-9:SEAL-STREAM".into());
+    }
+
+    let parity_bytes = std::fs::read(parity_json_path).map_err(|e| {
+        format!(
+            "Failed reading 4-view parity JSON '{}': {e}",
+            parity_json_path.display()
+        )
+    })?;
+    let parity = verify_four_view_parity_json(&parity_bytes)?;
+
+    let harding_bytes = std::fs::read(harding_json_path).map_err(|e| {
+        format!(
+            "Failed reading Harding safety JSON '{}': {e}",
+            harding_json_path.display()
+        )
+    })?;
+    let harding = verify_harding_safety_json(&harding_bytes)?;
+
+    let art_approval = "PENDING_HUMAN_REVIEW".to_string();
+    let receipt_sha256 = compute_release_receipt_digest(
+        &ledger.chronicle_did,
+        &accept_sha,
+        &seal,
+        &parity,
+        &harding,
+        &art_approval,
+    );
+
+    Ok(QprodStage9ReleaseReceipt {
+        schema: QPROD_STAGE9_RELEASE_RECEIPT_SCHEMA.into(),
+        chronicle_did: ledger.chronicle_did.clone(),
+        title: ledger.title.clone(),
+        current_stage: ledger.current_stage.code().into(),
+        acceptance_passed: true,
+        acceptance_digest_sha256: accept_sha,
+        stage9_seal: seal,
+        four_view_parity: parity,
+        harding_safety: harding,
+        art_approval,
+        gate_passed: true,
+        receipt_sha256,
+    })
+}
+
+/// Verify a serialized [`QprodStage9ReleaseReceipt`] fail-closed, including recomputing `receipt_sha256`.
+pub fn verify_stage9_release_receipt_bytes(raw_bytes: &[u8]) -> Result<QprodStage9ReleaseReceipt, String> {
+    let receipt: QprodStage9ReleaseReceipt = serde_json::from_slice(raw_bytes)
+        .map_err(|e| format!("Invalid QprodStage9ReleaseReceipt JSON: {e}"))?;
+    if receipt.schema != QPROD_STAGE9_RELEASE_RECEIPT_SCHEMA {
+        return Err(format!("Unsupported release receipt schema '{}'", receipt.schema));
+    }
+    if !receipt.gate_passed || !receipt.acceptance_passed {
+        return Err("Release receipt reports gate_passed=false or acceptance_passed=false".into());
+    }
+    if receipt.current_stage != QprodStage::Stage9SealAndStream.code()
+        || receipt.stage9_seal.stage != QprodStage::Stage9SealAndStream.code()
+        || !receipt.stage9_seal.page_aligned_4096
+        || receipt.stage9_seal.total_bundle_bytes == 0
+    {
+        return Err("Release receipt fails STAGE-9:SEAL-STREAM 4 KB alignment invariants".into());
+    }
+    parse_non_zero_sha256_value(
+        &Value::String(receipt.acceptance_digest_sha256.clone()),
+        "acceptance_digest_sha256",
+    )?;
+    parse_non_zero_sha256_value(
+        &Value::String(receipt.stage9_seal.hmc_sha256.clone()),
+        "stage9_seal.hmc_sha256",
+    )?;
+    parse_non_zero_sha256_value(
+        &Value::String(receipt.four_view_parity.parity_receipt_sha256.clone()),
+        "parity_receipt_sha256",
+    )?;
+    parse_non_zero_sha256_value(
+        &Value::String(receipt.harding_safety.harding_receipt_sha256.clone()),
+        "harding_receipt_sha256",
+    )?;
+
+    let p = &receipt.four_view_parity;
+    if !p.all_passed
+        || !p.thermal_sanity_passed
+        || p.view_count != 4
+        || p.total_inverted_normal_pixels != 0
+        || p.min_silhouette_iou_bps < PARITY_MIN_SILHOUETTE_IOU_BPS
+        || p.min_depth_iou_bps < PARITY_MIN_DEPTH_IOU_BPS
+        || p.min_ms_ssim_bps < PARITY_MIN_MS_SSIM_BPS
+    {
+        return Err("Release receipt 4-view parity summary violates threshold invariants".into());
+    }
+    let h = &receipt.harding_safety;
+    if !h.passed
+        || !h.fps.is_finite()
+        || h.fps <= 0.0
+        || h.frame_count < 2
+        || !(0.0..HARDING_STRICT_CEILING_HZ).contains(&h.general_flashes_peak_per_sec)
+        || !(0.0..HARDING_STRICT_CEILING_HZ).contains(&h.red_flashes_peak_per_sec)
+    {
+        return Err("Release receipt Harding safety summary violates < 3.0 Hz invariants".into());
+    }
+    let expected = compute_release_receipt_digest(
+        &receipt.chronicle_did,
+        &receipt.acceptance_digest_sha256,
+        &receipt.stage9_seal,
+        &receipt.four_view_parity,
+        &receipt.harding_safety,
+        &receipt.art_approval,
+    );
+    if receipt.receipt_sha256 != expected {
+        return Err(format!(
+            "Release receipt SHA-256 tamper detected (expected {expected}, got {})",
+            receipt.receipt_sha256
+        ));
+    }
+    Ok(receipt)
+}

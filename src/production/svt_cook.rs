@@ -1,7 +1,6 @@
+//! Copyright (c) 2026 Timothy Charles Holborn. CC BY-NC-ND 4.0.
 //! Read-only on-demand Procedural Material DAG / SVT tile cooker for `.hmc` Masters
 //! (`H0`=`512^2` .. `H6`=`16384^2`/UDIM) with Master SHA-256 immutability guarantees.
-//!
-//! Copyright (c) 2026 Timothy Charles Holborn. CC BY-NC-ND 4.0.
 
 use super::{digest, verify_hmc_bundle_integrity};
 use asset_production_vibe::svt_dag_cook::{
@@ -13,9 +12,19 @@ use qualia_core_db::bundle::BundleReader;
 use serde_json::json;
 use std::path::{Path, PathBuf};
 
+#[path = "svt_cook_slim.rs"]
+pub mod slim;
+pub use slim::{
+    cook_hmc_all_tiers_ktx2_pyramids, cook_hmc_all_tiers_ktx2_pyramids_for_channels,
+    cook_slim_runtime_10d_with_open_master, CookDagSlim10dReport, TierPyramidArtifact,
+};
+
 #[cfg(test)]
 #[path = "svt_cook_tests.rs"]
 mod tests;
+#[cfg(test)]
+#[path = "svt_cook_sota12_tests.rs"]
+mod cook_dag_sota12_tests;
 
 /// Request to cook a bounded target-density SVT tile (and optional derived caches)
 /// from an immutable Master `.hmc` bundle's `materials/dag/<sha256>.json`.
@@ -243,6 +252,7 @@ pub fn run_cook_dag_cli(args: &[String]) -> Result<(), String> {
     let mut udim_u = 0u32;
     let mut udim_v = 0u32;
     let mut emit_ktx2_base_res = None;
+    let mut emit_all_tiers_ktx2_base_res = None;
     let mut emit_exr_16bit = false;
     let mut out_dir = None;
 
@@ -289,6 +299,14 @@ pub fn run_cook_dag_cli(args: &[String]) -> Result<(), String> {
                 emit_ktx2_base_res = Some(args[i + 1].parse().map_err(|_| "Invalid --emit-ktx2")?);
                 i += 2;
             }
+            "--emit-all-tiers-ktx2" if i + 1 < args.len() => {
+                emit_all_tiers_ktx2_base_res = Some(
+                    args[i + 1]
+                        .parse()
+                        .map_err(|_| "Invalid --emit-all-tiers-ktx2")?,
+                );
+                i += 2;
+            }
             "--emit-exr" => {
                 emit_exr_16bit = true;
                 i += 1;
@@ -299,17 +317,35 @@ pub fn run_cook_dag_cli(args: &[String]) -> Result<(), String> {
             }
             other => {
                 return Err(format!(
-                    "Unknown `synth cook-dag` argument '{other}' (Usage: synth cook-dag --hmc <path> --tier <H0..H6> [--dag <sha256>] [--mip <n>] [--tile-x <n>] [--tile-y <n>] [--tile-size <n>] [--udim-u <n>] [--udim-v <n>] [--emit-ktx2 <base_res>] [--emit-exr] [--out <dir>])"
+                    "Unknown `synth cook-dag` argument '{other}' (Usage: synth cook-dag --hmc <path> --tier <H0..H6> [--dag <sha256>] [--mip <n>] [--tile-x <n>] [--tile-y <n>] [--tile-size <n>] [--udim-u <n>] [--udim-v <n>] [--emit-ktx2 <base_res>] [--emit-all-tiers-ktx2 <base_res>] [--emit-exr] [--out <dir>])"
                 ));
             }
         }
     }
 
-    if (emit_ktx2_base_res.is_some() || emit_exr_16bit) && out_dir.is_none() {
-        return Err("--emit-ktx2 and --emit-exr require --out <dir>".into());
+    if (emit_ktx2_base_res.is_some() || emit_all_tiers_ktx2_base_res.is_some() || emit_exr_16bit)
+        && out_dir.is_none()
+    {
+        return Err("--emit-ktx2, --emit-all-tiers-ktx2, and --emit-exr require --out <dir>".into());
     }
     let path = hmc_path.ok_or("Missing required --hmc <path>")?;
-    let outcome = cook_hmc_dag_from_path(
+    let all_tier_files = if let Some(all_base) = emit_all_tiers_ktx2_base_res {
+        let hmc_bytes = std::fs::read(&path)
+            .map_err(|e| format!("Failed to read Master .hmc '{}': {e}", path.display()))?;
+        let (_, cooked) = cook_hmc_all_tiers_ktx2_pyramids(
+            &hmc_bytes,
+            all_base,
+            tile_size,
+            out_dir.as_deref(),
+        )?;
+        cooked
+            .into_iter()
+            .filter_map(|c| c.written_path)
+            .collect::<Vec<_>>()
+    } else {
+        Vec::new()
+    };
+    let mut outcome = cook_hmc_dag_from_path(
         &path,
         &HmcDagCookRequest {
             tier,
@@ -325,6 +361,7 @@ pub fn run_cook_dag_cli(args: &[String]) -> Result<(), String> {
             out_dir,
         },
     )?;
+    outcome.written_cache_files.extend(all_tier_files);
 
     let report = json!({
         "master_hmc_sha256_before": outcome.master_hmc_sha256_before,
