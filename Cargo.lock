@@ -21,6 +21,7 @@ checksum = "366ffbaa4442f4684d91e2cd7c5ea7c4ed8add41959a31447066e279e432b618"
 [[package]]
 name = "acoustics-daw-session"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
  "serde_json",
@@ -386,7 +387,7 @@ dependencies = [
  "css-layout-bridge",
  "data-url",
  "dom-core",
- "etalon",
+ "etalon 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
  "futures-util",
  "gpu-device-context",
  "keyboard-types",
@@ -395,7 +396,7 @@ dependencies = [
  "peniko",
  "rustc-hash 2.1.4",
  "slotmap",
- "vector-cpu-render-adapter",
+ "vector-cpu-render-adapter 0.18.0 (git+https://github.com/mediaprophet/hypermedia-production.git?rev=9c3f0203cc38e4ec6efe0d90fd603ca3459c9e12)",
  "vector-hybrid-render-adapter",
  "webbrowser",
  "winit",
@@ -614,7 +615,7 @@ version = "1.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
 dependencies = [
- "windows-sys 0.101.0",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -625,16 +626,18 @@ checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
 dependencies = [
  "anstyle",
  "once_cell_polyfill",
- "windows-sys 0.101.0",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
 name = "anvil-core"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/anvil.git?rev=821d20ff1488c4f57267ead34d43538389fd009c#821d20ff1488c4f57267ead34d43538389fd009c"
 
 [[package]]
 name = "anvil-gpu"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/anvil.git?rev=821d20ff1488c4f57267ead34d43538389fd009c#821d20ff1488c4f57267ead34d43538389fd009c"
 dependencies = [
  "anvil-core",
 ]
@@ -973,6 +976,7 @@ dependencies = [
 [[package]]
 name = "asset-production-vibe"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "acoustics-daw-session",
  "anyrender",
@@ -997,7 +1001,7 @@ dependencies = [
  "discourse-scientific-matlang",
  "drafting-geometry",
  "electromagnetics-rf-sensing",
- "etalon",
+ "etalon 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
  "etalon-wgsl-forge",
  "flate2",
  "geodesy-spatial-analysis",
@@ -1041,7 +1045,7 @@ dependencies = [
  "terrain-erosion-solvers",
  "timeline-editing",
  "ttf-parser",
- "vector-cpu-render-adapter",
+ "vector-cpu-render-adapter 0.18.0 (git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb)",
  "vector-glyph-shaping",
  "vector-locus-geometry",
  "vector-locus-pathops",
@@ -1234,6 +1238,7 @@ checksum = "21e4227379beff4205943696e6c3e0cd809bacdf3f0edd6e3dd153e2269571a4"
 [[package]]
 name = "audio-aac-codec"
 version = "0.5.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "bitstream-codec",
  "thiserror 2.0.21",
@@ -1242,10 +1247,12 @@ dependencies = [
 [[package]]
 name = "audio-opus-codec"
 version = "0.5.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 
 [[package]]
 name = "audio-timebase"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
  "thiserror 2.0.21",
@@ -1409,6 +1416,7 @@ dependencies = [
 [[package]]
 name = "biosphere-authoring-forge"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
  "serde_json",
@@ -1478,6 +1486,7 @@ dependencies = [
 [[package]]
 name = "bitstream-codec"
 version = "0.5.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 
 [[package]]
 name = "bitstream-io"
@@ -1513,6 +1522,7 @@ dependencies = [
 [[package]]
 name = "blitz-traits"
 version = "0.3.0-beta.4"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7d159eae51d2dc41cc07227352ad49e3b40f90bd#7d159eae51d2dc41cc07227352ad49e3b40f90bd"
 dependencies = [
  "atomic_refcell",
  "bitflags 2.13.2",
@@ -1844,6 +1854,7 @@ dependencies = [
 [[package]]
 name = "chronicle-broadcast-containers"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
 ]
@@ -1851,6 +1862,7 @@ dependencies = [
 [[package]]
 name = "chronicle-fiduciary-ledger"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
  "serde_json",
@@ -1859,6 +1871,7 @@ dependencies = [
 [[package]]
 name = "chronicle-office-codecs"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "chronicle-tabular-engine",
  "layout-paged-typesetter",
@@ -1869,6 +1882,7 @@ dependencies = [
 [[package]]
 name = "chronicle-tabular-engine"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
 ]
@@ -1876,6 +1890,7 @@ dependencies = [
 [[package]]
 name = "chronicle-timeline-interchange"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
  "serde_json",
@@ -1982,6 +1997,7 @@ dependencies = [
 [[package]]
 name = "color-transforms"
 version = "0.5.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
 ]
@@ -2623,12 +2639,13 @@ dependencies = [
  "libc",
  "option-ext",
  "redox_users",
- "windows-sys 0.101.0",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
 name = "discourse-academic-tex"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
  "serde_json",
@@ -2637,6 +2654,7 @@ dependencies = [
 [[package]]
 name = "discourse-pdf-compliance"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
 ]
@@ -2644,6 +2662,7 @@ dependencies = [
 [[package]]
 name = "discourse-scientific-matlang"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
 ]
@@ -2677,7 +2696,7 @@ version = "0.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ab8ecd87370524b461f8557c119c405552c396ed91fc0a8eec68679eab26f94a"
 dependencies = [
- "libloading 0.8.9",
+ "libloading 0.7.4",
 ]
 
 [[package]]
@@ -2760,6 +2779,7 @@ checksum = "d8b14ccef22fc6f5a8f4d7d768562a182c04ce9a3b3157b91390b52ddfdf1a76"
 [[package]]
 name = "drafting-geometry"
 version = "0.4.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
 ]
@@ -2885,6 +2905,7 @@ checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
 [[package]]
 name = "electromagnetics-rf-sensing"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
 ]
@@ -3040,12 +3061,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
 name = "etalon"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d#42b9698349358c40a68bad88a2f5ffd127e07b5d"
 dependencies = [
  "arrayvec",
  "bitflags 2.13.2",
@@ -3053,14 +3075,42 @@ dependencies = [
  "cfg-if",
  "cfg_aliases",
  "document-features",
- "etalon-core",
- "etalon-hal",
- "etalon-sync",
- "etalon-types",
+ "etalon-core 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+ "etalon-hal 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+ "etalon-sync 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+ "etalon-types 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
  "hashbrown 0.17.2",
  "js-sys",
  "log",
- "prism",
+ "prism 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+ "profiling",
+ "raw-window-handle 0.6.2",
+ "smallvec",
+ "static_assertions",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+]
+
+[[package]]
+name = "etalon"
+version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
+dependencies = [
+ "arrayvec",
+ "bitflags 2.13.2",
+ "bytemuck",
+ "cfg-if",
+ "cfg_aliases",
+ "document-features",
+ "etalon-core 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
+ "etalon-hal 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
+ "etalon-sync 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
+ "etalon-types 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
+ "hashbrown 0.17.2",
+ "js-sys",
+ "log",
+ "prism 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
  "profiling",
  "raw-window-handle 0.6.2",
  "smallvec",
@@ -3073,13 +3123,14 @@ dependencies = [
 [[package]]
 name = "etalon-agent"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
 dependencies = [
  "anvil-core",
  "anvil-gpu",
  "bytemuck",
- "etalon",
+ "etalon 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
  "etalon-resources",
- "etalon-types",
+ "etalon-types 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
  "log",
  "thiserror 2.0.21",
  "windows",
@@ -3088,6 +3139,7 @@ dependencies = [
 [[package]]
 name = "etalon-core"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d#42b9698349358c40a68bad88a2f5ffd127e07b5d"
 dependencies = [
  "arrayvec",
  "bit-set 0.11.1",
@@ -3096,22 +3148,57 @@ dependencies = [
  "bytemuck",
  "cfg_aliases",
  "document-features",
- "etalon-core-deps-apple",
- "etalon-core-deps-emscripten",
- "etalon-core-deps-linux-android-bsd",
- "etalon-core-deps-wasm",
- "etalon-core-deps-windows",
- "etalon-hal",
- "etalon-prism-bridge",
- "etalon-sync",
- "etalon-types",
+ "etalon-core-deps-apple 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+ "etalon-core-deps-emscripten 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+ "etalon-core-deps-linux-android-bsd 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+ "etalon-core-deps-wasm 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+ "etalon-core-deps-windows 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+ "etalon-hal 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+ "etalon-prism-bridge 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+ "etalon-sync 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+ "etalon-types 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+ "hashbrown 0.17.2",
+ "indexmap",
+ "log",
+ "num-traits",
+ "prism 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+ "prism-types 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+ "profiling",
+ "raw-window-handle 0.6.2",
+ "rustc-hash 1.1.0",
+ "scopeguard",
+ "smallvec",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "etalon-core"
+version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
+dependencies = [
+ "arrayvec",
+ "bit-set 0.11.1",
+ "bit-vec 0.10.2",
+ "bitflags 2.13.2",
+ "bytemuck",
+ "cfg_aliases",
+ "document-features",
+ "etalon-core-deps-apple 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
+ "etalon-core-deps-emscripten 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
+ "etalon-core-deps-linux-android-bsd 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
+ "etalon-core-deps-wasm 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
+ "etalon-core-deps-windows 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
+ "etalon-hal 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
+ "etalon-prism-bridge 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
+ "etalon-sync 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
+ "etalon-types 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
  "hashbrown 0.17.2",
  "indexmap",
  "log",
  "macro_rules_attribute",
  "num-traits",
- "prism",
- "prism-types",
+ "prism 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
+ "prism-types 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
  "profiling",
  "raw-window-handle 0.6.2",
  "rustc-hash 1.1.0",
@@ -3124,45 +3211,91 @@ dependencies = [
 [[package]]
 name = "etalon-core-deps-apple"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d#42b9698349358c40a68bad88a2f5ffd127e07b5d"
 dependencies = [
- "etalon-hal",
+ "etalon-hal 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+]
+
+[[package]]
+name = "etalon-core-deps-apple"
+version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
+dependencies = [
+ "etalon-hal 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
 ]
 
 [[package]]
 name = "etalon-core-deps-emscripten"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d#42b9698349358c40a68bad88a2f5ffd127e07b5d"
 dependencies = [
- "etalon-hal",
+ "etalon-hal 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+]
+
+[[package]]
+name = "etalon-core-deps-emscripten"
+version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
+dependencies = [
+ "etalon-hal 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
 ]
 
 [[package]]
 name = "etalon-core-deps-linux-android-bsd"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d#42b9698349358c40a68bad88a2f5ffd127e07b5d"
 dependencies = [
- "etalon-hal",
+ "etalon-hal 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+]
+
+[[package]]
+name = "etalon-core-deps-linux-android-bsd"
+version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
+dependencies = [
+ "etalon-hal 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
 ]
 
 [[package]]
 name = "etalon-core-deps-wasm"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d#42b9698349358c40a68bad88a2f5ffd127e07b5d"
 dependencies = [
- "etalon-hal",
+ "etalon-hal 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+]
+
+[[package]]
+name = "etalon-core-deps-wasm"
+version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
+dependencies = [
+ "etalon-hal 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
 ]
 
 [[package]]
 name = "etalon-core-deps-windows"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d#42b9698349358c40a68bad88a2f5ffd127e07b5d"
 dependencies = [
- "etalon-hal",
+ "etalon-hal 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+]
+
+[[package]]
+name = "etalon-core-deps-windows"
+version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
+dependencies = [
+ "etalon-hal 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
 ]
 
 [[package]]
 name = "etalon-diagnostics"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
 dependencies = [
  "bytemuck",
  "ciborium",
- "etalon",
+ "etalon 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
  "pollster 1.0.3",
  "rayon",
  "serde",
@@ -3172,6 +3305,7 @@ dependencies = [
 [[package]]
 name = "etalon-hal"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d#42b9698349358c40a68bad88a2f5ffd127e07b5d"
 dependencies = [
  "android_system_properties",
  "arrayvec",
@@ -3182,9 +3316,9 @@ dependencies = [
  "bytemuck",
  "cfg-if",
  "cfg_aliases",
- "etalon-prism-bridge",
- "etalon-sync",
- "etalon-types",
+ "etalon-prism-bridge 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+ "etalon-sync 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+ "etalon-types 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
  "glow",
  "glutin_wgl_sys",
  "gpu-allocator",
@@ -3202,8 +3336,60 @@ dependencies = [
  "objc2-metal",
  "objc2-quartz-core",
  "ordered-float",
- "prism",
- "prism-types",
+ "prism 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+ "prism-types 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+ "profiling",
+ "range-alloc",
+ "raw-window-handle 0.6.2",
+ "raw-window-metal",
+ "renderdoc-sys",
+ "smallvec",
+ "static_assertions",
+ "thiserror 2.0.21",
+ "wasm-bindgen",
+ "wayland-sys",
+ "web-sys",
+ "windows",
+ "windows-core",
+ "windows-result",
+]
+
+[[package]]
+name = "etalon-hal"
+version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
+dependencies = [
+ "android_system_properties",
+ "arrayvec",
+ "ash",
+ "bit-set 0.11.1",
+ "bitflags 2.13.2",
+ "block2",
+ "bytemuck",
+ "cfg-if",
+ "cfg_aliases",
+ "etalon-prism-bridge 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
+ "etalon-sync 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
+ "etalon-types 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
+ "glow",
+ "glutin_wgl_sys",
+ "gpu-allocator",
+ "hashbrown 0.17.2",
+ "js-sys",
+ "khronos-egl",
+ "libc",
+ "libloading 0.8.9",
+ "log",
+ "ndk-sys",
+ "objc2",
+ "objc2-core-foundation",
+ "objc2-core-graphics",
+ "objc2-foundation",
+ "objc2-metal",
+ "objc2-quartz-core",
+ "ordered-float",
+ "prism 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
+ "prism-types 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
  "profiling",
  "range-alloc",
  "raw-window-handle 0.6.2",
@@ -3223,9 +3409,10 @@ dependencies = [
 [[package]]
 name = "etalon-inference"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
 dependencies = [
  "bytemuck",
- "etalon",
+ "etalon 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
  "etalon-inference-kernel",
  "etalon-model",
  "etalon-model-io",
@@ -3245,14 +3432,17 @@ dependencies = [
 [[package]]
 name = "etalon-inference-contract"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
 
 [[package]]
 name = "etalon-inference-kernel"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
 
 [[package]]
 name = "etalon-inference-lab"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
 dependencies = [
  "ciborium",
  "etalon-diagnostics",
@@ -3268,6 +3458,7 @@ dependencies = [
 [[package]]
 name = "etalon-model"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
 dependencies = [
  "bytemuck",
  "etalon-inference-kernel",
@@ -3278,6 +3469,7 @@ dependencies = [
 [[package]]
 name = "etalon-model-io"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
 dependencies = [
  "memmap2",
  "sha2 0.10.9",
@@ -3287,9 +3479,10 @@ dependencies = [
 [[package]]
 name = "etalon-nquin"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
 dependencies = [
  "bytemuck",
- "etalon",
+ "etalon 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
  "log",
  "thiserror 2.0.21",
 ]
@@ -3297,25 +3490,36 @@ dependencies = [
 [[package]]
 name = "etalon-prism-bridge"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d#42b9698349358c40a68bad88a2f5ffd127e07b5d"
 dependencies = [
- "etalon-types",
- "prism",
+ "etalon-types 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+ "prism 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+]
+
+[[package]]
+name = "etalon-prism-bridge"
+version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
+dependencies = [
+ "etalon-types 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
+ "prism 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
 ]
 
 [[package]]
 name = "etalon-render"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
 dependencies = [
  "basisu",
  "bytemuck",
- "etalon",
- "etalon-types",
+ "etalon 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
+ "etalon-types 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
  "etalon-wasm",
  "etalon-wgsl-forge",
  "flate2",
  "js-sys",
  "log",
- "prism",
+ "prism 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
  "ruzstd 0.9.1",
  "serde",
  "serde_json",
@@ -3327,23 +3531,27 @@ dependencies = [
 [[package]]
 name = "etalon-resources"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
 dependencies = [
  "anvil-core",
  "anvil-gpu",
- "etalon",
+ "etalon 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
 ]
 
 [[package]]
 name = "etalon-sense-core"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
 
 [[package]]
 name = "etalon-signal"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
 
 [[package]]
 name = "etalon-sim"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
 dependencies = [
  "bytemuck",
  "etalon-render",
@@ -3354,6 +3562,20 @@ dependencies = [
 [[package]]
 name = "etalon-sync"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d#42b9698349358c40a68bad88a2f5ffd127e07b5d"
+dependencies = [
+ "cfg-if",
+ "lock_api",
+ "once_cell",
+ "parking_lot",
+ "portable-atomic",
+ "portable-atomic-util",
+]
+
+[[package]]
+name = "etalon-sync"
+version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
 dependencies = [
  "cfg-if",
  "lock_api",
@@ -3366,10 +3588,11 @@ dependencies = [
 [[package]]
 name = "etalon-tensor"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
 dependencies = [
  "bytemuck",
- "etalon",
- "etalon-types",
+ "etalon 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
+ "etalon-types 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
  "hashbrown 0.17.2",
  "log",
  "serde",
@@ -3379,13 +3602,30 @@ dependencies = [
 [[package]]
 name = "etalon-types"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d#42b9698349358c40a68bad88a2f5ffd127e07b5d"
 dependencies = [
  "bitflags 2.13.2",
  "bytemuck",
  "js-sys",
  "log",
  "macro_rules_attribute",
- "prism-types",
+ "prism-types 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+ "raw-window-handle 0.6.2",
+ "static_assertions",
+ "web-sys",
+]
+
+[[package]]
+name = "etalon-types"
+version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
+dependencies = [
+ "bitflags 2.13.2",
+ "bytemuck",
+ "js-sys",
+ "log",
+ "macro_rules_attribute",
+ "prism-types 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
  "raw-window-handle 0.6.2",
  "serde",
  "static_assertions",
@@ -3395,6 +3635,7 @@ dependencies = [
 [[package]]
 name = "etalon-vibe"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
 dependencies = [
  "etalon-nquin",
  "etalon-resources",
@@ -3407,10 +3648,11 @@ dependencies = [
 [[package]]
 name = "etalon-wasm"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
 dependencies = [
  "bytemuck",
- "etalon",
- "etalon-types",
+ "etalon 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
+ "etalon-types 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
  "log",
  "thiserror 2.0.21",
 ]
@@ -3418,12 +3660,13 @@ dependencies = [
 [[package]]
 name = "etalon-wgsl-forge"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
 dependencies = [
  "anvil-gpu",
  "blake3",
  "bytemuck",
  "cudarc",
- "etalon",
+ "etalon 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
  "etalon-resources",
  "etalon-signal",
  "futures-channel",
@@ -3431,7 +3674,7 @@ dependencies = [
  "hashbrown 0.17.2",
  "log",
  "pollster 1.0.3",
- "prism",
+ "prism 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
  "serde",
  "serde_json",
  "tempfile",
@@ -4012,6 +4255,7 @@ dependencies = [
 [[package]]
 name = "geodesy-spatial-analysis"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
 ]
@@ -4264,8 +4508,9 @@ dependencies = [
 [[package]]
 name = "gpu-device-context"
 version = "0.10.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=9c3f0203cc38e4ec6efe0d90fd603ca3459c9e12#9c3f0203cc38e4ec6efe0d90fd603ca3459c9e12"
 dependencies = [
- "etalon",
+ "etalon 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
  "futures-intrusive",
 ]
 
@@ -4480,6 +4725,7 @@ dependencies = [
 [[package]]
 name = "hmc-kit"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "blake3",
  "ml-dsa",
@@ -5214,6 +5460,7 @@ checksum = "e2db585e1d738fc771bf08a151420d3ed193d9d895a36df7f6f8a9456b911ddc"
 [[package]]
 name = "kinetics-block-simulation"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
  "serde_json",
@@ -5222,6 +5469,7 @@ dependencies = [
 [[package]]
 name = "kinetics-continuum-multiphysics"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
  "serde_json",
@@ -5230,6 +5478,7 @@ dependencies = [
 [[package]]
 name = "kinetics-garment-draping"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
 ]
@@ -5237,6 +5486,7 @@ dependencies = [
 [[package]]
 name = "kinetics-motion-compositor"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
  "serde_json",
@@ -5245,6 +5495,7 @@ dependencies = [
 [[package]]
 name = "kinetics-schedule-cpm"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
  "serde_json",
@@ -5312,6 +5563,7 @@ dependencies = [
 [[package]]
 name = "layout-box-autolayout"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
 ]
@@ -5329,6 +5581,7 @@ dependencies = [
 [[package]]
 name = "layout-nodegraph-compiler"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
 ]
@@ -5336,6 +5589,7 @@ dependencies = [
 [[package]]
 name = "layout-paged-typesetter"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
 ]
@@ -5343,6 +5597,7 @@ dependencies = [
 [[package]]
 name = "layout-presentation-deck"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
 ]
@@ -5585,6 +5840,7 @@ dependencies = [
 [[package]]
 name = "locus-geospatial-codecs"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "brotli-decompressor",
  "crc32fast",
@@ -5597,6 +5853,7 @@ dependencies = [
 [[package]]
 name = "locus-parametric-solver"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "drafting-geometry",
  "serde",
@@ -5737,6 +5994,7 @@ dependencies = [
 [[package]]
 name = "manifold-bim-csg"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
  "serde_json",
@@ -5782,6 +6040,7 @@ dependencies = [
 [[package]]
 name = "media-isobmff"
 version = "0.5.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "bitstream-codec",
  "thiserror 2.0.21",
@@ -5790,6 +6049,7 @@ dependencies = [
 [[package]]
 name = "media-ogg"
 version = "0.5.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 
 [[package]]
 name = "memchr"
@@ -5995,6 +6255,7 @@ dependencies = [
 [[package]]
 name = "multimodal-synthesis-schema"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
  "serde_json",
@@ -6279,7 +6540,7 @@ version = "0.7.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "680998035259dcfcafe653688bf2aa6d3e2dc05e98be6ab46afb089dc84f1df8"
 dependencies = [
- "proc-macro-crate 3.5.0",
+ "proc-macro-crate 1.3.1",
  "proc-macro2",
  "quote",
  "syn 2.0.119",
@@ -6976,9 +7237,10 @@ dependencies = [
 [[package]]
 name = "pixel-buffer-output"
 version = "0.17.2"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=9c3f0203cc38e4ec6efe0d90fd603ca3459c9e12#9c3f0203cc38e4ec6efe0d90fd603ca3459c9e12"
 dependencies = [
  "bytemuck",
- "etalon",
+ "etalon 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
  "pollster 0.4.0",
  "raw-window-handle 0.6.2",
  "thiserror 2.0.21",
@@ -6988,6 +7250,7 @@ dependencies = [
 [[package]]
 name = "pixel-window-render-adapter"
 version = "0.9.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=9c3f0203cc38e4ec6efe0d90fd603ca3459c9e12#9c3f0203cc38e4ec6efe0d90fd603ca3459c9e12"
 dependencies = [
  "anyrender",
  "debug_timer",
@@ -7155,6 +7418,7 @@ checksum = "e8cf8e6a8aa66ce33f63993ffc4ea4271eb5b0530a9002db8455ea6050c77bfa"
 [[package]]
 name = "prism"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d#42b9698349358c40a68bad88a2f5ffd127e07b5d"
 dependencies = [
  "arrayvec",
  "bit-set 0.11.1",
@@ -7169,7 +7433,32 @@ dependencies = [
  "log",
  "num-traits",
  "once_cell",
- "prism-types",
+ "prism-types 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
+ "rustc-hash 1.1.0",
+ "spirv",
+ "thiserror 2.0.21",
+ "unicode-ident",
+]
+
+[[package]]
+name = "prism"
+version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
+dependencies = [
+ "arrayvec",
+ "bit-set 0.11.1",
+ "bitflags 2.13.2",
+ "cfg-if",
+ "cfg_aliases",
+ "codespan-reporting",
+ "half",
+ "hashbrown 0.17.2",
+ "indexmap",
+ "libm",
+ "log",
+ "num-traits",
+ "once_cell",
+ "prism-types 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
  "rustc-hash 1.1.0",
  "spirv",
  "thiserror 2.0.21",
@@ -7179,6 +7468,18 @@ dependencies = [
 [[package]]
 name = "prism-types"
 version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d#42b9698349358c40a68bad88a2f5ffd127e07b5d"
+dependencies = [
+ "bytemuck",
+ "hashbrown 0.17.2",
+ "indexmap",
+ "rustc-hash 1.1.0",
+]
+
+[[package]]
+name = "prism-types"
+version = "0.0.3"
+source = "git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee#6358af57561512fda0751884d4e95d0b9f7b27ee"
 dependencies = [
  "bytemuck",
  "hashbrown 0.17.2",
@@ -7264,6 +7565,7 @@ dependencies = [
 [[package]]
 name = "profile-authoring"
 version = "0.4.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "drafting-geometry",
  "qualia-core-db",
@@ -7314,6 +7616,7 @@ dependencies = [
 [[package]]
 name = "provenance-stego-physical"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 
 [[package]]
 name = "pulp"
@@ -7370,6 +7673,7 @@ dependencies = [
 [[package]]
 name = "qualia-anatomy-pack"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "qualia-core-db",
  "reqwest",
@@ -7381,6 +7685,7 @@ dependencies = [
 [[package]]
 name = "qualia-app-contract"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "ciborium",
  "serde",
@@ -7391,6 +7696,7 @@ dependencies = [
 [[package]]
 name = "qualia-audio"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "etalon-signal",
 ]
@@ -7398,6 +7704,7 @@ dependencies = [
 [[package]]
 name = "qualia-cooperative-core"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "chrono",
  "hex",
@@ -7411,6 +7718,7 @@ dependencies = [
 [[package]]
 name = "qualia-core-db"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "aead 0.6.1",
  "aes-gcm",
@@ -7442,7 +7750,7 @@ dependencies = [
  "cudarc",
  "dashmap",
  "ed25519-dalek",
- "etalon",
+ "etalon 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
  "etalon-agent",
  "etalon-diagnostics",
  "etalon-inference",
@@ -7496,7 +7804,7 @@ dependencies = [
  "oxiri",
  "png 0.17.16",
  "pollster 1.0.3",
- "prism",
+ "prism 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
  "qualia-audio",
  "qualia-cooperative-core",
  "qualia-inference-kernel",
@@ -7547,6 +7855,7 @@ dependencies = [
 [[package]]
 name = "qualia-geospatial"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "bytemuck",
  "qualia-core-db",
@@ -7557,6 +7866,7 @@ dependencies = [
 [[package]]
 name = "qualia-inference-kernel"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "etalon-inference-kernel",
 ]
@@ -7564,6 +7874,7 @@ dependencies = [
 [[package]]
 name = "qualia-juris"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "blake3",
  "ml-dsa",
@@ -7573,6 +7884,7 @@ dependencies = [
 [[package]]
 name = "qualia-license"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "blake3",
  "k256",
@@ -7585,6 +7897,7 @@ dependencies = [
 [[package]]
 name = "qualia-mcp"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "bytemuck",
  "chrono",
@@ -7606,6 +7919,7 @@ dependencies = [
 [[package]]
 name = "qualia-p64-remuneration"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "blake3",
  "ml-dsa",
@@ -7618,6 +7932,7 @@ dependencies = [
 [[package]]
 name = "qualia-p64-runtime"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "blake3",
  "hmc-kit",
@@ -7628,6 +7943,7 @@ dependencies = [
 [[package]]
 name = "qualia-p64-scorer"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "blake3",
  "qualia-p64-runtime",
@@ -7637,6 +7953,7 @@ dependencies = [
 [[package]]
 name = "qualia-seal-10d"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "bytemuck",
  "qualia-core-db",
@@ -7645,6 +7962,7 @@ dependencies = [
 [[package]]
 name = "qualia-sim"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "etalon-render",
  "etalon-sim",
@@ -7653,6 +7971,7 @@ dependencies = [
 [[package]]
 name = "qualia-snow"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "blake3",
  "ml-dsa",
@@ -7662,6 +7981,7 @@ dependencies = [
 [[package]]
 name = "qualia-tax"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "blake3",
  "ml-dsa",
@@ -7671,6 +7991,7 @@ dependencies = [
 [[package]]
 name = "qualia-thermodynamics"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "anvil-core",
  "blake3",
@@ -7680,6 +8001,7 @@ dependencies = [
 [[package]]
 name = "qualia-vault"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "blake3",
  "ctutils",
@@ -7693,6 +8015,7 @@ dependencies = [
 [[package]]
 name = "qualia-vision"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "etalon-signal",
  "qualia-core-db",
@@ -7776,7 +8099,7 @@ dependencies = [
  "once_cell",
  "socket2",
  "tracing",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -7803,6 +8126,7 @@ checksum = "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4"
 [[package]]
 name = "radiance-camera-raw"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
  "serde_json",
@@ -7811,6 +8135,7 @@ dependencies = [
 [[package]]
 name = "radiance-color-grading"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
 ]
@@ -7918,10 +8243,12 @@ checksum = "ca45419789ae5a7899559e9512e58ca889e41f04f1f2445e9f4b290ceccd1d08"
 [[package]]
 name = "raster-blend-operators"
 version = "0.2.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 
 [[package]]
 name = "raster-layer-mask-adapter"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "raster-selection-morphology",
  "serde",
@@ -7930,10 +8257,12 @@ dependencies = [
 [[package]]
 name = "raster-selection-morphology"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 
 [[package]]
 name = "raster-spatial-operators"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
 ]
@@ -8345,7 +8674,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.12.1",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -8404,7 +8733,7 @@ dependencies = [
  "security-framework",
  "security-framework-sys",
  "webpki-root-certs",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -9167,6 +9496,7 @@ checksum = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
 [[package]]
 name = "surface-layered-codecs"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
 ]
@@ -9174,6 +9504,7 @@ dependencies = [
 [[package]]
 name = "surface-pbr-studio"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "serde",
  "serde_json",
@@ -9290,6 +9621,7 @@ dependencies = [
 [[package]]
 name = "synth-transpile"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "blake3",
  "qualia-vault",
@@ -9411,7 +9743,7 @@ dependencies = [
  "getrandom 0.4.4",
  "once_cell",
  "rustix 1.1.6",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -9429,7 +9761,7 @@ version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d8c27177b12a6399ffc08b98f76f7c9a1f4fe9fc967c784c5a071fa8d93cf7e1"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -9444,10 +9776,12 @@ dependencies = [
 [[package]]
 name = "terrain-brushes"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 
 [[package]]
 name = "terrain-erosion-solvers"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "thiserror 2.0.21",
 ]
@@ -9550,6 +9884,7 @@ dependencies = [
 [[package]]
 name = "timeline-editing"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 
 [[package]]
 name = "tiny-skia"
@@ -10113,6 +10448,23 @@ checksum = "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
 [[package]]
 name = "vector-cpu-render-adapter"
 version = "0.18.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
+dependencies = [
+ "anyrender",
+ "bytemuck",
+ "color",
+ "debug_timer",
+ "glifo",
+ "kurbo",
+ "peniko",
+ "vello_common",
+ "vello_cpu",
+]
+
+[[package]]
+name = "vector-cpu-render-adapter"
+version = "0.18.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=9c3f0203cc38e4ec6efe0d90fd603ca3459c9e12#9c3f0203cc38e4ec6efe0d90fd603ca3459c9e12"
 dependencies = [
  "anyrender",
  "bytemuck",
@@ -10130,6 +10482,7 @@ dependencies = [
 [[package]]
 name = "vector-glyph-shaping"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "kurbo",
  "serde",
@@ -10139,10 +10492,11 @@ dependencies = [
 [[package]]
 name = "vector-hybrid-render-adapter"
 version = "0.11.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=9c3f0203cc38e4ec6efe0d90fd603ca3459c9e12#9c3f0203cc38e4ec6efe0d90fd603ca3459c9e12"
 dependencies = [
  "anyrender",
  "debug_timer",
- "etalon",
+ "etalon 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
  "futures-channel",
  "glifo",
  "gpu-device-context",
@@ -10158,9 +10512,10 @@ dependencies = [
 [[package]]
 name = "vector-hybrid-renderer"
 version = "0.3.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=9c3f0203cc38e4ec6efe0d90fd603ca3459c9e12#9c3f0203cc38e4ec6efe0d90fd603ca3459c9e12"
 dependencies = [
  "bytemuck",
- "etalon",
+ "etalon 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
  "glifo",
  "hashbrown 0.17.2",
  "log",
@@ -10172,8 +10527,9 @@ dependencies = [
 [[package]]
 name = "vector-hybrid-shaders"
 version = "0.3.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=9c3f0203cc38e4ec6efe0d90fd603ca3459c9e12#9c3f0203cc38e4ec6efe0d90fd603ca3459c9e12"
 dependencies = [
- "prism",
+ "prism 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=42b9698349358c40a68bad88a2f5ffd127e07b5d)",
  "wesl",
  "wesl-macros",
  "wgsl-parse",
@@ -10183,6 +10539,7 @@ dependencies = [
 [[package]]
 name = "vector-locus-geometry"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "kurbo",
  "serde",
@@ -10193,6 +10550,7 @@ dependencies = [
 [[package]]
 name = "vector-locus-pathops"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "kurbo",
  "serde",
@@ -10204,6 +10562,7 @@ dependencies = [
 [[package]]
 name = "vector-radiance-trace"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "kurbo",
  "serde",
@@ -10214,6 +10573,7 @@ dependencies = [
 [[package]]
 name = "vector-surface-brush"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "kurbo",
  "serde",
@@ -10264,6 +10624,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 [[package]]
 name = "vibe"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "bytemuck",
  "etalon-vibe",
@@ -10274,10 +10635,12 @@ dependencies = [
 [[package]]
 name = "vibescript-abi"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 
 [[package]]
 name = "video-h264-codec"
 version = "0.5.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "bitstream-codec",
  "thiserror 2.0.21",
@@ -10286,6 +10649,7 @@ dependencies = [
 [[package]]
 name = "video-h264-preview"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "bitstream-codec",
  "color-transforms",
@@ -10300,6 +10664,7 @@ dependencies = [
 [[package]]
 name = "video-prores-codec"
 version = "0.1.0"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=70967bfb536042725f4d63aa2ca8241c3a941dbb#70967bfb536042725f4d63aa2ca8241c3a941dbb"
 dependencies = [
  "bitstream-codec",
  "media-isobmff",
@@ -10603,17 +10968,18 @@ dependencies = [
 [[package]]
 name = "webizen-render"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "base64 0.23.1",
  "bytemuck",
  "cfg_aliases",
- "etalon",
+ "etalon 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
  "etalon-render",
  "image",
  "js-sys",
  "log",
  "pollster 1.0.3",
- "prism",
+ "prism 0.0.3 (git+https://github.com/mediaprophet/etalon.git?rev=6358af57561512fda0751884d4e95d0b9f7b27ee)",
  "qualia-core-db",
  "serde",
  "vibe",
@@ -10735,6 +11101,7 @@ checksum = "a28ac98ddc8b9274cb41bb4d9d4d5c425b6020c50c46f25559911905610b4a88"
 [[package]]
 name = "wellfare-core"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 dependencies = [
  "blake3",
  "chrono",
@@ -10840,7 +11207,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -11432,6 +11799,7 @@ checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
 [[package]]
 name = "work-graph"
 version = "0.0.41"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=0746c3738f65cca76752aebf474e63c77611b8a8#0746c3738f65cca76752aebf474e63c77611b8a8"
 
 [[package]]
 name = "writeable"
@@ -11934,25 +12302,6 @@ dependencies = [
 ]
 
 [[patch.unused]]
-name = "gpu-command-profiler"
-version = "0.28.0"
-
-[[patch.unused]]
-name = "vector-compute-renderer"
-version = "0.11.0"
-
-[[patch.unused]]
-name = "vector-compute-shaders"
-version = "0.11.0"
-
-[[patch.unused]]
-name = "vector-gpu-render-adapter"
-version = "0.15.0"
-
-[[patch.unused]]
-name = "vector-skia-render-adapter"
-version = "0.12.0"
-
-[[patch.unused]]
 name = "blitz-dom"
 version = "0.3.0-beta.4"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=7d159eae51d2dc41cc07227352ad49e3b40f90bd#7d159eae51d2dc41cc07227352ad49e3b40f90bd"
