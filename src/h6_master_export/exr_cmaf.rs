@@ -108,6 +108,8 @@ pub struct H6CmafMasterManifest {
     pub tiles: Vec<ExportedExrTile>,
     pub segments: Vec<CmafSegmentDescriptor>,
     pub qac_spatial_ref: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub open_master_runtime_ref: Option<String>,
 }
 
 fn crop_tile_to_core(

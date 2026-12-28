@@ -27,7 +27,8 @@ pub use harding_gate::{
     HARDING_LUMA_DELTA_THRESHOLD, HARDING_MAX_FLASHES_PER_SECOND, HARDING_RED_DELTA_THRESHOLD,
 };
 pub use open_master_packaging::{
-    export_h6_open_master_and_slim_runtime, H6OpenMasterRuntimeReport,
+    export_h6_open_master_and_slim_runtime, maybe_export_h6_open_master_and_slim_runtime,
+    H6OpenMasterRuntimeReport,
 };
 pub use qac_spatial::{
     export_qac_spatial_master, hoa_acn_sn3d_weights, make_wfs_ring_speakers,
@@ -52,6 +53,7 @@ pub struct H6MasterExportOutcome {
     pub cmaf_manifest_path: PathBuf,
     pub cmaf_manifest: H6CmafMasterManifest,
     pub qac_report: Option<QacSpatialExportReport>,
+    pub open_master_runtime: Option<H6OpenMasterRuntimeReport>,
     pub verified_master_sha256_hex: String,
 }
 
@@ -60,8 +62,10 @@ pub struct H6MasterExportOutcome {
 /// 2. Validates the `OUT-05` Harding `< 3.0 Hz` ITU-R BT.1702 gate over temporal frame stats.
 /// 3. Pre-validates `< 1 LSB` quantized HALF seams before atomically writing N-tile EXR files.
 /// 4. Optionally exports the arbitrary-channel `.qac` Ambisonics/WFS spatial master atomically.
-/// 5. Atomically writes `h6_master.cmaf.json` referencing immutable Master SHA-256 & colorimetry.
-/// 6. Re-verifies Master `.hmc`/`.10d` SHA-256 after export to prove 100% immutability.
+/// 5. Preserves untouched `.10d` open masters and atomically emits slim runtime `.runtime.10d`
+///    + `.10d.offline-master` + `{stem}-open-master.json` when exporting a `.10d` / `.hmc` master.
+/// 6. Atomically writes `h6_master.cmaf.json` referencing immutable Master SHA-256 & colorimetry.
+/// 7. Re-verifies Master `.hmc`/`.10d` SHA-256 after export to prove 100% immutability.
 #[allow(clippy::too_many_arguments)]
 pub fn export_h6_master_package(
     master_path: &Path,
@@ -104,6 +108,19 @@ pub fn export_h6_master_package(
         None => None,
     };
 
+    let open_master_runtime =
+        open_master_packaging::maybe_export_h6_open_master_and_slim_runtime(
+            master_path,
+            &pre_sha,
+            out_dir,
+        )?;
+    let open_master_runtime_ref = open_master_runtime.as_ref().and_then(|r| {
+        r.open_master_manifest_path
+            .file_name()
+            .and_then(|s| s.to_str())
+            .map(str::to_string)
+    });
+
     let seg_frames = u32::try_from(safe_frames.len().max(1)).unwrap_or(u32::MAX);
     let segment = build_cmaf_segment(0, 0, seg_frames, fps, &exported_tiles)?;
 
@@ -124,6 +141,7 @@ pub fn export_h6_master_package(
         tiles: exported_tiles,
         segments: vec![segment],
         qac_spatial_ref: qac_report.as_ref().map(|r| r.filename.clone()),
+        open_master_runtime_ref,
     };
     let cmaf_manifest_path = write_h6_cmaf_master_manifest(out_dir, &cmaf_manifest)?;
     let post_sha = verify_master_immutability(master_path, &pre_sha)?;
@@ -133,6 +151,7 @@ pub fn export_h6_master_package(
         cmaf_manifest_path,
         cmaf_manifest,
         qac_report,
+        open_master_runtime,
         verified_master_sha256_hex: post_sha,
     })
 }

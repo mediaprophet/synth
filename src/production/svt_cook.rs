@@ -16,7 +16,8 @@ use std::path::{Path, PathBuf};
 pub mod slim;
 pub use slim::{
     cook_hmc_all_tiers_ktx2_pyramids, cook_hmc_all_tiers_ktx2_pyramids_for_channels,
-    cook_slim_runtime_10d_with_open_master, CookDagSlim10dReport, TierPyramidArtifact,
+    cook_slim_runtime_10d_from_hmc_or_path, cook_slim_runtime_10d_with_open_master,
+    CookDagSlim10dReport, TierPyramidArtifact,
 };
 
 #[cfg(test)]
@@ -240,9 +241,30 @@ pub fn cook_hmc_dag_from_path(
     Ok(outcome)
 }
 
+/// Shared helper wired by both `synth cook-dag --slim-runtime` CLI and `synth_cook_dag` MCP.
+pub fn run_cook_dag_slim_for_mcp(
+    hmc_path: &Path,
+    master_10d_path: Option<&Path>,
+    out_dir: &Path,
+    asset_uri: &str,
+    emit_open_master: bool,
+) -> Result<Vec<CookDagSlim10dReport>, String> {
+    if let Some(m10d) = master_10d_path {
+        Ok(vec![cook_slim_runtime_10d_with_open_master(
+            m10d,
+            out_dir,
+            asset_uri,
+            emit_open_master,
+        )?])
+    } else {
+        cook_slim_runtime_10d_from_hmc_or_path(hmc_path, out_dir, asset_uri, emit_open_master)
+    }
+}
+
 /// CLI handler for `synth cook-dag`.
 pub fn run_cook_dag_cli(args: &[String]) -> Result<(), String> {
     let mut hmc_path: Option<PathBuf> = None;
+    let mut master_10d_path: Option<PathBuf> = None;
     let mut tier = HardwareDensityTier::H3;
     let mut dag_sha256 = None;
     let mut mip = 0u32;
@@ -254,114 +276,101 @@ pub fn run_cook_dag_cli(args: &[String]) -> Result<(), String> {
     let mut emit_ktx2_base_res = None;
     let mut emit_all_tiers_ktx2_base_res = None;
     let mut emit_exr_16bit = false;
+    let mut slim_runtime = false;
+    let mut emit_open_master = true;
+    let mut asset_uri = "https://ns.civics.au/qualiadb/assets/cook-dag".to_string();
     let mut out_dir = None;
 
     let mut i = 0;
     while i < args.len() {
         match args[i].as_str() {
-            "--hmc" if i + 1 < args.len() => {
-                hmc_path = Some(PathBuf::from(&args[i + 1]));
-                i += 2;
-            }
-            "--tier" if i + 1 < args.len() => {
-                tier = HardwareDensityTier::parse(&args[i + 1])?;
-                i += 2;
-            }
-            "--dag" if i + 1 < args.len() => {
-                dag_sha256 = Some(args[i + 1].clone());
-                i += 2;
-            }
-            "--mip" if i + 1 < args.len() => {
-                mip = args[i + 1].parse().map_err(|_| "Invalid --mip")?;
-                i += 2;
-            }
-            "--tile-x" if i + 1 < args.len() => {
-                tile_x = args[i + 1].parse().map_err(|_| "Invalid --tile-x")?;
-                i += 2;
-            }
-            "--tile-y" if i + 1 < args.len() => {
-                tile_y = args[i + 1].parse().map_err(|_| "Invalid --tile-y")?;
-                i += 2;
-            }
-            "--tile-size" if i + 1 < args.len() => {
-                tile_size = args[i + 1].parse().map_err(|_| "Invalid --tile-size")?;
-                i += 2;
-            }
-            "--udim-u" if i + 1 < args.len() => {
-                udim_u = args[i + 1].parse().map_err(|_| "Invalid --udim-u")?;
-                i += 2;
-            }
-            "--udim-v" if i + 1 < args.len() => {
-                udim_v = args[i + 1].parse().map_err(|_| "Invalid --udim-v")?;
-                i += 2;
-            }
+            "--hmc" if i + 1 < args.len() => { hmc_path = Some(PathBuf::from(&args[i + 1])); i += 2; }
+            "--master-10d" if i + 1 < args.len() => { master_10d_path = Some(PathBuf::from(&args[i + 1])); i += 2; }
+            "--tier" if i + 1 < args.len() => { tier = HardwareDensityTier::parse(&args[i + 1])?; i += 2; }
+            "--dag" if i + 1 < args.len() => { dag_sha256 = Some(args[i + 1].clone()); i += 2; }
+            "--mip" if i + 1 < args.len() => { mip = args[i + 1].parse().map_err(|_| "Invalid --mip")?; i += 2; }
+            "--tile-x" if i + 1 < args.len() => { tile_x = args[i + 1].parse().map_err(|_| "Invalid --tile-x")?; i += 2; }
+            "--tile-y" if i + 1 < args.len() => { tile_y = args[i + 1].parse().map_err(|_| "Invalid --tile-y")?; i += 2; }
+            "--tile-size" if i + 1 < args.len() => { tile_size = args[i + 1].parse().map_err(|_| "Invalid --tile-size")?; i += 2; }
+            "--udim-u" if i + 1 < args.len() => { udim_u = args[i + 1].parse().map_err(|_| "Invalid --udim-u")?; i += 2; }
+            "--udim-v" if i + 1 < args.len() => { udim_v = args[i + 1].parse().map_err(|_| "Invalid --udim-v")?; i += 2; }
             "--emit-ktx2" if i + 1 < args.len() => {
                 emit_ktx2_base_res = Some(args[i + 1].parse().map_err(|_| "Invalid --emit-ktx2")?);
                 i += 2;
             }
             "--emit-all-tiers-ktx2" if i + 1 < args.len() => {
                 emit_all_tiers_ktx2_base_res = Some(
-                    args[i + 1]
-                        .parse()
-                        .map_err(|_| "Invalid --emit-all-tiers-ktx2")?,
+                    args[i + 1].parse().map_err(|_| "Invalid --emit-all-tiers-ktx2")?,
                 );
                 i += 2;
             }
-            "--emit-exr" => {
-                emit_exr_16bit = true;
-                i += 1;
-            }
-            "--out" if i + 1 < args.len() => {
-                out_dir = Some(PathBuf::from(&args[i + 1]));
-                i += 2;
-            }
+            "--emit-exr" => { emit_exr_16bit = true; i += 1; }
+            "--slim-runtime" => { slim_runtime = true; i += 1; }
+            "--emit-open-master" => { emit_open_master = true; i += 1; }
+            "--no-open-master" => { emit_open_master = false; i += 1; }
+            "--asset-uri" if i + 1 < args.len() => { asset_uri = args[i + 1].clone(); i += 2; }
+            "--out" if i + 1 < args.len() => { out_dir = Some(PathBuf::from(&args[i + 1])); i += 2; }
             other => {
                 return Err(format!(
-                    "Unknown `synth cook-dag` argument '{other}' (Usage: synth cook-dag --hmc <path> --tier <H0..H6> [--dag <sha256>] [--mip <n>] [--tile-x <n>] [--tile-y <n>] [--tile-size <n>] [--udim-u <n>] [--udim-v <n>] [--emit-ktx2 <base_res>] [--emit-all-tiers-ktx2 <base_res>] [--emit-exr] [--out <dir>])"
+                    "Unknown `synth cook-dag` argument '{other}' (Usage: synth cook-dag [--hmc <path>] [--master-10d <path>] --tier <H0..H6> [--dag <sha256>] [--mip <n>] [--tile-x <n>] [--tile-y <n>] [--tile-size <n>] [--udim-u <n>] [--udim-v <n>] [--emit-ktx2 <base_res>] [--emit-all-tiers-ktx2 <base_res>] [--emit-exr] [--slim-runtime] [--asset-uri <uri>] [--out <dir>])"
                 ));
             }
         }
     }
 
-    if (emit_ktx2_base_res.is_some() || emit_all_tiers_ktx2_base_res.is_some() || emit_exr_16bit)
+    if (emit_ktx2_base_res.is_some()
+        || emit_all_tiers_ktx2_base_res.is_some()
+        || emit_exr_16bit
+        || slim_runtime)
         && out_dir.is_none()
     {
-        return Err("--emit-ktx2, --emit-all-tiers-ktx2, and --emit-exr require --out <dir>".into());
+        return Err(
+            "--emit-ktx2, --emit-all-tiers-ktx2, --emit-exr, and --slim-runtime require --out <dir>"
+                .into(),
+        );
     }
+
+    // Standalone slim-runtime .10d packaging when --master-10d is passed without --hmc.
+    if slim_runtime && hmc_path.is_none() {
+        let m10d = master_10d_path
+            .as_deref()
+            .ok_or("Missing required --hmc <path> or --master-10d <path>")?;
+        let out = out_dir.as_deref().ok_or("--slim-runtime requires --out <dir>")?;
+        let report = cook_slim_runtime_10d_with_open_master(m10d, out, &asset_uri, emit_open_master)?;
+        println!("{}", serde_json::to_string_pretty(&report).unwrap());
+        return Ok(());
+    }
+
     let path = hmc_path.ok_or("Missing required --hmc <path>")?;
+    let slim_reports = if slim_runtime {
+        let out = out_dir.as_deref().ok_or("--slim-runtime requires --out <dir>")?;
+        run_cook_dag_slim_for_mcp(&path, master_10d_path.as_deref(), out, &asset_uri, emit_open_master)?
+    } else {
+        Vec::new()
+    };
     let all_tier_files = if let Some(all_base) = emit_all_tiers_ktx2_base_res {
         let hmc_bytes = std::fs::read(&path)
             .map_err(|e| format!("Failed to read Master .hmc '{}': {e}", path.display()))?;
-        let (_, cooked) = cook_hmc_all_tiers_ktx2_pyramids(
-            &hmc_bytes,
-            all_base,
-            tile_size,
-            out_dir.as_deref(),
-        )?;
-        cooked
-            .into_iter()
-            .filter_map(|c| c.written_path)
-            .collect::<Vec<_>>()
+        let (_, cooked) = cook_hmc_all_tiers_ktx2_pyramids(&hmc_bytes, all_base, tile_size, out_dir.as_deref())?;
+        cooked.into_iter().filter_map(|c| c.written_path).collect::<Vec<_>>()
     } else {
         Vec::new()
     };
     let mut outcome = cook_hmc_dag_from_path(
         &path,
         &HmcDagCookRequest {
-            tier,
-            dag_sha256,
-            mip,
-            tile_x,
-            tile_y,
-            tile_size,
-            udim_u,
-            udim_v,
-            emit_ktx2_base_res,
-            emit_exr_16bit,
-            out_dir,
+            tier, dag_sha256, mip, tile_x, tile_y, tile_size, udim_u, udim_v,
+            emit_ktx2_base_res, emit_exr_16bit, out_dir,
         },
     )?;
     outcome.written_cache_files.extend(all_tier_files);
+    for sr in &slim_reports {
+        outcome.written_cache_files.push(sr.runtime_10d_path.clone());
+        outcome.written_cache_files.push(sr.offline_master_path.clone());
+        if let Some(mp) = &sr.open_master_manifest_path {
+            outcome.written_cache_files.push(mp.clone());
+        }
+    }
 
     let report = json!({
         "master_hmc_sha256_before": outcome.master_hmc_sha256_before,
@@ -376,6 +385,7 @@ pub fn run_cook_dag_cli(args: &[String]) -> Result<(), String> {
         "mip": outcome.tile.mip,
         "albedo_gradient_rms": outcome.albedo_gradient_rms,
         "high_freq_laplacian_energy": outcome.high_freq_laplacian_energy,
+        "slim_runtime_reports": slim_reports,
         "written_cache_files": outcome.written_cache_files.iter().map(|p| p.display().to_string()).collect::<Vec<_>>(),
     });
     println!("{}", serde_json::to_string_pretty(&report).unwrap());

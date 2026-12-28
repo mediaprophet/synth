@@ -141,6 +141,29 @@ fn cook_dag_sota12_slim_wire_reduction_and_open_master_manifest_roundtrip() {
     assert!(rh_descs.iter().any(|d| d.typ() == Some(SectionType::SpatialIndex)));
     assert_eq!(rehydrated.len(), master_bytes.len());
 
+    // Verify CLI wiring (`synth cook-dag --master-10d ... --slim-runtime --out ...`) + fail-closed without --out.
+    let cli_out = tmp_dir.join("cli_slim_out");
+    assert!(
+        run_cook_dag_cli(&[
+            "--master-10d".into(),
+            master_path.display().to_string(),
+            "--slim-runtime".into(),
+        ])
+        .is_err(),
+        "--slim-runtime without --out must fail closed"
+    );
+    run_cook_dag_cli(&[
+        "--master-10d".into(),
+        master_path.display().to_string(),
+        "--slim-runtime".into(),
+        "--out".into(),
+        cli_out.display().to_string(),
+    ])
+    .expect("run_cook_dag_cli --slim-runtime");
+    assert!(cli_out.join("cotter-bend-terrain.runtime.10d").exists());
+    assert!(cli_out.join("cotter-bend-terrain.10d.offline-master").exists());
+    assert!(cli_out.join("cotter-bend-terrain-open-master.json").exists());
+
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 

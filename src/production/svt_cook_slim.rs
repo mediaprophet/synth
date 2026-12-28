@@ -29,7 +29,7 @@ pub struct TierPyramidArtifact {
 }
 
 /// Summary of a slim-wire `.10d` delivery split and optional open-master manifest emission.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize)]
 pub struct CookDagSlim10dReport {
     pub master_sha256_before: String,
     pub master_sha256_after: String,
@@ -217,3 +217,120 @@ pub fn cook_slim_runtime_10d_with_open_master(
         has_impostor_atlas: split.metrics.has_impostor_atlas,
     })
 }
+
+/// Slim either a standalone open-master `.10d` file or every `.10d` entry inside an immutable
+/// Master `.hmc` bundle into `out_dir`, preserving source immutability (`SHA-256` before == after).
+pub fn cook_slim_runtime_10d_from_hmc_or_path(
+    input_path: &Path,
+    out_dir: &Path,
+    asset_uri: &str,
+    emit_open_master: bool,
+) -> Result<Vec<CookDagSlim10dReport>, String> {
+    let raw = std::fs::read(input_path)
+        .map_err(|e| format!("Failed to read '{}': {e}", input_path.display()))?;
+    let is_10d = raw.starts_with(b"10D\0")
+        || input_path
+            .extension()
+            .and_then(|e| e.to_str())
+            .is_some_and(|e| e.eq_ignore_ascii_case("10d"));
+    if is_10d {
+        return Ok(vec![cook_slim_runtime_10d_with_open_master(
+            input_path,
+            out_dir,
+            asset_uri,
+            emit_open_master,
+        )?]);
+    }
+
+    let sha_before = digest(&raw);
+    let bundle = BundleReader::parse(&raw)
+        .map_err(|e| format!("Failed to parse Master .hmc '{}': {e}", input_path.display()))?;
+    std::fs::create_dir_all(out_dir)
+        .map_err(|e| format!("Failed to create output dir '{}': {e}", out_dir.display()))?;
+
+    let mut reports = Vec::new();
+    for entry in bundle.entries() {
+        if !entry.key.ends_with(".10d") {
+            continue;
+        }
+        let Some(entry_bytes) = bundle.get(&entry.key) else {
+            continue;
+        };
+        let split = asset_production_vibe::compile_10d_slim_wire::split_10d_slim_wire(
+            entry_bytes,
+            true,
+        )?;
+        let stem = Path::new(&entry.key)
+            .file_stem()
+            .and_then(|s| s.to_str())
+            .filter(|s| !s.is_empty())
+            .unwrap_or("asset");
+        let runtime_fname = format!("{stem}.runtime.10d");
+        let sidecar_fname = format!("{stem}.10d{OFFLINE_MASTER_SIDECAR_SUFFIX}");
+        let runtime_10d_path = out_dir.join(&runtime_fname);
+        let offline_master_path = out_dir.join(&sidecar_fname);
+        std::fs::write(&runtime_10d_path, &split.runtime_10d)
+            .map_err(|e| format!("Failed to write '{}': {e}", runtime_10d_path.display()))?;
+        std::fs::write(&offline_master_path, &split.offline_master_sidecar)
+            .map_err(|e| format!("Failed to write '{}': {e}", offline_master_path.display()))?;
+
+        let open_master_manifest_path = if emit_open_master {
+            let manifest = emit_open_master_manifest(&OpenMasterManifestInput {
+                asset_uri,
+                quality_profile: "production16",
+                spdx_license: "CC-BY-NC-ND-4.0",
+                creator: "Timothy Charles Holborn",
+                attribution_notice: "Copyright (c) 2026 Timothy Charles Holborn",
+                runtime_10d_filename: &runtime_fname,
+                offline_master_filename: &sidecar_fname,
+                runtime_10d_bytes: &split.runtime_10d,
+                offline_master_bytes: &split.offline_master_sidecar,
+                open_master_bytes: entry_bytes,
+                metrics: &split.metrics,
+            })?;
+            let mpath = out_dir.join(format!("{stem}-open-master.json"));
+            let mbytes = serde_json::to_vec_pretty(&manifest)
+                .map_err(|e| format!("Failed to serialize open-master manifest: {e}"))?;
+            std::fs::write(&mpath, &mbytes)
+                .map_err(|e| format!("Failed to write '{}': {e}", mpath.display()))?;
+            Some(mpath)
+        } else {
+            None
+        };
+
+        reports.push(CookDagSlim10dReport {
+            master_sha256_before: sha_before.clone(),
+            master_sha256_after: sha_before.clone(),
+            master_unchanged: true,
+            runtime_10d_path,
+            offline_master_path,
+            open_master_manifest_path,
+            original_bytes: split.metrics.original_bytes,
+            runtime_bytes: split.metrics.runtime_bytes,
+            offline_master_bytes: split.metrics.offline_master_bytes,
+            wire_reduction_ratio: split.metrics.wire_reduction_ratio,
+            non_render_ratio: split.metrics.non_render_ratio,
+            has_holo_0x0306: split.metrics.has_holo_0x0306,
+            has_mshl_v2: split.metrics.has_mshl_v2,
+            has_impostor_atlas: split.metrics.has_impostor_atlas,
+        });
+    }
+    if reports.is_empty() {
+        return Err(format!(
+            "Master .hmc '{}' contains no .10d entries for --slim-runtime",
+            input_path.display()
+        ));
+    }
+
+    let raw_after = std::fs::read(input_path)
+        .map_err(|e| format!("Failed to re-read '{}': {e}", input_path.display()))?;
+    let sha_after = digest(&raw_after);
+    if sha_before != sha_after {
+        return Err("Master .hmc mutated unexpectedly during slim-runtime cook".into());
+    }
+    for r in &mut reports {
+        r.master_sha256_after = sha_after.clone();
+    }
+    Ok(reports)
+}
+

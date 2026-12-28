@@ -18,11 +18,12 @@ pub use acceptance_gate::{
     AcceptanceAuditReport, SealReadyAuditInput, SealStreamReport, StratumCheckResult,
 };
 pub use release_receipt::{
-    emit_stage9_release_receipt, parse_non_zero_sha256_value, verify_four_view_parity_json,
-    verify_harding_safety_json, verify_stage9_release_receipt_bytes, FourViewParityReceiptSummary,
-    HardingFlashReceiptSummary, QprodStage9ReleaseReceipt, HARDING_STRICT_CEILING_HZ,
-    PARITY_MIN_DEPTH_IOU_BPS, PARITY_MIN_MS_SSIM_BPS, PARITY_MIN_SILHOUETTE_IOU_BPS,
-    QPROD_STAGE9_RELEASE_RECEIPT_SCHEMA,
+    compute_release_receipt_digest, emit_stage9_release_receipt, parse_exact_nonzero_bytes,
+    parse_non_zero_sha256_value, sign_canonical_four_view_parity_mldsa65,
+    verify_four_view_parity_json, verify_harding_safety_json, verify_stage9_release_receipt_bytes,
+    FourViewParityReceiptSummary, HardingFlashReceiptSummary, QprodStage9ReleaseReceipt,
+    HARDING_STRICT_CEILING_HZ, PARITY_MIN_DEPTH_IOU_BPS, PARITY_MIN_MS_SSIM_BPS,
+    PARITY_MIN_SILHOUETTE_IOU_BPS, PARITY_REPORT_MLDSA_CTX, QPROD_STAGE9_RELEASE_RECEIPT_SCHEMA,
 };
 pub use stages::{
     PlanBlueprint, QprodPipelineLedger, QprodStage, SpecifyBrief, StageTransitionRecord,
@@ -41,7 +42,7 @@ fn qprod_usage() -> &'static str {
        status         --ledger FILE [--format json|text]\n\
        advance        --ledger FILE [--to STAGE-X:...] [--actor NAME] [--note TEXT] [--brief-uri URI --brief-summary TEXT] [--blueprint-uri URI] [--parcel KEY]\n\
        accept         --ledger FILE --audit-json FILE\n\
-       seal           --ledger FILE --hmc FILE [--max-index-bytes N] [--actor NAME] [--parity-json FILE --harding-json FILE --receipt-out FILE]\n\
+       seal           --ledger FILE --hmc FILE --parity-json FILE --harding-json FILE [--receipt-out FILE] [--max-index-bytes N] [--actor NAME]\n\
        emit-receipt   --ledger FILE --parity-json FILE --harding-json FILE --out FILE [--hmc FILE] [--max-index-bytes N] [--actor NAME]\n\
        verify-receipt --receipt FILE\n\
      v1.9 Terminology: Characterized Form (STEM-E), Characterized Place (STEP), Chronicle (HMC), Weave (CTH)."
@@ -214,6 +215,9 @@ pub fn run_qprod_cli(args: &[String]) -> Result<(), String> {
         "seal" => {
             let ledger_path = PathBuf::from(require_arg(rest, "--ledger")?);
             let hmc_path = PathBuf::from(require_arg(rest, "--hmc")?);
+            let parity_path = PathBuf::from(require_arg(rest, "--parity-json")?);
+            let harding_path = PathBuf::from(require_arg(rest, "--harding-json")?);
+            let receipt_out = optional_arg(rest, "--receipt-out").map(PathBuf::from);
             let actor = optional_arg(rest, "--actor").unwrap_or_else(|| "synth-operator".into());
             let max_bytes = optional_arg(rest, "--max-index-bytes")
                 .map(|s| {
@@ -221,42 +225,23 @@ pub fn run_qprod_cli(args: &[String]) -> Result<(), String> {
                         .map_err(|_| "--max-index-bytes must be a positive integer".to_string())
                 })
                 .transpose()?;
-            let parity_opt = optional_arg(rest, "--parity-json").map(PathBuf::from);
-            let harding_opt = optional_arg(rest, "--harding-json").map(PathBuf::from);
-            let receipt_out = optional_arg(rest, "--receipt-out").map(PathBuf::from);
             let mut ledger = QprodPipelineLedger::load_json(&ledger_path)?;
-            if parity_opt.is_some() || harding_opt.is_some() || receipt_out.is_some() {
-                let parity_p = parity_opt.ok_or(
-                    "Stage-9 release receipt emission requires both --parity-json and --harding-json",
-                )?;
-                let harding_p = harding_opt.ok_or(
-                    "Stage-9 release receipt emission requires both --parity-json and --harding-json",
-                )?;
-                let receipt = emit_stage9_release_receipt(
-                    &mut ledger,
-                    Some(&hmc_path),
-                    &parity_p,
-                    &harding_p,
-                    max_bytes,
-                    actor,
-                )?;
-                ledger.save_json(&ledger_path)?;
-                if let Some(ref out_p) = receipt_out {
-                    save_pretty_json(out_p, &receipt)?;
-                }
-                println!(
-                    "{}",
-                    serde_json::to_string_pretty(&receipt).map_err(|e| e.to_string())?
-                );
-            } else {
-                let report =
-                    verify_and_seal_chronicle_stage9(&mut ledger, &hmc_path, max_bytes, actor)?;
-                ledger.save_json(&ledger_path)?;
-                println!(
-                    "{}",
-                    serde_json::to_string_pretty(&report).map_err(|e| e.to_string())?
-                );
+            let receipt = emit_stage9_release_receipt(
+                &mut ledger,
+                Some(&hmc_path),
+                &parity_path,
+                &harding_path,
+                max_bytes,
+                actor,
+            )?;
+            ledger.save_json(&ledger_path)?;
+            if let Some(ref out_p) = receipt_out {
+                save_pretty_json(out_p, &receipt)?;
             }
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&receipt).map_err(|e| e.to_string())?
+            );
             Ok(())
         }
         "emit-receipt" => {
@@ -411,42 +396,42 @@ pub fn dispatch_qprod_pipeline_json(args: Value) -> Result<Value, String> {
                 .get("hmc_path")
                 .and_then(Value::as_str)
                 .ok_or_else(|| "Missing required 'hmc_path'".to_string())?;
+            let pp = args
+                .get("parity_json_path")
+                .and_then(Value::as_str)
+                .ok_or_else(|| {
+                    "STAGE-9:SEAL-STREAM requires 'parity_json_path' (ML-DSA-65 signed 4-view parity receipt)".to_string()
+                })?;
+            let hp = args
+                .get("harding_json_path")
+                .and_then(Value::as_str)
+                .ok_or_else(|| {
+                    "STAGE-9:SEAL-STREAM requires 'harding_json_path' (Harding < 3.0 Hz receipt)".to_string()
+                })?;
             let actor = args
                 .get("actor")
                 .and_then(Value::as_str)
                 .unwrap_or("synth-mcp");
             let max_bytes = args.get("max_index_bytes").and_then(Value::as_u64);
-            let parity_opt = args.get("parity_json_path").and_then(Value::as_str);
-            let harding_opt = args.get("harding_json_path").and_then(Value::as_str);
-            let receipt_out = args.get("receipt_out_path").and_then(Value::as_str);
-            if parity_opt.is_some() || harding_opt.is_some() || receipt_out.is_some() {
-                let pp = parity_opt.ok_or("Missing required 'parity_json_path' for Stage-9 release receipt")?;
-                let hp = harding_opt.ok_or("Missing required 'harding_json_path' for Stage-9 release receipt")?;
-                let receipt = emit_stage9_release_receipt(
-                    &mut ledger,
-                    Some(Path::new(hmc)),
-                    Path::new(pp),
-                    Path::new(hp),
-                    max_bytes,
-                    actor,
-                )?;
-                ledger.save_json(&ledger_path)?;
-                if let Some(out_p) = receipt_out {
-                    save_pretty_json(Path::new(out_p), &receipt)?;
-                }
-                let seal_report = receipt.stage9_seal.clone();
-                Ok(json!({
-                    "status": "ok",
-                    "seal_report": seal_report,
-                    "release_receipt": receipt,
-                    "ledger": ledger
-                }))
-            } else {
-                let report =
-                    verify_and_seal_chronicle_stage9(&mut ledger, Path::new(hmc), max_bytes, actor)?;
-                ledger.save_json(&ledger_path)?;
-                Ok(json!({ "status": "ok", "seal_report": report, "ledger": ledger }))
+            let receipt = emit_stage9_release_receipt(
+                &mut ledger,
+                Some(Path::new(hmc)),
+                Path::new(pp),
+                Path::new(hp),
+                max_bytes,
+                actor,
+            )?;
+            ledger.save_json(&ledger_path)?;
+            if let Some(out_p) = args.get("receipt_out_path").and_then(Value::as_str) {
+                save_pretty_json(Path::new(out_p), &receipt)?;
             }
+            let seal_report = receipt.stage9_seal.clone();
+            Ok(json!({
+                "status": "ok",
+                "seal_report": seal_report,
+                "release_receipt": receipt,
+                "ledger": ledger
+            }))
         }
         "emit_receipt" | "emit-receipt" => {
             let mut ledger = QprodPipelineLedger::load_json(&ledger_path)?;

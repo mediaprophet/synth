@@ -1,12 +1,21 @@
 // Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0
 
-//! Fail-closed JSON validators for `synth-p64-forge` 4-view parity reports and
-//! `h6-master-export` ITU-R BT.1702 / `OUT-05` Harding `< 3.0 Hz` safety receipts.
+//! Fail-closed cryptographic validators for `synth-p64-forge` FIPS 204 `ML-DSA-65`-signed
+//! 4-view parity reports and `h6-master-export` ITU-R BT.1702 / `OUT-05` Harding `< 3.0 Hz` receipts.
 
+use qualia_core_db::crypto::network::mldsa::{
+    keygen_from_seed, sign_deterministic, verify_with_context, MlDsaPublicKey, MlDsaSignature,
+    MlDsaVariant,
+};
+use qualia_core_db::crypto::network::types::{ML_DSA_65_PK_LEN, ML_DSA_65_SIG_LEN};
 use serde::{Deserialize, Serialize};
-use serde_json::Value;
+use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
-use std::collections::BTreeSet;
+use std::collections::BTreeMap;
+
+/// Domain-separation context string for FIPS 204 `ML-DSA-65` 4-view parity signatures.
+pub const PARITY_REPORT_MLDSA_CTX: &[u8] = b"synth-p64-forge/parity-report/v1";
+const PARITY_REPORT_DIGEST_DOMAIN: &[u8] = b"synth-p64-forge/parity-digest/v1\0";
 
 /// Strict ITU-R BT.1702 / `OUT-05` Harding ceiling (`< 3.0` flashes/sec).
 pub const HARDING_STRICT_CEILING_HZ: f64 = 3.0;
@@ -24,14 +33,26 @@ const REQUIRED_PARITY_VIEWS: [&str; 4] = [
     "HeroCloseUp",
 ];
 
-/// Verified 4-view parity summary bound into `QprodStage9ReleaseReceipt`.
+#[derive(Debug, Clone, Copy)]
+struct ParsedParityView {
+    disc: u8,
+    name: &'static str,
+    silhouette_iou_bps: u32,
+    depth_iou_bps: u32,
+    ms_ssim_bps: u32,
+    ref_foreground_pixels: u64,
+    cand_foreground_pixels: u64,
+    inverted_normal_pixels: u64,
+}
+
+/// Cryptographically verified 4-view parity summary bound into `QprodStage9ReleaseReceipt`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct FourViewParityReceiptSummary {
     pub parity_receipt_sha256: String,
-    pub source_scene_sha256: Option<String>,
-    pub vibescript_sha256: Option<String>,
-    pub rendered_views_sha256: Option<String>,
-    pub issuer_pk_digest: Option<String>,
+    pub source_scene_sha256: String,
+    pub vibescript_sha256: String,
+    pub rendered_views_sha256: String,
+    pub issuer_pk_digest: String,
     pub mldsa65_signed: bool,
     pub view_count: usize,
     pub min_silhouette_iou_bps: u32,
@@ -46,7 +67,7 @@ pub struct FourViewParityReceiptSummary {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct HardingFlashReceiptSummary {
     pub harding_receipt_sha256: String,
-    pub master_sha256_hex: Option<String>,
+    pub master_sha256_hex: String,
     pub fps: f64,
     pub frame_count: usize,
     pub general_flashes_peak_per_sec: f64,
@@ -59,108 +80,80 @@ pub(crate) fn sha256_hex(bytes: &[u8]) -> String {
     format!("{:x}", Sha256::digest(bytes))
 }
 
-/// Parse a non-zero 32-byte SHA-256 encoded either as a 64-char hex string or a 32-byte integer array.
-pub fn parse_non_zero_sha256_value(val: &Value, field: &str) -> Result<String, String> {
-    if let Some(s) = val.as_str() {
-        let trimmed = s.trim();
-        if trimmed.len() != 64 || !trimmed.bytes().all(|b| b.is_ascii_hexdigit()) {
-            return Err(format!("{field}: expected 64-char hex SHA-256, got '{trimmed}'"));
-        }
-        let lower = trimmed.to_ascii_lowercase();
-        if lower.bytes().all(|b| b == b'0') {
-            return Err(format!("{field}: all-zero SHA-256 digest is forbidden"));
-        }
-        return Ok(lower);
+fn hex_encode_lower(bytes: &[u8]) -> String {
+    let mut out = String::with_capacity(bytes.len() * 2);
+    for b in bytes {
+        out.push_str(&format!("{b:02x}"));
     }
-    if let Some(arr) = val.as_array() {
-        if arr.len() != 32 {
-            return Err(format!("{field}: expected 32-byte array, got length {}", arr.len()));
-        }
-        let mut bytes = [0u8; 32];
-        for (i, item) in arr.iter().enumerate() {
-            let v = item
-                .as_u64()
-                .and_then(|n| u8::try_from(n).ok())
-                .ok_or_else(|| format!("{field}[{i}]: expected u8 integer"))?;
-            bytes[i] = v;
-        }
-        if bytes == [0u8; 32] {
-            return Err(format!("{field}: all-zero 32-byte SHA-256 digest is forbidden"));
-        }
-        let mut out = String::with_capacity(64);
-        for b in bytes {
-            out.push_str(&format!("{b:02x}"));
-        }
-        return Ok(out);
-    }
-    Err(format!("{field}: expected 64-hex string or 32-byte array"))
+    out
 }
 
-fn validate_non_zero_mldsa65_sig(val: &Value) -> Result<(), String> {
-    if let Some(s) = val.as_str() {
-        let t = s.trim();
-        if t.len() < 128 || t.len() % 2 != 0 || !t.bytes().all(|b| b.is_ascii_hexdigit()) {
-            return Err("mldsa65_sig: invalid hex signature encoding".into());
-        }
-        if t.bytes().all(|b| b == b'0') {
-            return Err("mldsa65_sig: all-zero signature is forbidden".into());
-        }
-        return Ok(());
+fn decode_hex_nibble(b: u8) -> Option<u8> {
+    match b {
+        b'0'..=b'9' => Some(b - b'0'),
+        b'a'..=b'f' => Some(b - b'a' + 10),
+        b'A'..=b'F' => Some(b - b'A' + 10),
+        _ => None,
     }
-    if let Some(arr) = val.as_array() {
-        if arr.len() < 64 {
-            return Err("mldsa65_sig: byte array too short".into());
+}
+
+/// Parse an exact-length non-zero byte buffer from a hex string or JSON `u8` array.
+pub fn parse_exact_nonzero_bytes(
+    val: &Value,
+    expected_len: usize,
+    field: &str,
+) -> Result<Vec<u8>, String> {
+    let bytes = if let Some(s) = val.as_str() {
+        let t = s.trim();
+        if t.len() != expected_len * 2 {
+            return Err(format!(
+                "{field}: expected {}-char hex ({expected_len} bytes), got {} chars",
+                expected_len * 2,
+                t.len()
+            ));
         }
-        let mut any_non_zero = false;
+        let raw = t.as_bytes();
+        let mut out = Vec::with_capacity(expected_len);
+        for chunk in raw.chunks_exact(2) {
+            let hi = decode_hex_nibble(chunk[0])
+                .ok_or_else(|| format!("{field}: invalid hex digit"))?;
+            let lo = decode_hex_nibble(chunk[1])
+                .ok_or_else(|| format!("{field}: invalid hex digit"))?;
+            out.push((hi << 4) | lo);
+        }
+        out
+    } else if let Some(arr) = val.as_array() {
+        if arr.len() != expected_len {
+            return Err(format!(
+                "{field}: expected {expected_len}-byte array, got {} elements",
+                arr.len()
+            ));
+        }
+        let mut out = Vec::with_capacity(expected_len);
         for (i, item) in arr.iter().enumerate() {
             let b = item
                 .as_u64()
                 .and_then(|n| u8::try_from(n).ok())
-                .ok_or_else(|| format!("mldsa65_sig[{i}]: expected u8"))?;
-            if b != 0 {
-                any_non_zero = true;
-            }
+                .ok_or_else(|| format!("{field}[{i}]: expected u8 integer"))?;
+            out.push(b);
         }
-        if !any_non_zero {
-            return Err("mldsa65_sig: all-zero signature is forbidden".into());
-        }
-        return Ok(());
+        out
+    } else {
+        return Err(format!("{field}: expected hex string or byte array"));
+    };
+    if bytes.iter().all(|&b| b == 0) {
+        return Err(format!("{field}: all-zero byte buffer is forbidden"));
     }
-    Err("mldsa65_sig: expected hex string or byte array".into())
+    Ok(bytes)
 }
 
-/// Validate a `synth-p64-forge` `BoundParityReport` (or `ParityReport`) JSON payload fail-closed.
-pub fn verify_four_view_parity_json(raw_bytes: &[u8]) -> Result<FourViewParityReceiptSummary, String> {
-    let root: Value = serde_json::from_slice(raw_bytes)
-        .map_err(|e| format!("Invalid 4-view parity JSON: {e}"))?;
-    let obj = root
-        .as_object()
-        .ok_or_else(|| "4-view parity JSON must be an object".to_string())?;
+/// Parse a non-zero 32-byte SHA-256 encoded either as a 64-char hex string or a 32-byte integer array.
+pub fn parse_non_zero_sha256_value(val: &Value, field: &str) -> Result<String, String> {
+    let raw = parse_exact_nonzero_bytes(val, 32, field)?;
+    Ok(hex_encode_lower(&raw))
+}
 
-    let (report_obj, source_sha, vibe_sha, views_sha, issuer_sha, signed) =
-        if let Some(rep_val) = obj.get("report") {
-            let rep = rep_val
-                .as_object()
-                .ok_or_else(|| "BoundParityReport.report must be an object".to_string())?;
-            let req_sha = |k: &str| -> Result<String, String> {
-                parse_non_zero_sha256_value(
-                    obj.get(k).ok_or_else(|| format!("BoundParityReport missing '{k}'"))?,
-                    k,
-                )
-            };
-            let src = req_sha("source_scene_sha256")?;
-            let vb = req_sha("vibescript_sha256")?;
-            let rv = req_sha("rendered_views_sha256")?;
-            let pk = req_sha("issuer_pk_digest")?;
-            let sig_val = obj
-                .get("mldsa65_sig")
-                .ok_or("BoundParityReport missing 'mldsa65_sig'")?;
-            validate_non_zero_mldsa65_sig(sig_val)?;
-            (rep, Some(src), Some(vb), Some(rv), Some(pk), true)
-        } else {
-            (obj, None, None, None, None, false)
-        };
-
+fn parse_and_validate_four_views(report_obj: &serde_json::Map<String, Value>) -> Result<Vec<ParsedParityView>, String> {
     let all_passed = report_obj
         .get("all_passed")
         .and_then(Value::as_bool)
@@ -183,28 +176,29 @@ pub fn verify_four_view_parity_json(raw_bytes: &[u8]) -> Result<FourViewParityRe
         return Err(format!("4-view parity report requires exactly 4 views, got {}", views.len()));
     }
 
-    let mut seen_views = BTreeSet::new();
-    let mut min_sil = u32::MAX;
-    let mut min_dep = u32::MAX;
-    let mut min_ssim = u32::MAX;
+    let mut ordered: BTreeMap<u8, ParsedParityView> = BTreeMap::new();
     for (idx, v) in views.iter().enumerate() {
         let vobj = v.as_object().ok_or_else(|| format!("views[{idx}] must be an object"))?;
-        let view_name = vobj
+        let view_raw = vobj
             .get("view")
             .and_then(Value::as_str)
             .ok_or_else(|| format!("views[{idx}] missing 'view' name"))?;
-        if !REQUIRED_PARITY_VIEWS.contains(&view_name) {
-            return Err(format!("views[{idx}] unknown ParityView '{view_name}'"));
-        }
-        if !seen_views.insert(view_name.to_string()) {
-            return Err(format!("Duplicate ParityView '{view_name}' in 4-view parity report"));
+        let (disc, static_name) = match view_raw {
+            "FrontElevation" => (0u8, REQUIRED_PARITY_VIEWS[0]),
+            "Isometric34" => (1u8, REQUIRED_PARITY_VIEWS[1]),
+            "OrthoTopDown" => (2u8, REQUIRED_PARITY_VIEWS[2]),
+            "HeroCloseUp" => (3u8, REQUIRED_PARITY_VIEWS[3]),
+            _ => return Err(format!("views[{idx}] unknown ParityView '{view_raw}'")),
+        };
+        if ordered.contains_key(&disc) {
+            return Err(format!("Duplicate ParityView '{static_name}' in 4-view parity report"));
         }
         let passed = vobj.get("passed").and_then(Value::as_bool).ok_or("missing passed")?;
         let u32_f = |k: &str| -> Result<u32, String> {
             vobj.get(k)
                 .and_then(Value::as_u64)
                 .and_then(|n| u32::try_from(n).ok())
-                .ok_or_else(|| format!("views[{idx}] ({view_name}) missing '{k}'"))
+                .ok_or_else(|| format!("views[{idx}] ({static_name}) missing '{k}'"))
         };
         let sil = u32_f("silhouette_iou_bps")?;
         let dep = u32_f("depth_iou_bps")?;
@@ -222,21 +216,189 @@ pub fn verify_four_view_parity_json(raw_bytes: &[u8]) -> Result<FourViewParityRe
             || ssim < PARITY_MIN_MS_SSIM_BPS
         {
             return Err(format!(
-                "4-view parity view '{view_name}' failed invariants (passed={passed}, sil={sil}, depth={dep}, ssim={ssim}, ref_px={ref_px}, cand_px={cand_px}, inv_nrm={inv_nrm})"
+                "4-view parity view '{static_name}' failed invariants (passed={passed}, sil={sil}, depth={dep}, ssim={ssim}, ref_px={ref_px}, cand_px={cand_px}, inv_nrm={inv_nrm})"
             ));
         }
-        min_sil = min_sil.min(sil);
-        min_dep = min_dep.min(dep);
-        min_ssim = min_ssim.min(ssim);
+        ordered.insert(
+            disc,
+            ParsedParityView {
+                disc,
+                name: static_name,
+                silhouette_iou_bps: sil,
+                depth_iou_bps: dep,
+                ms_ssim_bps: ssim,
+                ref_foreground_pixels: ref_px,
+                cand_foreground_pixels: cand_px,
+                inverted_normal_pixels: inv_nrm,
+            },
+        );
     }
+    Ok(ordered.into_values().collect())
+}
+
+/// Deterministic canonical JSON bytes signed under [`PARITY_REPORT_MLDSA_CTX`].
+pub(crate) fn build_canonical_parity_signing_bytes(
+    source_sha: &str,
+    vibe_sha: &str,
+    views_sha: &str,
+    issuer_pk_digest: &str,
+    ordered_views: &[ParsedParityView],
+) -> Vec<u8> {
+    let view_entries: Vec<String> = ordered_views
+        .iter()
+        .map(|v| {
+            format!(
+                "{{\"cand_foreground_pixels\":{},\"depth_iou_bps\":{},\"inverted_normal_pixels\":{},\"ms_ssim_bps\":{},\"passed\":true,\"ref_foreground_pixels\":{},\"silhouette_iou_bps\":{},\"view\":\"{}\"}}",
+                v.cand_foreground_pixels,
+                v.depth_iou_bps,
+                v.inverted_normal_pixels,
+                v.ms_ssim_bps,
+                v.ref_foreground_pixels,
+                v.silhouette_iou_bps,
+                v.name
+            )
+        })
+        .collect();
+    format!(
+        "{{\"issuer_pk_digest\":\"{issuer_pk_digest}\",\"rendered_views_sha256\":\"{views_sha}\",\"report\":{{\"all_passed\":true,\"thermal_sanity_passed\":true,\"views\":[{}]}},\"source_scene_sha256\":\"{source_sha}\",\"vibescript_sha256\":\"{vibe_sha}\"}}",
+        view_entries.join(",")
+    )
+    .into_bytes()
+}
+
+fn compute_p64_forge_blake3_digest(
+    src: &[u8],
+    vibe: &[u8],
+    views_sha: &[u8],
+    issuer_pk: &[u8],
+    ordered_views: &[ParsedParityView],
+) -> [u8; 32] {
+    let mut h = blake3::Hasher::new();
+    h.update(PARITY_REPORT_DIGEST_DOMAIN);
+    h.update(src);
+    h.update(vibe);
+    h.update(views_sha);
+    h.update(issuer_pk);
+    h.update(&[1u8, 1u8]);
+    h.update(&(ordered_views.len() as u32).to_le_bytes());
+    for v in ordered_views {
+        h.update(&[v.disc, 1u8]);
+        h.update(&v.silhouette_iou_bps.to_le_bytes());
+        h.update(&v.depth_iou_bps.to_le_bytes());
+        h.update(&v.ms_ssim_bps.to_le_bytes());
+        h.update(&v.ref_foreground_pixels.to_le_bytes());
+        h.update(&v.cand_foreground_pixels.to_le_bytes());
+        h.update(&v.inverted_normal_pixels.to_le_bytes());
+    }
+    *h.finalize().as_bytes()
+}
+
+/// Deterministically sign a 4-view parity report with FIPS 204 `ML-DSA-65` (`1,952`B PK + `3,309`B sig).
+pub fn sign_canonical_four_view_parity_mldsa65(
+    seed: &[u8; 32],
+    report_val: &Value,
+    source_scene_sha256: &str,
+    vibescript_sha256: &str,
+    rendered_views_sha256: &str,
+) -> Result<Value, String> {
+    let rep_obj = report_val
+        .as_object()
+        .ok_or("ParityReport value must be a JSON object")?;
+    let ordered = parse_and_validate_four_views(rep_obj)?;
+    let src = parse_non_zero_sha256_value(&Value::String(source_scene_sha256.into()), "source_scene_sha256")?;
+    let vb = parse_non_zero_sha256_value(&Value::String(vibescript_sha256.into()), "vibescript_sha256")?;
+    let rv = parse_non_zero_sha256_value(&Value::String(rendered_views_sha256.into()), "rendered_views_sha256")?;
+
+    let (sk, pk) = keygen_from_seed(MlDsaVariant::MlDsa65, seed);
+    let issuer_digest = sha256_hex(pk.as_bytes());
+    let canonical_msg = build_canonical_parity_signing_bytes(&src, &vb, &rv, &issuer_digest, &ordered);
+    let sig = sign_deterministic(&sk, &canonical_msg, PARITY_REPORT_MLDSA_CTX)
+        .map_err(|_| "FIPS 204 ML-DSA-65 deterministic signing failed".to_string())?;
+
+    Ok(json!({
+        "report": report_val,
+        "source_scene_sha256": src,
+        "vibescript_sha256": vb,
+        "rendered_views_sha256": rv,
+        "issuer_pk_digest": issuer_digest,
+        "mldsa65_pk": hex_encode_lower(pk.as_bytes()),
+        "mldsa65_sig": hex_encode_lower(sig.as_bytes()),
+    }))
+}
+
+/// Cryptographically validate a `synth-p64-forge` `BoundParityReport` JSON payload fail-closed.
+/// Rejects unsigned bare `ParityReport` payloads and verifies exact 1,952B `ML-DSA-65` PK + 3,309B signature.
+pub fn verify_four_view_parity_json(raw_bytes: &[u8]) -> Result<FourViewParityReceiptSummary, String> {
+    let root: Value = serde_json::from_slice(raw_bytes)
+        .map_err(|e| format!("Invalid 4-view parity JSON: {e}"))?;
+    let obj = root
+        .as_object()
+        .ok_or_else(|| "4-view parity JSON must be an object".to_string())?;
+
+    let report_obj = obj
+        .get("report")
+        .and_then(Value::as_object)
+        .ok_or("Unsigned bare ParityReport rejected: signed BoundParityReport with 'report', 'mldsa65_pk', and 'mldsa65_sig' is mandatory")?;
+
+    let req_bytes = |k: &str, len: usize| -> Result<Vec<u8>, String> {
+        let v = obj.get(k).ok_or_else(|| format!("BoundParityReport missing '{k}'"))?;
+        parse_exact_nonzero_bytes(v, len, k)
+    };
+    let src_bytes = req_bytes("source_scene_sha256", 32)?;
+    let vb_bytes = req_bytes("vibescript_sha256", 32)?;
+    let rv_bytes = req_bytes("rendered_views_sha256", 32)?;
+    let issuer_bytes = req_bytes("issuer_pk_digest", 32)?;
+    let pk_val = obj
+        .get("mldsa65_pk")
+        .or_else(|| obj.get("issuer_pk_hex"))
+        .ok_or("BoundParityReport missing 1952-byte 'mldsa65_pk' public key")?;
+    let pk_raw = parse_exact_nonzero_bytes(pk_val, ML_DSA_65_PK_LEN, "mldsa65_pk")?;
+    let sig_raw = req_bytes("mldsa65_sig", ML_DSA_65_SIG_LEN)?;
+
+    let src_hex = hex_encode_lower(&src_bytes);
+    let vb_hex = hex_encode_lower(&vb_bytes);
+    let rv_hex = hex_encode_lower(&rv_bytes);
+    let issuer_hex = hex_encode_lower(&issuer_bytes);
+
+    let pk_sha256_hex = sha256_hex(&pk_raw);
+    let pk_blake3 = blake3::hash(&pk_raw);
+    let matches_sha256 = issuer_hex == pk_sha256_hex;
+    let matches_blake3 = issuer_bytes.as_slice() == pk_blake3.as_bytes();
+    if !matches_sha256 && !matches_blake3 {
+        return Err("BoundParityReport issuer_pk_digest does not match mldsa65_pk digest".into());
+    }
+
+    let ordered = parse_and_validate_four_views(report_obj)?;
+    let pk = MlDsaPublicKey::try_from_slice(MlDsaVariant::MlDsa65, &pk_raw)
+        .map_err(|_| "mldsa65_pk failed FIPS 204 ML-DSA-65 public-key decoding".to_string())?;
+    let sig = MlDsaSignature::try_from_slice(MlDsaVariant::MlDsa65, &sig_raw)
+        .map_err(|_| "mldsa65_sig failed FIPS 204 ML-DSA-65 signature decoding".to_string())?;
+
+    let canonical_msg =
+        build_canonical_parity_signing_bytes(&src_hex, &vb_hex, &rv_hex, &issuer_hex, &ordered);
+    let verified_canonical =
+        verify_with_context(&pk, &canonical_msg, PARITY_REPORT_MLDSA_CTX, &sig).is_ok();
+    let verified_p64_digest = if !verified_canonical && matches_blake3 {
+        let d = compute_p64_forge_blake3_digest(&src_bytes, &vb_bytes, &rv_bytes, &issuer_bytes, &ordered);
+        verify_with_context(&pk, &d, PARITY_REPORT_MLDSA_CTX, &sig).is_ok()
+    } else {
+        false
+    };
+    if !verified_canonical && !verified_p64_digest {
+        return Err("FIPS 204 ML-DSA-65 cryptographic signature verification FAILED on 4-view parity report".into());
+    }
+
+    let min_sil = ordered.iter().map(|v| v.silhouette_iou_bps).min().unwrap_or(0);
+    let min_dep = ordered.iter().map(|v| v.depth_iou_bps).min().unwrap_or(0);
+    let min_ssim = ordered.iter().map(|v| v.ms_ssim_bps).min().unwrap_or(0);
 
     Ok(FourViewParityReceiptSummary {
         parity_receipt_sha256: sha256_hex(raw_bytes),
-        source_scene_sha256: source_sha,
-        vibescript_sha256: vibe_sha,
-        rendered_views_sha256: views_sha,
-        issuer_pk_digest: issuer_sha,
-        mldsa65_signed: signed,
+        source_scene_sha256: src_hex,
+        vibescript_sha256: vb_hex,
+        rendered_views_sha256: rv_hex,
+        issuer_pk_digest: issuer_hex,
+        mldsa65_signed: true,
         view_count: 4,
         min_silhouette_iou_bps: min_sil,
         min_depth_iou_bps: min_dep,
@@ -247,7 +409,7 @@ pub fn verify_four_view_parity_json(raw_bytes: &[u8]) -> Result<FourViewParityRe
     })
 }
 
-/// Validate an `h6-master-export` `h6_master.cmaf.json` (or standalone `HardingSafetyReport`) fail-closed (`< 3.0 Hz`).
+/// Validate an `h6-master-export` `h6_master.cmaf.json` fail-closed (`< 3.0 Hz` + mandatory `master_sha256_hex`).
 pub fn verify_harding_safety_json(raw_bytes: &[u8]) -> Result<HardingFlashReceiptSummary, String> {
     let root: Value = serde_json::from_slice(raw_bytes)
         .map_err(|e| format!("Invalid Harding safety JSON: {e}"))?;
@@ -256,21 +418,21 @@ pub fn verify_harding_safety_json(raw_bytes: &[u8]) -> Result<HardingFlashReceip
         .ok_or_else(|| "Harding safety JSON must be an object".to_string())?;
 
     let cmaf_node = obj.get("cmaf_manifest").and_then(Value::as_object).unwrap_or(obj);
-    let (harding_obj, master_sha) = if let Some(hs) = cmaf_node.get("harding_safety") {
-        let h_obj = hs.as_object().ok_or("cmaf_manifest.harding_safety must be an object")?;
-        let m_sha = match cmaf_node.get("master_sha256_hex") {
-            Some(v) => Some(parse_non_zero_sha256_value(v, "master_sha256_hex")?),
-            None => None,
-        };
-        if let Some(seam) = cmaf_node.get("seam_report").and_then(Value::as_object) {
-            if seam.get("passed").and_then(Value::as_bool) != Some(true) {
-                return Err("H6 master export seam_report.passed is not true".into());
-            }
+    let master_sha = parse_non_zero_sha256_value(
+        cmaf_node
+            .get("master_sha256_hex")
+            .ok_or("Harding safety receipt missing required 'master_sha256_hex' for Chronicle cross-binding")?,
+        "master_sha256_hex",
+    )?;
+    if let Some(seam) = cmaf_node.get("seam_report").and_then(Value::as_object) {
+        if seam.get("passed").and_then(Value::as_bool) != Some(true) {
+            return Err("H6 master export seam_report.passed is not true".into());
         }
-        (h_obj, m_sha)
-    } else {
-        (cmaf_node, None)
-    };
+    }
+    let harding_obj = cmaf_node
+        .get("harding_safety")
+        .and_then(Value::as_object)
+        .unwrap_or(cmaf_node);
 
     let passed = harding_obj
         .get("passed")

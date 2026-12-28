@@ -23,7 +23,9 @@ pub use hero_materials_cli_mcp::{
     dispatch_hero_materials_mcp, hero_materials_tool, run_hero_materials_cli, HERO_MATERIALS_USAGE,
 };
 
-use crate::production::svt_cook::{cook_hmc_dag_from_path, HmcDagCookRequest};
+use crate::production::svt_cook::{
+    cook_hmc_dag_from_path, run_cook_dag_slim_for_mcp, HmcDagCookRequest,
+};
 use crate::upgrade_assets::discover::{paths_overlap, sha256_hex};
 use crate::upgrade_assets::{
     parse_subject_domain, run_upgrade_assets_with_backend, validate_args_path_isolation,
@@ -145,14 +147,28 @@ fn dispatch_cook_dag_mcp(args: Value) -> Result<Value, String> {
     let tier = HardwareDensityTier::parse(require_str_field(&args, "tier")?)?;
     let emit_ktx2_base_res = parse_opt_u32_field(&args, "emit_ktx2_base_res")?;
     let emit_exr_16bit = opt_bool_field(&args, "emit_exr_16bit")?.unwrap_or(false);
+    let slim_runtime = opt_bool_field(&args, "slim_runtime")?.unwrap_or(false);
+    let emit_open_master = opt_bool_field(&args, "emit_open_master_manifest")?.unwrap_or(true);
+    let master_10d_path = opt_str_field(&args, "master_10d_path")?.map(PathBuf::from);
+    let asset_uri = opt_str_field(&args, "asset_uri")?
+        .unwrap_or("https://ns.civics.au/qualiadb/assets/cook-dag");
     let out_dir = opt_str_field(&args, "out_dir")?.map(PathBuf::from);
-    if (emit_ktx2_base_res.is_some() || emit_exr_16bit) && out_dir.is_none() {
-        return Err("'emit_ktx2_base_res' and 'emit_exr_16bit' require 'out_dir'".into());
+    if (emit_ktx2_base_res.is_some() || emit_exr_16bit || slim_runtime) && out_dir.is_none() {
+        return Err("'emit_ktx2_base_res', 'emit_exr_16bit', and 'slim_runtime' require 'out_dir'".into());
     }
     if let Some(ref od) = out_dir {
         ensure_no_overlap(&hmc_path, od, "hmc_path", "out_dir")?;
+        if let Some(ref m10d) = master_10d_path {
+            ensure_no_overlap(m10d, od, "master_10d_path", "out_dir")?;
+        }
     }
-    let outcome = cook_hmc_dag_from_path(&hmc_path, &HmcDagCookRequest {
+    let slim_reports = if slim_runtime {
+        let od = out_dir.as_deref().ok_or("'slim_runtime' requires 'out_dir'")?;
+        run_cook_dag_slim_for_mcp(&hmc_path, master_10d_path.as_deref(), od, asset_uri, emit_open_master)?
+    } else {
+        Vec::new()
+    };
+    let mut outcome = cook_hmc_dag_from_path(&hmc_path, &HmcDagCookRequest {
         tier,
         dag_sha256: opt_str_field(&args, "dag_sha256")?.map(str::to_string),
         mip: parse_opt_u32_field(&args, "mip")?.unwrap_or(0),
@@ -165,6 +181,13 @@ fn dispatch_cook_dag_mcp(args: Value) -> Result<Value, String> {
         emit_exr_16bit,
         out_dir,
     })?;
+    for sr in &slim_reports {
+        outcome.written_cache_files.push(sr.runtime_10d_path.clone());
+        outcome.written_cache_files.push(sr.offline_master_path.clone());
+        if let Some(mp) = &sr.open_master_manifest_path {
+            outcome.written_cache_files.push(mp.clone());
+        }
+    }
     Ok(json!({
         "status": "ok",
         "master_hmc_sha256_before": outcome.master_hmc_sha256_before,
@@ -179,6 +202,7 @@ fn dispatch_cook_dag_mcp(args: Value) -> Result<Value, String> {
         "mip": outcome.tile.mip,
         "albedo_gradient_rms": outcome.albedo_gradient_rms,
         "high_freq_laplacian_energy": outcome.high_freq_laplacian_energy,
+        "slim_runtime_reports": slim_reports,
         "written_cache_files": outcome.written_cache_files.iter().map(|p| p.display().to_string()).collect::<Vec<_>>(),
     }))
 }
@@ -331,6 +355,9 @@ pub fn pipeline_mcp_tools() -> Vec<AuthoringTool> {
                     "tile_y": {"type": "integer", "minimum": 0}, "tile_size": {"type": "integer", "minimum": 1},
                     "udim_u": {"type": "integer", "minimum": 0}, "udim_v": {"type": "integer", "minimum": 0},
                     "emit_ktx2_base_res": {"type": "integer", "minimum": 1}, "emit_exr_16bit": {"type": "boolean"},
+                    "slim_runtime": {"type": "boolean"}, "emit_open_master_manifest": {"type": "boolean"},
+                    "master_10d_path": {"type": "string", "maxLength": 4096},
+                    "asset_uri": {"type": "string", "maxLength": 1024},
                     "out_dir": {"type": "string", "maxLength": 4096}
                 }
             }),
