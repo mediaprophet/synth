@@ -39,7 +39,7 @@ Do not rebuild into `target` or `target-studio`. Default command in `config.toml
 C:\github\synth\target-prod\debug\synth-mcp.exe mcp
 ```
 
-`synth operations` on that binary reports `"count": 1186`. `target-studio` is the locked live Studio process.
+`synth operations` on that binary reports `"count": 1300`. `target-studio` is the locked live Studio process.
 
 Rebuild the isolated binary without touching the locked MCP exe:
 

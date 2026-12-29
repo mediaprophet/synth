@@ -98,6 +98,13 @@ All **256 WESL shader archetypes (`0x00..0xFF`)** specialize across Anvil `H0`â€
 | `synth hero-materials` | `synth_hero_materials` | 32-material hero catalog validate/compile & Phase 3 vertical slice packager (`WP-SOTA-19`) |
 | `synth auto-realism` | `synth_auto_realism` | Zero-prompt 36-technique PBR/spectral/cinematography & 11-guild biosphere pipeline: all global foliage types, ferns, conifers, monocots, succulents, bryophytes, lichens, kelp, and fungi (`AgX` over `ACES`, anti-*Liquidambar* guard, chitin-glucan fungal BSSRDF + bioluminescence, `MAT5` + `MM64` + `KTX2`) |
 
+### 6. `0.0.41.7` Platform Upgrades (`v0.0.41.35`)
+
+- **Multi-Host `.p64` Specialist Runtime v5.0 (`--features p64-forge` / `crates/synth-p64-forge`):** `synth scaffold`, `synth forge`, and `synth arena` with externally-pinned `--energy-authority-pk-digest <64-hex>`, deterministic Gate 3 (`exact_ticks=125`, `exact_clock_us=2_083_333`), 8-profile Path C1 O-LoRA + Path C2 tokenizer-derived vocabulary pruning with inverse-mapped teacher distillation (`vendor/colab/synth_forge_train.py`), and `prism`-validated WGSL + `Q16.16` 9-operator kernels (`etalon-inference-kernel`).
+- **QualiaDB v2.5 Security & Economics Foundation:** 24-round width-4 Hades/Poseidon-M31 Davies-Meyer `RLN-ZK` (`219` PQ ZKBoo rounds), non-custodial Sanctuary Issuer delegation, NUMS `FOUNDING_STEWARD_PK_DIGESTS` (`qualia-pouw-guilds`), Plonky3 `Mersenne31` STARK (`qualia-pouw`), CashVM `70/20/10` (`MuSig2` + stateful `FROST` DKG + `expected_policy_hash`), Tier-B `.hmc` `VibeCrestMetaBlock`, and dual-2027 CARF/DCRR fiscal boundary (`HDCW`).
+- **Full UTF-8 / UTF-16 (No-ASCII Policy) Geospatial & Asset Codecs:** Pure-Rust TIFF, BigTIFF, Cloud-Optimized GeoTIFF (`OGC 19-008r4`), and JPEG2000/GeoJP2/GMLJP2 (`locus-geospatial-codecs` `42/42`) with `TiffFieldType::Utf8Text`, UTF-16LE/BE BOM, `GEO_TEXT_PARAMS`, and `GeoKeyValue::Text`, plus Unicode WESL graph identifiers (`prism`) and Unicode natural-person creator IRI slugging (`compile_10d.rs`).
+- **Track C Rendering (`QMSH v2`, `MAT6`, Certified WESL Graphs & `O(delta)` Residency):** `QMSH v2` bit-level delta/Zstd meshlet arena with WGSL unpack, `MAT6` 6-layer spectral/thermal materials, Certified Unicode WESL Effect Graph sandbox, ReSTIR DI/VSM/VisBuffer/Radiance Cascades, 4D Stokes/FDTD/Plenoptic, NTC/4DGS autodiff/`H6MultiDisplay`, VRS/stereo/foveated XR/fulldome projections, and `O(delta)` `SlotResidencyStore` (`39.4 FPS` WebGL2 / `33.8 FPS` WebGPU on RTX 5070).
+
 ---
 
 ## Build & CLI Usage

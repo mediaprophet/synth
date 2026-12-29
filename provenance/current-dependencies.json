@@ -1,30 +1,30 @@
 {
-  "qualification": "Webizen AI Synth v0.0.41.35 unified 0.0.41.6 stack pins (1,186 morphisms, WP-SOTA-01..23, 9-stage qprod, cook-dag, upgrade-assets, burst-offload, h6-master-export, hero-materials, 4-layer EMF wave-optics WESL, 8-tool storytelling pipeline, QECP-87 signing)",
+  "qualification": "Webizen AI Synth v0.0.41.35 unified 0.0.41.7 stack pins (1,300 morphisms / 84 categories / 3,900 NQuin48 triples, QualiaDB v2.5, Multi-Host .p64 v5.0, UTF-8/UTF-16 GeoTIFF/BigTIFF/COG/JPEG2000, Track C QMSH v2/MAT6/Certified Unicode WESL/4D Stokes/NTC/ReSTIR DI/XR, O(delta) SlotResidencyStore, WP-SOTA-01..23, 8-tool storytelling pipeline, QECP-87 signing)",
   "release_version": "0.0.41.35",
   "repositories": [
     {
       "name": "anvil",
       "url": "https://github.com/mediaprophet/anvil.git",
-      "commit": "4f41c2907a5ef433ab8c28d8d160a275f82c632f",
-      "usage": "H0-H6 hardware capability routing, parity matrix, burst offload receipts, FrameSyncPacket, and shader specialization"
+      "commit": "821d20ff1488c4f57267ead34d43538389fd009c",
+      "usage": "H0-H6 hardware capability routing, parity matrix, burst offload receipts, FrameSyncPacket, AnvilP64ResidencyScheduler, Linux RAPL/hwmon power telemetry, and shader specialization"
     },
     {
       "name": "etalon",
       "url": "https://github.com/mediaprophet/etalon.git",
-      "commit": "42b9698349358c40a68bad88a2f5ffd127e07b5d",
-      "usage": "4-layer EMF spectral wave-optics WESL standard library, 256 shader archetypes, WP-SOTA-01..22 rendering/GI/SVT/MSHL v2/TAA/Reverse-Z, and WebGL2 ES 3.00 lowering"
+      "commit": "b91fdf3052fd27a23b3b7a0bfb8ce99fc8704589",
+      "usage": "4-layer EMF spectral wave-optics WESL stdlib, 256 shader archetypes, Certified Unicode WESL Effect Graph sandbox, prism-validated .p64 multi-host WGSL/Q16.16 kernels, QMSH v2/MAT6/ReSTIR DI/4D Stokes/NTC/XR, and WebGL2 ES 3.00 lowering"
     },
     {
       "name": "qualiaDB",
       "url": "https://github.com/mediaprophet/qualiaDB.git",
-      "commit": "a60fa5b18e557f7c9e24025cd813e3beec1b5734",
-      "usage": "VibeScript runtime, Holographic 10D v2, MAT5/MM64/QBDL v1, qhmc:OntologicalIndex, Q42EMF64 v4, story_bible.q42 SHACL continuity, QECP-87 post-quantum signing, and internal SPARQL"
+      "commit": "b7bd0c44b4c59048d353811f2df85ee7b15a6e62",
+      "usage": "VibeScript runtime, Holographic 10D v2, QualiaDB v2.5 (24-round Poseidon-M31 RLN-ZK, non-custodial Sanctuary Issuer, Bio-PoUW guilds, CashVM 70/20/10, dual-2027 HDCW), Multi-Host .p64 v5.0 runtime/remuneration/scorer/trunks, O(delta) SlotResidencyStore, Unicode creator IRIs, QECP-87 signing, and internal SPARQL"
     },
     {
       "name": "hypermedia-production",
       "url": "https://github.com/mediaprophet/hypermedia-production.git",
-      "commit": "9c3f0203cc38e4ec6efe0d90fd603ca3459c9e12",
-      "usage": "1,186 categorical ontology morphisms across 84 categories (3,558 NQuin48 triples), asset_upgrader, svt_dag_cook, hero_materials (32-material catalog), hmc_chronicle_packager, and cotter_watercourse"
+      "commit": "001fb09871f47e762f13f04bde63dbc0e98e43a4",
+      "usage": "1,300 categorical ontology morphisms across 84 categories (3,900 NQuin48 triples), UTF-8/UTF-16 TIFF/BigTIFF/COG/JPEG2000 codecs (locus-geospatial-codecs), asset_upgrader, svt_dag_cook, hero_materials, hmc_chronicle_packager, and cotter_watercourse"
     },
     {
       "name": "Aether",
@@ -33,9 +33,15 @@
       "usage": "Native GPU/CPU operator UI, WP-5 scrollable/editable native inputs, and WP-SOTA-18/21 hospitality_lens / RSX badge / HardingFlashGuard components"
     },
     {
+      "name": "qap-compiler",
+      "url": "https://github.com/mediaprophet/qap-compiler.git",
+      "commit": "eeb980c5b191478b4052a37d85c40109368b1558",
+      "usage": "Debian glibc 2.36 binary verification, .qap/.qar container packaging, and QECP verification"
+    },
+    {
       "name": "vibe-script",
       "url": "https://github.com/mediaprophet/vibe-script.git",
-      "commit": "5b361404c82762b503c3c163609dc6ee25deb502",
+      "commit": "50c8b186443f687772430d4194b326a9e3614465",
       "usage": "SDK distribution/tooling reference; compiled ABI is unified with QualiaDB's local vibescript-abi"
     }
   ]

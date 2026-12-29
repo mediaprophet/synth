@@ -126,8 +126,8 @@ def main():
     parser.add_argument("--ontology", nargs="+", type=Path, required=True,
                         help="Saved synth_ontology_morphisms JSON pages in offset order")
     parser.add_argument("--exposure", type=Path, required=True, help="rust-audit exposure-gaps.json")
-    parser.add_argument("--target-count", type=int, choices=(390, 400, 460, 1186), default=1186,
-                        help="The milestone count. Defaults to current 1,186 catalog")
+    parser.add_argument("--target-count", type=int, choices=(390, 400, 460, 1186, 1300), default=1300,
+                        help="The milestone count. Defaults to current 1,300 catalog")
     parser.add_argument("--strict-contracts", action="store_true",
                         help="Compare full descriptors, ABI IDs, NQuin spans and declared QUDT sidecars")
     args = parser.parse_args()
