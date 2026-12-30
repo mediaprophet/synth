@@ -1,0 +1,68 @@
+// Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+// Ported from webizen-website/tests/ewm-v2/verify_wave2_cp2.mjs
+// Gates: WebGPU & WebGL2 multi-viewport layout overlap (0 px^2), HUD viewport coverage,
+// shaded scene checks, zero console/page/HTTP errors, and zero external egress.
+module ewm_v2_verify_wave2_cp2;
+requires [capability("capability.invoke")];
+
+let _snap = capability.invoke("audit.preflight.snapshot", { path: "site/pkg/native-world/webizen_world_bg.wasm", id: "wasm_w2" });
+let srv = capability.invoke("audit.server.start_static", {
+    root: "site",
+    coep: true,
+    mounts: {
+        data: "data",
+        plans: "plans",
+        evidence: "evidence",
+        artifacts: "artifacts",
+        recipes: "recipes",
+        publication: "publication/generated",
+        migration: "migration",
+        schemas: "schemas",
+        intenteco: "../eco-intent",
+        poiesis: "../poiesis",
+        humancentrichealth: "../HumanCentricHealth"
+    }
+});
+
+let br = capability.invoke("audit.browser.launch", { backend: "webgpu", headless: true, persistent_gpu_cache: true });
+let pg = capability.invoke("audit.browser.new_page", { browser: br.browser, width: 1280, height: 720 });
+let _ff = capability.invoke("audit.browser.set_fail_fast", { page: pg.page, enabled: true, origin: srv.base_url });
+let _go = capability.invoke("audit.browser.goto", { page: pg.page, url: f"{srv.base_url}/?ewm=1&backend=webgpu&webgpu-timeout=10000", wait_until: "domcontentloaded", timeout_ms: 45000 });
+let _ws = capability.invoke("audit.browser.wait_selector", { page: pg.page, selector: "canvas", state: "visible", timeout_ms: 60000 });
+let _cl_ws = capability.invoke("audit.browser.wait_selector", { page: pg.page, selector: "#creation-loader", state: "detached", timeout_ms: 90000 });
+let _rf_ws = capability.invoke("audit.browser.wait_attribute", { page: pg.page, selector: "canvas", attr: "data-rendered-frames", timeout_ms: 60000 });
+let _wt = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 3000 });
+
+let _s1280 = capability.invoke("audit.browser.screenshot", { page: pg.page, id: "w2_1280", path: "artifacts/overnight-review/wave-2/webgpu-1280x720.png" });
+let _sc1 = capability.invoke("audit.browser.assert_scene", { id: "w2_1280" });
+let _ov1 = capability.invoke("audit.browser.layout_overlap", {
+    page: pg.page,
+    selectors: ["#native-explore-dock", "#native-mode-bar", "#native-compass-scale", "#native-minimap", "#native-world-status"],
+    max_overlap_px2: 0.0
+});
+let _cov1 = capability.invoke("audit.browser.viewport_coverage", {
+    page: pg.page,
+    selectors: ["#native-explore-dock", "#native-mode-bar", "#native-compass-scale", "#native-minimap", "#native-world-status"],
+    max_ratio: 0.35
+});
+
+let _vp2 = capability.invoke("audit.browser.set_viewport", { page: pg.page, width: 1440, height: 900 });
+let _wt2 = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 600 });
+let _s1440 = capability.invoke("audit.browser.screenshot", { page: pg.page, id: "w2_1440", path: "artifacts/overnight-review/wave-2/webgpu-1440x900.png" });
+let _sc2 = capability.invoke("audit.browser.assert_scene", { id: "w2_1440" });
+
+let _vp3 = capability.invoke("audit.browser.set_viewport", { page: pg.page, width: 1920, height: 1080 });
+let _wt3 = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 600 });
+let _s1920 = capability.invoke("audit.browser.screenshot", { page: pg.page, id: "w2_1920", path: "artifacts/overnight-review/wave-2/webgpu-1920x1080.png" });
+
+let _vp4 = capability.invoke("audit.browser.set_viewport", { page: pg.page, width: 390, height: 844 });
+let _wt4 = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 600 });
+let _s390 = capability.invoke("audit.browser.screenshot", { page: pg.page, id: "w2_390", path: "artifacts/overnight-review/wave-2/webgpu-390x844.png" });
+
+let _ze = capability.invoke("audit.browser.assert_zero_errors", { page: pg.page, min_http_status: 400 });
+let _zg = capability.invoke("audit.browser.assert_zero_egress", { page: pg.page, base_origin: srv.base_url });
+let _cp = capability.invoke("audit.browser.close_page", { page: pg.page });
+let _cb = capability.invoke("audit.browser.close", { browser: br.browser });
+
+let _zr = capability.invoke("audit.preflight.verify_unchanged", { id: "wasm_w2" });
+let _cs = capability.invoke("audit.server.stop", { server: srv.server });

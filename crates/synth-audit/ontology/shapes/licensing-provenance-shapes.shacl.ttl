@@ -1,0 +1,24 @@
+# Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix audit: <https://ns.civics.au/synth-audit/core#> .
+@prefix qdb:   <https://ns.civics.au/qualiadb/core#> .
+
+audit:LicensingProvenanceShape a sh:NodeShape ;
+  sh:targetClass qdb:LicensedArtifact ;
+  sh:property audit:HasProvenanceProp ;
+  sh:property audit:NoProhibitedVocabProp .
+
+audit:HasProvenanceProp a sh:PropertyShape ;
+  sh:path audit:hasProvenanceSection ;
+  sh:datatype xsd:boolean ;
+  sh:hasValue true ;
+  sh:minCount 1 ;
+  sh:message "Artifact missing PRV1/PROV/CBLD provenance section." .
+
+audit:NoProhibitedVocabProp a sh:PropertyShape ;
+  sh:path audit:prohibitedVocabCount ;
+  sh:datatype xsd:integer ;
+  sh:maxInclusive 0 ;
+  sh:minCount 1 ;
+  sh:message "Artifact violates CC BY-NC-ND 4.0 human-rights vocabulary policy." .

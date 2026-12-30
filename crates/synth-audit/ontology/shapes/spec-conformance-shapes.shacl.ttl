@@ -1,0 +1,24 @@
+# Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix spec:  <https://ns.civics.au/synth-audit/spec#> .
+
+spec:ImplementedNodeConformanceShape a sh:NodeShape ;
+  sh:targetClass spec:Node ;
+  sh:property spec:ImplementedByProp ;
+  sh:property spec:ProducesAssetProp ;
+  sh:property spec:VerifiedByProp .
+
+spec:ImplementedByProp a sh:PropertyShape ;
+  sh:path spec:implementedBy ;
+  sh:minCount 1 ;
+  sh:message "Design spec:Node has no linked implementation symbol." .
+
+spec:ProducesAssetProp a sh:PropertyShape ;
+  sh:path spec:producesAsset ;
+  sh:minCount 1 ;
+  sh:message "Design spec:Node has no linked production artifact." .
+
+spec:VerifiedByProp a sh:PropertyShape ;
+  sh:path spec:verifiedBy ;
+  sh:minCount 1 ;
+  sh:message "Design spec:Node has no passing audit:Receipt verification." .

@@ -1,0 +1,122 @@
+# Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+# spec-shapes: SHACL documentation shapes for the specification graph
+# ------------------------------------------------------------------
+# Blank-node-free named shapes mirroring Rust SpecGraph invariants.
+
+@prefix spec:  <https://audit.dev/spec#> .
+@prefix hc:    <https://audit.dev/human-centric#> .
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+spec:NodeShape a sh:NodeShape ;
+    sh:targetClass spec:Node ;
+    sh:property spec:NodeStatusShape ;
+    sh:property spec:NodeHasHeadShape ;
+    sh:property spec:NodeSlugShape .
+
+spec:NodeStatusShape a sh:PropertyShape ;
+    sh:path spec:nodeStatus ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:pattern "^(active|superseded|disputed|confirmed|rejected)$" .
+
+spec:NodeHasHeadShape a sh:PropertyShape ;
+    sh:path spec:hasHead ;
+    sh:class spec:Revision ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+spec:NodeSlugShape a sh:PropertyShape ;
+    sh:path spec:nodeSlug ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:pattern "^[a-z0-9]+(_[a-z0-9]+)*$" ;
+    sh:maxLength 64 .
+
+spec:RevisionShape a sh:NodeShape ;
+    sh:targetClass spec:Revision ;
+    sh:property spec:RevOfShape ;
+    sh:property spec:RevNumberShape ;
+    sh:property spec:RevTextShape ;
+    sh:property spec:RevHashShape ;
+    sh:property spec:RevKindShape ;
+    sh:property spec:RevActorShape ;
+    sh:property spec:RevChangeSetShape ;
+    sh:property spec:RevSpanShape ;
+    sh:property spec:RevHiddenShape ;
+    sh:property spec:RevConfirmShape .
+
+spec:RevOfShape a sh:PropertyShape ;
+    sh:path spec:revisionOf ;
+    sh:class spec:Node ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+spec:RevNumberShape a sh:PropertyShape ;
+    sh:path spec:revisionNumber ;
+    sh:datatype xsd:integer ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minInclusive 1 .
+
+spec:RevTextShape a sh:PropertyShape ;
+    sh:path spec:statementText ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+spec:RevHashShape a sh:PropertyShape ;
+    sh:path spec:statementHash ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:pattern "^[0-9a-f]{16,64}$" .
+
+spec:RevKindShape a sh:PropertyShape ;
+    sh:path spec:changeKind ;
+    sh:class spec:ChangeKind ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+spec:RevActorShape a sh:PropertyShape ;
+    sh:path spec:attributedTo ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+spec:RevChangeSetShape a sh:PropertyShape ;
+    sh:path spec:inChangeSet ;
+    sh:class spec:ChangeSet ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+spec:RevSpanShape a sh:PropertyShape ;
+    sh:path spec:sourceSpan ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+spec:RevHiddenShape a sh:PropertyShape ;
+    sh:path spec:hiddenSurface ;
+    sh:datatype xsd:boolean ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+spec:RevConfirmShape a sh:PropertyShape ;
+    sh:path spec:requiresUserConfirm ;
+    sh:datatype xsd:boolean ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+spec:SoftwareAgentShape a sh:NodeShape ;
+    sh:targetClass hc:SoftwareAgent ;
+    sh:property spec:AgentHarnessShape .
+
+spec:AgentHarnessShape a sh:PropertyShape ;
+    sh:path hc:hostedByHarness ;
+    sh:class hc:AgentHarness ;
+    sh:minCount 1 .

@@ -385,6 +385,98 @@ impl StandaloneSynthMcp {
         ];
         #[cfg(not(target_arch = "wasm32"))]
         tools.extend(crate::pipeline_bridges::pipeline_mcp_tools());
+        #[cfg(not(target_arch = "wasm32"))]
+        tools.extend([
+            AuthoringTool {
+                name: "synth_audit_capabilities".into(),
+                description: "List all JavaScript-free VibeScript capabilities exposed by synth-audit (browser, server, visual, preflight, codebase, assertions)".into(),
+                input_schema: object(json!({}), vec![]),
+            },
+            AuthoringTool {
+                name: "synth_audit_vibe".into(),
+                description: "Execute a general-purpose, JavaScript-free VibeScript (.vibe) audit script over pure native CDP, container preflight, visual diff, HTTP, and codebase auditing".into(),
+                input_schema: object(
+                    json!({
+                        "source": {"type": "string", "maxLength": 262144},
+                        "source_path": {"type": "string", "maxLength": 4096},
+                        "name": {"type": "string", "maxLength": 128},
+                        "base_dir": {"type": "string", "maxLength": 4096}
+                    }),
+                    vec![],
+                ),
+            },
+            AuthoringTool {
+                name: "synth_audit_preflight".into(),
+                description: "Pure-Rust streaming ecosystem container & hygiene preflight (.10d v2, .hmc QBDL/ZIP, .q42, .ktx2, .m64, .emf, .p64, .qac, .qap, .qar, .vibe, yaml-ld-q42, hygiene)".into(),
+                input_schema: object(json!({ "target": {"type": "string", "maxLength": 4096} }), vec!["target"]),
+            },
+            AuthoringTool {
+                name: "synth_audit_conform".into(),
+                description: "Run the 4-stage fail-closed ShEx + N3Logic + SHACL conformance pipeline on a container, script, manifest, or directory".into(),
+                input_schema: object(
+                    json!({
+                        "target": {"type": "string", "maxLength": 4096},
+                        "shapes": {"type": "string", "enum": ["all", "hmc", "vibe", "spec", "licensing"]}
+                    }),
+                    vec!["target"],
+                ),
+            },
+            AuthoringTool {
+                name: "synth_audit_run_suite".into(),
+                description: "Run a directory of VibeScript (.vibe) audit suites in parallel with optional sharding and retries".into(),
+                input_schema: object(
+                    json!({
+                        "root": {"type": "string", "maxLength": 4096},
+                        "workers": {"type": "integer", "minimum": 1, "maximum": 32},
+                        "shard_index": {"type": "integer", "minimum": 0},
+                        "shard_total": {"type": "integer", "minimum": 1},
+                        "retries": {"type": "integer", "minimum": 0, "maximum": 5},
+                        "fail_fast": {"type": "boolean"}
+                    }),
+                    vec!["root"],
+                ),
+            },
+            AuthoringTool {
+                name: "synth_audit_drivers".into(),
+                description: "List available multi-runtime AuditDriver backends (Chromium CDP, WebDriver BiDi, Chora IPC, Etalon GPU, Aether RSX)".into(),
+                input_schema: object(json!({}), vec![]),
+            },
+            AuthoringTool {
+                name: "synth_audit_browser_check".into(),
+                description: "Run a pure-CDP, JavaScript-free browser check with optional scene validity, strict hardware GPU, zero-egress firewall, and fail-fast diagnostics".into(),
+                input_schema: object(
+                    json!({
+                        "url": {"type": "string", "maxLength": 2048},
+                        "backend": {"type": "string", "enum": ["webgpu", "webgl2", "nogpu"]},
+                        "mobile": {"type": "boolean"},
+                        "wait_selector": {"type": "string", "maxLength": 512},
+                        "screenshot": {"type": "string", "maxLength": 4096},
+                        "assert_scene": {"type": "boolean"},
+                        "strict_hardware": {"type": "boolean"},
+                        "zero_egress": {"type": "boolean"},
+                        "fail_fast": {"type": "boolean"}
+                    }),
+                    vec!["url"],
+                ),
+            },
+            AuthoringTool {
+                name: "synth_audit_codebase".into(),
+                description: "Run tree-sitter codebase RDF auditing (inventory|scan|status|resolve|compare|docs|exposure)".into(),
+                input_schema: object(
+                    json!({
+                        "action": {"type": "string", "enum": ["inventory", "scan", "status", "resolve", "compare", "docs", "exposure"]},
+                        "root": {"type": "string", "maxLength": 4096},
+                        "target": {"type": "string", "maxLength": 4096},
+                        "out": {"type": "string", "maxLength": 4096},
+                        "providers": {"type": "array", "items": {"type": "string", "maxLength": 4096}},
+                        "synth_surfaces": {"type": "array", "items": {"type": "string", "maxLength": 4096}},
+                        "poet_surfaces": {"type": "array", "items": {"type": "string", "maxLength": 4096}},
+                        "study_docs": {"type": "array", "items": {"type": "string", "maxLength": 4096}}
+                    }),
+                    vec!["action"],
+                ),
+            },
+        ]);
         tools
     }
 }

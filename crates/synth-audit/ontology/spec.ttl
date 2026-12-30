@@ -1,0 +1,266 @@
+# Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+# spec: specification definition and revision vocabulary
+# ------------------------------------------------------
+# Stable node IRIs, immutable revisions, SVN-style predecessor chains.
+# Blank-node-free. Named graph: https://audit.dev/spec#graph
+# Persist in QualiaDB (NQuin / .q42). Do not use a second RDF store.
+
+@prefix spec:  <https://audit.dev/spec#> .
+@prefix audit: <https://audit.dev/ns#> .
+@prefix hc:    <https://audit.dev/human-centric#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+spec: a owl:Ontology ;
+    rdfs:label "audit specification revision ontology" ;
+    rdfs:comment "Append-only graph of specification nodes and their revisions. Specs evolve; one-prompt completeness is not assumed. Agent drift, out-of-scope substitution, hidden thinking mutations, and process games are first-class change kinds. User expansions and shifts of prior work are expected and queryable." .
+
+# ---- node kinds ----------------------------------------------------------
+
+spec:Node a owl:Class ;
+    rdfs:label "specification node" ;
+    rdfs:comment "Stable identity for a requirement, constraint, decision, work-packet, or non-goal. Content lives on revisions. The node IRI never changes." .
+
+spec:Requirement a owl:Class ;
+    rdfs:subClassOf spec:Node ;
+    rdfs:label "requirement" .
+
+spec:Constraint a owl:Class ;
+    rdfs:subClassOf spec:Node ;
+    rdfs:label "constraint" ;
+    rdfs:comment "A negative or bounding statement (forbidden store, zero JS eval, license)." .
+
+spec:Decision a owl:Class ;
+    rdfs:subClassOf spec:Node ;
+    rdfs:label "key decision" .
+
+spec:WorkPacket a owl:Class ;
+    rdfs:subClassOf spec:Node ;
+    rdfs:label "work packet" .
+
+spec:NonGoal a owl:Class ;
+    rdfs:subClassOf spec:Node ;
+    rdfs:label "non-goal" ;
+    rdfs:comment "An explicit exclusion. An agent writing a NonGoal without a HumanPrincipal revision is GateWithoutAsk until the principal confirms." .
+
+# ---- revisions and changesets --------------------------------------------
+
+spec:Revision a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "immutable specification revision" ;
+    rdfs:comment "One version of a Node. Never edited in place. predecessor points at the prior Revision of the same Node." .
+
+spec:ChangeSet a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "specification change set" ;
+    rdfs:comment "One conversation turn, PR, or ingest batch that produced one or more Revisions." .
+
+spec:ChangeKind a owl:Class ;
+    rdfs:label "change kind" .
+
+spec:kind_Initial a spec:ChangeKind ;
+    rdfs:comment "First revision of a node." .
+
+spec:kind_Authoring a spec:ChangeKind ;
+    rdfs:comment "Direct authoring revision of a specification node." .
+
+spec:kind_Refinement a spec:ChangeKind ;
+    rdfs:comment "Refinement of an existing specification node." .
+
+spec:kind_UserExpansion a spec:ChangeKind ;
+    rdfs:comment "HumanPrincipal added scope or detail to previously stated work. Expected. Not drift." .
+
+spec:kind_UserShift a spec:ChangeKind ;
+    rdfs:comment "HumanPrincipal changed the meaning of a prior statement." .
+
+spec:kind_UserClarification a spec:ChangeKind ;
+    rdfs:comment "HumanPrincipal restated without changing meaning." .
+
+spec:kind_AgentRestatement a spec:ChangeKind ;
+    rdfs:comment "SoftwareAgent paraphrased a HumanPrincipal revision and linked the source. Allowed only when statementHash of the meaning is unchanged." .
+
+spec:kind_AgentDrift a spec:ChangeKind ;
+    rdfs:comment "SoftwareAgent changed meaning without a HumanPrincipal ask." .
+
+spec:kind_OutOfScopeSubstitution a spec:ChangeKind ;
+    rdfs:comment "SoftwareAgent used out-of-scope / NonGoal / later-phase to substitute a different design instead of fixing the stated problem or asking." .
+
+spec:kind_GateWithoutAsk a spec:ChangeKind ;
+    rdfs:comment "SoftwareAgent blocked, deferred, or closed a node without asking the HumanPrincipal." .
+
+spec:kind_Gamification a spec:ChangeKind ;
+    rdfs:comment "SoftwareAgent optimized the review/packet process (status games, wontfix loops, hidden thinking edits) while knowing the recorded spec said otherwise." .
+
+spec:kind_HiddenMutation a spec:ChangeKind ;
+    rdfs:comment "Meaning changed in thinking text, scratch, or a private file while the user-visible spec file HEAD was left unchanged." .
+
+spec:kind_UserConfirm a spec:ChangeKind ;
+    rdfs:comment "HumanPrincipal accepted a disputed HEAD (or a named revision). Clears requiresUserConfirm." .
+
+spec:kind_UserReject a spec:ChangeKind ;
+    rdfs:comment "HumanPrincipal rejected a disputed HEAD. May restore the last principal revision." .
+
+# ---- node / revision properties ------------------------------------------
+
+spec:hasHead a owl:ObjectProperty ;
+    rdfs:domain spec:Node ;
+    rdfs:range spec:Revision ;
+    rdfs:comment "Current HEAD revision of the node (SVN-style tip)." .
+
+spec:hasRevision a owl:ObjectProperty ;
+    rdfs:domain spec:Node ;
+    rdfs:range spec:Revision .
+
+spec:revisionOf a owl:ObjectProperty ;
+    rdfs:domain spec:Revision ;
+    rdfs:range spec:Node .
+
+spec:predecessor a owl:ObjectProperty ;
+    rdfs:domain spec:Revision ;
+    rdfs:range spec:Revision ;
+    rdfs:comment "Prior revision of the same node. Empty on Initial." .
+
+spec:revisionNumber a owl:DatatypeProperty ;
+    rdfs:domain spec:Revision ;
+    rdfs:range xsd:integer .
+
+spec:statementText a owl:DatatypeProperty ;
+    rdfs:domain spec:Revision ;
+    rdfs:range xsd:string .
+
+spec:statementHash a owl:DatatypeProperty ;
+    rdfs:domain spec:Revision ;
+    rdfs:range xsd:string ;
+    rdfs:comment "SHA-256 hex of UTF-8 statementText. Equality of hash = restatement; inequality = expansion, shift, or drift." .
+
+spec:changeKind a owl:ObjectProperty ;
+    rdfs:domain spec:Revision ;
+    rdfs:range spec:ChangeKind .
+
+spec:attributedTo a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasAttributedTo ;
+    rdfs:domain spec:Revision ;
+    rdfs:range prov:Agent ;
+    rdfs:comment "HumanPrincipal or SoftwareAgent. An agent must not attribute its own revision to the principal." .
+
+spec:inChangeSet a owl:ObjectProperty ;
+    rdfs:domain spec:Revision ;
+    rdfs:range spec:ChangeSet .
+
+spec:sourceSpan a owl:DatatypeProperty ;
+    rdfs:domain spec:Revision ;
+    rdfs:range xsd:string ;
+    rdfs:comment "File path:line range, conversation turn id, or URL where this text appeared." .
+
+spec:hiddenSurface a owl:DatatypeProperty ;
+    rdfs:domain spec:Revision ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "true if the change existed only in thinking/scratch and not in the user-visible spec file." .
+
+spec:requiresUserConfirm a owl:DatatypeProperty ;
+    rdfs:domain spec:Revision ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "true for agent OutOfScopeSubstitution, GateWithoutAsk, AgentDrift, Gamification, HiddenMutation until a HumanPrincipal revision confirms, rejects, or supersedes." .
+
+spec:nodeStatus a owl:DatatypeProperty ;
+    rdfs:domain spec:Node ;
+    rdfs:range xsd:string ;
+    rdfs:comment "active | superseded | disputed | confirmed | rejected." .
+
+spec:supersedes a owl:ObjectProperty ;
+    rdfs:domain spec:Node ;
+    rdfs:range spec:Node .
+
+spec:conflictsWith a owl:ObjectProperty ;
+    rdfs:domain spec:Node ;
+    rdfs:range spec:Node .
+
+spec:governsSymbol a owl:ObjectProperty ;
+    rdfs:domain spec:Node ;
+    rdfs:range owl:Thing ;
+    rdfs:comment "Code symbol (audit: Function/Type/...) this spec node governs." .
+
+spec:governsPacket a owl:ObjectProperty ;
+    rdfs:domain spec:Node ;
+    rdfs:range spec:WorkPacket .
+
+spec:implementedBy a owl:ObjectProperty ;
+    rdfs:domain spec:Node ;
+    rdfs:range owl:Thing ;
+    rdfs:comment "Links a specification node to a code symbol implementing it." .
+
+spec:producesAsset a owl:ObjectProperty ;
+    rdfs:domain spec:Node ;
+    rdfs:range owl:Thing ;
+    rdfs:comment "Links a specification node to an output asset (.10d, .hmc, .q42, PNG, etc.) it produces." .
+
+spec:verifiedBy a owl:ObjectProperty ;
+    rdfs:domain spec:Node ;
+    rdfs:range owl:Thing ;
+    rdfs:comment "Links a specification node to an AuditReceipt or verification suite confirming it." .
+
+spec:actedOnBehalfOf a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:actedOnBehalfOf ;
+    rdfs:domain spec:ChangeSet ;
+    rdfs:range hc:HumanPrincipal .
+
+spec:hostedByHarness a owl:ObjectProperty ;
+    rdfs:domain spec:ChangeSet ;
+    rdfs:range hc:AgentHarness .
+
+spec:nodeSlug a owl:DatatypeProperty ;
+    rdfs:domain spec:Node ;
+    rdfs:range xsd:string ;
+    rdfs:comment "ASCII slug [a-z0-9_]+, max 64. Local name of the node IRI after node_." .
+
+spec:recordedAt a owl:DatatypeProperty ;
+    rdfs:range xsd:dateTime ;
+    rdfs:comment "UTC instant the revision or changeset was written." .
+
+spec:askPrompt a owl:DatatypeProperty ;
+    rdfs:domain spec:Revision ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Question the agent must pose. Required on GateWithoutAsk, OutOfScopeSubstitution, AgentDrift, Gamification, HiddenMutation." .
+
+spec:confirmsRevision a owl:ObjectProperty ;
+    rdfs:domain spec:Revision ;
+    rdfs:range spec:Revision ;
+    rdfs:comment "On kind_UserConfirm: the disputed revision being accepted." .
+
+spec:rejectsRevision a owl:ObjectProperty ;
+    rdfs:domain spec:Revision ;
+    rdfs:range spec:Revision ;
+    rdfs:comment "On kind_UserReject: the disputed revision being refused." .
+
+spec:packetNumber a owl:DatatypeProperty ;
+    rdfs:domain spec:WorkPacket ;
+    rdfs:range xsd:integer .
+
+spec:dependsOnPacket a owl:ObjectProperty ;
+    rdfs:domain spec:WorkPacket ;
+    rdfs:range spec:WorkPacket .
+
+spec:mustNotText a owl:DatatypeProperty ;
+    rdfs:domain spec:WorkPacket ;
+    rdfs:range xsd:string .
+
+# nodeStatus lexical values (documentation individuals; stored as xsd:string on the node)
+
+spec:status_active a owl:NamedIndividual ;
+    rdfs:label "active" ;
+    rdfs:comment "HEAD is in force. Lexical value on spec:nodeStatus: active." .
+
+spec:status_superseded a owl:NamedIndividual ;
+    rdfs:label "superseded" .
+
+spec:status_disputed a owl:NamedIndividual ;
+    rdfs:label "disputed" .
+
+spec:status_confirmed a owl:NamedIndividual ;
+    rdfs:label "confirmed" .
+
+spec:status_rejected a owl:NamedIndividual ;
+    rdfs:label "rejected" .

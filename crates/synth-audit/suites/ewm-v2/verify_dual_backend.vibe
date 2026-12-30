@@ -1,0 +1,94 @@
+// Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+// Ported from webizen-website/tests/ewm-v2/verify_dual_backend.mjs
+// Gates: desktop WebGPU + desktop WebGL2 + mobile WebGL2, real shaded scene entropy,
+// interactive input pixel-diff >= 0.005, zero console/page/HTTP>=400 errors, zero egress,
+// cartridge hygiene, and WASM zero-recompile snapshot check.
+module ewm_v2_verify_dual_backend;
+requires [capability("capability.invoke")];
+
+let _hyg = capability.invoke("audit.preflight.hygiene", { path: "data/ewm/cartridges", assert_valid: true });
+let _snap = capability.invoke("audit.preflight.snapshot", { path: "site/pkg/native-world/webizen_world_bg.wasm", id: "wasm_dual" });
+
+let srv = capability.invoke("audit.server.start_static", {
+    root: "site",
+    coep: true,
+    mounts: {
+        data: "data",
+        plans: "plans",
+        evidence: "evidence",
+        artifacts: "artifacts",
+        recipes: "recipes",
+        publication: "publication/generated",
+        migration: "migration",
+        schemas: "schemas",
+        intenteco: "../eco-intent",
+        poiesis: "../poiesis",
+        humancentrichealth: "../HumanCentricHealth"
+    }
+});
+
+// Desktop WebGPU profile
+let br_gpu = capability.invoke("audit.browser.launch", { backend: "webgpu", headless: true, persistent_gpu_cache: true });
+let pg_gpu = capability.invoke("audit.browser.new_page", { browser: br_gpu.browser, width: 1280, height: 720 });
+let _ff_gpu = capability.invoke("audit.browser.set_fail_fast", { page: pg_gpu.page, enabled: true, origin: srv.base_url });
+let _go_gpu = capability.invoke("audit.browser.goto", { page: pg_gpu.page, url: f"{srv.base_url}/?ewm=1&backend=webgpu&webgpu-timeout=10000", wait_until: "domcontentloaded", timeout_ms: 45000 });
+let _ws_gpu = capability.invoke("audit.browser.wait_selector", { page: pg_gpu.page, selector: "canvas", state: "visible", timeout_ms: 60000 });
+let _cl_ws_gpu = capability.invoke("audit.browser.wait_selector", { page: pg_gpu.page, selector: "#creation-loader", state: "detached", timeout_ms: 90000 });
+let _rf_ws_gpu = capability.invoke("audit.browser.wait_attribute", { page: pg_gpu.page, selector: "canvas", attr: "data-rendered-frames", timeout_ms: 60000 });
+let _wt_gpu = capability.invoke("audit.browser.wait_ms", { page: pg_gpu.page, ms: 2500 });
+let _gpu_info = capability.invoke("audit.browser.system_gpu", { page: pg_gpu.page });
+let _a_hw_gpu = capability.invoke("audit.assert.eq", { label: "webgpu_hardware_rasterizer", left: _gpu_info.software_rasterizer, right: false });
+let _before_gpu = capability.invoke("audit.browser.screenshot", { page: pg_gpu.page, id: "dual_gpu_before", path: "evidence/ewm-v2/dual-webgpu-before.png" });
+let _sc_gpu = capability.invoke("audit.browser.assert_scene", { id: "dual_gpu_before" });
+let _mv_gpu = capability.invoke("audit.browser.mouse_move", { page: pg_gpu.page, x: 640.0, y: 360.0, steps: 6 });
+let _kp_gpu = capability.invoke("audit.browser.key_press", { page: pg_gpu.page, key: "d" });
+let _wh_gpu = capability.invoke("audit.browser.mouse_wheel", { page: pg_gpu.page, dx: 0.0, dy: -240.0 });
+let _wt_gpu2 = capability.invoke("audit.browser.wait_ms", { page: pg_gpu.page, ms: 800 });
+let _after_gpu = capability.invoke("audit.browser.screenshot", { page: pg_gpu.page, id: "dual_gpu_after", path: "evidence/ewm-v2/dual-webgpu-after.png" });
+let _diff_gpu = capability.invoke("audit.browser.diff_screenshots", { before: "dual_gpu_before", after: "dual_gpu_after", threshold: 6, min_diff: 0.005 });
+let _ze_gpu = capability.invoke("audit.browser.assert_zero_errors", { page: pg_gpu.page, min_http_status: 400 });
+let _zg_gpu = capability.invoke("audit.browser.assert_zero_egress", { page: pg_gpu.page, base_origin: srv.base_url });
+let _d1 = capability.invoke("audit.screenshot.drop", { id: "dual_gpu_before" });
+let _d2 = capability.invoke("audit.screenshot.drop", { id: "dual_gpu_after" });
+let _cp_gpu = capability.invoke("audit.browser.close_page", { page: pg_gpu.page });
+let _cb_gpu = capability.invoke("audit.browser.close", { browser: br_gpu.browser });
+
+// Desktop WebGL2 profile
+let br_gl = capability.invoke("audit.browser.launch", { backend: "webgl2", headless: true, persistent_gpu_cache: true });
+let pg_gl = capability.invoke("audit.browser.new_page", { browser: br_gl.browser, width: 1280, height: 720 });
+let _ff_gl = capability.invoke("audit.browser.set_fail_fast", { page: pg_gl.page, enabled: true, origin: srv.base_url });
+let _go_gl = capability.invoke("audit.browser.goto", { page: pg_gl.page, url: f"{srv.base_url}/?ewm=1&backend=webgl2", wait_until: "domcontentloaded", timeout_ms: 45000 });
+let _ws_gl = capability.invoke("audit.browser.wait_selector", { page: pg_gl.page, selector: "canvas", state: "visible", timeout_ms: 60000 });
+let _cl_ws_gl = capability.invoke("audit.browser.wait_selector", { page: pg_gl.page, selector: "#creation-loader", state: "detached", timeout_ms: 90000 });
+let _rf_ws_gl = capability.invoke("audit.browser.wait_attribute", { page: pg_gl.page, selector: "canvas", attr: "data-rendered-frames", timeout_ms: 60000 });
+let _wt_gl = capability.invoke("audit.browser.wait_ms", { page: pg_gl.page, ms: 2500 });
+let _before_gl = capability.invoke("audit.browser.screenshot", { page: pg_gl.page, id: "dual_gl_before", path: "evidence/ewm-v2/dual-webgl2-before.png" });
+let _sc_gl = capability.invoke("audit.browser.assert_scene", { id: "dual_gl_before" });
+let _wh_gl = capability.invoke("audit.browser.mouse_wheel", { page: pg_gl.page, dx: 0.0, dy: -240.0 });
+let _wt_gl2 = capability.invoke("audit.browser.wait_ms", { page: pg_gl.page, ms: 800 });
+let _after_gl = capability.invoke("audit.browser.screenshot", { page: pg_gl.page, id: "dual_gl_after", path: "evidence/ewm-v2/dual-webgl2-after.png" });
+let _diff_gl = capability.invoke("audit.browser.diff_screenshots", { before: "dual_gl_before", after: "dual_gl_after", threshold: 6, min_diff: 0.005 });
+let _ze_gl = capability.invoke("audit.browser.assert_zero_errors", { page: pg_gl.page, min_http_status: 400 });
+let _zg_gl = capability.invoke("audit.browser.assert_zero_egress", { page: pg_gl.page, base_origin: srv.base_url });
+let _d3 = capability.invoke("audit.screenshot.drop", { id: "dual_gl_before" });
+let _d4 = capability.invoke("audit.screenshot.drop", { id: "dual_gl_after" });
+let _cp_gl = capability.invoke("audit.browser.close_page", { page: pg_gl.page });
+
+// Mobile WebGL2 profile
+let pg_mob = capability.invoke("audit.browser.new_page", { browser: br_gl.browser, mobile: true });
+let _ff_mob = capability.invoke("audit.browser.set_fail_fast", { page: pg_mob.page, enabled: true, origin: srv.base_url });
+let _go_mob = capability.invoke("audit.browser.goto", { page: pg_mob.page, url: f"{srv.base_url}/?ewm=1&backend=webgl2", wait_until: "domcontentloaded", timeout_ms: 45000 });
+let _ws_mob = capability.invoke("audit.browser.wait_selector", { page: pg_mob.page, selector: "canvas", state: "visible", timeout_ms: 60000 });
+let _cl_ws_mob = capability.invoke("audit.browser.wait_selector", { page: pg_mob.page, selector: "#creation-loader", state: "detached", timeout_ms: 90000 });
+let _rf_ws_mob = capability.invoke("audit.browser.wait_attribute", { page: pg_mob.page, selector: "canvas", attr: "data-rendered-frames", timeout_ms: 60000 });
+let _wt_mob = capability.invoke("audit.browser.wait_ms", { page: pg_mob.page, ms: 2500 });
+let _mob_before = capability.invoke("audit.browser.screenshot", { page: pg_mob.page, id: "dual_mob_before", path: "evidence/ewm-v2/dual-mobile-before.png" });
+let _sc_mob = capability.invoke("audit.browser.assert_scene", { id: "dual_mob_before" });
+let _tap = capability.invoke("audit.browser.touch_tap", { page: pg_mob.page, x: 200.0, y: 400.0 });
+let _ze_mob = capability.invoke("audit.browser.assert_zero_errors", { page: pg_mob.page, min_http_status: 400 });
+let _zg_mob = capability.invoke("audit.browser.assert_zero_egress", { page: pg_mob.page, base_origin: srv.base_url });
+let _cp_mob = capability.invoke("audit.browser.close_page", { page: pg_mob.page });
+let _cb_gl = capability.invoke("audit.browser.close", { browser: br_gl.browser });
+
+let _zr = capability.invoke("audit.preflight.verify_unchanged", { id: "wasm_dual" });
+let _cs = capability.invoke("audit.server.stop", { server: srv.server });

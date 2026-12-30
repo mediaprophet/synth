@@ -42,6 +42,9 @@ synth-p64-forge = { path = "crates/synth-p64-forge", optional = true }
 aether-native = { git = "https://github.com/mediaprophet/Aether.git", rev = "7d159eae51d2dc41cc07227352ad49e3b40f90bd", default-features = false, features = ["vello-cpu-softbuffer", "system-fonts", "clipboard", "accessibility"], optional = true }
 futures-timer = { version = "=3.0.4", optional = true }
 
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+synth-audit = { path = "crates/synth-audit" }
+
 # Linux native-ui uses pure aether-native (no Wry/WebKit2GTK). Windows/macOS keep the desktop tray.
 [target.'cfg(not(target_os = "linux"))'.dependencies]
 aether = { git = "https://github.com/mediaprophet/Aether.git", rev = "7d159eae51d2dc41cc07227352ad49e3b40f90bd", default-features = false, features = ["macro", "html", "signals", "hooks", "launch", "third-party-renderer", "desktop"], optional = true }
@@ -63,7 +66,7 @@ gpu-vbd-contact = ["asset-production-vibe/gpu-vbd-contact"]
 
 [workspace]
 resolver = "2"
-members = [".", "crates/synth-p64-forge"]
+members = [".", "crates/synth-p64-forge", "crates/synth-audit"]
 default-members = ["."]
 
 [workspace.dependencies]

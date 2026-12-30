@@ -26,6 +26,10 @@ impl InputRoot {
         })
     }
 
+    pub(in crate::mcp_full) fn canonical_path(&self) -> &Path {
+        &self.canonical
+    }
+
     pub(in crate::mcp_full) fn resolve_path(
         &self,
         requested: &str,

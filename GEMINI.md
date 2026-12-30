@@ -37,6 +37,7 @@ Spawn `C:\github\synth\target-prod\debug\synth-mcp.exe mcp` with `SYNTH_INPUT_RO
 | Storytelling (8-step pipeline) | `synth_story_init`, `synth_story_ingest`, `synth_story_adapt_audience`, `synth_story_bible`, `synth_story_script`, `synth_story_previs`, `synth_story_burst`, `synth_story_assemble` (CLI `synth story ...`) |
 | SOTA Production & Migration | `synth_qprod` (`qprod`), `synth_cook_dag` (`cook-dag`), `synth_upgrade_assets` (`upgrade-assets`), `synth_build_cotter_watercourse` (`build-cotter-watercourse`), `synth_burst_offload` (`burst-offload`), `synth_h6_master_export` (`h6-master-export`), `synth_hero_materials` (`hero-materials`), `synth_auto_realism` (`auto-realism`: 36-technique PBR/cinematography & 11-guild foliage/flora/fungi/lichen/bryophyte/kelp pipeline) |
 | BioPortal OWL | `synth_bioportal` |
+| Audit / Browser / Conformance | `synth_audit_preflight`, `synth_audit_conform`, `synth_audit_browser_check`, `synth_audit_vibe`, `synth_audit_run_suite`, `synth_audit_codebase`, `synth_audit_drivers`, `synth_audit_capabilities` (CLI: `synth-audit` / `synth audit`; JS-free replacement for Playwright & Python verifiers) |
 | GPU adapter | `synth_gpu` |
 | Function registry | grep `C:\github\hypermedia-production\audit-docs\FUNCTIONS.md` |
 | Operator | `synth_operator_status` / `GET /operator` |

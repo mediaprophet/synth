@@ -1,0 +1,49 @@
+# Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+# hc: human-centric actors for synth-audit spec graph
+# ---------------------------------------------------
+# Blank-node-free. Named graph with spec instances: https://audit.dev/spec#graph
+# This is synth-audit's local hc: vocabulary (https://audit.dev/human-centric#),
+# aligned with PROV-O. It is not the healthcare hc: prefix.
+
+@prefix hc:    <https://audit.dev/human-centric#> .
+@prefix spec:  <https://audit.dev/spec#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+hc: a owl:Ontology ;
+    rdfs:label "audit human-centric actor ontology" ;
+    rdfs:comment "Principal, software agent, and harness classes used by the specification definition graph. Trust is behaviourally derived: an agent does not become the principal by assertion." .
+
+hc:HumanPrincipal a owl:Class ;
+    rdfs:subClassOf prov:Person, prov:Agent ;
+    rdfs:label "human principal" ;
+    rdfs:comment "The human principal / natural person. Only this class may be attributedTo User change kinds (kind_Initial, kind_UserExpansion, kind_UserShift, kind_UserClarification, kind_UserConfirm, kind_UserReject)." .
+
+hc:SoftwareAgent a owl:Class ;
+    rdfs:subClassOf prov:SoftwareAgent, prov:Agent ;
+    rdfs:label "software agent" ;
+    rdfs:comment "An artificial agent (orchestrator, writer, reviewer, MCP caller). Must not attribute its revisions to HumanPrincipal. Must have hostedByHarness." .
+
+hc:AgentHarness a owl:Class ;
+    rdfs:label "agent harness" ;
+    rdfs:comment "Host that runs software agents (CLI, MCP, CI, or review harness)." .
+
+hc:WorkIntent a owl:Class ;
+    rdfs:label "work intent" ;
+    rdfs:comment "Optional stated intent linking a HumanPrincipal to a spec:Node." .
+
+hc:NegativeConstraint a owl:Class ;
+    rdfs:label "negative constraint" ;
+    rdfs:comment "Optional alignment with spec:Constraint." .
+
+hc:hostedByHarness a owl:ObjectProperty ;
+    rdfs:domain hc:SoftwareAgent ;
+    rdfs:range hc:AgentHarness .
+
+hc:actsFor a owl:ObjectProperty ;
+    rdfs:domain hc:SoftwareAgent ;
+    rdfs:range hc:HumanPrincipal ;
+    rdfs:comment "The principal the agent is working for. Does not make the agent's revision principal-attributed." .

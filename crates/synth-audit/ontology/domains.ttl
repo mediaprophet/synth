@@ -1,0 +1,309 @@
+# Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+# Domain vocabulary for function classification.
+# ------------------------------------------------------------------
+# FORMAT CONSTRAINT: this file is loaded by synth-audit's line-subset
+# parser — keep ONE `subject predicate object .` triple per line.
+# Add domains by appending a block in the same shape. To extend a
+# domain, just add more `audit:keyword` lines for its subject.
+
+@prefix audit: <https://audit.dev/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+audit:dom_physics a audit:Domain .
+audit:dom_physics audit:label "physics" .
+audit:dom_physics audit:keyword "physics" .
+audit:dom_physics audit:keyword "simulate" .
+audit:dom_physics audit:keyword "integrator" .
+audit:dom_physics audit:keyword "euler" .
+audit:dom_physics audit:keyword "runge kutta" .
+audit:dom_physics audit:keyword "rk4" .
+audit:dom_physics audit:keyword "velocity" .
+audit:dom_physics audit:keyword "acceleration" .
+audit:dom_physics audit:keyword "force" .
+audit:dom_physics audit:keyword "mass" .
+audit:dom_physics audit:keyword "momentum" .
+audit:dom_physics audit:keyword "collider" .
+audit:dom_physics audit:keyword "rigidbody" .
+
+audit:dom_computational_geometry a audit:Domain .
+audit:dom_computational_geometry audit:label "computational geometry" .
+audit:dom_computational_geometry audit:keyword "triangulate" .
+audit:dom_computational_geometry audit:keyword "triangulation" .
+audit:dom_computational_geometry audit:keyword "convex hull" .
+audit:dom_computational_geometry audit:keyword "delaunay" .
+audit:dom_computational_geometry audit:keyword "voronoi" .
+audit:dom_computational_geometry audit:keyword "aabb" .
+audit:dom_computational_geometry audit:keyword "bounding box" .
+audit:dom_computational_geometry audit:keyword "intersection" .
+audit:dom_computational_geometry audit:keyword "mesh" .
+audit:dom_computational_geometry audit:keyword "polygon" .
+audit:dom_computational_geometry audit:keyword "point in polygon" .
+audit:dom_computational_geometry audit:keyword "closest point" .
+
+audit:dom_3d a audit:Domain .
+audit:dom_3d audit:label "3d" .
+audit:dom_3d audit:keyword "vec3" .
+audit:dom_3d audit:keyword "mat4" .
+audit:dom_3d audit:keyword "quaternion" .
+audit:dom_3d audit:keyword "projection" .
+audit:dom_3d audit:keyword "frustum" .
+audit:dom_3d audit:keyword "camera" .
+audit:dom_3d audit:keyword "normal" .
+audit:dom_3d audit:keyword "vertex" .
+audit:dom_3d audit:keyword "ray" .
+audit:dom_3d audit:keyword "shader" .
+audit:dom_3d audit:keyword "lighting" .
+
+audit:dom_2d a audit:Domain .
+audit:dom_2d audit:label "2d" .
+audit:dom_2d audit:keyword "vec2" .
+audit:dom_2d audit:keyword "sprite" .
+audit:dom_2d audit:keyword "rect" .
+audit:dom_2d audit:keyword "pixel" .
+audit:dom_2d audit:keyword "canvas" .
+audit:dom_2d audit:keyword "rasterize" .
+
+audit:dom_graph a audit:Domain .
+audit:dom_graph audit:label "graph" .
+audit:dom_graph audit:keyword "graph" .
+audit:dom_graph audit:keyword "node" .
+audit:dom_graph audit:keyword "edge" .
+audit:dom_graph audit:keyword "bfs" .
+audit:dom_graph audit:keyword "dfs" .
+audit:dom_graph audit:keyword "dijkstra" .
+audit:dom_graph audit:keyword "topological" .
+audit:dom_graph audit:keyword "adjacency" .
+audit:dom_graph audit:keyword "shortest path" .
+
+audit:dom_semantics a audit:Domain .
+audit:dom_semantics audit:label "semantics" .
+audit:dom_semantics audit:keyword "ontology" .
+audit:dom_semantics audit:keyword "rdf" .
+audit:dom_semantics audit:keyword "triple" .
+audit:dom_semantics audit:keyword "sparql" .
+audit:dom_semantics audit:keyword "iri" .
+audit:dom_semantics audit:keyword "semantic" .
+audit:dom_semantics audit:keyword "taxonomy" .
+audit:dom_semantics audit:keyword "synset" .
+audit:dom_semantics audit:keyword "wordnet" .
+
+audit:dom_economics a audit:Domain .
+audit:dom_economics audit:label "economics" .
+audit:dom_economics audit:keyword "price" .
+audit:dom_economics audit:keyword "market" .
+audit:dom_economics audit:keyword "utility" .
+audit:dom_economics audit:keyword "supply" .
+audit:dom_economics audit:keyword "demand" .
+audit:dom_economics audit:keyword "equilibrium" .
+audit:dom_economics audit:keyword "portfolio" .
+audit:dom_economics audit:keyword "interest rate" .
+
+audit:dom_numerics a audit:Domain .
+audit:dom_numerics audit:label "numerics" .
+audit:dom_numerics audit:keyword "matrix" .
+audit:dom_numerics audit:keyword "eigen" .
+audit:dom_numerics audit:keyword "solve" .
+audit:dom_numerics audit:keyword "linear" .
+audit:dom_numerics audit:keyword "sparse" .
+audit:dom_numerics audit:keyword "factorization" .
+audit:dom_numerics audit:keyword "conjugate gradient" .
+audit:dom_numerics audit:keyword "fft" .
+
+audit:dom_pqc a audit:Domain .
+audit:dom_pqc audit:label "post quantum cryptography" .
+audit:dom_pqc audit:keyword "pqc" .
+audit:dom_pqc audit:keyword "mldsa" .
+audit:dom_pqc audit:keyword "mlkem" .
+audit:dom_pqc audit:keyword "ml dsa" .
+audit:dom_pqc audit:keyword "ml kem" .
+audit:dom_pqc audit:keyword "slh dsa" .
+audit:dom_pqc audit:keyword "x wing" .
+audit:dom_pqc audit:keyword "qecp" .
+audit:dom_pqc audit:keyword "ed25519" .
+audit:dom_pqc audit:keyword "hkdf" .
+audit:dom_pqc audit:keyword "hpke" .
+audit:dom_pqc audit:keyword "cose" .
+audit:dom_pqc audit:keyword "zeroize" .
+audit:dom_pqc audit:keyword "encapsulate" .
+audit:dom_pqc audit:keyword "decapsulate" .
+
+audit:dom_gis_geodesy a audit:Domain .
+audit:dom_gis_geodesy audit:label "gis geodesy" .
+audit:dom_gis_geodesy audit:keyword "wgs84" .
+audit:dom_gis_geodesy audit:keyword "ecef" .
+audit:dom_gis_geodesy audit:keyword "enu" .
+audit:dom_gis_geodesy audit:keyword "haversine" .
+audit:dom_gis_geodesy audit:keyword "geodesic" .
+audit:dom_gis_geodesy audit:keyword "geoid" .
+audit:dom_gis_geodesy audit:keyword "dem" .
+audit:dom_gis_geodesy audit:keyword "crs" .
+audit:dom_gis_geodesy audit:keyword "epsg" .
+audit:dom_gis_geodesy audit:keyword "mercator" .
+audit:dom_gis_geodesy audit:keyword "osm" .
+audit:dom_gis_geodesy audit:keyword "ephemeris" .
+
+audit:dom_hydrology a audit:Domain .
+audit:dom_hydrology audit:label "hydrology" .
+audit:dom_hydrology audit:keyword "hydrology" .
+audit:dom_hydrology audit:keyword "catchment" .
+audit:dom_hydrology audit:keyword "watershed" .
+audit:dom_hydrology audit:keyword "watercourse" .
+audit:dom_hydrology audit:keyword "runoff" .
+audit:dom_hydrology audit:keyword "streamflow" .
+audit:dom_hydrology audit:keyword "manning" .
+audit:dom_hydrology audit:keyword "bathymetry" .
+audit:dom_hydrology audit:keyword "floodplain" .
+audit:dom_hydrology audit:keyword "aquifer" .
+audit:dom_hydrology audit:keyword "shallow water" .
+audit:dom_hydrology audit:keyword "hydraulic" .
+
+audit:dom_ecology_flora_fauna a audit:Domain .
+audit:dom_ecology_flora_fauna audit:label "ecology flora fauna" .
+audit:dom_ecology_flora_fauna audit:keyword "ecology" .
+audit:dom_ecology_flora_fauna audit:keyword "biosphere" .
+audit:dom_ecology_flora_fauna audit:keyword "flora" .
+audit:dom_ecology_flora_fauna audit:keyword "fauna" .
+audit:dom_ecology_flora_fauna audit:keyword "species" .
+audit:dom_ecology_flora_fauna audit:keyword "foliage" .
+audit:dom_ecology_flora_fauna audit:keyword "canopy" .
+audit:dom_ecology_flora_fauna audit:keyword "rhizosphere" .
+audit:dom_ecology_flora_fauna audit:keyword "eucalyptus" .
+audit:dom_ecology_flora_fauna audit:keyword "acacia" .
+audit:dom_ecology_flora_fauna audit:keyword "ethology" .
+audit:dom_ecology_flora_fauna audit:keyword "taxon" .
+audit:dom_ecology_flora_fauna audit:keyword "biome" .
+
+audit:dom_anatomy_pathology a audit:Domain .
+audit:dom_anatomy_pathology audit:label "anatomy pathology" .
+audit:dom_anatomy_pathology audit:keyword "anatomy" .
+audit:dom_anatomy_pathology audit:keyword "pathology" .
+audit:dom_anatomy_pathology audit:keyword "uberon" .
+audit:dom_anatomy_pathology audit:keyword "fma" .
+audit:dom_anatomy_pathology audit:keyword "doid" .
+audit:dom_anatomy_pathology audit:keyword "periosteum" .
+audit:dom_anatomy_pathology audit:keyword "epidermis" .
+audit:dom_anatomy_pathology audit:keyword "dermis" .
+audit:dom_anatomy_pathology audit:keyword "adipose" .
+audit:dom_anatomy_pathology audit:keyword "retinacula" .
+audit:dom_anatomy_pathology audit:keyword "cavity sdf" .
+audit:dom_anatomy_pathology audit:keyword "serous" .
+audit:dom_anatomy_pathology audit:keyword "enthesis" .
+audit:dom_anatomy_pathology audit:keyword "neoplasm" .
+
+audit:dom_acoustics_audio a audit:Domain .
+audit:dom_acoustics_audio audit:label "acoustics audio" .
+audit:dom_acoustics_audio audit:keyword "acoustic" .
+audit:dom_acoustics_audio audit:keyword "audio" .
+audit:dom_acoustics_audio audit:keyword "hrtf" .
+audit:dom_acoustics_audio audit:keyword "reverb" .
+audit:dom_acoustics_audio audit:keyword "binaural" .
+audit:dom_acoustics_audio audit:keyword "ambisonic" .
+audit:dom_acoustics_audio audit:keyword "spectral" .
+audit:dom_acoustics_audio audit:keyword "waveform" .
+audit:dom_acoustics_audio audit:keyword "decibel" .
+audit:dom_acoustics_audio audit:keyword "synth" .
+audit:dom_acoustics_audio audit:keyword "doppler" .
+audit:dom_acoustics_audio audit:keyword "sample rate" .
+
+audit:dom_quantum_chemistry a audit:Domain .
+audit:dom_quantum_chemistry audit:label "quantum chemistry" .
+audit:dom_quantum_chemistry audit:keyword "quantum" .
+audit:dom_quantum_chemistry audit:keyword "hartree" .
+audit:dom_quantum_chemistry audit:keyword "fock" .
+audit:dom_quantum_chemistry audit:keyword "scf" .
+audit:dom_quantum_chemistry audit:keyword "dft" .
+audit:dom_quantum_chemistry audit:keyword "gaussian orbital" .
+audit:dom_quantum_chemistry audit:keyword "gto" .
+audit:dom_quantum_chemistry audit:keyword "basis set" .
+audit:dom_quantum_chemistry audit:keyword "obara saika" .
+audit:dom_quantum_chemistry audit:keyword "rys quadrature" .
+audit:dom_quantum_chemistry audit:keyword "diis" .
+audit:dom_quantum_chemistry audit:keyword "ecp" .
+audit:dom_quantum_chemistry audit:keyword "roothaan" .
+
+audit:dom_thermodynamics a audit:Domain .
+audit:dom_thermodynamics audit:label "thermodynamics" .
+audit:dom_thermodynamics audit:keyword "thermodynamics" .
+audit:dom_thermodynamics audit:keyword "entropy" .
+audit:dom_thermodynamics audit:keyword "enthalpy" .
+audit:dom_thermodynamics audit:keyword "gibbs" .
+audit:dom_thermodynamics audit:keyword "boltzmann" .
+audit:dom_thermodynamics audit:keyword "heat transfer" .
+audit:dom_thermodynamics audit:keyword "thermal" .
+audit:dom_thermodynamics audit:keyword "convection" .
+audit:dom_thermodynamics audit:keyword "conduction" .
+audit:dom_thermodynamics audit:keyword "stefan" .
+audit:dom_thermodynamics audit:keyword "carnot" .
+audit:dom_thermodynamics audit:keyword "temperature" .
+
+audit:dom_jural_deontic a audit:Domain .
+audit:dom_jural_deontic audit:label "jural deontic" .
+audit:dom_jural_deontic audit:keyword "jural" .
+audit:dom_jural_deontic audit:keyword "deontic" .
+audit:dom_jural_deontic audit:keyword "obligate" .
+audit:dom_jural_deontic audit:keyword "permit" .
+audit:dom_jural_deontic audit:keyword "forbid" .
+audit:dom_jural_deontic audit:keyword "hohfeld" .
+audit:dom_jural_deontic audit:keyword "evidence act" .
+audit:dom_jural_deontic audit:keyword "custody" .
+audit:dom_jural_deontic audit:keyword "consent" .
+audit:dom_jural_deontic audit:keyword "human rights" .
+audit:dom_jural_deontic audit:keyword "moral rights" .
+audit:dom_jural_deontic audit:keyword "license" .
+
+audit:dom_fiduciary_tax a audit:Domain .
+audit:dom_fiduciary_tax audit:label "fiduciary tax" .
+audit:dom_fiduciary_tax audit:keyword "fiduciary" .
+audit:dom_fiduciary_tax audit:keyword "tax" .
+audit:dom_fiduciary_tax audit:keyword "ledger" .
+audit:dom_fiduciary_tax audit:keyword "gst" .
+audit:dom_fiduciary_tax audit:keyword "payroll" .
+audit:dom_fiduciary_tax audit:keyword "superannuation" .
+audit:dom_fiduciary_tax audit:keyword "reconciliation" .
+audit:dom_fiduciary_tax audit:keyword "invoice" .
+audit:dom_fiduciary_tax audit:keyword "accrual" .
+audit:dom_fiduciary_tax audit:keyword "bas" .
+audit:dom_fiduciary_tax audit:keyword "remuneration" .
+audit:dom_fiduciary_tax audit:keyword "obligation pool" .
+
+audit:dom_raymarching_holo a audit:Domain .
+audit:dom_raymarching_holo audit:label "raymarching holo" .
+audit:dom_raymarching_holo audit:keyword "raymarch" .
+audit:dom_raymarching_holo audit:keyword "raymarching" .
+audit:dom_raymarching_holo audit:keyword "holographic" .
+audit:dom_raymarching_holo audit:keyword "holo" .
+audit:dom_raymarching_holo audit:keyword "sdf" .
+audit:dom_raymarching_holo audit:keyword "signed distance" .
+audit:dom_raymarching_holo audit:keyword "wavefield" .
+audit:dom_raymarching_holo audit:keyword "mobius" .
+audit:dom_raymarching_holo audit:keyword "hamiltonian" .
+audit:dom_raymarching_holo audit:keyword "phase space" .
+audit:dom_raymarching_holo audit:keyword "harmonic lod" .
+audit:dom_raymarching_holo audit:keyword "txvr" .
+
+audit:dom_vibescript a audit:Domain .
+audit:dom_vibescript audit:label "vibescript" .
+audit:dom_vibescript audit:keyword "vibescript" .
+audit:dom_vibescript audit:keyword "vibe" .
+audit:dom_vibescript audit:keyword "capability invoke" .
+audit:dom_vibescript audit:keyword "aura validate" .
+audit:dom_vibescript audit:keyword "pulse publish" .
+audit:dom_vibescript audit:keyword "reactive cell" .
+audit:dom_vibescript audit:keyword "lexicon pin" .
+audit:dom_vibescript audit:keyword "cborld" .
+audit:dom_vibescript audit:keyword "nquin" .
+audit:dom_vibescript audit:keyword "q42" .
+
+audit:dom_aether_ui a audit:Domain .
+audit:dom_aether_ui audit:label "aether ui" .
+audit:dom_aether_ui audit:keyword "aether" .
+audit:dom_aether_ui audit:keyword "rsx" .
+audit:dom_aether_ui audit:keyword "virtualdom" .
+audit:dom_aether_ui audit:keyword "blitz" .
+audit:dom_aether_ui audit:keyword "anyrender" .
+audit:dom_aether_ui audit:keyword "etalon" .
+audit:dom_aether_ui audit:keyword "viewport" .
+audit:dom_aether_ui audit:keyword "widget" .
+audit:dom_aether_ui audit:keyword "accessibility" .
+audit:dom_aether_ui audit:keyword "refract" .
+audit:dom_aether_ui audit:keyword "radial orb" .

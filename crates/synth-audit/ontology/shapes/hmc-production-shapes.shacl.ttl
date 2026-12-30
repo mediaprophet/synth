@@ -1,0 +1,49 @@
+# Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix audit: <https://ns.civics.au/synth-audit/core#> .
+@prefix qdb:   <https://ns.civics.au/qualiadb/core#> .
+@prefix qhmc:  <https://ns.civics.au/qualiadb/hmc-index#> .
+
+audit:HmcProductionShape a sh:NodeShape ;
+  sh:targetClass qdb:ChronicleContainer ;
+  sh:property audit:HmcCrcValidProp ;
+  sh:property audit:HmcOntoIndexProp ;
+  sh:property audit:HmcQ42VaultProp ;
+  sh:property audit:HmcNoUncookedRasterProp ;
+  sh:property audit:HmcForensicDefectCountProp .
+
+audit:HmcCrcValidProp a sh:PropertyShape ;
+  sh:path audit:crc32cValid ;
+  sh:datatype xsd:boolean ;
+  sh:hasValue true ;
+  sh:minCount 1 ;
+  sh:message "HMC QBDL whole-file CRC-32C check failed." .
+
+audit:HmcOntoIndexProp a sh:PropertyShape ;
+  sh:path audit:hasOntologicalIndex ;
+  sh:datatype xsd:boolean ;
+  sh:hasValue true ;
+  sh:minCount 1 ;
+  sh:message "HMC missing verifiable manifest/ontological_index.cborld." .
+
+audit:HmcQ42VaultProp a sh:PropertyShape ;
+  sh:path audit:hasQ42ProvenanceVault ;
+  sh:datatype xsd:boolean ;
+  sh:hasValue true ;
+  sh:minCount 1 ;
+  sh:message "HMC missing valid .q42 provenance/ontology vault." .
+
+audit:HmcNoUncookedRasterProp a sh:PropertyShape ;
+  sh:path audit:uncookedRasterCount ;
+  sh:datatype xsd:integer ;
+  sh:maxInclusive 0 ;
+  sh:minCount 1 ;
+  sh:message "HMC contains uncooked PNG/JPG rasters; cook to KTX2/SVT." .
+
+audit:HmcForensicDefectCountProp a sh:PropertyShape ;
+  sh:path audit:forensicDefectCount ;
+  sh:datatype xsd:integer ;
+  sh:maxInclusive 0 ;
+  sh:minCount 1 ;
+  sh:message "One or more N3Logic forensic defects were synthesized." .

@@ -1,0 +1,11 @@
+// Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+// Domain audit suite for Eco-Intent (Australian biosphere species, HMC/.10d v2, licensing provenance).
+module domain_audit_eco_intent;
+requires [capability("capability.invoke")];
+
+let _hyg = capability.invoke("audit.preflight.hygiene", { path: ".", assert_valid: true });
+let _cotter = capability.invoke("audit.preflight.inspect", { path: "cotter-bend-river/dist/cotter-bend-river.hmc", assert_valid: true });
+let _euc = capability.invoke("audit.preflight.inspect", { path: "eucalyptus-camaldulensis/dist/lods/eucalyptus-camaldulensis-rhizosphere.10d", assert_valid: true });
+let _conf_hmc = capability.invoke("audit.conform.validate", { path: "cotter-bend-river", shapes: "hmc-production", assert_conforms: true });
+let _conf_euc = capability.invoke("audit.conform.validate", { path: "eucalyptus-camaldulensis", shapes: "hmc-production", assert_conforms: true });
+let _conf_lic = capability.invoke("audit.conform.validate", { path: "cotter-bend-river", shapes: "licensing-provenance", assert_conforms: true });

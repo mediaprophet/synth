@@ -1,0 +1,12 @@
+// Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+// Domain audit suite for Wellfair (health/anatomy atlas, VibeScript runtime, licensing provenance).
+module domain_audit_wellfair;
+requires [capability("capability.invoke")];
+
+let _hyg = capability.invoke("audit.preflight.hygiene", { path: ".", assert_valid: true });
+let _conf_vibe = capability.invoke("audit.conform.validate", { path: "vibe", shapes: "vibe-runtime", assert_conforms: true });
+let _conf_lic = capability.invoke("audit.conform.validate", { path: "shared-schemas", shapes: "licensing-provenance", assert_conforms: true });
+let _conf_spec = capability.invoke("audit.conform.validate", { path: "ANATOMY_ATLAS_IMPLEMENTATION_PLAN.md", shapes: "spec-conformance", assert_conforms: true });
+let _inv = capability.invoke("audit.codebase.inventory", { root: "crates" });
+let _st = capability.invoke("audit.codebase.status", { root: "crates" });
+let _ok = capability.invoke("audit.assert.gt", { label: "wellfair_files_indexed", left: _inv.files, right: 0 });

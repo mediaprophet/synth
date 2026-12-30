@@ -1,0 +1,39 @@
+// Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+// Full corpus HMC / .10d v2 / .q42 conformance & hygiene verification suite.
+// Validates Holographic 10D v2 (HOLO 0x0306), QBDL .hmc CRC32C/TOC integrity,
+// 4-stage ShEx/N3Logic/SHACL gates, and zero raw.githubusercontent.com / R2 leaks.
+module ewm_v2_verify_corpus_hmc;
+requires [capability("capability.invoke")];
+
+let _hyg_eco = capability.invoke("audit.preflight.hygiene", { path: "../eco-intent", assert_valid: true });
+let _hyg_poi = capability.invoke("audit.preflight.hygiene", { path: "../poiesis", assert_valid: true });
+
+let _cotter = capability.invoke("audit.preflight.inspect", {
+    path: "../eco-intent/cotter-bend-river/dist/cotter-bend-river.hmc",
+    assert_valid: true
+});
+let _euc_rhizo = capability.invoke("audit.preflight.inspect", {
+    path: "../eco-intent/eucalyptus-camaldulensis/dist/lods/eucalyptus-camaldulensis-rhizosphere.10d",
+    assert_valid: true
+});
+
+let _conf_cotter = capability.invoke("audit.conform.validate", {
+    path: "../eco-intent/cotter-bend-river",
+    shapes: "hmc-production",
+    assert_conforms: true
+});
+let _conf_euc = capability.invoke("audit.conform.validate", {
+    path: "../eco-intent/eucalyptus-camaldulensis",
+    shapes: "hmc-production",
+    assert_conforms: true
+});
+let _conf_lic = capability.invoke("audit.conform.validate", {
+    path: "../poiesis",
+    shapes: "licensing-provenance",
+    assert_conforms: true
+});
+let _conf_vibe = capability.invoke("audit.conform.validate", {
+    path: "suites",
+    shapes: "vibe-runtime",
+    assert_conforms: true
+});

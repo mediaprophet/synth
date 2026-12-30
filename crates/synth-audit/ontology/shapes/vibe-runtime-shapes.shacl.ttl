@@ -1,0 +1,43 @@
+# Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix audit: <https://ns.civics.au/synth-audit/core#> .
+@prefix vibe:  <https://ns.civics.au/vibescript/runtime#> .
+
+audit:VibeScriptAuditShape a sh:NodeShape ;
+  sh:targetClass vibe:ScriptArtifact ;
+  sh:property audit:VibeDiagCountProp ;
+  sh:property audit:VibeUnresolvedCapProp .
+
+audit:VibeDiagCountProp a sh:PropertyShape ;
+  sh:path audit:vibeDiagnosticCount ;
+  sh:datatype xsd:integer ;
+  sh:maxInclusive 0 ;
+  sh:minCount 1 ;
+  sh:message "VibeScript program has static check or parse diagnostics." .
+
+audit:VibeUnresolvedCapProp a sh:PropertyShape ;
+  sh:path audit:unresolvedCapabilityCount ;
+  sh:datatype xsd:integer ;
+  sh:maxInclusive 0 ;
+  sh:minCount 1 ;
+  sh:message "VibeScript references unregistered or stub capability." .
+
+audit:RuntimeAuditReceiptShape a sh:NodeShape ;
+  sh:targetClass audit:SynthAuditRun ;
+  sh:property audit:ReceiptPassedProp ;
+  sh:property audit:ReceiptDefectCountProp .
+
+audit:ReceiptPassedProp a sh:PropertyShape ;
+  sh:path audit:passed ;
+  sh:datatype xsd:boolean ;
+  sh:hasValue true ;
+  sh:minCount 1 ;
+  sh:message "Audit receipt did not pass all required assertions and soft checks." .
+
+audit:ReceiptDefectCountProp a sh:PropertyShape ;
+  sh:path audit:forensicDefectCount ;
+  sh:datatype xsd:integer ;
+  sh:maxInclusive 0 ;
+  sh:minCount 1 ;
+  sh:message "Runtime audit synthesized one or more forensic defects." .

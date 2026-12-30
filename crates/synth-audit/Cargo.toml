@@ -1,0 +1,42 @@
+[package]
+name = "synth-audit"
+version = "0.1.0"
+edition = "2021"
+authors = ["Timothy Charles Holborn <timothy.holborn@gmail.com>"]
+license-file = "../../LICENSE"
+description = "General-purpose, JavaScript-free, VibeScript-driven codebase, container preflight, and pure-CDP browser audit suite"
+publish = false
+
+[[bin]]
+name = "synth-audit"
+path = "src/main.rs"
+
+[features]
+default = ["ecosystem"]
+ecosystem = ["dep:qualia-core-db"]
+
+[dependencies]
+anyhow = "1"
+thiserror = "2"
+clap = { version = "4", features = ["derive"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_yaml = "0.9"
+sha2 = { workspace = true }
+time = { version = "0.3", features = ["formatting", "parsing", "macros"] }
+base64 = "0.22"
+png = "0.17"
+ciborium = "0.2"
+flate2 = "1"
+zstd = "0.13"
+tungstenite = { version = "0.29", default-features = false, features = ["handshake"] }
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "prefer-post-quantum", "std", "tls12"] }
+webpki-roots = "0.26"
+url = "2"
+ignore = "0.4"
+tree-sitter = "0.25"
+tree-sitter-rust = "0.24"
+tree-sitter-python = "0.25"
+tree-sitter-wgsl-bevy = "0.1"
+vibe = { workspace = true }
+qualia-core-db = { workspace = true, optional = true }

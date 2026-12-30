@@ -1,0 +1,14 @@
+// Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+// Domain audit suite for Poiesis (made-world architectural/cultural assets, HMC/.10d v2, licensing).
+module domain_audit_poiesis;
+requires [capability("capability.invoke")];
+
+let _hyg = capability.invoke("audit.preflight.hygiene", { path: ".", assert_valid: true });
+let _conf_lic = capability.invoke("audit.conform.validate", { path: ".", shapes: "licensing-provenance", assert_conforms: true });
+let _conf_hmc = capability.invoke("audit.conform.validate", { path: ".", shapes: "hmc-production", assert_conforms: true });
+let _conf_vibe = capability.invoke("audit.conform.validate", { path: ".", shapes: "vibe-runtime", assert_conforms: true });
+let _soft_ok = capability.invoke("audit.assert.soft", {
+    label: "poiesis_domain_checked",
+    value: true,
+    message: "Poiesis hygiene, licensing-provenance, hmc-production, and vibe-runtime checks passed"
+});

@@ -101,6 +101,7 @@ Do not tell the user a catalog morphism or a rust-audit-indexed function does no
 - Do not rebuild into `C:\github\synth\target` or `target-studio` (those binaries stay locked). Produce and spawned MCP use `C:\github\synth\target-prod\debug\synth.exe` / `synth-mcp.exe`.
 - `--out`, `--export-dir`, `--present`, `preview --out`, MCP `out_hmc` / `export_dir` / `present_html` / `out_q42` are create-only. Unique names every run.
 - Two `synth produce` HMCs of the same source must match SHA-256.
+- Do not introduce or run Playwright, Node `.mjs` browser suites, or legacy Python corpus verifiers (`verify_corpus_hmc.py`) for new checks — use `synth-audit` / `synth audit` / `synth_audit_*` (pure-CDP, zero JS eval, VibeScript-driven, 4-stage ShEx/N3Logic/SHACL conformance).
 - Unknown argument keys fail closed.
 - Non-fiction biosphere taxa (`domain=biosphere`, `fiction=false`) need evidence `.q42` before produce (`synth_production_rules`). Encyclopedia sources live in Ecopunk (`C:\github\ecopunk`).
 - A named organ is a vibe that lofts / revolves / booleans parts. `hypermedia.manifold.compile_vertebrate_anatomy_10d` emits a comparative ellipsoid.
@@ -135,6 +136,7 @@ Grok prefixes names `synth__`. Antigravity, Codex, and `synth mcp-tools` use the
 | `synth_colab` | Google Colab Ultra heavy-compute burst extension (`trellis2_image_to_3d`, `trellis2_multiview_to_3d`, `hunyuan3d_shape_and_pbr`, `partcrafter_decompose_3d`, `unirig_auto_skeleton`, `ontology_compile_q42`) with `action="routines"` decision matrix, over HTTPS tunnel or Google Drive queue, automatically sealing `.10d` v2 (`HOLO` `0x0306` + `PRV1` + `.ovoxel.json` `M64HoloRecord`/`VOX0`) and `.q42` locally. |
 | `synth_story_init` / `synth_story_ingest` / `synth_story_adapt_audience` / `synth_story_bible` / `synth_story_script` / `synth_story_previs` / `synth_story_burst` / `synth_story_assemble` | 8-tool multi-scene storytelling pipeline (`yaml-ld-q42` v2 + flicks, 5-track `CausalConceptDAG`, 5-axis `< 3.0 Hz` audience adaptation, `QECP-87` consent Story Bible, Fountain/`.fdx`<->`.vibe` sync, 6-ch `OpenEXR` previs, gated burst, `QBDL`/CMAF/EPUB/PDFX-4/`C2PA` assembly). |
 | `synth_qprod` / `synth_cook_dag` / `synth_upgrade_assets` / `synth_build_cotter_watercourse` / `synth_burst_offload` / `synth_h6_master_export` / `synth_hero_materials` / `synth_auto_realism` | `0.0.41.6` SOTA production & migration suite: 9-stage `DISCOVER->SEAL-STREAM` `qprod` ledger, read-only `H0`–`H6` Material DAG SVT KTX2/EXR cooker, batch `.qar`-backed asset upgrader (`dry_run=true` default), 610 m Cotter River `.hmc`/`.m64` builder, `QECP-87` read-only burst offload/verify, `H6-Master` EXR/Harding/CMAF/HOA-WFS `.qac` exporter, 32-material hero slice packager, and zero-prompt 36-technique PBR/cinematography + 11-guild biosphere foliage/flora/fungi/lichen/bryophyte/kelp pipeline (`AgX` over `ACES`, anti-*Liquidambar* guard, chitin-glucan fungal BSSRDF + bioluminescence). |
+| `synth_audit_capabilities` / `synth_audit_preflight` / `synth_audit_conform` / `synth_audit_vibe` / `synth_audit_run_suite` / `synth_audit_browser_check` / `synth_audit_drivers` / `synth_audit_codebase` | JavaScript-free, VibeScript-driven audit & pure-CDP browser suite (replaces Playwright/Node `.mjs` and `verify_corpus_hmc.py`): streaming `.10d`/`.hmc`/`.q42`/`.ktx2`/`.m64`/`.emf`/`.p64`/`.qac`/`.qap`/`.qar`/`.vibe` preflight, 4-stage ShEx/N3Logic/SHACL conformance, parallel sharded `.vibe` suite runner, hardware-GPU pure-CDP checks, 5 multi-runtime drivers, and tree-sitter RDF codebase auditing. |
 | `synth_update` | `check\|upgrade\|verify\|apply` signed GitHub Releases. Never overwrites a locked exe. |
 | `synth_environment_bootstrap` | Tray/studio bootstrap + LLM vault scan. |
 | `query_sparql` / `query_graph` / `ingest_ontology` / `parse_rdf` / `parse_json` / `parse_csv` / `serialize_rdf` / `get_graph_stats` / `list_ontologies` | QualiaDB graph on this same server. Internal SPARQL over admitted Q42 ontologies. No public SPARQL HTTP server. |
@@ -173,6 +175,7 @@ synth changelog inspect | set-license
 synth colab status | routines | configure | export-notebook | submit | poll | ingest | list
 synth story init | ingest | adapt-audience | bible | script | previs | burst | assemble
 synth qprod <init|status|advance|accept|seal> | cook-dag | upgrade-assets | build-cotter-watercourse | burst-offload | h6-master-export | hero-materials | auto-realism
+synth audit preflight | conform | vibe | run | check | drivers | diff | inspect | serve | capabilities | codebase
 synth update check | upgrade | verify | apply
 ```
 

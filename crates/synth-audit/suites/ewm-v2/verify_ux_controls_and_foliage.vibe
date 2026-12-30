@@ -1,0 +1,77 @@
+// Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+// Ported from webizen-website/tests/ewm-v2/verify_ux_controls_and_foliage.mjs
+// Gates: spawn Observe framing, radial orb closed on boot / opens on right-click / closes on Escape,
+// Observe WASD & wheel navigation pixel-diff, walk/drive mode switches, zero errors & egress.
+module ewm_v2_verify_ux_controls_and_foliage;
+requires [capability("capability.invoke")];
+
+let _hyg = capability.invoke("audit.preflight.hygiene", { path: "data/ewm/cartridges", assert_valid: true });
+let _snap = capability.invoke("audit.preflight.snapshot", { path: "site/pkg/native-world/webizen_world_bg.wasm", id: "wasm_ux" });
+let srv = capability.invoke("audit.server.start_static", {
+    root: "site",
+    coep: true,
+    mounts: {
+        data: "data",
+        plans: "plans",
+        evidence: "evidence",
+        artifacts: "artifacts",
+        recipes: "recipes",
+        publication: "publication/generated",
+        migration: "migration",
+        schemas: "schemas",
+        intenteco: "../eco-intent",
+        poiesis: "../poiesis",
+        humancentrichealth: "../HumanCentricHealth"
+    }
+});
+
+let br = capability.invoke("audit.browser.launch", { backend: "webgpu", headless: true, persistent_gpu_cache: true });
+let pg = capability.invoke("audit.browser.new_page", { browser: br.browser, width: 1440, height: 900 });
+let _ff = capability.invoke("audit.browser.set_fail_fast", { page: pg.page, enabled: true, origin: srv.base_url });
+let _go = capability.invoke("audit.browser.goto", { page: pg.page, url: f"{srv.base_url}/?ewm=1&backend=webgpu&webgpu-timeout=10000", wait_until: "domcontentloaded", timeout_ms: 45000 });
+let _ws = capability.invoke("audit.browser.wait_selector", { page: pg.page, selector: "canvas", state: "visible", timeout_ms: 90000 });
+let _cl_ws = capability.invoke("audit.browser.wait_selector", { page: pg.page, selector: "#creation-loader", state: "detached", timeout_ms: 90000 });
+let _rf_ws = capability.invoke("audit.browser.wait_attribute", { page: pg.page, selector: "canvas", attr: "data-rendered-frames", timeout_ms: 60000 });
+let _wt = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 5000 });
+
+// Spawn Observe view capture and scene check
+let _s_spawn = capability.invoke("audit.browser.screenshot", { page: pg.page, id: "ux_spawn", path: "evidence/ewm-v2/ux-01-spawn-observe.png" });
+let _sc_spawn = capability.invoke("audit.browser.assert_scene", { id: "ux_spawn" });
+
+// Confirm radial orb starts hidden
+let orb_init = capability.invoke("audit.browser.is_visible", { page: pg.page, selector: "#native-radial-orb" });
+let _a_orb0 = capability.invoke("audit.assert.eq", { label: "orb_closed_on_boot", left: orb_init, right: false });
+
+// Right-click canvas opens radial orb; Escape closes it cleanly
+let _rc = capability.invoke("audit.browser.click", { page: pg.page, selector: "canvas", button: "right" });
+let _w_rc = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 300 });
+let orb_after_rc = capability.invoke("audit.browser.is_visible", { page: pg.page, selector: "#native-radial-orb" });
+let _a_orb_open = capability.invoke("audit.assert.eq", { label: "orb_open_after_right_click", left: orb_after_rc, right: true });
+let _esc = capability.invoke("audit.browser.key_press", { page: pg.page, key: "Escape" });
+let _w_esc = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 300 });
+let orb_after_esc = capability.invoke("audit.browser.is_visible", { page: pg.page, selector: "#native-radial-orb" });
+let _a_orb1 = capability.invoke("audit.assert.eq", { label: "orb_closed_after_escape", left: orb_after_esc, right: false });
+
+// Observe WASD pan + wheel zoom produce visible frame diff
+let _kw = capability.invoke("audit.browser.key_press", { page: pg.page, key: "w" });
+let _kd = capability.invoke("audit.browser.key_press", { page: pg.page, key: "d" });
+let _wh = capability.invoke("audit.browser.mouse_wheel", { page: pg.page, dx: 0.0, dy: -360.0 });
+let _w_nav = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 800 });
+let _s_nav = capability.invoke("audit.browser.screenshot", { page: pg.page, id: "ux_nav", path: "evidence/ewm-v2/ux-02-observe-nav.png" });
+let _diff_nav = capability.invoke("audit.browser.diff_screenshots", { before: "ux_spawn", after: "ux_nav", threshold: 6, min_diff: 0.005 });
+
+// Switch to Walk and Drive modes
+let _c_walk = capability.invoke("audit.browser.click", { page: pg.page, selector: "#native-mode-walk" });
+let _w_walk = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 800 });
+let _s_walk = capability.invoke("audit.browser.screenshot", { page: pg.page, id: "ux_walk", path: "evidence/ewm-v2/ux-03-walk.png" });
+let _c_drive = capability.invoke("audit.browser.click", { page: pg.page, selector: "#native-mode-drive" });
+let _w_drive = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 800 });
+let _s_drive = capability.invoke("audit.browser.screenshot", { page: pg.page, id: "ux_drive", path: "evidence/ewm-v2/ux-04-drive.png" });
+
+let _ze = capability.invoke("audit.browser.assert_zero_errors", { page: pg.page, min_http_status: 400 });
+let _zg = capability.invoke("audit.browser.assert_zero_egress", { page: pg.page, base_origin: srv.base_url });
+
+let _cp = capability.invoke("audit.browser.close_page", { page: pg.page });
+let _cb = capability.invoke("audit.browser.close", { browser: br.browser });
+let _zr = capability.invoke("audit.preflight.verify_unchanged", { id: "wasm_ux" });
+let _cs = capability.invoke("audit.server.stop", { server: srv.server });
