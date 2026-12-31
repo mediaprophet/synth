@@ -1688,7 +1688,7 @@ pub fn vibe_to_json(v: &Value) -> JsonValue {
         Value::U64(n) => json!(*n),
         Value::F64(f) => json!(*f),
         Value::String(s) | Value::Iri(s) | Value::Blank(s) | Value::Var(s) => JsonValue::String(s.clone()),
-        Value::Prefixed(p, l) => JsonValue::String(format!("{p}:{l}")),
+        Value::Prefixed(pair) => JsonValue::String(format!("{}:{}", pair.0, pair.1)),
         Value::List(xs) => JsonValue::Array(xs.iter().map(vibe_to_json).collect()),
         Value::Record(map) => {
             let mut out = serde_json::Map::new();
