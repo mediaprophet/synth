@@ -8,6 +8,7 @@ pub mod codebase;
 pub mod conformance;
 pub mod driver;
 pub mod imaging;
+pub mod neuro_symbolic_tracks;
 pub mod portal_probe;
 pub mod rdf;
 pub mod runner;
@@ -26,9 +27,13 @@ pub use conformance::{
     run_conformance, run_receipt_conformance, ConformancePack, ConformanceReport, ForensicDefect,
 };
 pub use driver::{list_driver_catalog, AuditDriver, DriverCapabilities, DriverInfo, DriverKind};
+pub use neuro_symbolic_tracks::{
+    format_suite_table, run_all_tracks, run_single_track, run_tracks_with_roots, MetricEntry,
+    NeuroSymbolicSuiteReport, TrackReport, TrackStatus, NEURO_SYMBOLIC_TRACKS_SCHEMA,
+};
 pub use runner::{
-    discover_vibe_scripts, export_junit_xml, export_sarif_2_1, run_vibe_suite, SuiteCaseResult,
-    SuiteCaseStatus, SuiteRunReport, SuiteRunnerConfig,
+    discover_vibe_scripts, export_junit_xml, export_sarif_2_1, run_neuro_symbolic_suite,
+    run_vibe_suite, SuiteCaseResult, SuiteCaseStatus, SuiteRunReport, SuiteRunnerConfig,
 };
 pub use telemetry_contract::{
     FrameTimingHistogram, GpuNegotiationInfo, RenderSceneCounters, TelemetryGatePolicy,

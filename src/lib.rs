@@ -11,6 +11,7 @@ pub mod changelog_licensing;
 pub mod cli;
 pub mod h6_master_export;
 mod host;
+pub mod inverse_polish;
 pub mod mcp_full;
 pub mod model_validation;
 pub mod my_agents_provenance;

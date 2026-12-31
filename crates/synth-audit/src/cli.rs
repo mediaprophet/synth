@@ -193,6 +193,17 @@ pub enum Cmd {
         #[arg(long)]
         json: bool,
     },
+    /// Run the 5-track neuro-symbolic benchmark harness (SOL, conservation, RLVR, .p64, authoring).
+    NeuroSymbolic {
+        /// Optional single track selector (`1..=5`). Runs all 5 tracks when omitted.
+        #[arg(long)]
+        track: Option<u8>,
+        /// Additional directories scanned for `.wgsl`/`.wesl` raymarch step caps.
+        #[arg(long = "shader-root")]
+        shader_roots: Vec<PathBuf>,
+        #[arg(long)]
+        json: bool,
+    },
     /// Clear persistent Chromium GPU shader cache (~/.cache/synth-audit-gpu).
     CacheClear,
     /// Codebase RDF/tree-sitter auditing commands.
@@ -740,6 +751,22 @@ pub fn execute_cli(cli: Cli) -> Result<(Value, Vec<PathBuf>)> {
                 .collect();
             Ok((json!({ "count": list.len(), "capabilities": list }), Vec::new()))
         }
+        Cmd::NeuroSymbolic {
+            track,
+            shader_roots,
+            ..
+        } => {
+            let rep = crate::runner::run_neuro_symbolic_suite(&shader_roots, track)?;
+            let val = serde_json::to_value(&rep)?;
+            if !rep.passed {
+                bail!(
+                    "neuro-symbolic harness failed ({}/{} tracks passed): {val}",
+                    rep.tracks_passed,
+                    rep.tracks_total
+                );
+            }
+            Ok((val, Vec::new()))
+        }
         Cmd::CacheClear => {
             let dir = clear_gpu_cache(None)?;
             Ok((json!({ "cleared": true, "path": dir.display().to_string() }), Vec::new()))
@@ -953,8 +980,10 @@ pub fn run(cli: Cli) -> Result<()> {
             | Cmd::Diff { json: true, .. }
             | Cmd::Inspect { json: true, .. }
             | Cmd::Capabilities { json: true }
+            | Cmd::NeuroSymbolic { json: true, .. }
     );
     let is_caps_text = matches!(&cli.cmd, Cmd::Capabilities { json: false });
+    let is_ns_table = matches!(&cli.cmd, Cmd::NeuroSymbolic { json: false, .. });
     let (val, written) = execute_cli(cli)?;
     for p in written {
         if !as_json {
@@ -967,6 +996,10 @@ pub fn run(cli: Cli) -> Result<()> {
         for (id, d) in AUDIT_CAPABILITIES {
             println!("{id:<36} {d}");
         }
+    } else if is_ns_table {
+        let rep: crate::neuro_symbolic_tracks::NeuroSymbolicSuiteReport =
+            serde_json::from_value(val)?;
+        print!("{}", crate::neuro_symbolic_tracks::format_suite_table(&rep));
     } else {
         println!("{}", serde_json::to_string_pretty(&val)?);
     }
@@ -1002,5 +1035,31 @@ mod tests {
         assert!(execute_cli_args(&["serve".into(), dir.to_string_lossy().into()]).is_err());
         assert!(execute_cli_args(&["unknown-subcommand".into()]).is_err());
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn execute_cli_args_runs_neuro_symbolic_tracks() {
+        let all = execute_cli_args(&["neuro-symbolic".into(), "--json".into()]).unwrap();
+        assert_eq!(all["schema"], "synth.neuro-symbolic-tracks/v1");
+        assert_eq!(all["tracks_total"], 5);
+        assert_eq!(all["passed"], true);
+
+        let one = execute_cli_args(&[
+            "neuro-symbolic".into(),
+            "--track".into(),
+            "1".into(),
+            "--json".into(),
+        ])
+        .unwrap();
+        assert_eq!(one["tracks_total"], 1);
+        assert_eq!(one["tracks"][0]["track_id"], 1);
+
+        assert!(execute_cli_args(&[
+            "neuro-symbolic".into(),
+            "--track".into(),
+            "9".into(),
+            "--json".into(),
+        ])
+        .is_err());
     }
 }

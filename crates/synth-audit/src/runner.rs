@@ -327,6 +327,19 @@ pub fn run_vibe_suite(cfg: &SuiteRunnerConfig) -> Result<SuiteRunReport> {
     })
 }
 
+/// Run the 5-track neuro-symbolic evaluation harness through the suite runner API.
+pub fn run_neuro_symbolic_suite(
+    shader_roots: &[PathBuf],
+    track_filter: Option<u8>,
+) -> Result<crate::neuro_symbolic_tracks::NeuroSymbolicSuiteReport> {
+    let roots = if shader_roots.is_empty() {
+        crate::neuro_symbolic_tracks::default_shader_roots()
+    } else {
+        shader_roots.to_vec()
+    };
+    crate::neuro_symbolic_tracks::run_tracks_with_roots(&roots, track_filter)
+}
+
 fn xml_escape(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     for ch in input.chars() {
