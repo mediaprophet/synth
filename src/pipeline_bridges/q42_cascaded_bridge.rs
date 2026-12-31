@@ -26,10 +26,8 @@ fn pack_f32(v: f32) -> u64 { INLINE_TAG_FLOAT | (v.to_bits() as u64 & INLINE_VAL
 
 fn parse_u64_hex_or_dec(raw: &str) -> Option<u64> {
     if let Some(hex) = raw.strip_prefix("0x").or_else(|| raw.strip_prefix("0X")) {
-        (!hex.is_empty()).then(|| u64::from_str_radix(hex, 16).ok()).flatten()
-    } else if !raw.is_empty() && raw.bytes().all(|b| b.is_ascii_digit()) {
-        raw.parse::<u64>().ok()
-    } else { None }
+        (!hex.is_empty() && hex.bytes().all(|b| b.is_ascii_hexdigit())).then(|| u64::from_str_radix(hex, 16).ok()).flatten()
+    } else if !raw.is_empty() && raw.bytes().all(|b| b.is_ascii_digit()) { raw.parse::<u64>().ok() } else { None }
 }
 
 fn param_is_valid(key: &str, val: f32) -> bool {
@@ -192,7 +190,9 @@ impl SynthWorkingMemory {
                 if (q.object & MSB_FLAG) != 0 || (q.object & INLINE_TAG_MASK) != INLINE_TAG_FLOAT || (q.object & INLINE_VALUE_MASK) > u32::MAX as u64 {
                     return Err(format!("invalid energyRatio float encoding for {:#x}", q.subject));
                 }
-                e.2 = Some(f32::from_bits((q.object & INLINE_VALUE_MASK) as u32));
+                let er = f32::from_bits((q.object & INLINE_VALUE_MASK) as u32);
+                if !er.is_finite() || !(0.0..=1.0).contains(&er) { return Err(format!("energyRatio {er} out of [0, 1] for {:#x}", q.subject)); }
+                e.2 = Some(er);
             }
         }
         for (subject, (frame, unit, energy)) in grouped {
@@ -474,25 +474,24 @@ fn fs_main(@location(0) n: vec3<f32>, @location(1) v: vec3<f32>) -> @location(0)
         assert!(!decode_q42_cascaded("@nquin e1 p1 o1 clock=oops foo=bar").rejected_subgraphs.is_empty());
         assert!(decode_q42_cascaded("@nquin e1 0X10 0X20 ctx=0X01 clock=5").rejected_subgraphs.is_empty());
         assert!(!decode_q42_cascaded("@nquin e1 0XZZ 0X20").rejected_subgraphs.is_empty());
+        assert!(!decode_q42_cascaded("@nquin e1 0x+10 0X20").rejected_subgraphs.is_empty());
         assert!(!decode_q42_cascaded("@nquin e1 p1 o1 parity=0XDEAD").rejected_subgraphs.is_empty());
     }
-
     #[test]
     fn working_memory_guards_and_honest_full_pbr_compression() {
         let mut mem = SynthWorkingMemory::new();
         mem.apply_turn_draft(1, "@node river frame=WorldSpace unit=m.s-1 loop_max=31 depth_read=false conserve=true energy_ratio=0.95").unwrap();
         assert!(mem.apply_turn_draft(2, "@node river frame=ViewSpace unit=m.s-1 loop_max=31 depth_read=false conserve=true").is_err());
         assert!(mem.apply_turn_draft(2, "@node d frame=WorldSpace unit=m.s-1 loop_max=31 depth_read=false conserve=true\n@node d frame=ViewSpace unit=m.s-1 loop_max=31 depth_read=false conserve=true").is_err());
-        let bad_pad_er = format!("@nquin r {P_SYNTH_ENERGY:#x} {:#x}", pack_f32(0.5) | (1u64 << 40));
-        assert!(mem.apply_turn_draft(2, &bad_pad_er).is_err());
+        assert!(mem.apply_turn_draft(2, &format!("@nquin r {P_SYNTH_ENERGY:#x} {:#x}", pack_f32(0.5) | (1u64 << 40))).is_err());
+        for bad_er in [2.0f32, f32::NAN, -0.5f32] {
+            assert!(mem.apply_turn_draft(2, &format!("@nquin r {P_SYNTH_ENERGY:#x} {:#x}", pack_f32(bad_er))).is_err(), "accepted {bad_er}");
+        }
         let full_pbr_mut = "@node rock_pbr target=rock.wgsl frame=WorldSpace unit=W.sr-1.m-2.nm-1 steps=16 loop_max=31 depth_read=false conserve=true\n\
 @set rock_pbr rough=0.22 metal=0.04 coat=0.6 coat_ior=1.52 moisture=0.82";
-        let full_ratio = token_compression_ratio(PBR_WGSL_FIXTURE, full_pbr_mut);
-        let delta_ratio = token_compression_ratio(PBR_WGSL_FIXTURE, "@set rock rough=0.22 metal=0.04 coat=0.6 coat_ior=1.52 moisture=0.82");
-        eprintln!("synth PBR full={full_ratio:.2}x delta={delta_ratio:.2}x (raw_tok={} full_tok={} delta_tok={})",
-            estimate_token_count(PBR_WGSL_FIXTURE), estimate_token_count(full_pbr_mut),
-            estimate_token_count("@set rock rough=0.22 metal=0.04 coat=0.6 coat_ior=1.52 moisture=0.82"));
-        assert!(full_ratio >= 10.0, "full PBR compression {full_ratio:.2}x < 10.0x");
-        assert!(delta_ratio >= 10.0, "delta PBR compression {delta_ratio:.2}x < 10.0x");
+        let (full_r, delta_r) = (token_compression_ratio(PBR_WGSL_FIXTURE, full_pbr_mut), token_compression_ratio(PBR_WGSL_FIXTURE, "@set rock rough=0.22 metal=0.04 coat=0.6 coat_ior=1.52 moisture=0.82"));
+        eprintln!("synth PBR full={full_r:.2}x delta={delta_r:.2}x (raw_tok={} full_tok={} delta_tok={})",
+            estimate_token_count(PBR_WGSL_FIXTURE), estimate_token_count(full_pbr_mut), estimate_token_count("@set rock rough=0.22 metal=0.04 coat=0.6 coat_ior=1.52 moisture=0.82"));
+        assert!(full_r >= 10.0 && delta_r >= 10.0, "full={full_r:.2}x delta={delta_r:.2}x");
     }
 }
