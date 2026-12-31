@@ -192,6 +192,7 @@ impl SynthWorkingMemory {
                 }
                 let er = f32::from_bits((q.object & INLINE_VALUE_MASK) as u32);
                 if !er.is_finite() || !(0.0..=1.0).contains(&er) { return Err(format!("energyRatio {er} out of [0, 1] for {:#x}", q.subject)); }
+                if e.2.is_some_and(|prev| prev.to_bits() != er.to_bits()) { return Err(format!("intra-turn energyRatio conflict for {:#x}", q.subject)); }
                 e.2 = Some(er);
             }
         }
@@ -255,19 +256,22 @@ pub fn decode_q42_cascaded(draft: &str) -> BridgeDecodeOutcome {
 }
 
 fn decode_node_line<'a>(s: u64, toks: impl Iterator<Item = &'a str>, actions: &mut Vec<BridgeRepairAction>, violations: &mut Vec<BridgeViolation>, emitted: &mut Vec<NQuin>) {
-    let (mut frame, mut unit, mut steps, mut loop_max) = (None, None, None, None);
+    let (mut frame, mut unit, mut steps, mut loop_max, mut seen) = (None, None, None, None, 0u8);
     let (mut depth_read, mut conserve, mut energy) = (None, None, None);
     for kv in toks {
         let Some((k, v)) = kv.split_once('=') else { violations.push(BridgeViolation::SyntaxError(format!("bad '{kv}'"))); continue; };
+        let bit = match k { "target" => 1, "frame" => 2, "unit" => 4, "steps" => 8, "loop_max" => 16, "depth_read" => 32, "conserve" => 64, "energy_ratio" => 128, _ => 0 };
+        if bit != 0 && (seen & bit) != 0 { violations.push(BridgeViolation::SyntaxError(format!("duplicate @node field '{k}'"))); continue; }
+        seen |= bit;
         match k {
             "target" if !v.is_empty() => {}
             "frame" => match BridgeFrame::parse(v) {
                 Some((f, alias)) => { frame = Some(f); if alias { actions.push(BridgeRepairAction::NormalizedFrameAlias(f)); } }
-                None => violations.push(BridgeViolation::SyntaxError(format!("unknown frame '{v}'"))),
+                None => { frame = None; violations.push(BridgeViolation::SyntaxError(format!("unknown frame '{v}'"))); }
             },
             "unit" => match BridgeSiUnit::parse(v) {
                 Some((u, alias)) => { unit = Some(u); if alias { actions.push(BridgeRepairAction::NormalizedUnitAlias(u)); } }
-                None => violations.push(BridgeViolation::SyntaxError(format!("unknown unit '{v}'"))),
+                None => { unit = None; violations.push(BridgeViolation::SyntaxError(format!("unknown unit '{v}'"))); }
             },
             "steps" => match v.parse::<u32>() {
                 Ok(n) if n > HARD_MAX_RAYMARCH_STEPS => { actions.push(BridgeRepairAction::ClampedRaymarchSteps { from: n, to: HARD_MAX_RAYMARCH_STEPS }); steps = Some(HARD_MAX_RAYMARCH_STEPS); }
@@ -311,9 +315,12 @@ fn decode_node_line<'a>(s: u64, toks: impl Iterator<Item = &'a str>, actions: &m
 }
 
 fn decode_bind_line<'a>(s: u64, toks: impl Iterator<Item = &'a str>, actions: &mut Vec<BridgeRepairAction>, violations: &mut Vec<BridgeViolation>, emitted: &mut Vec<NQuin>) {
-    let (mut sf, mut df, mut su, mut du, mut tx) = (None, None, None, None, None::<&str>);
+    let (mut sf, mut df, mut su, mut du, mut tx, mut seen) = (None, None, None, None, None::<&str>, 0u16);
     for kv in toks {
         let Some((k, v)) = kv.split_once('=') else { violations.push(BridgeViolation::SyntaxError(format!("bad '{kv}'"))); continue; };
+        let mask = match k { "src" => 1, "dst" => 2, "transform" => 4, "op" => 8, "src_frame" => 16, "dst_frame" => 32, "frame" => 48, "src_unit" => 64, "dst_unit" => 128, "unit" => 192, _ => 0 };
+        if mask != 0 && (seen & mask) != 0 { violations.push(BridgeViolation::SyntaxError(format!("duplicate @bind field '{k}'"))); continue; }
+        seen |= mask;
         match k {
             "src" | "dst" if !v.is_empty() => {}
             "op" if matches!(v, "pass" | "copy" | "add" | "sub" | "mul" | "div") => {}
@@ -353,12 +360,17 @@ fn decode_bind_line<'a>(s: u64, toks: impl Iterator<Item = &'a str>, actions: &m
 }
 
 fn decode_set_line<'a>(s: u64, toks: impl Iterator<Item = &'a str>, violations: &mut Vec<BridgeViolation>, emitted: &mut Vec<NQuin>) {
+    let mut count = 0usize;
     for kv in toks {
+        count += 1;
         match kv.split_once('=').and_then(|(k, v)| v.parse::<f32>().ok().map(|f| (k, f))) {
             Some((k, f)) if param_is_valid(k, f) => emitted.push(seal_nquin(s, q_hash(&format!("urn:qualia:q42:mut:param:{k}")), pack_f32(f), C_SYNTH_MUTATION, 0)),
             Some((k, f)) => violations.push(BridgeViolation::ConservationViolation(format!("{k}={f}"))),
             None => violations.push(BridgeViolation::SyntaxError(format!("bad @set '{kv}'"))),
         }
+    }
+    if count == 0 {
+        violations.push(BridgeViolation::SyntaxError("@set requires key=value".into()));
     }
 }
 
@@ -415,83 +427,6 @@ pub fn token_compression_ratio(raw_wgsl: &str, q42_mutation: &str) -> f64 {
     if q == 0 { 0.0 } else { estimate_token_count(raw_wgsl) as f64 / q as f64 }
 }
 
+
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    const PBR_WGSL_FIXTURE: &str = r#"
-struct PbrUniforms { base_color: vec4<f32>, roughness: f32, metallic: f32, coat_weight: f32, coat_ior: f32, moisture: f32, _p0: f32, _p1: f32, _p2: f32 };
-@group(0) @binding(0) var<uniform> mat: PbrUniforms;
-@group(0) @binding(1) var<storage, read> lights: array<vec4<f32>>;
-fn distribution_ggx(ndh: f32, rough: f32) -> f32 {
-    let a = rough * rough; let a2 = a * a; let denom = (ndh * ndh) * (a2 - 1.0) + 1.0;
-    return a2 / max(3.14159265 * denom * denom, 0.0001);
-}
-fn geometry_schlick_ggx(ndv: f32, rough: f32) -> f32 {
-    let r = rough + 1.0; let k = (r * r) * 0.125; return ndv / max(ndv * (1.0 - k) + k, 0.0001);
-}
-fn fresnel_schlick(ct: f32, f0: vec3<f32>) -> vec3<f32> {
-    let t = clamp(1.0 - ct, 0.0, 1.0); let t2 = t * t; return f0 + (vec3<f32>(1.0) - f0) * (t2 * t2 * t);
-}
-fn eval_openpbr(n: vec3<f32>, v: vec3<f32>, l: vec3<f32>) -> vec3<f32> {
-    let h = normalize(v + l); let ndl = max(dot(n, l), 0.0); let ndv = max(dot(n, v), 0.0001);
-    let ndh = max(dot(n, h), 0.0); let wet_dark = mix(1.0, 0.48, mat.moisture);
-    let rough_eff = mix(mat.roughness, 0.06, mat.moisture);
-    let f0d = vec3<f32>(pow((mat.coat_ior - 1.0) / (mat.coat_ior + 1.0), 2.0));
-    let f0 = mix(f0d, mat.base_color.xyz, mat.metallic);
-    let d = distribution_ggx(ndh, rough_eff); let g = geometry_schlick_ggx(ndv, rough_eff) * geometry_schlick_ggx(ndl, rough_eff);
-    let f = fresnel_schlick(max(dot(h, v), 0.0), f0); let spec = (d * g * f) / max(4.0 * ndv * ndl, 0.0001);
-    let diff = (vec3<f32>(1.0) - f) * (1.0 - mat.metallic) * mat.base_color.xyz * wet_dark * 0.31830989;
-    let coat_d = distribution_ggx(ndh, 0.04); let coat_g = geometry_schlick_ggx(ndv, 0.04) * geometry_schlick_ggx(ndl, 0.04);
-    let coat_f = fresnel_schlick(max(dot(h, v), 0.0), f0d) * mat.coat_weight;
-    let coat_spec = (coat_d * coat_g * coat_f) / max(4.0 * ndv * ndl, 0.0001);
-    return ((diff + spec) * (vec3<f32>(1.0) - coat_f) + coat_spec) * ndl;
-}
-@fragment
-fn fs_main(@location(0) n: vec3<f32>, @location(1) v: vec3<f32>) -> @location(0) vec4<f32> {
-    let l = normalize(lights[0].xyz); return vec4<f32>(eval_openpbr(normalize(n), normalize(v), l), 1.0);
-}
-"#;
-
-    #[test]
-    fn cascaded_decode_isolates_repair_and_fails_closed() {
-        let draft = "@node sky frame=WorldSpace unit=W.sr-1.m-2.nm-1 steps=16 loop_max=31 depth_read=false conserve=true\n\
-@node mist frame=world unit=spectral_radiance steps=48 loop_max=512\n\
-@set rock rough=0.35 moisture=0.82 coat_ior=1.52\n";
-        let res = decode_q42_cascaded(draft);
-        assert!(!res.full_graph_redecoded);
-        assert_eq!(res.untouched_subgraphs, vec!["sky", "rock"]);
-        assert_eq!(res.repaired_subgraphs.len(), 1);
-        assert!(res.repaired_subgraphs[0].1.contains(&BridgeRepairAction::ClampedLoopBound { from: 512, to: HARD_MAX_LOOP_BOUND }));
-        assert!(res.rejected_subgraphs.is_empty());
-        assert!(res.nquins.iter().all(|q| q.verify_ecc_parity()));
-        assert!(!decode_q42_cascaded("@set rock coat_ior=0.5").rejected_subgraphs.is_empty());
-        assert!(!decode_q42_cascaded("@set rock albedo=1.5").rejected_subgraphs.is_empty());
-        assert!(!decode_q42_cascaded("@set rock temp=-1.0").rejected_subgraphs.is_empty());
-        assert!(!decode_q42_cascaded("@set fluid dt=0.0 visc=-0.1 density=0.0").rejected_subgraphs.is_empty());
-        assert!(!decode_q42_cascaded("@bind b src_frame=Mars dst_frame=WorldSpace bad=1 transform=").rejected_subgraphs.is_empty());
-        assert!(!decode_q42_cascaded("@node n bad_key=1").rejected_subgraphs.is_empty());
-        assert!(!decode_q42_cascaded("@nquin e1 p1 o1 clock=oops foo=bar").rejected_subgraphs.is_empty());
-        assert!(decode_q42_cascaded("@nquin e1 0X10 0X20 ctx=0X01 clock=5").rejected_subgraphs.is_empty());
-        assert!(!decode_q42_cascaded("@nquin e1 0XZZ 0X20").rejected_subgraphs.is_empty());
-        assert!(!decode_q42_cascaded("@nquin e1 0x+10 0X20").rejected_subgraphs.is_empty());
-        assert!(!decode_q42_cascaded("@nquin e1 p1 o1 parity=0XDEAD").rejected_subgraphs.is_empty());
-    }
-    #[test]
-    fn working_memory_guards_and_honest_full_pbr_compression() {
-        let mut mem = SynthWorkingMemory::new();
-        mem.apply_turn_draft(1, "@node river frame=WorldSpace unit=m.s-1 loop_max=31 depth_read=false conserve=true energy_ratio=0.95").unwrap();
-        assert!(mem.apply_turn_draft(2, "@node river frame=ViewSpace unit=m.s-1 loop_max=31 depth_read=false conserve=true").is_err());
-        assert!(mem.apply_turn_draft(2, "@node d frame=WorldSpace unit=m.s-1 loop_max=31 depth_read=false conserve=true\n@node d frame=ViewSpace unit=m.s-1 loop_max=31 depth_read=false conserve=true").is_err());
-        assert!(mem.apply_turn_draft(2, &format!("@nquin r {P_SYNTH_ENERGY:#x} {:#x}", pack_f32(0.5) | (1u64 << 40))).is_err());
-        for bad_er in [2.0f32, f32::NAN, -0.5f32] {
-            assert!(mem.apply_turn_draft(2, &format!("@nquin r {P_SYNTH_ENERGY:#x} {:#x}", pack_f32(bad_er))).is_err(), "accepted {bad_er}");
-        }
-        let full_pbr_mut = "@node rock_pbr target=rock.wgsl frame=WorldSpace unit=W.sr-1.m-2.nm-1 steps=16 loop_max=31 depth_read=false conserve=true\n\
-@set rock_pbr rough=0.22 metal=0.04 coat=0.6 coat_ior=1.52 moisture=0.82";
-        let (full_r, delta_r) = (token_compression_ratio(PBR_WGSL_FIXTURE, full_pbr_mut), token_compression_ratio(PBR_WGSL_FIXTURE, "@set rock rough=0.22 metal=0.04 coat=0.6 coat_ior=1.52 moisture=0.82"));
-        eprintln!("synth PBR full={full_r:.2}x delta={delta_r:.2}x (raw_tok={} full_tok={} delta_tok={})",
-            estimate_token_count(PBR_WGSL_FIXTURE), estimate_token_count(full_pbr_mut), estimate_token_count("@set rock rough=0.22 metal=0.04 coat=0.6 coat_ior=1.52 moisture=0.82"));
-        assert!(full_r >= 10.0 && delta_r >= 10.0, "full={full_r:.2}x delta={delta_r:.2}x");
-    }
-}
+mod tests;
