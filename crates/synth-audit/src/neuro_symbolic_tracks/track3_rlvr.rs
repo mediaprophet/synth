@@ -51,10 +51,44 @@ pub struct ParsedAuraMutation {
     pub assignments: Vec<(String, String)>,
 }
 
-/// Parse and validate a template-backed `select [ <selector> ] apply aura { ... }` mutation
-/// requiring explicit `bind = ...;` declarations and `param = value;` assignments.
+fn is_forbidden_aura_char(ch: char) -> bool {
+    ch.is_control()
+        || matches!(
+            ch,
+            '\n' | '\r' | '\u{000B}' | '\u{000C}' | '\u{0085}' | '\u{2028}' | '\u{2029}'
+                | '\u{061C}' | '\u{200B}'..='\u{200F}' | '\u{202A}'..='\u{202E}'
+                | '\u{2066}'..='\u{2069}' | '\u{FEFF}'
+        )
+}
+
+fn has_valid_unit_if_numeric(val: &str) -> bool {
+    let first = val.chars().next();
+    if !matches!(first, Some('0'..='9' | '+' | '-')) {
+        return true; // Symbolic enum token (e.g. `BK7`).
+    }
+    let idx = val
+        .find(|c: char| !(c.is_ascii_digit() || c == '.' || c == '+' || c == '-'))
+        .unwrap_or(val.len());
+    let unit = val[idx..].trim();
+    !unit.is_empty()
+}
+
+/// Parse and validate a **template-level** `.q42` / VibeScript mutation block:
+/// `select [ <selector> ] apply aura { bind = ...; <param> = <value_with_SI_unit>; ... }`.
+///
+/// Dialect distinction:
+/// - **Template-level (this parser, Track 3):** requires explicit `bind = ...;` input
+///   declarations and explicit SI/typed unit annotations on numeric parameters (`[1]`, `nm`, `px`).
+/// - **Instance-level (`synth::inverse_polish::vibe_delta_emit`):** emits pre-bound
+///   `surface.*` uniform deltas without a `bind` clause (bindings are fixed by the scene slot).
 pub fn parse_q42_aura_mutation(src: &str) -> Result<ParsedAuraMutation, String> {
     let trimmed = src.trim();
+    if trimmed.chars().any(is_forbidden_aura_char) {
+        return Err("control, line-break, or bidi/Cf char forbidden in aura mutation".to_string());
+    }
+    if trimmed.contains("/*") || trimmed.contains("*/") || trimmed.contains("//") {
+        return Err("comment delimiter forbidden in aura mutation".to_string());
+    }
     let rest = trimmed
         .strip_prefix("select [")
         .ok_or_else(|| "mutation must start with `select [`".to_string())?;
@@ -62,8 +96,8 @@ pub fn parse_q42_aura_mutation(src: &str) -> Result<ParsedAuraMutation, String> 
         .split_once("] apply aura {")
         .ok_or_else(|| "missing `] apply aura {` block header".to_string())?;
     let selector = raw_sel.trim();
-    if selector.is_empty() {
-        return Err("selector must not be empty".to_string());
+    if selector.is_empty() || selector.contains('[') || selector.contains(']') {
+        return Err("selector must be non-empty and bracket-free".to_string());
     }
     let body = after_sel
         .strip_suffix('}')
@@ -88,6 +122,9 @@ pub fn parse_q42_aura_mutation(src: &str) -> Result<ParsedAuraMutation, String> 
                 bindings.push(b.to_string());
             }
         } else {
+            if !has_valid_unit_if_numeric(val) {
+                return Err(format!("numeric parameter `{key}` missing SI/typed unit annotation in `{val}`"));
+            }
             assignments.push((key.to_string(), val.to_string()));
         }
     }

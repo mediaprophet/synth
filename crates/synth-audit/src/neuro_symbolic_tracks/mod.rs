@@ -12,6 +12,7 @@ pub mod track2_conservation;
 pub mod track3_rlvr;
 pub mod track4_p64_throughput;
 pub mod track5_authoring;
+pub mod wgsl_step_scan;
 
 use std::fmt::Write as _;
 use std::path::PathBuf;
@@ -290,5 +291,34 @@ mod tests {
         assert_eq!(ok.selector, "basalt");
         assert_eq!(ok.bindings, vec!["mat", "cam"]);
         assert_eq!(ok.assignments, vec![("moisture".to_string(), "0.82[1]".to_string())]);
+    }
+
+    #[test]
+    fn r2_regressions_wgsl_bypasses_and_aura_safety() {
+        let bypasses = [
+            "/* unclosed\nfor (var step = 0u; step < 64u; step += 1u) {}",
+            "const a = 0u; const MAX_STEPS: u32 = 64u;",
+            "const MAX_STEPS: u32 = 0x40u;",
+            "while (step < 0x40u) { step += 1u; }",
+            "for (var step = 0u; step < (64u); step += 1u) {}",
+            "const MAX_STEPS = u32 (64u);",
+            "for (var step = 0u; step < 64\t; step += 1u) {}",
+            "for (var step = 0u; 64u > step; step += 1u) {}",
+            "for (var step = 0u; 64u >= step; step += 1u) {}",
+            "for (var step = 0u; 31u >= step; step += 1u) {}",
+            "for (var step = 0u;\n step < 64u;\n step += 1u) {}",
+            "while (\n 0x40u > step\n) { step += 1u; }",
+        ];
+        for src in bypasses {
+            assert!(scan_shader_max_steps(src).is_err(), "expected fail-closed reject for: {src:?}");
+        }
+        assert_eq!(
+            scan_shader_max_steps("for (var step = 0u;\n 31u > step;\n step += 1u) {}"),
+            Ok(Some(31))
+        );
+        // Track 3 advisory: reject bidi/comment/missing-unit mutations
+        assert!(parse_q42_aura_mutation("select [ ba\u{202E}salt ] apply aura { bind = mat; moisture = 0.8[1]; }").is_err());
+        assert!(parse_q42_aura_mutation("select [ basalt /* x */ ] apply aura { bind = mat; moisture = 0.8[1]; }").is_err());
+        assert!(parse_q42_aura_mutation("select [ basalt ] apply aura { bind = mat; moisture = 0.8; }").is_err());
     }
 }

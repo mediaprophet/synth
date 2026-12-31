@@ -16,10 +16,10 @@ use std::time::Instant;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
+use super::wgsl_step_scan;
 use super::{MetricEntry, TrackReport, TrackStatus};
 
-/// Hard TDR raymarch step cap enforced across Etalon and Synth shaders.
-pub const MAX_RAYMARCH_STEPS_CAP: u32 = 31;
+pub use wgsl_step_scan::{scan_shader_max_steps, MAX_RAYMARCH_STEPS_CAP};
 /// Conservative desktop/mobile shared-local-memory ceiling (32 KiB).
 pub const SLM_DEVICE_CAP_BYTES: u32 = 32_768;
 /// RDNA VGPR constants aligned with `etalon-wgsl-forge::autodiff::register_checkpoint`.
@@ -51,124 +51,6 @@ pub fn rdna_waves_per_simd(vgprs: u16, pool_per_simd: u16, granularity: u16, max
         return max_waves;
     }
     (pool_per_simd / aligned).min(max_waves)
-}
-
-/// Strip WGSL line (`//`) and nested block (`/* ... */`) comments while preserving UTF-8.
-fn strip_wgsl_comments(src: &str) -> String {
-    let mut out = String::with_capacity(src.len());
-    let mut chars = src.char_indices().peekable();
-    let mut depth = 0usize;
-    while let Some((_, ch)) = chars.next() {
-        if depth == 0 && ch == '/' && chars.peek().is_some_and(|&(_, n)| n == '/') {
-            chars.next();
-            while let Some(&(_, c)) = chars.peek() {
-                if c == '\n' {
-                    break;
-                }
-                chars.next();
-            }
-        } else if ch == '/' && chars.peek().is_some_and(|&(_, n)| n == '*') {
-            chars.next();
-            depth += 1;
-        } else if depth > 0 && ch == '*' && chars.peek().is_some_and(|&(_, n)| n == '/') {
-            chars.next();
-            depth -= 1;
-        } else if depth == 0 {
-            out.push(ch);
-        }
-    }
-    out
-}
-
-fn parse_leading_u32(s: &str) -> Option<u32> {
-    let mut t = s.trim_start();
-    if let Some(inner) = t.strip_prefix("u32(").or_else(|| t.strip_prefix("i32(")) {
-        t = inner.trim_start();
-    }
-    let end = t.find(|c: char| !c.is_ascii_digit()).unwrap_or(t.len());
-    if end == 0 {
-        return None;
-    }
-    let suffix = &t[end..];
-    if suffix.is_empty()
-        || suffix.starts_with('u')
-        || suffix.starts_with('U')
-        || suffix.starts_with('i')
-        || suffix.starts_with('I')
-        || suffix.starts_with(';')
-        || suffix.starts_with(')')
-        || suffix.starts_with(',')
-        || suffix.starts_with(' ')
-    {
-        t[..end].parse::<u32>().ok()
-    } else {
-        None
-    }
-}
-
-fn is_generic_type_lt(before_lt: &str) -> bool {
-    let ident_rev: String = before_lt
-        .trim_end()
-        .chars()
-        .rev()
-        .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
-        .collect();
-    let ident: String = ident_rev.chars().rev().collect();
-    let low = ident.to_ascii_lowercase();
-    matches!(
-        low.as_str(),
-        "vec2" | "vec3" | "vec4" | "mat2x2" | "mat3x3" | "mat4x4" | "array" | "var" | "ptr"
-            | "atomic" | "texture_1d" | "texture_2d" | "texture_3d" | "texture_cube"
-            | "texture_storage_2d" | "texture_depth_2d" | "texture_multisampled_2d"
-    )
-}
-
-/// Scan a WGSL/WESL shader for step-loop bounds and fail closed if any bound exceeds `31u`.
-pub fn scan_shader_max_steps(source: &str) -> Result<Option<u32>, Vec<String>> {
-    let clean = strip_wgsl_comments(source);
-    let mut max_seen: Option<u32> = None;
-    let mut violations = Vec::new();
-    for (idx, line) in clean.lines().enumerate() {
-        let low = line.to_ascii_lowercase();
-        let line_no = idx + 1;
-        if (low.contains("max_steps") || low.contains("ray_steps") || low.contains("march_steps"))
-            && low.contains('=')
-        {
-            if let Some((_, rhs)) = line.split_once('=') {
-                if let Some(n) = parse_leading_u32(rhs) {
-                    max_seen = Some(max_seen.map_or(n, |cur| cur.max(n)));
-                    if n > MAX_RAYMARCH_STEPS_CAP {
-                        violations.push(format!("line {line_no}: step constant {n}u > {MAX_RAYMARCH_STEPS_CAP}u"));
-                    }
-                }
-            }
-        }
-        let is_loop = low.contains("for") || low.contains("while");
-        let mentions_step = low.contains("step") || low.contains("max_steps") || low.contains("ray_steps") || low.contains("march_steps");
-        if is_loop && mentions_step {
-            for (lt_pos, _) in line.match_indices('<') {
-                if is_generic_type_lt(&line[..lt_pos]) {
-                    continue;
-                }
-                let after_lt = &line[lt_pos + 1..];
-                if let Some(rest) = after_lt.trim_start().strip_prefix('=') {
-                    if let Some(n) = parse_leading_u32(rest) {
-                        let eff = n.saturating_add(1);
-                        max_seen = Some(max_seen.map_or(eff, |cur| cur.max(eff)));
-                        if eff > MAX_RAYMARCH_STEPS_CAP {
-                            violations.push(format!("line {line_no}: loop bound <= {n}u ({eff} steps) exceeds {MAX_RAYMARCH_STEPS_CAP}u"));
-                        }
-                    }
-                } else if let Some(n) = parse_leading_u32(after_lt) {
-                    max_seen = Some(max_seen.map_or(n, |cur| cur.max(n)));
-                    if n > MAX_RAYMARCH_STEPS_CAP {
-                        violations.push(format!("line {line_no}: loop bound < {n}u exceeds {MAX_RAYMARCH_STEPS_CAP}u"));
-                    }
-                }
-            }
-        }
-    }
-    if violations.is_empty() { Ok(max_seen) } else { Err(violations) }
 }
 
 fn collect_shader_files(root: &Path, out: &mut Vec<PathBuf>) {

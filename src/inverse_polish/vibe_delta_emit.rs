@@ -247,8 +247,8 @@ fn format_aura_body(selector: &str, deltas: &[AuraGradientDelta]) -> String {
     body
 }
 
-fn delta_prov_ref(header_sha256: &str, selector: &str, param: &str, init: f64, clamped: f64) -> String {
-    let seed = format!("{header_sha256}|{selector}|{param}|{init:.9}|{clamped:.9}");
+fn delta_prov_ref(header_sha256: &str, selector: &str, param: &str, init: f64, delta: f64, clamped: f64) -> String {
+    let seed = format!("{header_sha256}|{selector}|{param}|{init:.9}|{delta:.9}|{clamped:.9}");
     format!("urn:qualia:prov:aura-delta:{}", &sha256_hex(seed.as_bytes())[..16])
 }
 
@@ -311,7 +311,7 @@ pub fn run_projected_polish(
         let delta = final_v[i] - init_v[i];
         if delta.abs() <= 1.0e-9 { continue; }
         let param_name = format!("surface.{}", PARAM_NAMES[i]);
-        let prov_ref = delta_prov_ref(&header_sha256, sel, &param_name, init_v[i], final_v[i]);
+        let prov_ref = delta_prov_ref(&header_sha256, sel, &param_name, init_v[i], delta, final_v[i]);
         deltas.push(AuraGradientDelta {
             selector: sel.to_string(),
             param: param_name,
@@ -347,22 +347,37 @@ pub fn verify_emitted_bundle(bundle: &EmittedVibeAuraBundle) -> Result<(), Polis
     if bundle.initial_loss < 0.0 || bundle.final_loss < 0.0 {
         return Err(PolishError::OutOfDomain { field: "bundle.loss".into(), value: format!("{}/{}", bundle.initial_loss, bundle.final_loss), reason: "loss must be non-negative".into() });
     }
+    let mut seen_params = std::collections::BTreeSet::new();
     for d in &bundle.deltas {
         check_safe_selector(&d.selector)?;
         check_finite("delta.initial_value", d.initial_value)?;
         check_finite("delta.delta", d.delta)?;
         check_finite("delta.clamped_value", d.clamped_value)?;
         check_finite("delta.gradient_final", d.gradient_final)?;
-        let (lo, hi, msg) = match d.param.as_str() {
-            "surface.albedo" | "surface.roughness" | "surface.moisture" => (0.0, 1.0, "must remain in [0.0, 1.0]"),
-            "surface.ior" => (1.0, 4.0, "must remain in [1.0, 4.0]"),
-            "surface.temperature_k" => (1.0, 5_000.0, "must remain in [1.0, 5000.0]"),
+        if !seen_params.insert(d.param.as_str()) {
+            return Err(PolishError::OutOfDomain { field: d.param.clone(), value: "duplicate".into(), reason: "duplicate aura parameter in deltas".into() });
+        }
+        let (lo, hi, state_val, msg) = match d.param.as_str() {
+            "surface.albedo" => (0.0, 1.0, bundle.final_state.albedo, "must remain in [0.0, 1.0]"),
+            "surface.roughness" => (0.0, 1.0, bundle.final_state.roughness, "must remain in [0.0, 1.0]"),
+            "surface.moisture" => (0.0, 1.0, bundle.final_state.moisture, "must remain in [0.0, 1.0]"),
+            "surface.ior" => (1.0, 4.0, bundle.final_state.ior, "must remain in [1.0, 4.0]"),
+            "surface.temperature_k" => (1.0, 5_000.0, bundle.final_state.temperature_k, "must remain in [1.0, 5000.0]"),
             other => return Err(PolishError::OutOfDomain { field: other.into(), value: format!("{}", d.clamped_value), reason: "unknown aura parameter".into() }),
         };
+        if !(lo..=hi).contains(&d.initial_value) {
+            return Err(PolishError::OutOfDomain { field: format!("{}.initial_value", d.param), value: format!("{}", d.initial_value), reason: msg.into() });
+        }
         if !(lo..=hi).contains(&d.clamped_value) {
             return Err(PolishError::OutOfDomain { field: d.param.clone(), value: format!("{}", d.clamped_value), reason: msg.into() });
         }
-        let expected_ref = delta_prov_ref(&bundle.header_sha256, d.selector.trim(), &d.param, d.initial_value, d.clamped_value);
+        if ((d.clamped_value - d.initial_value) - d.delta).abs() > 1.0e-9 {
+            return Err(PolishError::DigestMismatch { field: "delta.arithmetic".into() });
+        }
+        if (state_val - d.clamped_value).abs() > 1.0e-9 {
+            return Err(PolishError::DigestMismatch { field: "bundle.final_state".into() });
+        }
+        let expected_ref = delta_prov_ref(&bundle.header_sha256, d.selector.trim(), &d.param, d.initial_value, d.delta, d.clamped_value);
         if !constant_time_eq(d.prov_ref.as_bytes(), expected_ref.as_bytes()) {
             return Err(PolishError::DigestMismatch { field: "delta.prov_ref".into() });
         }

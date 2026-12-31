@@ -229,4 +229,33 @@ mod tests {
         b.source_sha256 = forged_hex;
         assert!(matches!(verify_emitted_bundle(&b), Err(PolishError::DigestMismatch { .. })));
     }
+
+    #[test]
+    fn r2_rejects_tampered_delta_desynced_state_duplicate_param_and_bad_initial() {
+        let valid_state = SurfaceState { albedo: 0.55, roughness: 0.78, moisture: 0.05, ior: 1.45, temperature_k: 312.0 };
+        let valid_goal = AppearanceGoal::from_natural_language("wet dark basalt temp=295K", 1000.0).unwrap();
+        let cfg = PolishConfig { selector: "?rock a geo:Basalt".into(), learning_rate: 0.25, max_steps: 50, tolerance: 1e-4, attribution: sample_attr() };
+        let good = run_inverse_polish(&valid_state, &valid_goal, &cfg).unwrap();
+
+        // 1. Tampered delta arithmetic
+        let mut t_delta = good.clone();
+        t_delta.deltas[0].delta = 99_999.0;
+        assert!(verify_emitted_bundle(&t_delta).is_err());
+
+        // 2. Desynced final_state
+        let mut t_state = good.clone();
+        t_state.final_state.albedo = if good.final_state.albedo > 0.5 { 0.05 } else { 0.99 };
+        assert!(verify_emitted_bundle(&t_state).is_err());
+
+        // 3. Duplicate parameter entry
+        let mut t_dup = good.clone();
+        let dup = t_dup.deltas[0].clone();
+        t_dup.deltas.push(dup);
+        assert!(verify_emitted_bundle(&t_dup).is_err());
+
+        // 4. Out-of-domain initial_value
+        let mut t_init = good;
+        t_init.deltas[0].initial_value = -0.5;
+        assert!(verify_emitted_bundle(&t_init).is_err());
+    }
 }
