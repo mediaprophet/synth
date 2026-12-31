@@ -33,66 +33,52 @@ fn sha256_hex(bytes: &[u8]) -> String {
 }
 
 fn constant_time_eq(a: &[u8], b: &[u8]) -> bool {
-    if a.len() != b.len() {
-        return false;
-    }
+    if a.len() != b.len() { return false; }
     let mut diff = 0u8;
     for (&x, &y) in a.iter().zip(b.iter()) {
-        diff |= x ^ y;
+        diff = std::hint::black_box(diff | std::hint::black_box(x ^ y));
     }
-    diff == 0
+    std::hint::black_box(diff) == 0
 }
 
 fn is_forbidden_line_break(ch: char) -> bool {
     matches!(ch, '\n' | '\r' | '\u{000B}' | '\u{000C}' | '\u{0085}' | '\u{2028}' | '\u{2029}')
 }
 
+fn is_forbidden_bidi_or_format(ch: char) -> bool {
+    matches!(ch, '\u{061C}' | '\u{200B}'..='\u{200F}' | '\u{202A}'..='\u{202E}' | '\u{2066}'..='\u{2069}' | '\u{FEFF}')
+}
+
 fn check_safe_header_text(field: &str, value: &str) -> Result<(), PolishError> {
     if value.trim().is_empty() {
-        return Err(PolishError::InjectionDetected {
-            field: field.to_string(),
-            detail: "header field must not be empty".into(),
-        });
+        return Err(PolishError::InjectionDetected { field: field.into(), detail: "header field must not be empty".into() });
     }
-    if value.chars().any(|c| is_forbidden_line_break(c) || c.is_control()) {
-        return Err(PolishError::InjectionDetected {
-            field: field.to_string(),
-            detail: "control character or line break forbidden".into(),
-        });
+    if value.chars().any(|c| is_forbidden_line_break(c) || is_forbidden_bidi_or_format(c) || c.is_control()) {
+        return Err(PolishError::InjectionDetected { field: field.into(), detail: "control, line-break, or bidi/Cf char forbidden".into() });
     }
     if value.contains("/*") || value.contains("*/") || value.contains("//") {
-        return Err(PolishError::InjectionDetected {
-            field: field.to_string(),
-            detail: "comment delimiter forbidden".into(),
-        });
+        return Err(PolishError::InjectionDetected { field: field.into(), detail: "comment delimiter forbidden".into() });
     }
     Ok(())
 }
 
 fn check_safe_selector(selector: &str) -> Result<(), PolishError> {
-    let trimmed = selector.trim();
-    if trimmed.is_empty() {
+    if selector.trim().is_empty() {
         return Err(PolishError::InvalidSelector { detail: "selector must not be empty".into() });
     }
-    if selector.chars().any(|c| is_forbidden_line_break(c) || c.is_control()) {
-        return Err(PolishError::InjectionDetected {
-            field: "selector".into(),
-            detail: "control character or line break forbidden".into(),
-        });
+    if selector.chars().any(|c| is_forbidden_line_break(c) || is_forbidden_bidi_or_format(c) || c.is_control()) {
+        return Err(PolishError::InjectionDetected { field: "selector".into(), detail: "control, line-break, or bidi/Cf char forbidden".into() });
     }
     for pat in ["/*", "*/", "//", "{", "}", ";", "[", "]"] {
         if selector.contains(pat) {
-            return Err(PolishError::InjectionDetected {
-                field: "selector".into(),
-                detail: format!("forbidden token `{pat}` in selector"),
-            });
+            return Err(PolishError::InjectionDetected { field: "selector".into(), detail: format!("forbidden token `{pat}` in selector") });
         }
     }
     Ok(())
 }
 
 fn is_leap_year(year: u32) -> bool {
-    (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)
+    (year.is_multiple_of(4) && !year.is_multiple_of(100)) || year.is_multiple_of(400)
 }
 
 fn is_valid_rfc3339(ts: &str) -> bool {
@@ -252,6 +238,20 @@ fn emit_header(attr: &DcProvAttribution) -> Result<(String, String), PolishError
     Ok((canonical, header_sha))
 }
 
+fn format_aura_body(selector: &str, deltas: &[AuraGradientDelta]) -> String {
+    let mut body = format!("select [ {} ] apply aura {{\n", selector.trim());
+    for d in deltas {
+        body.push_str(&format!("  {} = {:.6};\n", d.param, d.clamped_value));
+    }
+    body.push_str("}\n");
+    body
+}
+
+fn delta_prov_ref(header_sha256: &str, selector: &str, param: &str, init: f64, clamped: f64) -> String {
+    let seed = format!("{header_sha256}|{selector}|{param}|{init:.9}|{clamped:.9}");
+    format!("urn:qualia:prov:aura-delta:{}", &sha256_hex(seed.as_bytes())[..16])
+}
+
 /// Run bounded projected gradient descent from `initial` toward `goal`, emitting physically
 /// valid VibeScript `aura` deltas with canonical DC/PROV attribution and SHA-256 digests.
 pub fn run_projected_polish(
@@ -270,11 +270,8 @@ pub fn run_projected_polish(
     let scales = SurfaceState::characteristic_scale();
 
     for _ in 0..cfg.max_steps {
-        if current_loss <= cfg.tolerance {
-            break;
-        }
-        let g = last_grad.to_vec();
-        let x = state.to_vec();
+        if current_loss <= cfg.tolerance { break; }
+        let (g, x) = (last_grad.to_vec(), state.to_vec());
         let mut step_lr = cfg.learning_rate;
         let mut accepted = None;
         for _ in 0..16 {
@@ -298,10 +295,7 @@ pub fn run_projected_polish(
                 current_loss = cand_loss;
                 last_grad = cand_grad;
                 steps_executed += 1;
-                if improvement <= 1.0e-12 && current_loss <= cfg.tolerance {
-                    break;
-                }
-                if improvement <= 1.0e-14 {
+                if (improvement <= 1.0e-12 && current_loss <= cfg.tolerance) || improvement <= 1.0e-14 {
                     break;
                 }
             }
@@ -310,27 +304,16 @@ pub fn run_projected_polish(
     }
 
     let (hdr_block, header_sha256) = emit_header(&cfg.attribution)?;
-    let init_v = initial.to_vec();
-    let final_v = state.to_vec();
-    let final_g = last_grad.to_vec();
-    let mut body = format!("select [ {} ] apply aura {{\n", cfg.selector.trim());
+    let (init_v, final_v, final_g) = (initial.to_vec(), state.to_vec(), last_grad.to_vec());
+    let sel = cfg.selector.trim();
     let mut deltas = Vec::new();
     for i in 0..5 {
         let delta = final_v[i] - init_v[i];
-        if delta.abs() <= 1.0e-9 {
-            continue;
-        }
+        if delta.abs() <= 1.0e-9 { continue; }
         let param_name = format!("surface.{}", PARAM_NAMES[i]);
-        let prov_seed = format!(
-            "{header_sha256}|{}|{param_name}|{:.9}|{:.9}",
-            cfg.selector.trim(),
-            init_v[i],
-            final_v[i]
-        );
-        let prov_ref = format!("urn:qualia:prov:aura-delta:{}", &sha256_hex(prov_seed.as_bytes())[..16]);
-        body.push_str(&format!("  {param_name} = {:.6};\n", final_v[i]));
+        let prov_ref = delta_prov_ref(&header_sha256, sel, &param_name, init_v[i], final_v[i]);
         deltas.push(AuraGradientDelta {
-            selector: cfg.selector.trim().to_string(),
+            selector: sel.to_string(),
             param: param_name,
             initial_value: init_v[i],
             delta,
@@ -339,8 +322,7 @@ pub fn run_projected_polish(
             prov_ref,
         });
     }
-    body.push_str("}\n");
-
+    let body = format_aura_body(sel, &deltas);
     let source_sha256 = sha256_hex(body.as_bytes());
     let vibe_script = format!("{hdr_block}// prov:sourceDigest: sha256:{source_sha256}\n\n{body}");
 
@@ -360,45 +342,29 @@ pub fn run_projected_polish(
 /// Cryptographically and physically verify an emitted `EmittedVibeAuraBundle`.
 pub fn verify_emitted_bundle(bundle: &EmittedVibeAuraBundle) -> Result<(), PolishError> {
     bundle.final_state.validate()?;
+    check_finite("bundle.initial_loss", bundle.initial_loss)?;
+    check_finite("bundle.final_loss", bundle.final_loss)?;
+    if bundle.initial_loss < 0.0 || bundle.final_loss < 0.0 {
+        return Err(PolishError::OutOfDomain { field: "bundle.loss".into(), value: format!("{}/{}", bundle.initial_loss, bundle.final_loss), reason: "loss must be non-negative".into() });
+    }
     for d in &bundle.deltas {
         check_safe_selector(&d.selector)?;
-        check_finite("delta.clamped_value", d.clamped_value)?;
+        check_finite("delta.initial_value", d.initial_value)?;
         check_finite("delta.delta", d.delta)?;
-        match d.param.as_str() {
-            "surface.albedo" | "surface.roughness" | "surface.moisture" => {
-                if !(0.0..=1.0).contains(&d.clamped_value) {
-                    return Err(PolishError::OutOfDomain {
-                        field: d.param.clone(),
-                        value: format!("{}", d.clamped_value),
-                        reason: "must remain in [0.0, 1.0]".into(),
-                    });
-                }
-            }
-            "surface.ior" => {
-                if !(1.0..=4.0).contains(&d.clamped_value) {
-                    return Err(PolishError::OutOfDomain {
-                        field: d.param.clone(),
-                        value: format!("{}", d.clamped_value),
-                        reason: "must remain in [1.0, 4.0]".into(),
-                    });
-                }
-            }
-            "surface.temperature_k" => {
-                if !(1.0..=5_000.0).contains(&d.clamped_value) {
-                    return Err(PolishError::OutOfDomain {
-                        field: d.param.clone(),
-                        value: format!("{}", d.clamped_value),
-                        reason: "must remain in [1.0, 5000.0]".into(),
-                    });
-                }
-            }
-            other => {
-                return Err(PolishError::OutOfDomain {
-                    field: other.to_string(),
-                    value: format!("{}", d.clamped_value),
-                    reason: "unknown aura parameter".into(),
-                });
-            }
+        check_finite("delta.clamped_value", d.clamped_value)?;
+        check_finite("delta.gradient_final", d.gradient_final)?;
+        let (lo, hi, msg) = match d.param.as_str() {
+            "surface.albedo" | "surface.roughness" | "surface.moisture" => (0.0, 1.0, "must remain in [0.0, 1.0]"),
+            "surface.ior" => (1.0, 4.0, "must remain in [1.0, 4.0]"),
+            "surface.temperature_k" => (1.0, 5_000.0, "must remain in [1.0, 5000.0]"),
+            other => return Err(PolishError::OutOfDomain { field: other.into(), value: format!("{}", d.clamped_value), reason: "unknown aura parameter".into() }),
+        };
+        if !(lo..=hi).contains(&d.clamped_value) {
+            return Err(PolishError::OutOfDomain { field: d.param.clone(), value: format!("{}", d.clamped_value), reason: msg.into() });
+        }
+        let expected_ref = delta_prov_ref(&bundle.header_sha256, d.selector.trim(), &d.param, d.initial_value, d.clamped_value);
+        if !constant_time_eq(d.prov_ref.as_bytes(), expected_ref.as_bytes()) {
+            return Err(PolishError::DigestMismatch { field: "delta.prov_ref".into() });
         }
     }
 
@@ -407,9 +373,7 @@ pub fn verify_emitted_bundle(bundle: &EmittedVibeAuraBundle) -> Result<(), Polis
     for key in DC_PROV_KEYS {
         let end = rem.find('\n').ok_or_else(|| PolishError::DigestMismatch { field: key.into() })?;
         let line = &rem[..end];
-        let val = line
-            .strip_prefix(&format!("// {key}: "))
-            .ok_or_else(|| PolishError::DigestMismatch { field: key.into() })?;
+        let val = line.strip_prefix(&format!("// {key}: ")).ok_or_else(|| PolishError::DigestMismatch { field: key.into() })?;
         check_safe_header_text(key, val)?;
         if key == "prov:generatedAtTime" && !is_valid_rfc3339(val) {
             return Err(PolishError::InvalidTimestamp { detail: "header timestamp invalid".into() });
@@ -419,29 +383,34 @@ pub fn verify_emitted_bundle(bundle: &EmittedVibeAuraBundle) -> Result<(), Polis
         rem = &rem[end + 1..];
     }
     let d_end = rem.find('\n').ok_or_else(|| PolishError::DigestMismatch { field: "prov:digest".into() })?;
-    let d_hex = rem[..d_end]
-        .strip_prefix("// prov:digest: sha256:")
-        .ok_or_else(|| PolishError::DigestMismatch { field: "prov:digest".into() })?;
+    let d_hex = rem[..d_end].strip_prefix("// prov:digest: sha256:").ok_or_else(|| PolishError::DigestMismatch { field: "prov:digest".into() })?;
     let expected_hdr = sha256_hex(canonical.as_bytes());
-    if !constant_time_eq(d_hex.as_bytes(), expected_hdr.as_bytes())
-        || !constant_time_eq(bundle.header_sha256.as_bytes(), expected_hdr.as_bytes())
-    {
+    if !constant_time_eq(d_hex.as_bytes(), expected_hdr.as_bytes()) || !constant_time_eq(bundle.header_sha256.as_bytes(), expected_hdr.as_bytes()) {
         return Err(PolishError::DigestMismatch { field: "prov:digest".into() });
     }
     rem = &rem[d_end + 1..];
-    let src_rest = rem
-        .strip_prefix("// prov:sourceDigest: sha256:")
-        .ok_or_else(|| PolishError::DigestMismatch { field: "prov:sourceDigest".into() })?;
+    let src_rest = rem.strip_prefix("// prov:sourceDigest: sha256:").ok_or_else(|| PolishError::DigestMismatch { field: "prov:sourceDigest".into() })?;
     if src_rest.len() < 66 || &src_rest.as_bytes()[64..66] != b"\n\n" {
         return Err(PolishError::DigestMismatch { field: "prov:sourceDigest".into() });
     }
     let s_hex = &src_rest.as_bytes()[..64];
     let body = &src_rest[66..];
     let expected_src = sha256_hex(body.as_bytes());
-    if !constant_time_eq(s_hex, expected_src.as_bytes())
-        || !constant_time_eq(bundle.source_sha256.as_bytes(), expected_src.as_bytes())
-    {
+    if !constant_time_eq(s_hex, expected_src.as_bytes()) || !constant_time_eq(bundle.source_sha256.as_bytes(), expected_src.as_bytes()) {
         return Err(PolishError::DigestMismatch { field: "prov:sourceDigest".into() });
+    }
+    let body_sel = if let Some(first) = bundle.deltas.first() {
+        if bundle.deltas.iter().any(|d| d.selector.trim() != first.selector.trim()) {
+            return Err(PolishError::InvalidSelector { detail: "inconsistent selector across deltas".into() });
+        }
+        first.selector.trim()
+    } else {
+        body.strip_prefix("select [ ").and_then(|r| r.split_once(" ] apply aura {\n}\n")).map(|(s, tail)| if tail.is_empty() { s } else { "" }).unwrap_or("")
+    };
+    check_safe_selector(body_sel)?;
+    let expected_body = format_aura_body(body_sel, &bundle.deltas);
+    if !constant_time_eq(body.as_bytes(), expected_body.as_bytes()) {
+        return Err(PolishError::DigestMismatch { field: "aura.body".into() });
     }
     Ok(())
 }

@@ -125,7 +125,7 @@ fn simulate_thermal_equilibrium() -> (bool, f64, usize, Vec<(String, f64)>) {
     let h_conv = 8.0_f64;
     let t_air = 292.0_f64;
     let g_cond = 0.35_f64; // weak conductive coupling between neighboring slabs
-    let mut nodes = vec![
+    let mut nodes = [
         ThermalNode { name: "dark_basalt", albedo: 0.08, emissivity: 0.94, moisture: 0.0, heat_cap: 120.0, temp_k: 292.0 },
         ThermalNode { name: "wet_limestone", albedo: 0.35, emissivity: 0.92, moisture: 0.75, heat_cap: 160.0, temp_k: 292.0 },
         ThermalNode { name: "reflective_ceramic", albedo: 0.82, emissivity: 0.90, moisture: 0.0, heat_cap: 110.0, temp_k: 292.0 },
@@ -183,10 +183,26 @@ pub struct HmcMembraneRequest {
     pub snippet: String,
 }
 
+fn is_forbidden_char(ch: char) -> bool {
+    ch.is_control()
+        || matches!(
+            ch,
+            '\n' | '\r' | '\u{000B}' | '\u{000C}' | '\u{0085}' | '\u{2028}' | '\u{2029}'
+                | '\u{061C}' | '\u{200B}'..='\u{200F}' | '\u{202A}'..='\u{202E}'
+                | '\u{2066}'..='\u{2069}' | '\u{FEFF}'
+        )
+}
+
 /// Fail-closed `.hmc` shadow-boundary membrane validator.
 pub fn validate_hmc_membrane(req: &HmcMembraneRequest, allowed_buffers: &[&str]) -> Result<(), &'static str> {
     if !req.has_dc_prov {
         return Err("missing_dc_prov_metadata");
+    }
+    if req.container_id.chars().any(is_forbidden_char)
+        || req.target_buffer.chars().any(is_forbidden_char)
+        || req.snippet.chars().any(is_forbidden_char)
+    {
+        return Err("forbidden_control_linebreak_or_bidi_char");
     }
     if req.container_id.contains("..") || req.container_id.contains('/') || req.container_id.contains('\\') {
         return Err("path_traversal_container_id");
@@ -202,8 +218,14 @@ pub fn validate_hmc_membrane(req: &HmcMembraneRequest, allowed_buffers: &[&str])
         Some(_) => return Err("loop_bound_exceeds_31"),
         None => return Err("unbounded_loop"),
     }
-    if req.snippet.contains("while(true)") || req.snippet.contains("*/") || req.snippet.contains('\n') {
-        return Err("forbidden_injection_or_unbounded_loop");
+    if req.snippet.contains("/*") || req.snippet.contains("*/") || req.snippet.contains("//") {
+        return Err("forbidden_comment_delimiter");
+    }
+    let compact: String = req.snippet.chars().filter(|c| !c.is_whitespace()).collect::<String>().to_ascii_lowercase();
+    for pat in ["while(true)", "while(1)", "while(!false)", "loop{", "for(;;)", "for(;true;)"] {
+        if compact.contains(pat) {
+            return Err("forbidden_injection_or_unbounded_loop");
+        }
     }
     if !req.radiation_flux_wm2.is_finite() || req.radiation_flux_wm2 < 0.0 || req.radiation_flux_wm2 > 1.5e4 {
         return Err("radiation_energy_ceiling_violation");

@@ -9,6 +9,7 @@
 //! 1. Naive dequantize-then-dot (materializing an intermediate `Vec<f32>` buffer).
 //! 2. Register-fused INT4 nibble dot product (zero intermediate buffer allocation).
 //! 3. Register-fused INT8 byte dot product (zero intermediate buffer allocation).
+//!
 //! Reports exact numerical parity, measured `tok/s` equivalent, measured speedup ratios,
 //! and analytical DRAM-traffic modeled `J/tok` ratio.
 
@@ -165,7 +166,7 @@ fn fused_dot_int8(w: &[i8], scales: &[f32], x: &[f32], rows: usize, cols: usize,
             let mut a1 = 0.0_f32;
             let mut a2 = 0.0_f32;
             let mut a3 = 0.0_f32;
-            for (wc, xc) in wg.chunks_exact(4).zip(xg.chunks_exact(4)) {
+            for (wc, xc) in wg.as_chunks::<4>().0.iter().zip(xg.as_chunks::<4>().0.iter()) {
                 a0 += (wc[0] as f32) * xc[0];
                 a1 += (wc[1] as f32) * xc[1];
                 a2 += (wc[2] as f32) * xc[2];
@@ -246,7 +247,13 @@ pub fn run_track4_p64_throughput() -> TrackReport {
     let modeled_j_tok_ratio = naive_pj_tok / fused_pj_tok;
 
     let parity_ok = int4_err <= 1.0e-3 && int8_err <= 1.0e-3;
-    let perf_ok = fused_int4_us.is_finite() && naive_int4_us.is_finite() && byte_reduction_int4 >= 4.0 && int4_speedup > 1.0;
+    let perf_ok = fused_int4_us.is_finite()
+        && naive_int4_us.is_finite()
+        && fused_int8_us.is_finite()
+        && naive_int8_us.is_finite()
+        && byte_reduction_int4 >= 4.0
+        && int4_speedup > 1.0
+        && int8_speedup > 1.0;
     let passed = parity_ok && perf_ok;
 
     let metrics = vec![

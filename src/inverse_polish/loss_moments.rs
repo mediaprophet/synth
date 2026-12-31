@@ -202,7 +202,12 @@ impl AppearanceGoal {
         for token in trimmed.split(|c: char| c.is_whitespace() || c == ',' || c == ';') {
             if let Some((k, raw_v)) = token.split_once('=') {
                 let key = k.trim().to_lowercase();
-                let val_str = raw_v.trim().trim_end_matches(|c: char| c == 'K' || c == 'k');
+                let raw_t = raw_v.trim();
+                let val_str = if matches!(key.as_str(), "temp" | "temp_k" | "temperature_k") {
+                    raw_t.strip_suffix('K').or_else(|| raw_t.strip_suffix('k')).unwrap_or(raw_t)
+                } else {
+                    raw_t
+                };
                 let val: f64 = val_str.parse().map_err(|_| PolishError::OutOfDomain {
                     field: key.clone(), value: raw_v.into(), reason: "expected finite number".into(),
                 })?;
@@ -463,7 +468,7 @@ pub fn jacobian_state_wrt_action(state: &CoupledSimState, action: &CoupledSimAct
 pub fn finite_diff_state_action_jacobian(state: &CoupledSimState, action: &CoupledSimAction, params: &SimStepParams, eps: f64) -> Result<[[f64; 4]; 4], PolishError> {
     check_range("eps", eps, 1.0e-9, 1.0e-2, "must be in [1e-9, 1e-2]")?;
     let mut jac = [[0.0_f64; 4]; 4];
-    for col in 0..4 {
+    for col in 0..4usize {
         let (mut ap, mut an) = (*action, *action);
         match col {
             0 => { ap.d_irradiance += eps; an.d_irradiance -= eps; }
@@ -472,7 +477,9 @@ pub fn finite_diff_state_action_jacobian(state: &CoupledSimState, action: &Coupl
             _ => { ap.d_mechanical_impulse += eps; an.d_mechanical_impulse -= eps; }
         }
         let (sp, sn) = (step_coupled_sim(state, &ap, params)?.to_vec(), step_coupled_sim(state, &an, params)?.to_vec());
-        for row in 0..4 { jac[row][col] = (sp[row] - sn[row]) / (2.0 * eps); }
+        for (row, jac_row) in jac.iter_mut().enumerate() {
+            jac_row[col] = (sp[row] - sn[row]) / (2.0 * eps);
+        }
     }
     Ok(jac)
 }

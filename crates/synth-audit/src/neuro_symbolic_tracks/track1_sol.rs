@@ -53,46 +53,74 @@ pub fn rdna_waves_per_simd(vgprs: u16, pool_per_simd: u16, granularity: u16, max
     (pool_per_simd / aligned).min(max_waves)
 }
 
-/// Strip WGSL line (`//`) and nested block (`/* ... */`) comments before scanning bounds.
+/// Strip WGSL line (`//`) and nested block (`/* ... */`) comments while preserving UTF-8.
 fn strip_wgsl_comments(src: &str) -> String {
-    let bytes = src.as_bytes();
     let mut out = String::with_capacity(src.len());
-    let mut i = 0usize;
+    let mut chars = src.char_indices().peekable();
     let mut depth = 0usize;
-    while i < bytes.len() {
-        if depth == 0 && i + 1 < bytes.len() && bytes[i] == b'/' && bytes[i + 1] == b'/' {
-            i += 2;
-            while i < bytes.len() && bytes[i] != b'\n' {
-                i += 1;
+    while let Some((_, ch)) = chars.next() {
+        if depth == 0 && ch == '/' && chars.peek().is_some_and(|&(_, n)| n == '/') {
+            chars.next();
+            while let Some(&(_, c)) = chars.peek() {
+                if c == '\n' {
+                    break;
+                }
+                chars.next();
             }
-        } else if i + 1 < bytes.len() && bytes[i] == b'/' && bytes[i + 1] == b'*' {
+        } else if ch == '/' && chars.peek().is_some_and(|&(_, n)| n == '*') {
+            chars.next();
             depth += 1;
-            i += 2;
-        } else if depth > 0 && i + 1 < bytes.len() && bytes[i] == b'*' && bytes[i + 1] == b'/' {
+        } else if depth > 0 && ch == '*' && chars.peek().is_some_and(|&(_, n)| n == '/') {
+            chars.next();
             depth -= 1;
-            i += 2;
         } else if depth == 0 {
-            out.push(bytes[i] as char);
-            i += 1;
-        } else {
-            i += 1;
+            out.push(ch);
         }
     }
     out
 }
 
 fn parse_leading_u32(s: &str) -> Option<u32> {
-    let trimmed = s.trim_start();
-    let end = trimmed.find(|c: char| !c.is_ascii_digit())?;
+    let mut t = s.trim_start();
+    if let Some(inner) = t.strip_prefix("u32(").or_else(|| t.strip_prefix("i32(")) {
+        t = inner.trim_start();
+    }
+    let end = t.find(|c: char| !c.is_ascii_digit()).unwrap_or(t.len());
     if end == 0 {
         return None;
     }
-    let suffix = &trimmed[end..];
-    if suffix.starts_with('u') || suffix.starts_with('U') || suffix.starts_with(';') || suffix.starts_with(')') || suffix.starts_with(',') || suffix.starts_with(' ') {
-        trimmed[..end].parse::<u32>().ok()
+    let suffix = &t[end..];
+    if suffix.is_empty()
+        || suffix.starts_with('u')
+        || suffix.starts_with('U')
+        || suffix.starts_with('i')
+        || suffix.starts_with('I')
+        || suffix.starts_with(';')
+        || suffix.starts_with(')')
+        || suffix.starts_with(',')
+        || suffix.starts_with(' ')
+    {
+        t[..end].parse::<u32>().ok()
     } else {
         None
     }
+}
+
+fn is_generic_type_lt(before_lt: &str) -> bool {
+    let ident_rev: String = before_lt
+        .trim_end()
+        .chars()
+        .rev()
+        .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
+        .collect();
+    let ident: String = ident_rev.chars().rev().collect();
+    let low = ident.to_ascii_lowercase();
+    matches!(
+        low.as_str(),
+        "vec2" | "vec3" | "vec4" | "mat2x2" | "mat3x3" | "mat4x4" | "array" | "var" | "ptr"
+            | "atomic" | "texture_1d" | "texture_2d" | "texture_3d" | "texture_cube"
+            | "texture_storage_2d" | "texture_depth_2d" | "texture_multisampled_2d"
+    )
 }
 
 /// Scan a WGSL/WESL shader for step-loop bounds and fail closed if any bound exceeds `31u`.
@@ -115,30 +143,32 @@ pub fn scan_shader_max_steps(source: &str) -> Result<Option<u32>, Vec<String>> {
                 }
             }
         }
-        if low.contains("for") && (low.contains("step") || low.contains("max_steps")) {
-            if let Some((_, after_lt)) = line.split_once('<') {
-                if !after_lt.trim_start().starts_with('=') {
-                    if let Some(n) = parse_leading_u32(after_lt) {
-                        max_seen = Some(max_seen.map_or(n, |cur| cur.max(n)));
-                        if n > MAX_RAYMARCH_STEPS_CAP {
-                            violations.push(format!("line {line_no}: loop bound < {n}u exceeds {MAX_RAYMARCH_STEPS_CAP}u"));
+        let is_loop = low.contains("for") || low.contains("while");
+        let mentions_step = low.contains("step") || low.contains("max_steps") || low.contains("ray_steps") || low.contains("march_steps");
+        if is_loop && mentions_step {
+            for (lt_pos, _) in line.match_indices('<') {
+                if is_generic_type_lt(&line[..lt_pos]) {
+                    continue;
+                }
+                let after_lt = &line[lt_pos + 1..];
+                if let Some(rest) = after_lt.trim_start().strip_prefix('=') {
+                    if let Some(n) = parse_leading_u32(rest) {
+                        let eff = n.saturating_add(1);
+                        max_seen = Some(max_seen.map_or(eff, |cur| cur.max(eff)));
+                        if eff > MAX_RAYMARCH_STEPS_CAP {
+                            violations.push(format!("line {line_no}: loop bound <= {n}u ({eff} steps) exceeds {MAX_RAYMARCH_STEPS_CAP}u"));
                         }
                     }
-                } else if let Some(n) = parse_leading_u32(&after_lt.trim_start()[1..]) {
-                    let eff = n.saturating_add(1);
-                    max_seen = Some(max_seen.map_or(eff, |cur| cur.max(eff)));
-                    if eff > MAX_RAYMARCH_STEPS_CAP {
-                        violations.push(format!("line {line_no}: loop bound <= {n}u ({eff} steps) exceeds {MAX_RAYMARCH_STEPS_CAP}u"));
+                } else if let Some(n) = parse_leading_u32(after_lt) {
+                    max_seen = Some(max_seen.map_or(n, |cur| cur.max(n)));
+                    if n > MAX_RAYMARCH_STEPS_CAP {
+                        violations.push(format!("line {line_no}: loop bound < {n}u exceeds {MAX_RAYMARCH_STEPS_CAP}u"));
                     }
                 }
             }
         }
     }
-    if violations.is_empty() {
-        Ok(max_seen)
-    } else {
-        Err(violations)
-    }
+    if violations.is_empty() { Ok(max_seen) } else { Err(violations) }
 }
 
 fn collect_shader_files(root: &Path, out: &mut Vec<PathBuf>) {
@@ -258,32 +288,28 @@ pub fn allocate_slm_aliased(slabs: &[SlmSlab], device_cap_bytes: u32) -> SlmAllo
     }
 }
 
-/// Thermal-10 coupled autodiff DAG liveness model (4 scalar slots per stage, 22 stages = 88 tape slots).
+/// Thermal-10 coupled autodiff DAG liveness model (21 stages × 4 tape slots = 84 uncheckpointed slots).
+///
+/// Uncheckpointed VJP holds all 4 scalar intermediates (`temp`, `flux`, `moisture_coupling`,
+/// `jacobian_term`) live across all 21 stages (`84 + 12 base = 96` VGPRs -> 2 waves/SIMD on RDNA).
+/// Checkpointed 3-segment VJP (`3 × 7` stages) saves only the 2 interior segment boundaries
+/// (`2 × 2 = 4` slots: `temp`, `moisture`) and recomputes one 7-stage segment at a time holding
+/// 3 live values (`temp`, `flux`, `moisture_coupling`), accumulating and freeing `jacobian_term`
+/// immediately per stage (`4 + 7 × 3 = 25` slots; `25 + 12 base = 37` VGPRs -> 6 waves/SIMD).
 fn simulate_thermal10_occupancy() -> (u16, u16, u16, u16, usize, usize) {
     let stages = 21usize;
     let slots_per_stage = 4usize; // temp, flux, moisture_coupling, jacobian_term
-    let unchk_peak_slots = stages * slots_per_stage;
+    let unchk_peak_slots = stages * slots_per_stage; // 84 slots
     let unchk_vgprs = RDNA_BASE_VJP_VGPRS.saturating_add(unchk_peak_slots as u16); // 96 VGPRs
-    let unchk_waves = rdna_waves_per_simd(
-        unchk_vgprs,
-        RDNA_VGPR_POOL_PER_SIMD,
-        RDNA_VGPR_GRANULARITY,
-        RDNA_MAX_WAVES_PER_SIMD,
-    );
+    let unchk_waves = rdna_waves_per_simd(unchk_vgprs, RDNA_VGPR_POOL_PER_SIMD, RDNA_VGPR_GRANULARITY, RDNA_MAX_WAVES_PER_SIMD);
 
-    // 3 checkpoint segments of 7 stages: retain only 3 boundary states + active segment peak.
     let segments = 3usize;
-    let seg_len = stages.div_ceil(segments);
-    let boundary_saved_slots = (segments - 1) * 2; // 4 boundary slots (state + moisture)
-    let active_recompute_slots = seg_len * 3; // 21 peak live inside one segment during VJP
-    let chk_peak_slots = boundary_saved_slots + active_recompute_slots; // 25 slots -> 37 VGPRs
-    let chk_vgprs = RDNA_BASE_VJP_VGPRS.saturating_add(chk_peak_slots as u16);
-    let chk_waves = rdna_waves_per_simd(
-        chk_vgprs,
-        RDNA_VGPR_POOL_PER_SIMD,
-        RDNA_VGPR_GRANULARITY,
-        RDNA_MAX_WAVES_PER_SIMD,
-    );
+    let seg_len = stages.div_ceil(segments); // 7 stages per segment
+    let boundary_saved_slots = (segments - 1) * 2; // 2 interior boundaries × (temp, moisture) = 4 slots
+    let active_recompute_slots = seg_len * 3; // temp, flux, moisture_coupling (jacobian_term consumed inline) = 21 slots
+    let chk_peak_slots = boundary_saved_slots + active_recompute_slots; // 25 slots
+    let chk_vgprs = RDNA_BASE_VJP_VGPRS.saturating_add(chk_peak_slots as u16); // 37 VGPRs
+    let chk_waves = rdna_waves_per_simd(chk_vgprs, RDNA_VGPR_POOL_PER_SIMD, RDNA_VGPR_GRANULARITY, RDNA_MAX_WAVES_PER_SIMD);
     (unchk_vgprs, unchk_waves, chk_vgprs, chk_waves, unchk_peak_slots, chk_peak_slots)
 }
 

@@ -43,6 +43,68 @@ pub fn count_code_tokens(src: &str) -> usize {
     count
 }
 
+/// Parsed VibeScript `aura` / `.q42` semantic mutation record.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ParsedAuraMutation {
+    pub selector: String,
+    pub bindings: Vec<String>,
+    pub assignments: Vec<(String, String)>,
+}
+
+/// Parse and validate a template-backed `select [ <selector> ] apply aura { ... }` mutation
+/// requiring explicit `bind = ...;` declarations and `param = value;` assignments.
+pub fn parse_q42_aura_mutation(src: &str) -> Result<ParsedAuraMutation, String> {
+    let trimmed = src.trim();
+    let rest = trimmed
+        .strip_prefix("select [")
+        .ok_or_else(|| "mutation must start with `select [`".to_string())?;
+    let (raw_sel, after_sel) = rest
+        .split_once("] apply aura {")
+        .ok_or_else(|| "missing `] apply aura {` block header".to_string())?;
+    let selector = raw_sel.trim();
+    if selector.is_empty() {
+        return Err("selector must not be empty".to_string());
+    }
+    let body = after_sel
+        .strip_suffix('}')
+        .ok_or_else(|| "missing closing `}` on aura mutation".to_string())?
+        .trim();
+    if body.contains('{') || body.contains('}') {
+        return Err("nested braces forbidden in aura mutation".to_string());
+    }
+    let mut bindings = Vec::new();
+    let mut assignments = Vec::new();
+    for stmt in body.split(';').map(str::trim).filter(|s| !s.is_empty()) {
+        let (k, v) = stmt
+            .split_once('=')
+            .ok_or_else(|| format!("expected `param = value` in `{stmt}`"))?;
+        let key = k.trim();
+        let val = v.trim();
+        if key.is_empty() || val.is_empty() {
+            return Err(format!("empty key or value in `{stmt}`"));
+        }
+        if key == "bind" {
+            for b in val.split(',').map(str::trim).filter(|s| !s.is_empty()) {
+                bindings.push(b.to_string());
+            }
+        } else {
+            assignments.push((key.to_string(), val.to_string()));
+        }
+    }
+    if bindings.is_empty() {
+        return Err("mutation must declare at least one `bind = ...;` input".to_string());
+    }
+    if assignments.is_empty() {
+        return Err("mutation must declare at least one physical parameter assignment".to_string());
+    }
+    Ok(ParsedAuraMutation {
+        selector: selector.to_string(),
+        bindings,
+        assignments,
+    })
+}
+
+// Standalone WGSL boilerplate vs template-backed `.q42` / VibeScript `aura` semantic mutations.
 const TOKEN_FIXTURES: &[(&str, &str, &str)] = &[
     (
         "holographic_wet_basalt",
@@ -87,7 +149,7 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
   let _out = diff + spec;
 }
 "#,
-        "q42:mut basalt.moisture=0.82 rough=0.28",
+        "select [ basalt ] apply aura { bind = mat,cam; moisture = 0.82[1]; roughness = 0.28[1]; }",
     ),
     (
         "emf_stokes_m64_dispersion",
@@ -118,7 +180,7 @@ fn mueller_dielectric(s: StokesState, cos_i: f32, lambda_um: f32) -> StokesState
   );
 }
 "#,
-        "q42:mut glass.sellmeier=BK7 band=550nm",
+        "select [ glass ] apply aura { bind = glass; sellmeier = BK7; lambda = 550nm; }",
     ),
     (
         "separable_glass_blur_apron",
@@ -145,7 +207,7 @@ fn blur_horiz(@builtin(global_invocation_id) gid: vec3<u32>, @builtin(local_invo
   textureStore(dst_tex, vec2<i32>(gid.xy), acc);
 }
 "#,
-        "q42:mut hud.blur_sep radius=4 apron=4",
+        "select [ hud ] apply aura { bind = src,dst; radius = 4px; apron = 4px; }",
     ),
 ];
 
@@ -247,13 +309,27 @@ pub fn run_track3_rlvr() -> TrackReport {
     let t0 = Instant::now();
     let mut total_wgsl_tok = 0usize;
     let mut total_q42_tok = 0usize;
+    let mut parsed_ok_count = 0usize;
     let mut per_fixture = Vec::new();
     for (name, wgsl, q42) in TOKEN_FIXTURES {
+        let parsed = parse_q42_aura_mutation(q42);
+        let parsed_ok = parsed.is_ok();
+        if parsed_ok {
+            parsed_ok_count += 1;
+        }
         let wt = count_code_tokens(wgsl);
         let qt = count_code_tokens(q42).max(1);
         total_wgsl_tok += wt;
         total_q42_tok += qt;
-        per_fixture.push(json!({ "name": name, "wgsl_tokens": wt, "q42_tokens": qt, "ratio": wt as f64 / qt as f64 }));
+        per_fixture.push(json!({
+            "name": name,
+            "wgsl_tokens": wt,
+            "q42_tokens": qt,
+            "ratio": wt as f64 / qt as f64,
+            "mutation_parsed": parsed_ok,
+            "bindings": parsed.as_ref().map(|p| p.bindings.clone()).unwrap_or_default(),
+            "assignments": parsed.as_ref().map(|p| p.assignments.len()).unwrap_or(0),
+        }));
     }
     let token_ratio = total_wgsl_tok as f64 / total_q42_tok.max(1) as f64;
 
@@ -288,7 +364,8 @@ pub fn run_track3_rlvr() -> TrackReport {
     let zv_rloo = compute_rloo_advantages(&[0.5, 0.5, 0.5, 0.5]);
     let zv_safe = zv_grpo.iter().chain(&zv_rloo).all(|&a| a == 0.0 && a.is_finite());
 
-    let token_ok = token_ratio >= 10.0;
+    let all_parsed = parsed_ok_count == TOKEN_FIXTURES.len();
+    let token_ok = token_ratio >= 10.0 && all_parsed;
     let latency_ok = mean_us_per_iter < 1_000.0 && deterministic;
     let rl_ok = grpo_final > grpo_init && rloo_final > rloo_init && grpo_sum < 1.0e-12 && rloo_sum < 1.0e-12 && zv_safe;
     let passed = token_ok && latency_ok && rl_ok;
@@ -332,6 +409,8 @@ pub fn run_track3_rlvr() -> TrackReport {
         duration_us: t0.elapsed().as_micros() as u64,
         metrics,
         details: json!({
+            "comparison_basis": "template-backed .q42/VibeScript aura mutations (with bindings & SI units) vs standalone WGSL boilerplate",
+            "mutations_parsed": parsed_ok_count,
             "total_wgsl_tokens": total_wgsl_tok,
             "total_q42_tokens": total_q42_tok,
             "per_fixture": per_fixture,
@@ -343,7 +422,7 @@ pub fn run_track3_rlvr() -> TrackReport {
             "candidate_rewards": rewards,
         }),
         notes: vec![
-            format!("Token compression: {total_wgsl_tok} raw WGSL vs {total_q42_tok} .q42 tokens ({token_ratio:.1}x)."),
+            format!("Token compression (template-backed aura mutations vs WGSL): {total_wgsl_tok} vs {total_q42_tok} tokens ({token_ratio:.1}x, {parsed_ok_count}/{} parsed).", TOKEN_FIXTURES.len()),
             format!("1,000-iter Rungs 1-3 static check: {mean_us_per_iter:.3} us/iter (deterministic={deterministic})."),
             format!("GRPO gain={:.3}, RLOO gain={:.3}, zero-variance safe={zv_safe}.", grpo_final - grpo_init, rloo_final - rloo_init),
         ],

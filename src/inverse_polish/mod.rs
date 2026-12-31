@@ -177,4 +177,56 @@ mod tests {
         let cfg_ts = PolishConfig { selector: "rock".into(), learning_rate: 0.1, max_steps: 10, tolerance: 1e-4, attribution: bad_ts };
         assert!(matches!(run_inverse_polish(&valid_state, &valid_goal, &cfg_ts), Err(PolishError::InvalidTimestamp { .. })));
     }
+
+    #[test]
+    fn rejects_bidi_cf_non_finite_bundle_fields_body_mismatch_and_bad_suffixes() {
+        let valid_state = SurfaceState { albedo: 0.55, roughness: 0.78, moisture: 0.05, ior: 1.45, temperature_k: 312.0 };
+        let valid_goal = AppearanceGoal::from_natural_language("wet dark basalt temp=295K", 1000.0).unwrap();
+        assert!((valid_goal.target.thermal_eq_k - 295.0).abs() < 1e-9);
+        assert!(AppearanceGoal::from_natural_language("wet temp=295k", 1000.0).is_ok());
+
+        // Unit suffix rejection on non-temp keys and repeated K suffixes
+        for bad_prompt in ["wet irradiance=1k", "wet luminance=0.5k", "wet specular=0.5K", "wet temp=300KKK"] {
+            assert!(AppearanceGoal::from_natural_language(bad_prompt, 1000.0).is_err(), "should reject: {bad_prompt}");
+        }
+
+        // Bidi / invisible Cf characters rejected in header and selector
+        for ch in ['\u{061C}', '\u{200B}', '\u{200F}', '\u{202A}', '\u{202E}', '\u{2066}', '\u{2069}', '\u{FEFF}'] {
+            let mut attr = sample_attr();
+            attr.title = format!("ok{ch}title");
+            let cfg_h = PolishConfig { selector: "rock".into(), learning_rate: 0.1, max_steps: 5, tolerance: 1e-4, attribution: attr };
+            assert!(matches!(run_inverse_polish(&valid_state, &valid_goal, &cfg_h), Err(PolishError::InjectionDetected { .. })));
+            let cfg_s = PolishConfig { selector: format!("rock{ch}1"), learning_rate: 0.1, max_steps: 5, tolerance: 1e-4, attribution: sample_attr() };
+            assert!(matches!(run_inverse_polish(&valid_state, &valid_goal, &cfg_s), Err(PolishError::InjectionDetected { .. })));
+        }
+
+        let cfg = PolishConfig { selector: "?rock a geo:Basalt".into(), learning_rate: 0.25, max_steps: 50, tolerance: 1e-4, attribution: sample_attr() };
+        let good = run_inverse_polish(&valid_state, &valid_goal, &cfg).unwrap();
+
+        // Non-finite bundle & delta fields must fail closed
+        let mut nf1 = good.clone();
+        nf1.initial_loss = f64::NAN;
+        assert!(verify_emitted_bundle(&nf1).is_err());
+        let mut nf2 = good.clone();
+        nf2.final_loss = f64::INFINITY;
+        assert!(verify_emitted_bundle(&nf2).is_err());
+        let mut nf3 = good.clone();
+        nf3.deltas[0].initial_value = f64::NAN;
+        assert!(verify_emitted_bundle(&nf3).is_err());
+        let mut nf4 = good.clone();
+        nf4.deltas[0].gradient_final = f64::NEG_INFINITY;
+        assert!(verify_emitted_bundle(&nf4).is_err());
+
+        // Body tampered WITH recomputed matching source_sha256 must still fail deltas parity
+        use sha2::{Digest, Sha256};
+        let mut b = good;
+        let forged_body = "select [ ?rock a geo:Basalt ] apply aura {\n  surface.albedo = 0.990000;\n}\n";
+        let forged_hex = format!("{:x}", Sha256::digest(forged_body.as_bytes()));
+        let marker = "// prov:sourceDigest: sha256:";
+        let pos = b.vibe_script.find(marker).unwrap();
+        b.vibe_script.truncate(pos);
+        b.vibe_script.push_str(&format!("{marker}{forged_hex}\n\n{forged_body}"));
+        b.source_sha256 = forged_hex;
+        assert!(matches!(verify_emitted_bundle(&b), Err(PolishError::DigestMismatch { .. })));
+    }
 }

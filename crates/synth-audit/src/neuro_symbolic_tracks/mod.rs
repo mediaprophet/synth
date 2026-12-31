@@ -23,7 +23,10 @@ use serde_json::Value;
 
 pub use track1_sol::{allocate_slm_aliased, rdna_waves_per_simd, scan_shader_max_steps, SlmSlab};
 pub use track2_conservation::{eval_ggx_brdf, sweep_brdf_conservation, validate_hmc_membrane, HmcMembraneRequest};
-pub use track3_rlvr::{compute_grpo_advantages, compute_rloo_advantages, count_code_tokens};
+pub use track3_rlvr::{
+    compute_grpo_advantages, compute_rloo_advantages, count_code_tokens, parse_q42_aura_mutation,
+    ParsedAuraMutation,
+};
 pub use track5_authoring::{resolve_hmc_color_contract, ColorimetricContract, HmcColorOverride};
 
 /// Schema identifier for serialized 5-track benchmark suite reports.
@@ -155,8 +158,8 @@ pub fn format_suite_table(report: &NeuroSymbolicSuiteReport) -> String {
     let _ = writeln!(out, "{:-<92}", "");
     let _ = writeln!(
         out,
-        "{:<4} {:<38} {:<6} {:>10}  {}",
-        "ID", "Track", "State", "Time(us)", "Key Notes"
+        "{:<4} {:<38} {:<6} {:>10}  Key Notes",
+        "ID", "Track", "State", "Time(us)"
     );
     let _ = writeln!(out, "{:-<92}", "");
     for t in &report.tracks {
@@ -253,5 +256,39 @@ mod tests {
             max_diffuse_albedo: None,
         };
         assert!(resolve_hmc_color_contract(&root, &bad_ov).is_err());
+    }
+
+    #[test]
+    fn r1_regressions_utf8_wgsl_hmc_variants_and_aura_parser() {
+        // Track 1: UTF-8 comments & identifiers must not corrupt or falsely fail
+        let utf8_ok = "// 温度センサー raymarch\nconst MAX_STEPS: u32 = 31u;\nlet coord: vec2<u32> = vec2<u32>(1u, 2u);\nfor (var step: u32 = vec2<u32>(0u).x; step < 31u; step = step + 1u) {}";
+        assert_eq!(scan_shader_max_steps(utf8_ok), Ok(Some(31)));
+        // Track 1: while loop, vec2<u32> prefix, and u32() constructor bounds must fail closed
+        assert!(scan_shader_max_steps("while (step < 64u) { step += 1u; }").is_err());
+        assert!(scan_shader_max_steps("const MAX_STEPS = u32(64u);").is_err());
+        assert!(scan_shader_max_steps("for (var k: u32 = vec2<u32>(0u).x; step < 64u; step += 1u) {}").is_err());
+        // Track 2: whitespace/loop variants, CR/LS/PS, and bidi Cf chars rejected
+        for snip in [
+            "while (true) {}", "while(1) {}", "loop { break; }", "for ( ; ; ) {}",
+            "let x = 1;\rlet y = 2;", "let x = 1;\u{2028}y", "let x = 1;\u{2029}y",
+            "let x = \u{202E}1;", "let x = \u{200B}1;", "let x = \u{FEFF}1;",
+        ] {
+            let req = HmcMembraneRequest {
+                container_id: "ok_room".into(),
+                target_buffer: "hmc_local_albedo".into(),
+                reads_scene_depth: false,
+                static_loop_bound: Some(16),
+                radiation_flux_wm2: 200.0,
+                has_dc_prov: true,
+                snippet: snip.into(),
+            };
+            assert!(validate_hmc_membrane(&req, &["hmc_local_albedo"]).is_err(), "should reject: {snip:?}");
+        }
+        // Track 3: parser rejects bare pseudo-strings and accepts valid aura mutations
+        assert!(parse_q42_aura_mutation("q42:mut basalt.moisture=0.82").is_err());
+        let ok = parse_q42_aura_mutation("select [ basalt ] apply aura { bind = mat,cam; moisture = 0.82[1]; }").unwrap();
+        assert_eq!(ok.selector, "basalt");
+        assert_eq!(ok.bindings, vec!["mat", "cam"]);
+        assert_eq!(ok.assignments, vec![("moisture".to_string(), "0.82[1]".to_string())]);
     }
 }
