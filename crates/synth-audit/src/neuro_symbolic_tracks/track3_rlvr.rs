@@ -17,6 +17,10 @@ use serde_json::json;
 use super::track1_sol::rdna_waves_per_simd;
 use super::{MetricEntry, TrackReport, TrackStatus};
 
+#[path = "track3_units.rs"]
+mod track3_units;
+use track3_units::has_valid_unit_if_numeric;
+
 /// Deterministic subword-approximating tokenizer (splits identifiers on `_` and punctuation).
 pub fn count_code_tokens(src: &str) -> usize {
     let mut count = 0usize;
@@ -61,17 +65,6 @@ fn is_forbidden_aura_char(ch: char) -> bool {
         )
 }
 
-fn has_valid_unit_if_numeric(val: &str) -> bool {
-    let first = val.chars().next();
-    if !matches!(first, Some('0'..='9' | '+' | '-')) {
-        return true; // Symbolic enum token (e.g. `BK7`).
-    }
-    let idx = val
-        .find(|c: char| !(c.is_ascii_digit() || c == '.' || c == '+' || c == '-'))
-        .unwrap_or(val.len());
-    let unit = val[idx..].trim();
-    !unit.is_empty()
-}
 
 /// Parse and validate a **template-level** `.q42` / VibeScript mutation block:
 /// `select [ <selector> ] apply aura { bind = ...; <param> = <value_with_SI_unit>; ... }`.
@@ -96,8 +89,8 @@ pub fn parse_q42_aura_mutation(src: &str) -> Result<ParsedAuraMutation, String> 
         .split_once("] apply aura {")
         .ok_or_else(|| "missing `] apply aura {` block header".to_string())?;
     let selector = raw_sel.trim();
-    if selector.is_empty() || selector.contains('[') || selector.contains(']') {
-        return Err("selector must be non-empty and bracket-free".to_string());
+    if selector.is_empty() || selector.contains(['[', ']', '{', '}', ';']) {
+        return Err("selector must be non-empty and free of brackets, braces, and semicolons".to_string());
     }
     let body = after_sel
         .strip_suffix('}')
@@ -465,3 +458,7 @@ pub fn run_track3_rlvr() -> TrackReport {
         ],
     }
 }
+
+#[cfg(test)]
+#[path = "track3_rlvr_tests.rs"]
+mod tests;
