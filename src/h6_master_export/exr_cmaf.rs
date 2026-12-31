@@ -112,27 +112,56 @@ pub struct H6CmafMasterManifest {
     pub open_master_runtime_ref: Option<String>,
 }
 
-fn crop_tile_to_core(
+struct TileBorders {
+    core_w: u32,
+    core_h: u32,
+    top: Vec<[f32; 4]>,
+    bottom: Vec<[f32; 4]>,
+    left: Vec<[f32; 4]>,
+    right: Vec<[f32; 4]>,
+}
+
+fn extract_core_borders(
     win: &TileWindow,
     w: u32,
     h: u32,
     pixels: &[[f32; 4]],
-) -> Result<Vec<[f32; 4]>, String> {
-    if w == win.core_w && h == win.core_h {
-        return Ok(pixels.to_vec());
+) -> Result<TileBorders, String> {
+    let (off_x, off_y) = if w == win.core_w && h == win.core_h {
+        (0usize, 0usize)
+    } else if w == win.render_w && h == win.render_h {
+        (win.pad_left as usize, win.pad_top as usize)
+    } else {
+        return Err(format!(
+            "Tile ({}, {}) dims {}x{} match neither core {}x{} nor overscan render {}x{}",
+            win.col, win.row, w, h, win.core_w, win.core_h, win.render_w, win.render_h
+        ));
+    };
+    let cw = win.core_w as usize;
+    let ch = win.core_h as usize;
+    let stride = w as usize;
+    if cw == 0 || ch == 0 {
+        return Err(format!("Tile ({}, {}) has empty core dimensions", win.col, win.row));
     }
-    if w == win.render_w && h == win.render_h {
-        let mut core = Vec::with_capacity((win.core_w as usize) * (win.core_h as usize));
-        for y in 0..win.core_h {
-            let row_off = ((y + win.pad_top) as usize) * (w as usize) + (win.pad_left as usize);
-            core.extend_from_slice(&pixels[row_off..row_off + (win.core_w as usize)]);
-        }
-        return Ok(core);
+    let top_row = off_y * stride + off_x;
+    let bot_row = (off_y + ch - 1) * stride + off_x;
+    let top = pixels[top_row..top_row + cw].to_vec();
+    let bottom = pixels[bot_row..bot_row + cw].to_vec();
+    let mut left = Vec::with_capacity(ch);
+    let mut right = Vec::with_capacity(ch);
+    for y in 0..ch {
+        let row_base = (off_y + y) * stride + off_x;
+        left.push(pixels[row_base]);
+        right.push(pixels[row_base + cw - 1]);
     }
-    Err(format!(
-        "Tile ({}, {}) dims {}x{} match neither core {}x{} nor overscan render {}x{}",
-        win.col, win.row, w, h, win.core_w, win.core_h, win.render_w, win.render_h
-    ))
+    Ok(TileBorders {
+        core_w: win.core_w,
+        core_h: win.core_h,
+        top,
+        bottom,
+        left,
+        right,
+    })
 }
 
 fn checked_rgb_delta(a: [f32; 4], b: [f32; 4]) -> Result<f32, String> {
@@ -142,42 +171,39 @@ fn checked_rgb_delta(a: [f32; 4], b: [f32; 4]) -> Result<f32, String> {
     Ok((a[0] - b[0]).abs().max((a[1] - b[1]).abs()).max((a[2] - b[2]).abs()))
 }
 
-fn check_core_grid_seams(
+fn check_core_border_seams(
     plan: &H6MasterExportPlan,
-    cores: &BTreeMap<(u32, u32), (u32, u32, Vec<[f32; 4]>)>,
+    borders: &BTreeMap<(u32, u32), TileBorders>,
 ) -> Result<SeamCheckReport, String> {
     let mut pairs_checked = 0usize;
     let mut max_delta = 0.0_f32;
 
     for row in 0..plan.tile_rows {
         for col in 0..plan.tile_cols {
-            let (w_l, h_l, px_l) = cores
+            let cur = borders
                 .get(&(col, row))
                 .ok_or_else(|| format!("Missing decoded EXR tile at ({col}, {row})"))?;
             if col + 1 < plan.tile_cols {
-                let (w_r, h_r, px_r) = cores
+                let right_tile = borders
                     .get(&(col + 1, row))
                     .ok_or_else(|| format!("Missing decoded EXR tile at ({}, {row})", col + 1))?;
-                if h_l != h_r {
+                if cur.core_h != right_tile.core_h {
                     return Err(format!("Horizontal neighbor height mismatch at ({col},{row})"));
                 }
-                for y in 0..*h_l as usize {
-                    let a = px_l[y * (*w_l as usize) + (*w_l as usize - 1)];
-                    let b = px_r[y * (*w_r as usize)];
+                for (&a, &b) in cur.right.iter().zip(right_tile.left.iter()) {
                     max_delta = max_delta.max(checked_rgb_delta(a, b)?);
                 }
                 pairs_checked += 1;
             }
             if row + 1 < plan.tile_rows {
-                let (w_b, _, px_b) = cores
+                let bottom_tile = borders
                     .get(&(col, row + 1))
                     .ok_or_else(|| format!("Missing decoded EXR tile at ({col}, {})", row + 1))?;
-                if w_l != w_b {
+                if cur.core_w != bottom_tile.core_w {
                     return Err(format!("Vertical neighbor width mismatch at ({col},{row})"));
                 }
-                let bottom_off = (*h_l as usize - 1) * (*w_l as usize);
-                for x in 0..*w_l as usize {
-                    max_delta = max_delta.max(checked_rgb_delta(px_l[bottom_off + x], px_b[x])?);
+                for (&a, &b) in cur.bottom.iter().zip(bottom_tile.top.iter()) {
+                    max_delta = max_delta.max(checked_rgb_delta(a, b)?);
                 }
                 pairs_checked += 1;
             }
@@ -192,9 +218,30 @@ fn check_core_grid_seams(
     })
 }
 
+fn exr_staging_byte_budget(plan: &H6MasterExportPlan) -> Result<u64, String> {
+    let total_render_px = plan
+        .tiles
+        .iter()
+        .try_fold(0u64, |acc, w| {
+            let px = u64::from(w.render_w).checked_mul(u64::from(w.render_h))?;
+            acc.checked_add(px)
+        })
+        .ok_or_else(|| "EXR staging pixel count overflow".to_string())?;
+    let per_tile_overhead = (plan.tiles.len() as u64)
+        .checked_mul(1024 * 1024)
+        .ok_or_else(|| "EXR staging overhead overflow".to_string())?;
+    // Allow up to 16 bytes/pixel (2x uncompressed HALF RGBA) plus header margin per tile.
+    total_render_px
+        .checked_mul(16)
+        .and_then(|b| b.checked_add(per_tile_overhead))
+        .ok_or_else(|| "EXR staging byte budget overflow".to_string())
+}
+
 /// Export an N-tile grid of linear HDR RGBA frames as lossless 16-bit OpenEXR 2.0 (`HALF`)
-/// tiles. Encodes, round-trip decodes, verifies finiteness and `< 1 LSB` seam continuity
-/// **before** any disk writes, and writes every tile atomically under `out_dir`.
+/// tiles. Encodes, round-trip decodes, verifies finiteness, and extracts only 4× 1-px border
+/// strips in parallel (`std::thread::scope`), streaming validated tiles into an RAII
+/// `tempfile::TempDir` inside `out_dir` before promoting them atomically once the `< 1 LSB`
+/// seam gate passes.
 pub fn export_exr_tile_grid(
     plan: &H6MasterExportPlan,
     tiles: &[TileExrInput],
@@ -218,9 +265,10 @@ pub(crate) fn export_exr_tile_grid_isolated(
         ));
     }
 
-    let mut staged: Vec<(ExportedExrTile, PathBuf, Vec<u8>)> = Vec::with_capacity(tiles.len());
-    let mut decoded_cores: BTreeMap<(u32, u32), (u32, u32, Vec<[f32; 4]>)> = BTreeMap::new();
-
+    // Validate plan mapping, uniqueness, and master path isolation before creating staging files.
+    let mut matched: Vec<(&TileWindow, &TileExrInput, PathBuf, String)> =
+        Vec::with_capacity(tiles.len());
+    let mut seen_coords = std::collections::BTreeSet::new();
     for tile in tiles {
         let win = plan
             .tiles
@@ -232,51 +280,127 @@ pub(crate) fn export_exr_tile_grid_isolated(
                     tile.tile_id, tile.col, tile.row
                 )
             })?;
-        if tile.linear_rgba.iter().any(|px| px.iter().any(|v| !v.is_finite())) {
-            return Err(format!("Tile (id={}) contains non-finite linear HDR pixel", tile.tile_id));
-        }
-        let exr_bytes = encode_openexr2_rgba16f(tile.width, tile.height, &tile.linear_rgba)?;
-        let decoded = decode_openexr2_rgba16f(&exr_bytes)?;
-        if decoded.pixels.iter().any(|px| px.iter().any(|v| !v.is_finite())) {
-            return Err(format!("Decoded HALF EXR tile (id={}) contains non-finite pixel", tile.tile_id));
-        }
-        let core_px = crop_tile_to_core(win, decoded.width, decoded.height, &decoded.pixels)?;
-        if decoded_cores
-            .insert((win.col, win.row), (win.core_w, win.core_h, core_px))
-            .is_some()
-        {
-            return Err(format!("Duplicate EXR tile coordinates ({}, {})", win.col, win.row));
+        if !seen_coords.insert((win.col, win.row)) {
+            return Err(format!(
+                "Duplicate EXR tile coordinates ({}, {})",
+                win.col, win.row
+            ));
         }
         let filename = format!("tile_r{:03}_c{:03}.exr", win.row, win.col);
         let tile_path = out_dir.join(&filename);
         if let Some(mp) = master_path {
             verify_output_distinct_from_master(&tile_path, mp)?;
         }
-        let meta = ExportedExrTile {
-            tile_id: win.tile_id,
-            col: win.col,
-            row: win.row,
-            width: decoded.width,
-            height: decoded.height,
-            filename,
-            sha256_hex: sha256_hex(&exr_bytes),
-            byte_len: exr_bytes.len() as u64,
-        };
-        staged.push((meta, tile_path, exr_bytes));
+        matched.push((win, tile, tile_path, filename));
     }
 
-    // Enforce < 1 LSB seam gate BEFORE any tile is written to disk.
-    let seam_report = check_core_grid_seams(plan, &decoded_cores)?;
+    let max_staged_bytes = exr_staging_byte_budget(plan)?;
+    std::fs::create_dir_all(out_dir)
+        .map_err(|e| format!("Failed creating EXR output dir '{}': {e}", out_dir.display()))?;
+    // RAII temp dir inside out_dir ensures same-filesystem atomic rename and automatic cleanup on error/drop.
+    let staging_dir = tempfile::Builder::new()
+        .prefix(".h6-exr-stage-")
+        .tempdir_in(out_dir)
+        .map_err(|e| format!("Failed creating EXR staging TempDir: {e}"))?;
+    let staged_bytes_total = std::sync::atomic::AtomicU64::new(0);
+    let staging_root = staging_dir.path();
+
+    let worker_results: Vec<Result<(ExportedExrTile, PathBuf, PathBuf, TileBorders), String>> =
+        std::thread::scope(|scope| {
+            let handles: Vec<_> = matched
+                .into_iter()
+                .map(|(win, tile, final_path, filename)| {
+                    let budget_counter = &staged_bytes_total;
+                    scope.spawn(move || {
+                        if tile
+                            .linear_rgba
+                            .iter()
+                            .any(|px| px.iter().any(|v| !v.is_finite()))
+                        {
+                            return Err(format!(
+                                "Tile (id={}) contains non-finite linear HDR pixel",
+                                tile.tile_id
+                            ));
+                        }
+                        let exr_bytes =
+                            encode_openexr2_rgba16f(tile.width, tile.height, &tile.linear_rgba)?;
+                        let byte_len = exr_bytes.len() as u64;
+                        let prev = budget_counter
+                            .fetch_add(byte_len, std::sync::atomic::Ordering::Relaxed);
+                        if prev.checked_add(byte_len).is_none_or(|sum| sum > max_staged_bytes) {
+                            return Err(format!(
+                                "EXR staging byte budget exceeded (limit {max_staged_bytes} B)"
+                            ));
+                        }
+                        let decoded = decode_openexr2_rgba16f(&exr_bytes)?;
+                        if decoded
+                            .pixels
+                            .iter()
+                            .any(|px| px.iter().any(|v| !v.is_finite()))
+                        {
+                            return Err(format!(
+                                "Decoded HALF EXR tile (id={}) contains non-finite pixel",
+                                tile.tile_id
+                            ));
+                        }
+                        let borders =
+                            extract_core_borders(win, decoded.width, decoded.height, &decoded.pixels)?;
+                        let stage_path = staging_root.join(&filename);
+                        std::fs::write(&stage_path, &exr_bytes).map_err(|e| {
+                            format!("Failed writing staged EXR '{}': {e}", stage_path.display())
+                        })?;
+                        let meta = ExportedExrTile {
+                            tile_id: win.tile_id,
+                            col: win.col,
+                            row: win.row,
+                            width: decoded.width,
+                            height: decoded.height,
+                            filename,
+                            sha256_hex: sha256_hex(&exr_bytes),
+                            byte_len,
+                        };
+                        Ok((meta, stage_path, final_path, borders))
+                    })
+                })
+                .collect();
+            handles
+                .into_iter()
+                .map(|h| {
+                    h.join()
+                        .unwrap_or_else(|_| Err("EXR tile worker thread panicked".into()))
+                })
+                .collect()
+        });
+
+    let mut staged = Vec::with_capacity(worker_results.len());
+    let mut border_map: BTreeMap<(u32, u32), TileBorders> = BTreeMap::new();
+    for res in worker_results {
+        let (meta, stage_path, final_path, borders) = res?;
+        border_map.insert((meta.col, meta.row), borders);
+        staged.push((meta, stage_path, final_path));
+    }
+
+    // Enforce < 1 LSB seam gate BEFORE promoting any staged tile into out_dir.
+    let seam_report = check_core_border_seams(plan, &border_map)?;
     if !seam_report.passed {
         return Err(format!(
             "EXR multi-tile seam gate FAILED: max_delta_linear={:.5} ({:.3} LSB) exceeds {:.5} (< 1 LSB)",
             seam_report.max_delta_linear, seam_report.max_delta_lsb_8bit, SEAM_GATE_MAX_DELTA_LINEAR
         ));
     }
+    drop(border_map);
 
     let mut exported = Vec::with_capacity(staged.len());
-    for (meta, tile_path, exr_bytes) in staged {
-        atomic_write_bytes(&tile_path, &exr_bytes)?;
+    for (meta, stage_path, final_path) in staged {
+        if let Err(rename_err) = std::fs::rename(&stage_path, &final_path) {
+            let bytes = std::fs::read(&stage_path).map_err(|e| {
+                format!(
+                    "Failed promoting staged EXR '{}' after rename error ({rename_err}): {e}",
+                    stage_path.display()
+                )
+            })?;
+            atomic_write_bytes(&final_path, &bytes)?;
+        }
         exported.push(meta);
     }
     Ok((exported, seam_report))
@@ -295,10 +419,11 @@ pub fn build_cmaf_fmp4_ftyp_box(major_brand: [u8; 4]) -> Vec<u8> {
 }
 
 fn hex_lower(bytes: &[u8]) -> String {
+    const HEX: &[u8; 16] = b"0123456789abcdef";
     let mut out = String::with_capacity(bytes.len() * 2);
-    for b in bytes {
-        use std::fmt::Write as _;
-        let _ = write!(out, "{b:02x}");
+    for &b in bytes {
+        out.push(HEX[(b >> 4) as usize] as char);
+        out.push(HEX[(b & 0x0f) as usize] as char);
     }
     out
 }
@@ -349,4 +474,83 @@ pub fn write_h6_cmaf_master_manifest(
         .map_err(|e| format!("Failed serializing h6_master.cmaf.json: {e}"))?;
     atomic_write_bytes(&path, &json_bytes)?;
     Ok(path)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::h6_master_export::tile_plan::{plan_h6_master_export, H6MasterTopologyRequest, TileWorkerSlot};
+
+    #[test]
+    fn seam_failure_cleans_up_raii_staging_dir_without_writing_tiles() {
+        let req = H6MasterTopologyRequest {
+            master_width: 64,
+            master_height: 32,
+            tile_cols: 2,
+            tile_rows: 1,
+            host_count: 1,
+            gpu_count: 1,
+            display_count: 2,
+            overscan_fraction: 0.0,
+            master_sha256_hex: "a".repeat(64),
+            workers: vec![TileWorkerSlot {
+                host_index: 0,
+                adapter_index: 0,
+                ema_gpu_ms: 1.0,
+                online: true,
+            }],
+        };
+        let plan = plan_h6_master_export(&req).unwrap();
+        let tiles: Vec<TileExrInput> = plan
+            .tiles
+            .iter()
+            .enumerate()
+            .map(|(idx, w)| TileExrInput {
+                tile_id: w.tile_id,
+                col: w.col,
+                row: w.row,
+                width: w.render_w,
+                height: w.render_h,
+                linear_rgba: vec![[if idx == 0 { 0.1 } else { 0.9 }, 0.2, 0.3, 1.0]; (w.render_w * w.render_h) as usize],
+            })
+            .collect();
+        let out_dir = tempfile::tempdir().unwrap();
+        let err = export_exr_tile_grid(&plan, &tiles, out_dir.path()).unwrap_err();
+        assert!(err.contains("seam gate FAILED"), "unexpected error: {err}");
+        let leftovers: Vec<_> = std::fs::read_dir(out_dir.path())
+            .unwrap()
+            .collect::<Result<Vec<_>, _>>()
+            .unwrap();
+        assert!(
+            leftovers.is_empty(),
+            "expected RAII staging cleanup and zero promoted tiles, found {leftovers:?}"
+        );
+    }
+
+    #[test]
+    fn exr_staging_byte_budget_handles_overflow_and_hex_lut() {
+        let mut plan = plan_h6_master_export(&H6MasterTopologyRequest {
+            master_width: 32,
+            master_height: 32,
+            tile_cols: 1,
+            tile_rows: 1,
+            host_count: 1,
+            gpu_count: 1,
+            display_count: 1,
+            overscan_fraction: 0.0,
+            master_sha256_hex: "b".repeat(64),
+            workers: vec![TileWorkerSlot {
+                host_index: 0,
+                adapter_index: 0,
+                ema_gpu_ms: 1.0,
+                online: true,
+            }],
+        })
+        .unwrap();
+        assert!(exr_staging_byte_budget(&plan).unwrap() > 1024 * 1024);
+        plan.tiles[0].render_w = u32::MAX;
+        plan.tiles[0].render_h = u32::MAX;
+        assert!(exr_staging_byte_budget(&plan).is_err());
+        assert_eq!(hex_lower(&[0x00, 0xab, 0xff]), "00abff");
+    }
 }

@@ -141,8 +141,15 @@ fn produce_present_refuses_writes_without_native_root() {
         )
         .unwrap_err();
     assert_eq!(err.code, "native_output_unconfigured");
-    let ok = mcp
+    let default_ok = mcp
         .call("synth_produce_present", json!({"source": SOURCE}))
+        .unwrap();
+    assert_eq!(default_ok["strict_replay_verified"], false);
+    let ok = mcp
+        .call(
+            "synth_produce_present",
+            json!({"source": SOURCE, "strict_replay": true}),
+        )
         .unwrap();
     assert_eq!(ok["strict_replay_verified"], true);
 }

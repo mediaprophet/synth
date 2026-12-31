@@ -276,7 +276,8 @@ fn mcp_synth_workspace_and_project_scoped_produce_present_work_end_to_end() {
                 "run_id": "run-mcp-01",
                 "out_hmc": "demo.hmc",
                 "export_dir": "export",
-                "present_html": "demo.html"
+                "present_html": "demo.html",
+                "strict_replay": true
             }),
         )
         .unwrap();

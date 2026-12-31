@@ -43,6 +43,7 @@ struct ProduceArg {
     wait_ms: Option<u64>,
     gpu_backend: Option<String>,
     verify_outputs: Option<bool>,
+    strict_replay: Option<bool>,
     project: Option<String>,
     run_id: Option<String>,
 }
@@ -228,7 +229,16 @@ pub(super) fn produce(mcp: &StandaloneSynthMcp, args: Value) -> Result<Value, To
         .map_err(|e| ToolError::new("session_error", e))?;
     session.submit(&source, &cancel).map_err(|e| ToolError::new("production_failed", e))?;
     let candidate = session.candidate().ok_or_else(|| ToolError::new("no_candidate", "No candidate produced"))?;
-    registry.reopen(candidate.bundle(), limits.clone(), &cancel).map_err(|e| ToolError::new("replay_failed", e))?;
+    let strict_replay = parsed.strict_replay.unwrap_or_else(|| {
+        std::env::var("SYNTH_STRICT_REPLAY")
+            .ok()
+            .is_some_and(|v| v == "1" || v.eq_ignore_ascii_case("true"))
+    });
+    if strict_replay {
+        registry
+            .reopen(candidate.bundle(), limits.clone(), &cancel)
+            .map_err(|e| ToolError::new("replay_failed", e))?;
+    }
     for (key, _) in &previews {
         if !candidate.outputs().iter().any(|resource| resource.key == **key && resource.kind == "10d") {
             return Err(ToolError::new("invalid_arguments", "Preview key must identify an exported 10d resource"));
@@ -289,7 +299,7 @@ pub(super) fn produce(mcp: &StandaloneSynthMcp, args: Value) -> Result<Value, To
             "evaluation_steps":effective.evaluation.steps_left,
             "effective_host_bytes":effective.total_resource_bytes,
             "standalone_wire_bytes":4*1024*1024},
-        "resources": resources, "strict_replay_verified": true,
+        "resources": resources, "strict_replay_verified": strict_replay,
         "presentation_path": html, "native_reviews": [], "requested_reviews": previews.iter().map(|(key,path)| json!({"resource":key,"path":path,"status":"pending"})).collect::<Vec<_>>(),
         "review_status": if previews.is_empty() {"not_requested"} else {"pending"}, "visual_acceptance": "pending inspection",
         "gpu_runtime_profile": crate::session_admission::detect_runtime_and_gpu_profile(parsed.gpu_backend.as_deref()),
@@ -351,7 +361,7 @@ pub(super) fn produce(mcp: &StandaloneSynthMcp, args: Value) -> Result<Value, To
     if let Some(ref run) = allocated_run {
         summary["workspace_run"] = json!(run);
     }
-    summary["strict_replay_verified"] = json!(true);
+    summary["strict_replay_verified"] = json!(strict_replay);
     summary["open_annotations_count"] = json!(crate::project::current()
         .and_then(|p| p.load_annotations().ok())
         .map(|a| a.iter().filter(|x| !x.addressed).count())

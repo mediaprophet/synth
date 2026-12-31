@@ -71,6 +71,16 @@ pub(super) fn build(
     build_envelope(producer, sources, inputs, outputs, limits, true, attach_toc_meta)
 }
 
+fn hex_digest32(digest: &[u8; 32]) -> String {
+    const HEX: &[u8; 16] = b"0123456789abcdef";
+    let mut out = String::with_capacity(64);
+    for &b in digest {
+        out.push(HEX[(b >> 4) as usize] as char);
+        out.push(HEX[(b & 0x0f) as usize] as char);
+    }
+    out
+}
+
 fn build_envelope(
     producer: &dyn AssetProducer,
     sources: &[String],
@@ -95,7 +105,7 @@ fn build_envelope(
             .map(|(r, d)| Entry {
                 key: r.key.clone(),
                 kind: r.kind.clone(),
-                sha256: d.iter().map(|b| format!("{b:02x}")).collect(),
+                sha256: hex_digest32(d),
             })
             .collect(),
     };
@@ -113,15 +123,25 @@ fn build_envelope(
     }
 
     // The source manifest and the intact entry identities determine this package's IRI.
+    // Hash each output chunk once for both package_identity and cached per-output digests.
     let mut package_identity = Sha256::new();
     package_identity.update(&manifest);
+    let mut output_digests: Vec<[u8; 32]> = Vec::with_capacity(outputs.len());
     for output in outputs {
-        for term in [output.key.as_bytes(), output.kind.as_bytes(), &output.bytes] {
+        let mut out_hasher = Sha256::new();
+        for term in [output.key.as_bytes(), output.kind.as_bytes()] {
             package_identity.update((term.len() as u64).to_le_bytes());
             package_identity.update(term);
         }
+        package_identity.update((output.bytes.len() as u64).to_le_bytes());
+        for chunk in output.bytes.chunks(64 * 1024) {
+            package_identity.update(chunk);
+            out_hasher.update(chunk);
+        }
+        output_digests.push(out_hasher.finalize().into());
     }
-    let manifest_iri = format!("urn:sha256:{:x}", package_identity.finalize());
+    let pkg_digest: [u8; 32] = package_identity.finalize().into();
+    let manifest_iri = format!("urn:sha256:{}", hex_digest32(&pkg_digest));
     let mut semantic_model = SemanticModelBuilder::new(
         limits.resource_bytes.min(limits.total_resource_bytes - total),
     )
@@ -146,16 +166,18 @@ fn build_envelope(
         })?;
         spatial_entries.insert(index, spatial);
     }
-    let mut entry_meta = Vec::with_capacity(inputs.len().saturating_add(outputs.len()));
+    let resource_count = inputs.len().saturating_add(outputs.len());
+    let mut entry_meta = Vec::with_capacity(resource_count);
+    let mut entry_keys = Vec::with_capacity(resource_count);
     let resources = inputs.iter().map(|resource| ("inputs", resource))
         .chain(outputs.iter().map(|resource| ("outputs", resource)));
     for (index, (prefix, resource)) in resources.enumerate() {
         let content_digest: [u8; 32] = if index < input_digests.len() {
             input_digests[index]
         } else {
-            Sha256::digest(&resource.bytes).into()
+            output_digests[index - input_digests.len()]
         };
-        let content_hex: String = content_digest.iter().map(|b| format!("{b:02x}")).collect();
+        let content_hex = hex_digest32(&content_digest);
         let content_iri = format!("urn:sha256:{content_hex}");
         let spatial = spatial_entries.remove(&index);
         let iri = spatial.as_ref().map_or(content_iri.as_str(), |meta| meta.root_entity_iri.as_str());
@@ -185,6 +207,7 @@ fn build_envelope(
         } else {
             base_meta
         };
+        entry_keys.push(entry_key_for_meta);
         entry_meta.push(final_meta);
     }
     let semantic_meta = resource_identity_meta(&manifest_iri).map_err(|e| e.to_string())?;
@@ -213,18 +236,13 @@ fn build_envelope(
     writer
         .add_file(SEMANTIC_MODEL_KEY, "q42", semantic_model, Some(semantic_meta))
         .map_err(|e| e.to_string())?;
+    let mut entry_keys = entry_keys.into_iter();
     let mut entry_meta = entry_meta.into_iter();
-    for (prefix, resources) in [("inputs", inputs), ("outputs", outputs)] {
-        for r in resources {
-            writer
-                .add_file(
-                    bundle_entry_key(producer, prefix, r),
-                    &r.kind,
-                    r.bytes.clone(),
-                    entry_meta.next(),
-                )
-                .map_err(|e| e.to_string())?;
-        }
+    for resource in inputs.iter().chain(outputs) {
+        let key = entry_keys.next().ok_or("Missing entry key")?;
+        writer
+            .add_file(key, &resource.kind, resource.bytes.clone(), entry_meta.next())
+            .map_err(|e| e.to_string())?;
     }
     let bytes = writer.build().map_err(|e| e.to_string())?;
     let bundle =

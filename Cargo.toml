@@ -31,6 +31,7 @@ serde_json = { workspace = true }
 serde_yaml = "0.9"
 sha2 = { workspace = true }
 blake3 = "1"
+tempfile = "3.27"
 etalon-render = { workspace = true }
 ureq = { version = "2.12", default-features = false, features = ["tls", "gzip"] }
 rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "prefer-post-quantum", "std", "tls12"] }
@@ -56,7 +57,7 @@ aether = { git = "https://github.com/mediaprophet/Aether.git", rev = "5481334601
 winresource = "0.1"
 
 [features]
-default = ["preview", "cuda"]
+default = ["preview"]
 preview = ["dep:webizen-render", "synth-audit/native-imaging"]
 cuda = ["qualia-core-db/cuda"]
 native-ui = ["dep:aether", "dep:aether-native", "dep:futures-timer"]
@@ -94,7 +95,7 @@ incremental = false
 debug = 0
 opt-level = 3
 lto = "thin"
-codegen-units = 4
+codegen-units = 1
 strip = "symbols"
 incremental = false
 

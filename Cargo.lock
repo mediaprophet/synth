@@ -9459,6 +9459,7 @@ dependencies = [
  "sha2 0.10.9",
  "synth-audit",
  "synth-p64-forge",
+ "tempfile",
  "ureq",
  "vibe",
  "vibescript-abi",

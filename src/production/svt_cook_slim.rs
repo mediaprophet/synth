@@ -72,45 +72,96 @@ pub fn cook_hmc_all_tiers_ktx2_pyramids_for_channels(
             .map_err(|e| format!("Failed to create KTX2 output dir '{}': {e}", dir.display()))?;
     }
 
+    let per_channel_results: Vec<Result<Vec<TierPyramidArtifact>, String>> = std::thread::scope(
+        |scope| {
+            let handles: Vec<_> = channels
+                .iter()
+                .map(|&ch| {
+                    let recipe_ref = &recipe;
+                    scope.spawn(move || -> Result<Vec<TierPyramidArtifact>, String> {
+                        let cooked = cook_svt_ktx2_tier_pyramid_set(
+                            recipe_ref,
+                            &ALL_HARDWARE_DENSITY_TIERS,
+                            base_res,
+                            tile_size,
+                            ch,
+                        )?;
+                        let mut ch_artifacts = Vec::with_capacity(cooked.len());
+                        for entry in cooked {
+                            let written_path = if let Some(dir) = out_dir {
+                                let ktx_sha = digest(&entry.bytes);
+                                let path = dir.join(format!(
+                                    "{}_{}_{}.ktx2",
+                                    entry.tier.as_str().to_ascii_lowercase(),
+                                    ch.as_str(),
+                                    &ktx_sha[..16]
+                                ));
+                                std::fs::write(&path, &entry.bytes).map_err(|e| {
+                                    format!("Failed to write '{}': {e}", path.display())
+                                })?;
+                                Some(path)
+                            } else {
+                                None
+                            };
+                            ch_artifacts.push(TierPyramidArtifact {
+                                tier: entry.tier,
+                                channel: ch,
+                                byte_len: entry.bytes.len(),
+                                level_count: entry.header.level_count,
+                                smallest_mip_first: entry.header.smallest_mip_first,
+                                level_byte_offsets: entry.header.level_byte_offsets,
+                                written_path,
+                            });
+                        }
+                        Ok(ch_artifacts)
+                    })
+                })
+                .collect();
+            handles
+                .into_iter()
+                .map(|h| {
+                    h.join()
+                        .unwrap_or_else(|_| Err("SVT channel cook worker thread panicked".into()))
+                })
+                .collect()
+        },
+    );
+
     let mut artifacts = Vec::with_capacity(ALL_HARDWARE_DENSITY_TIERS.len() * channels.len());
-    for &ch in channels {
-        let cooked = cook_svt_ktx2_tier_pyramid_set(
-            &recipe,
-            &ALL_HARDWARE_DENSITY_TIERS,
-            base_res,
-            tile_size,
-            ch,
-        )?;
-        for entry in cooked {
-            let written_path = if let Some(dir) = out_dir {
-                let ktx_sha = digest(&entry.bytes);
-                let path = dir.join(format!(
-                    "{}_{}_{}.ktx2",
-                    entry.tier.as_str().to_ascii_lowercase(),
-                    ch.as_str(),
-                    &ktx_sha[..16]
-                ));
-                std::fs::write(&path, &entry.bytes)
-                    .map_err(|e| format!("Failed to write '{}': {e}", path.display()))?;
-                Some(path)
-            } else {
-                None
-            };
-            artifacts.push(TierPyramidArtifact {
-                tier: entry.tier,
-                channel: ch,
-                byte_len: entry.bytes.len(),
-                level_count: entry.header.level_count,
-                smallest_mip_first: entry.header.smallest_mip_first,
-                level_byte_offsets: entry.header.level_byte_offsets,
-                written_path,
-            });
-        }
+    for res in per_channel_results {
+        artifacts.extend(res?);
     }
 
     // `hmc_bytes` is an immutable `&[u8]` borrow — avoid re-hashing up to hundreds of MiB.
     let _ = master_sha_before;
     Ok((dag_sha, artifacts))
+}
+
+fn stream_file_sha256_hex(path: &Path) -> Result<String, String> {
+    use sha2::{Digest, Sha256};
+    use std::io::{BufReader, Read};
+    const HEX: &[u8; 16] = b"0123456789abcdef";
+    let file = std::fs::File::open(path)
+        .map_err(|e| format!("Failed to re-open '{}': {e}", path.display()))?;
+    let mut reader = BufReader::with_capacity(64 * 1024, file);
+    let mut hasher = Sha256::new();
+    let mut buf = [0u8; 64 * 1024];
+    loop {
+        let n = reader
+            .read(&mut buf)
+            .map_err(|e| format!("Failed to re-read '{}': {e}", path.display()))?;
+        if n == 0 {
+            break;
+        }
+        hasher.update(&buf[..n]);
+    }
+    let digest: [u8; 32] = hasher.finalize().into();
+    let mut out = String::with_capacity(64);
+    for &b in &digest {
+        out.push(HEX[(b >> 4) as usize] as char);
+        out.push(HEX[(b & 0x0f) as usize] as char);
+    }
+    Ok(out)
 }
 
 /// Cook smallest-mip-first KTX2 pyramids across all `H0..H6` tiers for Albedo, NormalHeight, and ORM.
@@ -191,9 +242,7 @@ pub fn cook_slim_runtime_10d_with_open_master(
         None
     };
 
-    let bytes_after = std::fs::read(master_10d_path)
-        .map_err(|e| format!("Failed to re-read master .10d '{}': {e}", master_10d_path.display()))?;
-    let sha_after = digest(&bytes_after);
+    let sha_after = stream_file_sha256_hex(master_10d_path)?;
     if sha_before != sha_after {
         return Err("Master .10d mutated unexpectedly during slim-wire cook".into());
     }
@@ -320,9 +369,7 @@ pub fn cook_slim_runtime_10d_from_hmc_or_path(
         ));
     }
 
-    let raw_after = std::fs::read(input_path)
-        .map_err(|e| format!("Failed to re-read '{}': {e}", input_path.display()))?;
-    let sha_after = digest(&raw_after);
+    let sha_after = stream_file_sha256_hex(input_path)?;
     if sha_before != sha_after {
         return Err("Master .hmc mutated unexpectedly during slim-runtime cook".into());
     }
