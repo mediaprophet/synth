@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Parliament House Victoria",
+  "slug": "parliament-house-victoria",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "-wuppertaler \u2014 In der City of Melbourne, Melbourne, Victoria, Australien.. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:AUS_Melbourne,_Melbourne,_Parliament_House_001.jpg",
+  "creator": "-wuppertaler",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:AUS_Melbourne,_Melbourne,_Parliament_House_001.jpg",
+  "sha256": "82ac718a5156d3d06f34a584a9c470c4a393ac7bb6cfa01cceb097f8c70760fa",
+  "files": [
+    {
+      "filename": "parliament-house-victoria-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "-wuppertaler \u2014 In der City of Melbourne, Melbourne, Victoria, Australien.. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:AUS_Melbourne,_Melbourne,_Parliament_House_001.jpg",
+      "creator": "-wuppertaler",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:AUS_Melbourne,_Melbourne,_Parliament_House_001.jpg",
+      "sha256": "82ac718a5156d3d06f34a584a9c470c4a393ac7bb6cfa01cceb097f8c70760fa",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 342192
+    }
+  ]
+}

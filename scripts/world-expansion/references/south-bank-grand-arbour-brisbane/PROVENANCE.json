@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "South Bank Grand Arbour",
+  "slug": "south-bank-grand-arbour-brisbane",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Lowanmk22 \u2014 South Bank Grand Arbour (clip). License CC0-1.0. Source https://commons.wikimedia.org/wiki/File:South_Bank_Grand_Arbour,_South_Bank_Parklands,_Brisbane,_2020,_02_(clip).jpg",
+  "creator": "Lowanmk22",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:South_Bank_Grand_Arbour,_South_Bank_Parklands,_Brisbane,_2020,_02_(clip).jpg",
+  "sha256": "89148ed971fb410c9661a08973ade21cb0546db238c3874aea45dc1e238400d3",
+  "files": [
+    {
+      "filename": "south-bank-grand-arbour-brisbane-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Lowanmk22 \u2014 South Bank Grand Arbour (clip). License CC0-1.0. Source https://commons.wikimedia.org/wiki/File:South_Bank_Grand_Arbour,_South_Bank_Parklands,_Brisbane,_2020,_02_(clip).jpg",
+      "creator": "Lowanmk22",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:South_Bank_Grand_Arbour,_South_Bank_Parklands,_Brisbane,_2020,_02_(clip).jpg",
+      "sha256": "89148ed971fb410c9661a08973ade21cb0546db238c3874aea45dc1e238400d3",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 973569
+    }
+  ]
+}

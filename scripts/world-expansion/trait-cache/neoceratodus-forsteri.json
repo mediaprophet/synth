@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "neoceratodus-forsteri",
+  "scientific_name": "Neoceratodus forsteri",
+  "vernacular_en": "Australian lungfish",
+  "kingdom": "Animalia",
+  "packet": "TW-24",
+  "dimensions_si": {
+    "adult_total_length_m": 1.2,
+    "adult_total_length_m_range": [
+      1.0,
+      1.5
+    ],
+    "adult_mass_kg": 10.0,
+    "primary_extent_m": 1.2
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Allen, Midgley and Allen, Field Guide to the Freshwater Fishes of Australia; coastal accounts for barramundi. Adult typical length and mass, not a record specimen.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Neoceratodus%20forsteri",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Neoceratodus%20forsteri"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Neoceratodus forsteri",
+      "authorship": "(Krefft, 1870)",
+      "rank": "species",
+      "family": "Ceratodontidae",
+      "order": "Ceratodontiformes",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/38a5a409-3f58-4522-acec-61444d999bd2",
+      "vernacular": "Australian Lungfish"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

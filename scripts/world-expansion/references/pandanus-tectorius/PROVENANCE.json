@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Pandanus tectorius (Coastal pandanus)",
+  "slug": "pandanus-tectorius",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Brecht Verstraete \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/282595690",
+  "creator": "Brecht Verstraete",
+  "origin_uri": "https://www.inaturalist.org/observations/282595690",
+  "sha256": "c3fb325d049548bca885472b12b85a0f0cf71fba544ccb79c6cd155d38c0e170",
+  "files": [
+    {
+      "filename": "pandanus-tectorius-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Brecht Verstraete \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/282595690",
+      "creator": "Brecht Verstraete",
+      "origin_uri": "https://www.inaturalist.org/observations/282595690",
+      "sha256": "c3fb325d049548bca885472b12b85a0f0cf71fba544ccb79c6cd155d38c0e170",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 1338524
+    }
+  ]
+}

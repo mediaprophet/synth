@@ -1,14 +1,21 @@
-"""Local Synth MCP configuration for the Google Antigravity SDK.
+r"""Local Synth MCP configuration for the Google Antigravity SDK.
 
 Used by scripts/verify-antigravity-client.py and vendor/antigravity/agent_synth.py.
-Default binary is the isolated target-prod sidecar (1,300 morphisms = 150 base + 1,150 expansion across 84 categories). Override with
+Default binary is the installed Webizen AI Synth release binary
+(%LOCALAPPDATA%\Programs\Webizen AI Synth\synth.exe; 1,300 morphisms = 150 base + 1,150 expansion across 84 categories). Override with
 SYNTH_BIN / SYNTH_INPUT_ROOT / SYNTH_OUTPUT_ROOT. Do not point at target or
 target-studio; those binaries stay locked.
 """
 import os
 from google.antigravity.types import McpStdioServer
 
-_DEFAULT_BIN = r"C:\github\synth\target-prod\debug\synth-mcp.exe"
+_DEFAULT_BIN = os.path.join(
+    os.environ.get("LOCALAPPDATA")
+    or os.path.join(os.path.expanduser("~"), "AppData", "Local"),
+    "Programs",
+    "Webizen AI Synth",
+    "synth.exe",
+)
 _DEFAULT_INPUT = r"C:\github"
 _DEFAULT_OUTPUT = r"C:\github\synth\production"
 

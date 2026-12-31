@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Maratus volans",
+  "slug": "maratus-volans",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "Nigel Main \u2014 Flying Peacock Spider ( Maratus volans ). License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:Maratus_volans_152652557.jpg",
+  "creator": "Nigel Main",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Maratus_volans_152652557.jpg",
+  "sha256": "d3c7d40f8d0eeeb4f886c507b9810c40a28cbd50022353a27a49687c23c92b43",
+  "files": [
+    {
+      "filename": "maratus-volans-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "Nigel Main \u2014 Flying Peacock Spider ( Maratus volans ). License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:Maratus_volans_152652557.jpg",
+      "creator": "Nigel Main",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Maratus_volans_152652557.jpg",
+      "sha256": "d3c7d40f8d0eeeb4f886c507b9810c40a28cbd50022353a27a49687c23c92b43",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 135051
+    }
+  ]
+}

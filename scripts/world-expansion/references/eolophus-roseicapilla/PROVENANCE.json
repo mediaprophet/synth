@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Eolophus roseicapilla (Galah)",
+  "slug": "eolophus-roseicapilla",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "John Cull \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/159797059",
+  "creator": "John Cull",
+  "origin_uri": "https://www.inaturalist.org/observations/159797059",
+  "sha256": "2e6030da70918e6de41c869fe4cf834de9a531553a72239edfd82c02a0a7970e",
+  "files": [
+    {
+      "filename": "eolophus-roseicapilla-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "John Cull \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/159797059",
+      "creator": "John Cull",
+      "origin_uri": "https://www.inaturalist.org/observations/159797059",
+      "sha256": "2e6030da70918e6de41c869fe4cf834de9a531553a72239edfd82c02a0a7970e",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 274958
+    }
+  ]
+}

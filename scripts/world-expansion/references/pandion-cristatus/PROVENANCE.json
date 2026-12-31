@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Pandion cristatus (Eastern osprey)",
+  "slug": "pandion-cristatus",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "bitsandbugs \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/342679263",
+  "creator": "bitsandbugs",
+  "origin_uri": "https://www.inaturalist.org/observations/342679263",
+  "sha256": "3831d049d0c53af216c04c81c7b319cd3aae6c9810bccf32b8b0637d94cbc865",
+  "files": [
+    {
+      "filename": "pandion-cristatus-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "bitsandbugs \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/342679263",
+      "creator": "bitsandbugs",
+      "origin_uri": "https://www.inaturalist.org/observations/342679263",
+      "sha256": "3831d049d0c53af216c04c81c7b319cd3aae6c9810bccf32b8b0637d94cbc865",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 443515
+    }
+  ]
+}

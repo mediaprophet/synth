@@ -1,0 +1,36 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "tetragonula-carbonaria",
+  "scientific_name": "Tetragonula carbonaria",
+  "vernacular_en": "Sugarbag stingless bee",
+  "kingdom": "Animalia",
+  "packet": "TW-17",
+  "dimensions_si": {
+    "body_length_m": 0.004,
+    "adult_mass_kg": 1e-05,
+    "primary_extent_m": 0.004
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Zborowski, P. and Storey, R. A Field Guide to Insects in Australia; CSIRO and ABRS species accounts. Adult typical body length or wingspan for rigging.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Tetragonula%20carbonaria",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Tetragonula%20carbonaria"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Tetragonula carbonaria",
+      "authorship": "(Smith, 1854)",
+      "rank": "species",
+      "family": "Apidae",
+      "order": "Hymenoptera",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/482b57c0-6397-4df0-ab5e-b3b8a929da59",
+      "vernacular": null
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

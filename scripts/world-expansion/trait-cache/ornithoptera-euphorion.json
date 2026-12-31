@@ -1,0 +1,41 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "ornithoptera-euphorion",
+  "scientific_name": "Ornithoptera euphorion",
+  "vernacular_en": "Cairns birdwing",
+  "kingdom": "Animalia",
+  "packet": "TW-16",
+  "dimensions_si": {
+    "wingspan_m": 0.14,
+    "wingspan_m_range": [
+      0.12,
+      0.16
+    ],
+    "body_length_m": 0.045,
+    "adult_mass_kg": 0.0015,
+    "primary_extent_m": 0.14
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Zborowski, P. and Storey, R. A Field Guide to Insects in Australia; CSIRO and ABRS species accounts. Adult typical body length or wingspan for rigging.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Ornithoptera%20euphorion",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Ornithoptera%20euphorion"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Ornithoptera euphorion",
+      "authorship": "(Gray, 1853)",
+      "rank": "species",
+      "family": "Papilionidae",
+      "order": "Lepidoptera",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/89a3ef55-ba21-41f5-b097-9c2ed49055f9",
+      "vernacular": "Cairns Birdwing"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

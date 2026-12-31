@@ -99,6 +99,24 @@ pub fn run_shex_stage(session: &AuditGraphSession) -> ShexStageReport {
         }
     }
 
+    #[cfg(not(feature = "ecosystem"))]
+    for hmc in session.subjects_of_type("qdb:ChronicleContainer") {
+        for req_pred in [
+            "qdb:verifyGraphDigest",
+            "qhmc:hasOntologicalIndex",
+            "qdb:infosphereContextLayers",
+            "qdb:primaryArchivalAssets",
+            "qdb:encapsulatesPlace",
+            "qdb:encapsulatesWeave",
+        ] {
+            if session.get_value(&hmc, req_pred).is_none() {
+                diagnostics.push(format!(
+                    "ShEx <ChronicleHMCShape> violation on `{hmc}`: missing `{req_pred}`"
+                ));
+            }
+        }
+    }
+
     ShexStageReport {
         conforms: forbidden_iris.is_empty() && diagnostics.is_empty(),
         forbidden_iris,

@@ -1,0 +1,38 @@
+[
+  {
+    "exit_code": 0,
+    "binary_sha256": "1272ff385f0178c11c84567e97afe830a61609d2dcb3dc72a080fcfd86eb60a7",
+    "log": "C:\\github\\synth\\docs\\reviews\\implementation-2026-11-12\\compiled-profile_authoring-686e260e44999431.log",
+    "name": "profile_authoring-686e260e44999431"
+  },
+  {
+    "exit_code": 101,
+    "binary_sha256": "74e76cd3a712cac98ca917d062a8260116292fade743ec1f0fdf521246ecb807",
+    "log": "C:\\github\\synth\\docs\\reviews\\implementation-2026-11-12\\compiled-synth-ba1a85047281fa25.log",
+    "name": "synth-ba1a85047281fa25"
+  },
+  {
+    "exit_code": 0,
+    "binary_sha256": "c0f37d1cfd3aefaed1626ab0d03c2a2a34d21eaa222aa9c07fc05b6cd70f3cfd",
+    "log": "C:\\github\\synth\\docs\\reviews\\implementation-2026-11-12\\compiled-synth-c2a5738b7afcdcc2.log",
+    "name": "synth-c2a5738b7afcdcc2"
+  },
+  {
+    "exit_code": 101,
+    "binary_sha256": "6c701aaf9dd9b5d631245c1c54713d0e28ad87981c0b2a4f892758b5116c9427",
+    "log": "C:\\github\\synth\\docs\\reviews\\implementation-2026-11-12\\compiled-asset_operations-8133f5b69e571242.log",
+    "name": "asset_operations-8133f5b69e571242"
+  },
+  {
+    "exit_code": 0,
+    "binary_sha256": "eb3bec9ac373be04ddb76e304519625cea204e7c65d80ec45b0474a171f8eaa3",
+    "log": "C:\\github\\synth\\docs\\reviews\\implementation-2026-11-12\\compiled-authenticated_host-1870526a90607c8b.log",
+    "name": "authenticated_host-1870526a90607c8b"
+  },
+  {
+    "exit_code": 0,
+    "binary_sha256": "886bd23673d1e81ec418e37fd984b5f0a516c8289ae8ac68cc15ca0dfb3a2452",
+    "log": "C:\\github\\synth\\docs\\reviews\\implementation-2026-11-12\\compiled-general_production-7f0dd8efa2c8a74c.log",
+    "name": "general_production-7f0dd8efa2c8a74c"
+  }
+]

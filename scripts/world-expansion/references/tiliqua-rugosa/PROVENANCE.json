@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Tiliqua rugosa (Shingleback)",
+  "slug": "tiliqua-rugosa",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Max Tibby \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/95008289",
+  "creator": "Max Tibby",
+  "origin_uri": "https://www.inaturalist.org/observations/95008289",
+  "sha256": "293315c5b1d8aa612731c4c373398df8872104a71dfc1ae27dcf1f0eb4a13541",
+  "files": [
+    {
+      "filename": "tiliqua-rugosa-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Max Tibby \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/95008289",
+      "creator": "Max Tibby",
+      "origin_uri": "https://www.inaturalist.org/observations/95008289",
+      "sha256": "293315c5b1d8aa612731c4c373398df8872104a71dfc1ae27dcf1f0eb4a13541",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 795010
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "cherax-destructor",
+  "scientific_name": "Cherax destructor",
+  "vernacular_en": "Common yabby",
+  "kingdom": "Animalia",
+  "packet": "TW-18",
+  "dimensions_si": {
+    "body_length_m": 0.12,
+    "body_length_m_range": [
+      0.08,
+      0.16
+    ],
+    "adult_mass_kg": 0.06,
+    "primary_extent_m": 0.12
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Zborowski, P. and Storey, R. A Field Guide to Insects in Australia; CSIRO and ABRS species accounts. Adult typical body length or wingspan for rigging.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Cherax%20destructor",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Cherax%20destructor"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Cherax destructor",
+      "authorship": "Clark, 1936",
+      "rank": "species",
+      "family": "Parastacidae",
+      "order": "Decapoda",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/3948d4f2-5392-412e-b2a3-3ad779ab9c71",
+      "vernacular": "Western Yabbie"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

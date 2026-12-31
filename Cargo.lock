@@ -9704,6 +9704,7 @@ dependencies = [
  "base64 0.22.1",
  "ciborium",
  "clap",
+ "etalon-render",
  "flate2",
  "ignore",
  "png 0.17.16",
@@ -9722,6 +9723,7 @@ dependencies = [
  "tungstenite",
  "url",
  "vibe",
+ "webizen-render",
  "webpki-roots 0.26.11",
  "zstd",
 ]

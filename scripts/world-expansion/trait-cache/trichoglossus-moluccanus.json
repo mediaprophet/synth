@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "trichoglossus-moluccanus",
+  "scientific_name": "Trichoglossus moluccanus",
+  "vernacular_en": "Rainbow lorikeet",
+  "kingdom": "Animalia",
+  "packet": "TW-19",
+  "dimensions_si": {
+    "adult_body_length_m": 0.3,
+    "wingspan_m": 0.46,
+    "adult_mass_kg": 0.13,
+    "primary_extent_m": 0.3
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Pizzey, G. and Knight, F. The Field Guide to the Birds of Australia; Menkhorst, P. et al. The Australian Bird Guide. Adult typical length, wingspan, and mass. Concordant with AVONET morphometric class, not a raw AVONET row download.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Trichoglossus%20moluccanus",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Trichoglossus%20moluccanus"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Trichoglossus moluccanus",
+      "authorship": "(Gmelin, 1788)",
+      "rank": "species",
+      "family": "Psittacidae",
+      "order": "Psittaciformes",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/4dfe64e2-a213-45c3-b585-cfcd690451ec",
+      "vernacular": "Rainbow Lorikeet"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

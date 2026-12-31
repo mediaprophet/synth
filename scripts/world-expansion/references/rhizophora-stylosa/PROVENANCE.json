@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Rhizophora stylosa (Red mangrove)",
+  "slug": "rhizophora-stylosa",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "\u8449\u5b50 \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/258035335",
+  "creator": "\u8449\u5b50",
+  "origin_uri": "https://www.inaturalist.org/observations/258035335",
+  "sha256": "70f5067f2e63ca7895f5ef06d846039475066445682e0da28034b362b9e6c7ba",
+  "files": [
+    {
+      "filename": "rhizophora-stylosa-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "\u8449\u5b50 \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/258035335",
+      "creator": "\u8449\u5b50",
+      "origin_uri": "https://www.inaturalist.org/observations/258035335",
+      "sha256": "70f5067f2e63ca7895f5ef06d846039475066445682e0da28034b362b9e6c7ba",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 332007
+    }
+  ]
+}

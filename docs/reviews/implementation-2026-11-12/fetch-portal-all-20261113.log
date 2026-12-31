@@ -1,0 +1,37 @@
+warning: patch `asset-production-vibe v0.1.0 (C:\github\hypermedia-production\crates\asset-production-vibe)` was not used in the crate graph
+warning: patch `pixel-buffer-output v0.17.2 (C:\github\hypermedia-production\crates\pixel-buffer-output)` was not used in the crate graph
+warning: patch `pixel-window-render-adapter v0.9.0 (C:\github\hypermedia-production\crates\pixel-window-render-adapter)` was not used in the crate graph
+warning: patch `vector-cpu-render-adapter v0.18.0 (C:\github\hypermedia-production\crates\vector-cpu-render-adapter)` was not used in the crate graph
+warning: patch `qualia-geospatial v0.0.41 (C:\github\qualiaDB\crates\qualia-geospatial)` was not used in the crate graph
+warning: patch `qualia-mcp v0.0.41 (C:\github\qualiaDB\crates\qualia-mcp)` was not used in the crate graph
+warning: patch `qualia-sim v0.0.41 (C:\github\qualiaDB\crates\qualia-sim)` was not used in the crate graph
+warning: patch `qualia-vision v0.0.41 (C:\github\qualiaDB\crates\qualia-vision)` was not used in the crate graph
+warning: patch `webizen-render v0.0.41 (C:\github\qualiaDB\crates\webizen-render)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+ Downloading crates ...
+  Downloaded openssl-probe v0.2.2
+  Downloaded zcheapstr v1.2.0
+  Downloaded zvariant_derive v5.15.1
+  Downloaded android_system_properties v0.1.6
+  Downloaded async-executor v1.14.1
+  Downloaded apple-native-keyring-store v1.0.2
+  Downloaded secret-service v5.2.0
+  Downloaded zbus_macros v5.19.0
+  Downloaded async-lock v3.5.0
+  Downloaded io-uring v0.7.15
+  Downloaded combine v4.6.9
+  Downloaded zvariant v5.15.1
+  Downloaded webpki-root-certs v1.0.11
+  Downloaded async-recursion v1.2.0
+  Downloaded zbus v5.19.0
+  Downloaded zbus_names v4.3.5
+  Downloaded rustls-native-certs v0.8.5
+  Downloaded blocking v1.7.0
+  Downloaded zvariant_utils v4.2.0
+  Downloaded rustix v1.1.6
+  Downloaded zbus-secret-service-keyring-store v1.0.1
+  Downloaded hermit-abi v0.5.3
+  Downloaded rustls-platform-verifier-android v0.2.0

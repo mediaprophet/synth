@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Pteropus conspicillatus (Spectacled flying-fox)",
+  "slug": "pteropus-conspicillatus",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Jun MATSUI \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/355256550",
+  "creator": "Jun MATSUI",
+  "origin_uri": "https://www.inaturalist.org/observations/355256550",
+  "sha256": "d6685daa45d1ce77f9d56844da20936620d490b83b45007961df3f4ef510e639",
+  "files": [
+    {
+      "filename": "pteropus-conspicillatus-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Jun MATSUI \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/355256550",
+      "creator": "Jun MATSUI",
+      "origin_uri": "https://www.inaturalist.org/observations/355256550",
+      "sha256": "d6685daa45d1ce77f9d56844da20936620d490b83b45007961df3f4ef510e639",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 76578
+    }
+  ]
+}

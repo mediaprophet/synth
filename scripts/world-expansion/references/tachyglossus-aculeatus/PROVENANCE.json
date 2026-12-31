@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Tachyglossus aculeatus",
+  "slug": "tachyglossus-aculeatus",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Max Tibby \u2014 Eastern Short-beaked Echidna ( Tachyglossus aculeatus aculeatus ) in Australia. License CC0-1.0. Source https://commons.wikimedia.org/wiki/File:Tachyglossus_aculeatus_aculeatus_358475387.jpg",
+  "creator": "Max Tibby",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Tachyglossus_aculeatus_aculeatus_358475387.jpg",
+  "sha256": "84a5a1360325a806f261f548dc10065b9ee6b4172b46ceddf5f7bc348bc4cf20",
+  "files": [
+    {
+      "filename": "tachyglossus-aculeatus-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Max Tibby \u2014 Eastern Short-beaked Echidna ( Tachyglossus aculeatus aculeatus ) in Australia. License CC0-1.0. Source https://commons.wikimedia.org/wiki/File:Tachyglossus_aculeatus_aculeatus_358475387.jpg",
+      "creator": "Max Tibby",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Tachyglossus_aculeatus_aculeatus_358475387.jpg",
+      "sha256": "84a5a1360325a806f261f548dc10065b9ee6b4172b46ceddf5f7bc348bc4cf20",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 412069
+    }
+  ]
+}

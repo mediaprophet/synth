@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Chelonia mydas",
+  "slug": "chelonia-mydas",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "Jared Shorma \u2014 (c) Jared Shorma, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/203511811",
+  "creator": "Jared Shorma",
+  "origin_uri": "https://www.inaturalist.org/observations/203511811",
+  "sha256": "e4a3b62eed642053bba194ff5397f7822a6bc307c925e96578cbfbaa27b7fece",
+  "files": [
+    {
+      "filename": "chelonia-mydas-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "Jared Shorma \u2014 (c) Jared Shorma, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/203511811",
+      "creator": "Jared Shorma",
+      "origin_uri": "https://www.inaturalist.org/observations/203511811",
+      "sha256": "e4a3b62eed642053bba194ff5397f7822a6bc307c925e96578cbfbaa27b7fece",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 200382
+    }
+  ]
+}

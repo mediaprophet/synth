@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Pseudophryne corroboree",
+  "slug": "pseudophryne-corroboree",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "RatioTile \u2014 A northern corroboree frog (Pseudophryne pengilleyi) at Taronga Zoo.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Northern_corroboree_frog.jpg",
+  "creator": "RatioTile",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Northern_corroboree_frog.jpg",
+  "sha256": "9e4d16e45365d115149e2ad9755a21451f44044bb25005cd99594272c3905793",
+  "files": [
+    {
+      "filename": "pseudophryne-corroboree-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "RatioTile \u2014 A northern corroboree frog (Pseudophryne pengilleyi) at Taronga Zoo.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Northern_corroboree_frog.jpg",
+      "creator": "RatioTile",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Northern_corroboree_frog.jpg",
+      "sha256": "9e4d16e45365d115149e2ad9755a21451f44044bb25005cd99594272c3905793",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 140809
+    }
+  ]
+}

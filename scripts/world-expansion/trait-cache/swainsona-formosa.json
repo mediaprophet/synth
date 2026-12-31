@@ -1,0 +1,36 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "swainsona-formosa",
+  "scientific_name": "Swainsona formosa",
+  "vernacular_en": "Sturt's desert pea",
+  "kingdom": "Plantae",
+  "packet": "TW-27",
+  "dimensions_si": {
+    "adult_height_m": 0.2,
+    "stem_spread_m": 1.0,
+    "primary_extent_m": 0.2
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Flora of Australia and Australian National Botanic Gardens species profiles. Adult typical height.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Swainsona%20formosa",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Swainsona%20formosa"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Swainsona formosa",
+      "authorship": "(G.Don) Joy Thomps.",
+      "rank": "species",
+      "family": "Fabaceae",
+      "order": "Fabales",
+      "kingdom": "Plantae",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://id.biodiversity.org.au/taxon/apni/51436312",
+      "vernacular": "Sturt Pea"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

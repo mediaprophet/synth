@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "papilio-ulysses",
+  "scientific_name": "Papilio ulysses",
+  "vernacular_en": "Ulysses butterfly",
+  "kingdom": "Animalia",
+  "packet": "TW-16",
+  "dimensions_si": {
+    "wingspan_m": 0.108,
+    "body_length_m": 0.035,
+    "adult_mass_kg": 0.0006,
+    "primary_extent_m": 0.108
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Zborowski, P. and Storey, R. A Field Guide to Insects in Australia; CSIRO and ABRS species accounts. Adult typical body length or wingspan for rigging.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Papilio%20ulysses",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Papilio%20ulysses"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Papilio (Princeps) ulysses",
+      "authorship": "Linnaeus, 1758",
+      "rank": "species",
+      "family": "Papilionidae",
+      "order": "Lepidoptera",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/34e4177b-ea90-4a4a-9960-71c3b59962d8",
+      "vernacular": "Ulysses Swallowtail"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

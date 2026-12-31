@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Pteropus poliocephalus (Grey-headed flying-fox)",
+  "slug": "pteropus-poliocephalus",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Lynn Harper \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/189338858",
+  "creator": "Lynn Harper",
+  "origin_uri": "https://www.inaturalist.org/observations/189338858",
+  "sha256": "6e62f62aa80195b8fe36e1c45b6f140f04b3b36e33f1acaff68d77ee97e4c1cb",
+  "files": [
+    {
+      "filename": "pteropus-poliocephalus-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Lynn Harper \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/189338858",
+      "creator": "Lynn Harper",
+      "origin_uri": "https://www.inaturalist.org/observations/189338858",
+      "sha256": "6e62f62aa80195b8fe36e1c45b6f140f04b3b36e33f1acaff68d77ee97e4c1cb",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 235708
+    }
+  ]
+}

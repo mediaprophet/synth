@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Eucalyptus diversicolor (Karri)",
+  "slug": "eucalyptus-diversicolor",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "Belinda Forbes \u2014 (c) Belinda Forbes, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/151095108",
+  "creator": "Belinda Forbes",
+  "origin_uri": "https://www.inaturalist.org/observations/151095108",
+  "sha256": "d2f40a78deebeb21704c0b457cbbec471b54accb19a1dfd7c542974a11b4144b",
+  "files": [
+    {
+      "filename": "eucalyptus-diversicolor-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "Belinda Forbes \u2014 (c) Belinda Forbes, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/151095108",
+      "creator": "Belinda Forbes",
+      "origin_uri": "https://www.inaturalist.org/observations/151095108",
+      "sha256": "d2f40a78deebeb21704c0b457cbbec471b54accb19a1dfd7c542974a11b4144b",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 453948
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+// Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+// WP-6.2: 1-Asset QualiaPortal PBR / SSAO / HDR / Shadows Technical Capability Probe.
+// Pure-CDP verification with zero JavaScript evaluation and zero external network egress.
+module portal_pbr_probe;
+requires [capability("capability.invoke")];
+
+let srv = capability.invoke("audit.server.start_static", {
+    root: "site",
+    coep: true
+});
+
+let br = capability.invoke("audit.browser.launch", {
+    backend: "webgpu",
+    headless: true,
+    persistent_gpu_cache: true
+});
+
+let pg = capability.invoke("audit.browser.new_page", {
+    browser: br.browser,
+    width: 1280,
+    height: 720
+});
+
+let _go = capability.invoke("audit.browser.goto", {
+    page: pg.page,
+    url: f"{srv.base_url}/?probe=portal_pbr&backend=webgpu",
+    wait_until: "domcontentloaded",
+    timeout_ms: 45000
+});
+
+let _ws = capability.invoke("audit.browser.wait_selector", {
+    page: pg.page,
+    selector: "canvas",
+    state: "visible",
+    timeout_ms: 60000
+});
+
+let _shot = capability.invoke("audit.browser.screenshot", {
+    page: pg.page,
+    id: "portal_pbr_probe",
+    path: "evidence/probes/portal-pbr-probe.png"
+});
+
+let _scene = capability.invoke("audit.browser.assert_scene", {
+    id: "portal_pbr_probe"
+});
+
+let _ze = capability.invoke("audit.browser.assert_zero_errors", {
+    page: pg.page,
+    min_http_status: 400
+});
+
+let _zg = capability.invoke("audit.browser.assert_zero_egress", {
+    page: pg.page,
+    base_origin: srv.base_url
+});
+
+let _cp = capability.invoke("audit.browser.close_page", {
+    page: pg.page
+});
+
+let _cb = capability.invoke("audit.browser.close", {
+    browser: br.browser
+});
+
+let _cs = capability.invoke("audit.server.stop", {
+    server: srv.server
+});

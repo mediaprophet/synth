@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Canis dingo (Dingo)",
+  "slug": "canis-dingo",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "timr49 \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/191739611",
+  "creator": "timr49",
+  "origin_uri": "https://www.inaturalist.org/observations/191739611",
+  "sha256": "6ba2999d21170bc5e24131d75e732d1065002f1e1a2c86edd89c8f1ecbcd54d3",
+  "files": [
+    {
+      "filename": "canis-dingo-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "timr49 \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/191739611",
+      "creator": "timr49",
+      "origin_uri": "https://www.inaturalist.org/observations/191739611",
+      "sha256": "6ba2999d21170bc5e24131d75e732d1065002f1e1a2c86edd89c8f1ecbcd54d3",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 359390
+    }
+  ]
+}

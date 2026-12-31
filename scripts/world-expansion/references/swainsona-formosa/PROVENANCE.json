@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Swainsona formosa",
+  "slug": "swainsona-formosa",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Calistemon \u2014 A Sturt's desert pea (Swainsona formosa) growing in the Pilbara region of Western Australia. The plants were growing in a run-off drain along an uphill dirt road on an iron ore mine.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Sturt%27s_desert_pea_(Swainsona_formosa)_in_the_Pilbara_region_of_Western_Australia,_June_2023_02.jpg",
+  "creator": "Calistemon",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Sturt%27s_desert_pea_(Swainsona_formosa)_in_the_Pilbara_region_of_Western_Australia,_June_2023_02.jpg",
+  "sha256": "4fb6f5c035975fecf8adf8faf6bd0cf666397f30de0ac02b5a5119aa0f5506d7",
+  "files": [
+    {
+      "filename": "swainsona-formosa-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Calistemon \u2014 A Sturt's desert pea (Swainsona formosa) growing in the Pilbara region of Western Australia. The plants were growing in a run-off drain along an uphill dirt road on an iron ore mine.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Sturt%27s_desert_pea_(Swainsona_formosa)_in_the_Pilbara_region_of_Western_Australia,_June_2023_02.jpg",
+      "creator": "Calistemon",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Sturt%27s_desert_pea_(Swainsona_formosa)_in_the_Pilbara_region_of_Western_Australia,_June_2023_02.jpg",
+      "sha256": "4fb6f5c035975fecf8adf8faf6bd0cf666397f30de0ac02b5a5119aa0f5506d7",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 791764
+    }
+  ]
+}

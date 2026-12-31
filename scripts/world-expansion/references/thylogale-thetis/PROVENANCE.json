@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Thylogale thetis (Red-necked pademelon)",
+  "slug": "thylogale-thetis",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Ben Keen \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/97004214",
+  "creator": "Ben Keen",
+  "origin_uri": "https://www.inaturalist.org/observations/97004214",
+  "sha256": "78d9c295e4dfdfcaee99bdb31cb0f52a2be295e281514b13276655ac2ca26349",
+  "files": [
+    {
+      "filename": "thylogale-thetis-reference.png",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Ben Keen \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/97004214",
+      "creator": "Ben Keen",
+      "origin_uri": "https://www.inaturalist.org/observations/97004214",
+      "sha256": "78d9c295e4dfdfcaee99bdb31cb0f52a2be295e281514b13276655ac2ca26349",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 851173
+    }
+  ]
+}

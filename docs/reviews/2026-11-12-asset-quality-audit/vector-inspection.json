@@ -1,0 +1,40 @@
+{
+  "assembly_materials/assembly.svg": {
+    "root": "{http://www.w3.org/2000/svg}svg",
+    "attributes": {
+      "viewBox": "0 0 800 460",
+      "width": "800",
+      "height": "460"
+    },
+    "text": [
+      "SYNTH 10D MANIFOLD BLUEPRINT // Hierarchical CAD Assembly",
+      "Vertices: 1920 | Triangles: 640 | Submeshes: 2 | Span: 1.90m x 2.57m x 1.90m"
+    ]
+  },
+  "flora/leaf.svg": {
+    "root": "{http://www.w3.org/2000/svg}svg",
+    "attributes": {
+      "viewBox": "0 0 800 460",
+      "width": "800",
+      "height": "460"
+    },
+    "text": [
+      "SYNTH 10D MANIFOLD BLUEPRINT // corymbia-aparrerinja (Scale 4)",
+      "Vertices: 8213 | Triangles: 7940 | Submeshes: 8 | Span: 0.07m x 0.19m x 0.01m"
+    ]
+  },
+  "ui/ui.svg": {
+    "root": "{http://www.w3.org/2000/svg}svg",
+    "attributes": {
+      "viewBox": "0 0 640.0 360.0",
+      "width": "640.0",
+      "height": "360.0"
+    },
+    "text": [
+      "LOCAL ASSET STUDIO",
+      "GEOMETRY",
+      "MODEL REVIEW",
+      "PRODUCE HMC"
+    ]
+  }
+}

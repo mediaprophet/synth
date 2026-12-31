@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "UTS Broadway Sydney",
+  "slug": "uts-broadway-innovation-podium",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Andrew Worssam \u2014 The UTS Tower on Broadway, an iconic example of brutalist architecture on the southern gateway to the Sydney CBD. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:The_UTS_Tower_on_Broadway.jpg",
+  "creator": "Andrew Worssam",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:The_UTS_Tower_on_Broadway.jpg",
+  "sha256": "56ca50a38a2fb922ab0847f54080d466dff74ddec2dae35a3b4fce9d56cd3da7",
+  "files": [
+    {
+      "filename": "uts-broadway-innovation-podium-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Andrew Worssam \u2014 The UTS Tower on Broadway, an iconic example of brutalist architecture on the southern gateway to the Sydney CBD. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:The_UTS_Tower_on_Broadway.jpg",
+      "creator": "Andrew Worssam",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:The_UTS_Tower_on_Broadway.jpg",
+      "sha256": "56ca50a38a2fb922ab0847f54080d466dff74ddec2dae35a3b4fce9d56cd3da7",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 644799
+    }
+  ]
+}

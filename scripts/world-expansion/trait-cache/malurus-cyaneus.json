@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "malurus-cyaneus",
+  "scientific_name": "Malurus cyaneus",
+  "vernacular_en": "Superb fairy-wren",
+  "kingdom": "Animalia",
+  "packet": "TW-20",
+  "dimensions_si": {
+    "adult_body_length_m": 0.14,
+    "wingspan_m": 0.16,
+    "adult_mass_kg": 0.009,
+    "primary_extent_m": 0.14
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Pizzey, G. and Knight, F. The Field Guide to the Birds of Australia; Menkhorst, P. et al. The Australian Bird Guide. Adult typical length, wingspan, and mass. Concordant with AVONET morphometric class, not a raw AVONET row download.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Malurus%20cyaneus",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Malurus%20cyaneus"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Malurus (Malurus) cyaneus",
+      "authorship": "(Ellis, 1782)",
+      "rank": "species",
+      "family": "Maluridae",
+      "order": "Passeriformes",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/ae56080e-4e73-457d-93a1-0be6a1d50f34",
+      "vernacular": "Superb Fairy-wren"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

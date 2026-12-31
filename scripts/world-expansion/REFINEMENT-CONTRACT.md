@@ -1,0 +1,64 @@
+# Webizen Timeline World — Geometry, Multi-Material & Colab Queue Refinement Contract (`REFINEMENT-CONTRACT.md`)
+
+**Copyright (c) 2026 Timothy Charles Holborn**  
+**License:** Attribution-NonCommercial-NoDerivatives 4.0 International (`CC BY-NC-ND 4.0`) + Permissive Commons (`UDHR Art. 27(2)` / `ICESCR Art. 15(1)(c)`).
+
+---
+
+## 1. Mission & Diagnostic Findings from Pass 1
+
+All **265 standalone 1-model-per-directory repositories** (`114` under `C:\github\poiesis\<slug>\` + `151` under `C:\github\eco-intent\<slug>\`) already exist on disk and pass `verify_expansion_repos.py --all-waves` (`265/265 PASS` for 6-layer `hmc-asset-schema/v2`, `HOLO 0x0306`, `MSTR 0x0304`, `CBLD 0x0305`, `UV01`, `MAT4`, `SKL2`, `MRP1`, `EONT` triggers, `GTOP` sockets, `.qac`, `.emf`, `.m64`, `actuation.vibe`, and `< 24 MiB` `.hmc`).
+
+**DO NOT break or regress any of those sealed 6-layer binary, ontology, Custodianship Charter, trigger, or privacy contracts.**
+
+This **Refinement Pass (`Waves 0–5`, packets `TR-00`..`TR-15`)** fixes **three specific visual, geometric, and Colab-staging defects** identified during audit of Pass 1:
+
+1. **Defect 1 — Un-welded 4-Point Linear Boxes & Truncated Cylinders ("Robot-Primitive" Meshes):**
+   - Pass 1 vehicle, vertebrate, fungal, and tree scripts used 4-vertex rectangular lofts (`interpolation: "linear"`) or un-tapered cylinders (e.g. flat rectangular red wall for Frilled-neck Lizard's frill; yellow rectangular brick on Echidna; white chest box on Wallaby; detached hanging white chest tubes and floating black neck wire on Buddy; flat square tabletop caps on Ghost Fungus; 4-vertex rectangular doors/hoods/steering wheels on the Peugeot 306 Cabriolet & Subaru Liberty; sparse stick canopies on trees/palms).
+   - **Required Remedy — Exemplar Parity (`C:\github\eco-intent\macropus-giganteus`, `dacelo-novaeguineae`, `corymbia-aparrerinja`, and `C:\github\synth\scripts\biosphere-pipeline\upgrade_fauna_and_terrain.py` / `upgrade_woody_and_grafted_flora.py`):**
+     - Read `C:\github\synth\scripts\biosphere-pipeline\upgrade_fauna_and_terrain.py` (lines `160–340`) and `C:\github\synth\scripts\biosphere-pipeline\upgrade_woody_and_grafted_flora.py` (lines `150–360`) before authoring any `.vibe` generator!
+     - Use **tangent-framed `16..24`-vertex elliptical / superellipse / scalloped cross-section rings** lofted along multi-station anatomical or coachwork splines with **`hypermedia.manifold.loft` (`interpolation: "cubic"`, `samples: 2..3`, `caps: true`)** and smooth `15–25%` radial overlap across anatomical joint collars (`weld_multibranch_sdf_collar_junction` for woody branches).
+
+2. **Defect 2 — Monochrome Single-Tint Clay Overwrite in `<slug>-pbr.10d` & `three-quarter-view-assumed.png`:**
+   - Pass 1 passed a single flat `tint` (`synthesize_maps` with one uniform colour) into `compile_10d_pbr` and then ran `synth.exe preview` on `<slug>-pbr.10d`, turning multi-part vehicles (glass, black tyres, alloy rims, headlamps, seats, body) into solid monochrome red/white clay in `front/side/three-quarter-view-assumed.png`!
+   - **Required Remedy — Multi-Material `assembly.container_10d` Preview & Multi-Zone Albedo Atlas:**
+     - `assembly = capability.invoke("hypermedia.manifold.sweep_assembly_profile", { parts: [...] })` automatically emits **`assembly.container_10d`** with per-part `"colors": "canonical-SurfaceReading"` and `"materials": "canonical-MAT1"` (exact per-part RGBA colour, roughness, and metallic, as proven in `C:\github\eco-intent\macropus-giganteus\previews\review-receipt.json`)!
+     - Export `{ key: "<slug>.10d", resource: assembly.container_10d }` alongside `{ key: "<slug>-pbr.10d", resource: eont_10d.container_10d }`, AND render `previews/front-view-assumed.png`, `side-view-assumed.png`, and `three-quarter-view-assumed.png` via `synth.exe preview` against **`dist/<slug>.10d`** (multi-material `SurfaceReading` + `MAT1`, `2048x2048`, SSAO shadows) while also synthesizing a multi-band / multi-zone `colour_map` (`band_strength >= 0.25`, contrast `>= 0.22`) for `dist/<slug>-pbr.10d`!
+     - Every rendered `three-quarter-view-assumed.png` MUST be visually inspected via `read_file` and show **distinct multi-part colours** (e.g. crimson body + sky-blue glass + black rubber tyres + silver alloy rims + charcoal cabin on `peugeot-306-cabriolet-red`; black saddle + flush white blaze/brisket/socks/tail-tip + amber eyes + red-green collar on Buddy).
+
+3. **Defect 3 — Self-Referential Clay Previews & Missing Fauna Shape Jobs in `colab-enrichment-queue.json`:**
+   - Pass 1 fed monochrome `three-quarter-view-assumed.png` clay renders into `92` `hunyuan3d_shape_and_pbr` (`mode: "pbr_only"`) jobs and queued `0` wild fauna/fungi species for Colab 3D enrichment.
+   - **Required Remedy — Open-Licensed Reference Plates + `TRELLIS.2` / `Hunyuan3D shape_and_pbr` + `PartCrafter` + `UniRig` (`colab-enrichment-queue.json` v2):**
+     - Stage open-licensed Wikimedia Commons / iNaturalist (`CC0`, `CC-BY-4.0`, `CC-BY-SA-4.0`, or `Public Domain`) reference photographs with strict `PROVENANCE.json` (`spdx_license`, `attribution_notice`, `creator`, `origin_uri`, `sha256` per `source-asset-licensing.n3`) under `C:\github\synth\scripts\world-expansion\references\<slug>\` for the **4 personal vehicles**, **hero landmarks**, and **wild Australian fauna/flora/fungi** (falling back to multi-chromatic `2048x2048` `dist/<slug>.10d` studio plates tagged `"reference_kind": "multimaterial_studio_plate"` ONLY when an online Wikimedia fetch has no clean single-subject photo — NEVER a monochrome clay render!).
+     - Upgrade `colab-enrichment-queue.json` to v2 (`schema: "webizen.colab-enrichment-queue/v2"`, keeping `"launched": false` while `wellfair_human_anatomy_atlas` runs):
+       1. **Profile B (`2` High-RAM 83 GB CPU jobs):** Re-zipped `tw28-national-vault-made-world-sources.zip` (`342` `.q42`s) and `tw28-national-vault-biosphere-sources.zip` (`453` `.q42`s).
+       2. **Profile A — Buddy (`canis-lupus-familiaris-border-collie`):** `trellis2_multiview_to_3d` (`resolution: 1024`, `texture_size: 4096`, `auto_convert_10d: true`) using Buddy's 2 first-party photos + `unirig_auto_skeleton` (`mode: "rig"`, `max_joints: 32`).
+       3. **Profile A — 4 Personal Era Vehicles:** Chained `hunyuan3d_shape_and_pbr` (`mode: "shape_and_pbr"`, `texture_size: 4096`, real Wikimedia vehicle reference photo) → `partcrafter_decompose_3d` (`mode: "decompose"`, `target_parts: 14`) → `unirig_auto_skeleton` (`mode: "rig"`, `max_joints: 24`).
+       4. **Profile A — Wild Australian Fauna & Bioluminescent Fungi Cohort:** `trellis2_image_to_3d` (`resolution: 1024`, `texture_size: 4096`, `auto_convert_10d: true`, open-licensed Wikimedia/iNaturalist species photo) → `unirig_auto_skeleton` (`mode: "rig"`, `max_joints: 32`).
+       5. **Profile A — Hero Landmarks & Showgrounds:** `hunyuan3d_shape_and_pbr` (`texture_size: 4096`, `mode: "shape_and_pbr"` where Wikimedia architectural photo is staged; `mode: "pbr_only"` with refined `.obj` + multi-material studio reference plate otherwise).
+
+---
+
+## 2. Quantitative Geometric & Visual Quality Gates (`verify_refinement_quality.py`)
+
+Every refined repository MUST pass **both** `verify_expansion_repos.py` **and** `verify_refinement_quality.py`:
+
+| Asset Cohort | Minimum Triangles (`dist/<slug>.10d` / `-pbr.10d`) | Mandatory Anatomical / Structural Loft Rules |
+|---|---|---|
+| **Buddy (`TR-01`)** | `>= 18,000` tris (`< 24 MiB` `.hmc`) | `20..24`-pt cubic-spline cross-sections; **0 detached chest tubes**, **0 floating neck/ear loops**; flush white brisket/left-neck ruff hugging ribcage (`<= 3 mm` skin offset); rooted semi-pricked airplane-tipped ears; contoured thigh/stifle/hock/paw digits at `y = 0.0 m`. |
+| **4 Personal Vehicles (`TR-02`, `TR-03`)** | `>= 14,000` tris each | **0 4-vertex linear boxes** on coachwork, fenders, doors, seats, or steering wheel! `16..24`-pt superellipse/chamfered cubic coachwork stations; sculpted wheel-well arches; 5-spoke alloy rims + rounded tyre sidewalls (`y = 0.0 m`); circular toroidal steering wheel (`16`x`10` ring); bolstered bucket seats; curved raked windscreen; articulated 306 4-bow soft-top + flush horseshoe tonneau; BG stepped wagon roof (`Liberty`), cladded P2 Cross Country arches + vertical taillights (`XC70`), B8 single-frame grille + LED DRLs (`A4 Avant`). |
+| **34 Birds (`TR-04..06`)** | `>= 10,000` tris each | Modelled on `dacelo-novaeguineae`: smooth `16..20`-pt cubic teardrop torso seamlessly tapering into cervical neck & cranium (**0 truncated cylinder cans!**); layered primary/secondary/covert wing feather fans; individual overlapping tail rectrices (`16`-plume lyre fan on Lyrebird); hooked psittacine maxilla/mandible + plumed crests on Cockatoos; helmet casque + smooth wattles on Cassowary; 18-station S-neck on Swan & gular pouch on Pelican; curved 4-toed talons at `y = 0.0 m`. |
+| **42 Mammals, Whales, Herps & Fishes (`TR-07..09`)** | `>= 10,000` tris each | Modelled on `macropus-giganteus`: `18..24`-pt cubic axial spines; **Echidna:** smooth domed oval body + `>= 90` radially fanned tapered spines (**0 rectangular yellow bricks!**); **Macropods/Quokka:** flush contoured ventral cream pelage & integrated pouch (**0 chest boxes!**); **Frilled-neck Lizard:** pleated `20`-sector radial scalloped neck-frill membrane (**0 flat rectangular red walls!**); **Snakes:** `28..36`-station smooth S-coil + tapered head/tail; **Turtles:** domed hexagonal-scuted carapace + plastron + flippers/claws; **Frogs:** smooth dorsolateral folds, tympanum, gular sac & expanded toe pads; **Whales/Dolphin/Fishes:** `20..28`-station hydrodynamic fusiform bodies + falcate/rayed fins. |
+| **32 Arthropods (`TR-10`)** | `>= 4,500` tris each | Smooth constricted tagmata (head + compound eyes + multi-segment antennae, sculpted pronotum/thorax, petiole, segmented gaster/abdomen); contoured scalloped/veined wings (not rectangles); domed beetle elytra & stag mandibles; curved Peacock Spider courtship fan; sculpted Yabby/Mud Crab carapace, chelae & tail-fan (`y = 0.0 m`). |
+| **20 Woody Trees, Palms & Mangroves (`TR-11`)** | `>= 12,000` tris each (`< 24 MiB` `.hmc`) | Modelled on `corymbia-aparrerinja` & `upgrade_woody_and_grafted_flora.py`: subterranean root system + buttress/stilt-prop-root flare + `>= 3` above-ground branching orders (`trunk -> primary scaffold -> secondary limbs -> terminal twiglets`) + `>= 220` 3D-oriented foliar sprays/blades (pendulous falcate eucalypt leaves; `18..28` circular pleated palmate fan fronds on `licuala-ramsayi`; gracefully arching pinnate feather fronds on `archontophoenix-cunninghamiana`; spiral sword-leaf crowns on `pandanus-tectorius`; dense aerial root curtains on `ficus-virens`). |
+| **8 Wildflowers & Bioluminescent Fungi (`TR-12`)** | `>= 5,500` tris each | **Fungi (`omphalotus-nidiformis`, `mycena-interrupta`):** curved funnel/infundibuliform or campanulate ruffled pileus caps (`20..24`-pt radial revolution lofts — **0 square tabletop caps!**) + `>= 24` radial decurrent gill lamellae underneath + curved stipes + anastomosing mycelial network; **Wildflowers:** sculpted multi-petal corollas (5-lobed campanulate Royal Bluebell, crimson Waratah dome + involucral bracts, Sturt's Desert Pea swollen glossy black boss + scarlet wings/keel, Gymea Lily 4m sword-leaf rosette + crimson head, Greenhood galeate orchid hood). |
+| **Multi-Chromatic Preview Gate (All 265 Repos)** | `2048x2048` PNGs | `previews/three-quarter-view-assumed.png`, `front-view-assumed.png`, `side-view-assumed.png`, and `turnaround.png` must exhibit `>= 3` distinct non-background chromatic clusters (rejecting monochrome clay renders!) and pass visual `read_file` inspection. |
+
+---
+
+## 3. Hard Safety, Process & Vocabulary Invariants
+
+- **Strict 1-Model-Per-Directory:** Update files in place inside each packet's owned `C:\github\poiesis\<slug>\` or `C:\github\eco-intent\<slug>\` directories. Never create `-kit`/`-block` folders, and never leave outputs only in `C:\github\synth\target-prod\runs\`.
+- **Forbidden Paths:** Never edit `C:\github\webizen-website\**`, `C:\github\synth\src\**`, `C:\github\synth\target\**`, `C:\github\synth\target-studio\**`, `C:\github\anatomy\**`, `C:\github\eco-intent\homo-sapiens\**`, or any of the `131` pre-existing non-TW repositories.
+- **Pure-Asset `eco-intent` & `DOM-AX-1`:** Zero `.py`/`.ps1`/`.js`/`.ts`/`.rs`/`.toml` scripts inside `C:\github\eco-intent\**`; zero organisms baked into `poiesis`; zero manufactured buildings in `eco-intent`.
+- **Privacy, Licensing & Human-Rights Vocabulary:** Zero `Timeline.json`, `ChIJ...`, `HOME`, `INFERRED_HOME`, or `INFERRED_WORK` strings; zero prohibited S-word autonomy terms (use `human rights`, `human dignity`, `human agency`, `natural person`, `custodianship`, `selfhood`, `Permissive Commons`, and `civics` vs `civic`). Do not run `git commit` or `git push`.

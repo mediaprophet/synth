@@ -21,7 +21,10 @@ let srv = capability.invoke("audit.server.start_static", {
         recipes: "recipes",
         publication: "publication/generated",
         migration: "migration",
-        schemas: "schemas"
+        schemas: "schemas",
+        intenteco: "../eco-intent",
+        poiesis: "../poiesis",
+        humancentrichealth: "../HumanCentricHealth"
     }
 });
 let _range_hdr = capability.invoke("audit.http.request", {

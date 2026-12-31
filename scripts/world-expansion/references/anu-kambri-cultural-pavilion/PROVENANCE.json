@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "ANU Kambri precinct",
+  "slug": "anu-kambri-cultural-pavilion",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Alvinz \u2014 Dawn at Kambri Precinct of the Australian National University campus. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Dawn_at_ANU_Kambri_Precinct.jpg",
+  "creator": "Alvinz",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Dawn_at_ANU_Kambri_Precinct.jpg",
+  "sha256": "f476d15d6203d1a5e1706fe1ef256b5a38dfd76df22507622827f8bd883c253f",
+  "files": [
+    {
+      "filename": "anu-kambri-cultural-pavilion-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Alvinz \u2014 Dawn at Kambri Precinct of the Australian National University campus. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Dawn_at_ANU_Kambri_Precinct.jpg",
+      "creator": "Alvinz",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Dawn_at_ANU_Kambri_Precinct.jpg",
+      "sha256": "f476d15d6203d1a5e1706fe1ef256b5a38dfd76df22507622827f8bd883c253f",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 139184
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "morelia-spilota",
+  "scientific_name": "Morelia spilota",
+  "vernacular_en": "Carpet python",
+  "kingdom": "Animalia",
+  "packet": "TW-24",
+  "dimensions_si": {
+    "total_length_m": 2.0,
+    "total_length_m_range": [
+      1.5,
+      3.0
+    ],
+    "adult_mass_kg": 3.5,
+    "primary_extent_m": 2.0
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Cogger, H. Reptiles and Amphibians of Australia. Adult typical total length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Morelia%20spilota",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Morelia%20spilota"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Morelia spilota",
+      "authorship": "(Lac\u00e9p\u00e8de, 1804)",
+      "rank": "species",
+      "family": "Pythonidae",
+      "order": "Squamata",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/59c009c4-cb53-4c18-add4-c5048848ab14",
+      "vernacular": "Carpet Python"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

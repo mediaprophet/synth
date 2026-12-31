@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Dendrolagus lumholtzi (Lumholtz's tree-kangaroo)",
+  "slug": "dendrolagus-lumholtzi",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "george_vaughan \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/147698234",
+  "creator": "george_vaughan",
+  "origin_uri": "https://www.inaturalist.org/observations/147698234",
+  "sha256": "a1cc884a61eb193f77c6b30d98124c801e510a116781931e1de7f021e21c18fd",
+  "files": [
+    {
+      "filename": "dendrolagus-lumholtzi-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "george_vaughan \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/147698234",
+      "creator": "george_vaughan",
+      "origin_uri": "https://www.inaturalist.org/observations/147698234",
+      "sha256": "a1cc884a61eb193f77c6b30d98124c801e510a116781931e1de7f021e21c18fd",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 396447
+    }
+  ]
+}

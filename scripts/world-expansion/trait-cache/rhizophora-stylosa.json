@@ -1,0 +1,36 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "rhizophora-stylosa",
+  "scientific_name": "Rhizophora stylosa",
+  "vernacular_en": "Red mangrove",
+  "kingdom": "Plantae",
+  "packet": "TW-26",
+  "dimensions_si": {
+    "adult_height_m": 8.0,
+    "stilt_root_spread_m": 4.0,
+    "primary_extent_m": 8.0
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Boland, D.J. et al. Forest Trees of Australia; Flora of Australia and EUCLID eucalypt accounts. Adult typical height.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Rhizophora%20stylosa",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Rhizophora%20stylosa"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Rhizophora stylosa",
+      "authorship": "Griff.",
+      "rank": "species",
+      "family": "Rhizophoraceae",
+      "order": "Malpighiales",
+      "kingdom": "Plantae",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://id.biodiversity.org.au/node/apni/2887649",
+      "vernacular": "Spotted Mangrove"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

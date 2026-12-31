@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "eudyptula-minor",
+  "scientific_name": "Eudyptula minor",
+  "vernacular_en": "Little penguin",
+  "kingdom": "Animalia",
+  "packet": "TW-21",
+  "dimensions_si": {
+    "standing_height_m": 0.33,
+    "adult_body_length_m": 0.4,
+    "adult_mass_kg": 1.2,
+    "primary_extent_m": 0.33
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Pizzey, G. and Knight, F. The Field Guide to the Birds of Australia; Menkhorst, P. et al. The Australian Bird Guide. Adult typical length, wingspan, and mass. Concordant with AVONET morphometric class, not a raw AVONET row download.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Eudyptula%20minor",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Eudyptula%20minor"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Eudyptula minor",
+      "authorship": "(J.R. Forster, 1781)",
+      "rank": "species",
+      "family": "Spheniscidae",
+      "order": "Sphenisciformes",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/e0c68347-165c-4bff-b74a-005616df9791",
+      "vernacular": "Little Penguin"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

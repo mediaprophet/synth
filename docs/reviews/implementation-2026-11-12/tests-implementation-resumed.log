@@ -1,0 +1,198 @@
+warning: Cargo.toml: file `C:\github\synth\src\main.rs` found to be present in multiple build targets:
+  * `bin` target `synth`
+  * `bin` target `synth-atlas`
+warning: `synth` (manifest) generated 1 warning
+warning: this lint expectation is unfulfilled
+  --> C:\github\etalon\etalon-core\src\lock\ranked.rs:83:34
+   |
+83 |     #[cfg_attr(not(miri), expect(unused))] // but `Drop` has important side effects
+   |                                  ^^^^^^
+   |
+   = note: `#[warn(unfulfilled_lint_expectations)]` on by default
+
+warning: this lint expectation is unfulfilled
+   --> C:\github\etalon\etalon-core\src\lock\ranked.rs:293:34
+    |
+293 |     #[cfg_attr(not(miri), expect(unused))] // but `Drop` has important side effects
+    |                                  ^^^^^^
+
+warning: `etalon-core` (lib) generated 2 warnings
+   Compiling etalon-model v0.0.2 (C:\github\etalon\crates\etalon-model)
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> C:\github\etalon\crates\etalon-wasm\src\worker_steward.rs:109:14
+    |
+109 |             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |id| {
+    |              ^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+    |
+109 -             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |id| {
+109 +             .try_update(Ordering::Relaxed, Ordering::Relaxed, |id| {
+    |
+
+warning: `etalon-wasm` (lib) generated 1 warning (run `cargo fix --lib -p etalon-wasm` to apply 1 suggestion)
+   Compiling etalon-vibe v0.0.2 (C:\github\etalon\crates\etalon-vibe)
+   Compiling etalon-inference v0.0.2 (C:\github\etalon\crates\etalon-inference)
+warning: unused import: `excavation::*`
+  --> C:\github\etalon\crates\etalon-sim\src\environment\mod.rs:14:9
+   |
+14 | pub use excavation::*;
+   |         ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `etalon-sim` (lib) generated 1 warning (run `cargo fix --lib -p etalon-sim` to apply 1 suggestion)
+   Compiling vibe v0.0.41 (C:\github\qualiaDB\crates\vibe)
+warning: unused import: `ParamSpec`
+  --> C:\github\qualiaDB\crates\vibe\src\extension_registry\eval_router.rs:26:86
+   |
+26 |     q_hash_str, BorrowedSliceView, CallerOutputSlice, ExecutionMode, FuncDescriptor, ParamSpec,
+   |                                                                                      ^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `vibe` (lib) generated 1 warning (run `cargo fix --lib -p vibe` to apply 1 suggestion)
+   Compiling etalon-inference-lab v0.0.2 (C:\github\etalon\crates\etalon-inference-lab)
+   Compiling qualia-core-db v0.0.41 (C:\github\qualiaDB\crates\qualia-core-db)
+warning: unused imports: `Assembly` and `Progress`
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\replication\qbdl\carrier\mod.rs:8:26
+  |
+8 | pub(crate) use receive::{Assembly, Progress};
+  |                          ^^^^^^^^  ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `MessageSequence` and `PendingMessage`
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\replication\qbdl\carrier\mod.rs:9:23
+  |
+9 | pub(crate) use send::{MessageSequence, PendingMessage};
+  |                       ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+
+warning: unused import: `WorkspacePageAttempt`
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\sparse_workspace\mod.rs:13:44
+   |
+13 | pub(crate) use types::{SparseWorkspaceKey, WorkspacePageAttempt};
+   |                                            ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `WorkClass`
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\owner.rs:12:58
+   |
+12 |     ReservationLedger, ResourceBudget, ResourceGovernor, WorkClass,
+   |                                                          ^^^^^^^^^
+
+warning: unused imports: `RetainedRuntime`, `RuntimeCloseError`, and `RuntimeParents`
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\mod.rs:7:24
+  |
+7 | pub(crate) use state::{RetainedRuntime, RuntimeAccess, RuntimeCloseError, RuntimeParents};
+  |                        ^^^^^^^^^^^^^^^                 ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+
+warning: unused import: `geometry::PreparedGeometry`
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\protection\mod.rs:17:16
+   |
+17 | pub(crate) use geometry::PreparedGeometry;
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `ids::Mapping`
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\protection\mod.rs:18:16
+   |
+18 | pub(crate) use ids::Mapping;
+   |                ^^^^^^^^^^^^
+
+warning: unused import: `metadata::PrivateReferences`
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\protection\mod.rs:19:16
+   |
+19 | pub(crate) use metadata::PrivateReferences;
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Artifact`, `CandidateSink`, `ProtectedCandidate`, `ProtectedPublisher`, and `PublisherError`
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\protection\mod.rs:21:5
+   |
+21 |     Artifact, CandidateSink, ProtectedCandidate, ProtectedPublisher, PublisherError,
+   |     ^^^^^^^^  ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+
+warning: unused import: `derive_segment`
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\object_stream\mod.rs:18:26
+   |
+18 | pub(crate) use segment::{derive_segment, open_leaf_raw, seal_leaf_raw};
+   |                          ^^^^^^^^^^^^^^
+
+warning: unused import: `open::UnwrappedMetadata`
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\specialized_libs\cryptographic_library\key_management\managed_object\mod.rs:9:16
+  |
+9 | pub(crate) use open::UnwrappedMetadata;
+  |                ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\inference\inference_bench\prepared_domino.rs:51:14
+   |
+51 |             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |n| n.checked_add(1))
+   |              ^^^^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+   |
+51 -             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |n| n.checked_add(1))
+51 +             .try_update(Ordering::AcqRel, Ordering::Acquire, |n| n.checked_add(1))
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\inference\compute_universe_epoch.rs:36:10
+   |
+36 |         .fetch_update(Ordering::AcqRel, Ordering::Acquire, |value| {
+   |          ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+36 -         .fetch_update(Ordering::AcqRel, Ordering::Acquire, |value| {
+36 +         .try_update(Ordering::AcqRel, Ordering::Acquire, |value| {
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\inference\qwen\retained.rs:74:37
+   |
+74 |         let generation = GENERATION.fetch_update(Ordering::AcqRel, Ordering::Acquire,
+   |                                     ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+74 -         let generation = GENERATION.fetch_update(Ordering::AcqRel, Ordering::Acquire,
+74 +         let generation = GENERATION.try_update(Ordering::AcqRel, Ordering::Acquire,
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\sensing\local_custody\quota\recovery.rs:10:10
+   |
+10 |         .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+   |          ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+10 -         .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+10 +         .try_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\runtime\incarnation.rs:24:10
+   |
+24 |         .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+   |          ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+24 -         .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+24 +         .try_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\owner\counted.rs:33:14
+   |
+33 |             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+   |              ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+33 -             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+33 +             .try_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+   |
+

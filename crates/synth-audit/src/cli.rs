@@ -128,6 +128,39 @@ pub enum Cmd {
         #[arg(long)]
         json: bool,
     },
+    /// Generate a multi-threaded Diagnostic Imaging Package (8-view + multi-AOV + parallel triage + light-box PNG).
+    ImagePack {
+        target: PathBuf,
+        #[arg(long)]
+        out: PathBuf,
+        #[arg(long, default_value_t = 512)]
+        res: u32,
+        #[arg(long, default_value = "beauty,albedo,normal")]
+        aovs: String,
+        #[arg(long)]
+        slices: bool,
+        #[arg(long, default_value_t = 4)]
+        workers: usize,
+        #[arg(long, default_value = "HumanPhotopicD65")]
+        standpoint: String,
+        #[arg(long, default_value = "VIS_ONLY")]
+        epistemic_class: String,
+        #[arg(long)]
+        json: bool,
+    },
+    /// Run a static/WASM-pinned QualiaPortal PBR/SSAO/HDR capability probe.
+    ProbePortal {
+        #[arg(long)]
+        portal_js: PathBuf,
+        #[arg(long)]
+        wasm: Option<PathBuf>,
+        #[arg(long = "loader")]
+        loaders: Vec<PathBuf>,
+        #[arg(long)]
+        out: Option<PathBuf>,
+        #[arg(long)]
+        json: bool,
+    },
     /// Compute pixel-diff ratio between two PNG files.
     Diff {
         before: PathBuf,
@@ -578,6 +611,83 @@ pub fn execute_cli(cli: Cli) -> Result<(Value, Vec<PathBuf>)> {
         Cmd::Drivers { .. } => {
             let drivers = crate::driver::list_driver_catalog();
             Ok((json!({ "count": drivers.len(), "drivers": drivers }), Vec::new()))
+        }
+        Cmd::ImagePack {
+            target,
+            out,
+            res,
+            aovs,
+            slices,
+            workers,
+            standpoint,
+            epistemic_class,
+            ..
+        } => {
+            let mut modalities = Vec::new();
+            for part in aovs.split(',').map(str::trim).filter(|s| !s.is_empty()) {
+                modalities.push(crate::imaging::AovModality::from_name(part)?);
+            }
+            if modalities.is_empty() {
+                modalities = crate::imaging::AovModality::default_triage().to_vec();
+            }
+            let cfg = crate::imaging::DiagnosticImagingConfig {
+                resolution: res,
+                modalities,
+                slices,
+                workers,
+                emf_standpoint: standpoint,
+                emf_epistemic_class: epistemic_class,
+                ..Default::default()
+            };
+            let receipt = if target.is_dir() {
+                crate::imaging::triage_png_directory(&target, &out, &cfg)?
+            } else {
+                crate::imaging::capture_10d_imaging_pack(&target, &out, &cfg)?
+            };
+            let val = serde_json::to_value(&receipt)?;
+            let mut written = vec![out.join("diagnostic-imaging-receipt.json")];
+            if let Some(lb) = &receipt.lightbox_path {
+                written.push(PathBuf::from(lb));
+            }
+            if let Some(yp) = &receipt.yaml_path {
+                written.push(PathBuf::from(yp));
+            }
+            if !receipt.triage_passed {
+                bail!(
+                    "diagnostic imaging triage flagged defects for {}: {:?}",
+                    target.display(),
+                    receipt.defects
+                );
+            }
+            Ok((val, written))
+        }
+        Cmd::ProbePortal {
+            portal_js,
+            wasm,
+            loaders,
+            out,
+            ..
+        } => {
+            let receipt = crate::portal_probe::run_static_portal_probe(
+                &portal_js,
+                wasm.as_deref(),
+                &loaders,
+            )?;
+            let val = serde_json::to_value(&receipt)?;
+            let mut written = Vec::new();
+            if let Some(p) = out {
+                if let Some(parent) = p.parent() {
+                    if !parent.as_os_str().is_empty() {
+                        std::fs::create_dir_all(parent)?;
+                    }
+                }
+                std::fs::write(&p, serde_json::to_string_pretty(&val)?)?;
+                written.push(p);
+            }
+            if !receipt.passed {
+                bail!("portal PBR probe failed: {:?}", receipt.violations);
+            }
+            Ok((val, written))
         }
         Cmd::Diff {
             before,

@@ -8,10 +8,11 @@ use std::path::Path;
 use anyhow::Result;
 
 use crate::browser::preflight::{
-    inspect_10d_file, inspect_hmc_file, inspect_n3_ttl_shex_file, inspect_q42_file,
-    inspect_vibe_file, inspect_yaml_ld_file, scan_hygiene,
+    inspect_10d_file, inspect_emf_file, inspect_hmc_file, inspect_n3_ttl_shex_file,
+    inspect_q42_file, inspect_qac_file, inspect_vibe_file, inspect_yaml_ld_file, scan_hygiene,
 };
 use crate::codebase::extract::vibe_lang::extract_vibe;
+use crate::conformance::dossier::{inspect_dossier_file, lift_dossier_facts};
 use crate::conformance::graph::{AuditFact, AuditGraphSession};
 use crate::rdf::slugify;
 use crate::vibe_host::AUDIT_CAPABILITIES;
@@ -29,7 +30,7 @@ const SKIP_DIRS: &[&str] = &[
     "_swarm",
 ];
 const LIFT_EXTS: &[&str] = &[
-    "hmc", "10d", "q42", "vibe", "yaml", "yml", "n3", "ttl", "shex",
+    "hmc", "10d", "q42", "emf", "qac", "vibe", "yaml", "yml", "n3", "ttl", "shex", "json",
 ];
 
 fn iri_for_path(prefix: &str, path: &Path) -> String {
@@ -142,6 +143,8 @@ fn lift_single_file_into(path: &Path, session: &mut AuditGraphSession) -> Result
                 AuditFact::bool_lit(&id, "audit:hasManifestQ42V2", r.has_manifest_q42),
                 AuditFact::bool_lit(&id, "audit:hasQ42ProvenanceVault", r.has_q42_entry),
                 AuditFact::bool_lit(&id, "audit:hasM64Entry", r.has_m64_entry),
+                AuditFact::bool_lit(&id, "audit:hasEmfEntry", r.has_emf_entry),
+                AuditFact::bool_lit(&id, "audit:hasQacEntry", r.has_qac_entry),
                 AuditFact::bool_lit(&id, "audit:hasVibeEntry", r.has_vibe_entry),
                 AuditFact::bool_lit(&id, "audit:has10dEntry", r.has_10d_entry),
                 AuditFact::int_lit(&id, "audit:uncookedRasterCount", r.uncooked_rasters.len() as i64),
@@ -154,6 +157,85 @@ fn lift_single_file_into(path: &Path, session: &mut AuditGraphSession) -> Result
                 session
                     .stage(AuditFact::iri(&id, "qhmc:hasOntologicalIndex", &idx_iri))
                     .map_err(anyhow::Error::msg)?;
+            }
+            if r.has_q42_entry {
+                let weave_iri = format!("{id}:weave");
+                session
+                    .stage_all([
+                        AuditFact::lit(
+                            &id,
+                            "qdb:verifyGraphDigest",
+                            format!("crc32c_valid={};entries={}", r.crc32c_valid, r.entry_count),
+                        ),
+                        AuditFact::iri(&id, "qdb:encapsulatesWeave", &weave_iri),
+                        AuditFact::iri(&weave_iri, "a", "qdb:CausalTemporalWeave"),
+                        AuditFact::iri(&weave_iri, "qdb:nquinHypergraph", &format!("{id}:q42")),
+                    ])
+                    .map_err(anyhow::Error::msg)?;
+                if r.has_vibe_entry {
+                    session
+                        .stage(AuditFact::iri(
+                            &weave_iri,
+                            "vibe:hasPulseHandler",
+                            &format!("{id}:vibe"),
+                        ))
+                        .map_err(anyhow::Error::msg)?;
+                }
+            }
+            if r.has_manifest_q42 {
+                session
+                    .stage(AuditFact::iri(
+                        &id,
+                        "qdb:infosphereContextLayers",
+                        &format!("{id}:layers"),
+                    ))
+                    .map_err(anyhow::Error::msg)?;
+            }
+            if r.has_10d_entry {
+                session
+                    .stage(AuditFact::iri(
+                        &id,
+                        "qdb:primaryArchivalAssets",
+                        &format!("{id}:10d"),
+                    ))
+                    .map_err(anyhow::Error::msg)?;
+            }
+            if r.has_10d_entry && r.has_m64_entry && r.has_q42_entry {
+                let place_iri = format!("{id}:place");
+                let form_iri = format!("{id}:form");
+                session
+                    .stage_all([
+                        AuditFact::iri(&id, "qdb:encapsulatesPlace", &place_iri),
+                        AuditFact::iri(&place_iri, "a", "qdb:CharacterizedPlace"),
+                        AuditFact::lit(&place_iri, "qdb:temporalHorizon", "1788/2050"),
+                        AuditFact::iri(&place_iri, "qdb:epistemicFrames", &format!("{id}:frame")),
+                        AuditFact::iri(&place_iri, "qdb:containsEntity", &form_iri),
+                        AuditFact::iri(&place_iri, "qdb:hasEnvironmentalField", &format!("{id}:env")),
+                        AuditFact::iri(&form_iri, "a", "poiesis:BiosphereModelForm"),
+                        AuditFact::iri(&form_iri, "qdb:hasSpatialTensor", &format!("{id}:10d")),
+                        AuditFact::iri(&form_iri, "qdb:hasMatterProfile", &format!("{id}:m64")),
+                        AuditFact::iri(&form_iri, "qdb:hasProvenanceNquin", &format!("{id}:q42")),
+                        AuditFact::iri(
+                            &form_iri,
+                            "qprod:commonsMaturityTier",
+                            "qprod:M1_StructurallyAndCohortParameterized",
+                        ),
+                        AuditFact::lit(
+                            &form_iri,
+                            "qdb:epistemicAttestationLevel",
+                            "ecological-baseline",
+                        ),
+                    ])
+                    .map_err(anyhow::Error::msg)?;
+                if r.has_emf_entry {
+                    session
+                        .stage(AuditFact::iri(
+                            &form_iri,
+                            "qdb:hasWaveProfiles",
+                            &format!("{id}:emf"),
+                        ))
+                        .map_err(anyhow::Error::msg)?;
+                }
             }
             for v in &r.violations {
                 session.stage(AuditFact::lit(&id, "audit:violation", v)).map_err(anyhow::Error::msg)?;
@@ -245,6 +327,51 @@ fn lift_single_file_into(path: &Path, session: &mut AuditGraphSession) -> Result
                 session.stage(AuditFact::lit(&id, "audit:violation", v)).map_err(anyhow::Error::msg)?;
             }
             id
+        }
+        "emf" => {
+            let r = inspect_emf_file(path)?;
+            let id = iri_for_path("emf", path);
+            session.stage_all([
+                AuditFact::iri(&id, "a", "qdb:EmfWaveProfile"),
+                AuditFact::bool_lit(&id, "audit:hasValidEmfProfile", r.valid),
+                AuditFact::bool_lit(&id, "audit:valid", r.valid),
+                AuditFact::int_lit(&id, "audit:entryCount", r.entry_count as i64),
+            ]).map_err(anyhow::Error::msg)?;
+            if let Some(cls) = &r.epistemic_class {
+                session
+                    .stage(AuditFact::lit(&id, "audit:emfEpistemicClass", cls))
+                    .map_err(anyhow::Error::msg)?;
+            }
+            for v in &r.violations {
+                session.stage(AuditFact::lit(&id, "audit:violation", v)).map_err(anyhow::Error::msg)?;
+            }
+            id
+        }
+        "qac" => {
+            let r = inspect_qac_file(path)?;
+            let id = iri_for_path("qac", path);
+            session.stage_all([
+                AuditFact::iri(&id, "a", "qdb:QacAudioProfile"),
+                AuditFact::bool_lit(&id, "audit:valid", r.valid),
+                AuditFact::int_lit(&id, "audit:entryCount", r.entry_count as i64),
+            ]).map_err(anyhow::Error::msg)?;
+            for v in &r.violations {
+                session.stage(AuditFact::lit(&id, "audit:violation", v)).map_err(anyhow::Error::msg)?;
+            }
+            id
+        }
+        "json" => {
+            let fname = path
+                .file_name()
+                .and_then(|n| n.to_str())
+                .unwrap_or("")
+                .to_ascii_lowercase();
+            if fname.contains("claims") {
+                let r = inspect_dossier_file(path)?;
+                lift_dossier_facts(&r, session).map_err(anyhow::Error::msg)?
+            } else {
+                iri_for_path("json", path)
+            }
         }
         "n3" | "ttl" | "shex" => {
             let r = inspect_n3_ttl_shex_file(path)?;

@@ -1,0 +1,5 @@
+{
+  "branch": "codex/production-integration-20261113",
+  "excluded": "caches, downloaded SDK/tool binaries, test-run artifacts, unrelated graph screenshots, Q AGENTS edits, Etalon reconstruct and its lock changes",
+  "shared_dependencies": "current Q streaming/format/model and Hypermedia Etalon migration source retained as integrated build dependency checkpoint"
+}

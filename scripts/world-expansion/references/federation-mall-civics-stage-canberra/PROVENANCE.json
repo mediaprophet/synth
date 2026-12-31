@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Federation Mall Canberra",
+  "slug": "federation-mall-civics-stage-canberra",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "-wuppertaler \u2014 In Canberra Central, Canberra, Australian Capital Territory, Australien.. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:AUS_Canberra,_Central,_Federation_Mall_001.jpg",
+  "creator": "-wuppertaler",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:AUS_Canberra,_Central,_Federation_Mall_001.jpg",
+  "sha256": "2bb908f0730cf44dc363d77ee215627b2eab5fad9eb8baeae0b8ef82bbdbd4c5",
+  "files": [
+    {
+      "filename": "federation-mall-civics-stage-canberra-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "-wuppertaler \u2014 In Canberra Central, Canberra, Australian Capital Territory, Australien.. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:AUS_Canberra,_Central,_Federation_Mall_001.jpg",
+      "creator": "-wuppertaler",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:AUS_Canberra,_Central,_Federation_Mall_001.jpg",
+      "sha256": "2bb908f0730cf44dc363d77ee215627b2eab5fad9eb8baeae0b8ef82bbdbd4c5",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 442209
+    }
+  ]
+}

@@ -39,6 +39,8 @@ pub struct HmcReport {
     pub has_manifest_q42: bool,
     pub has_q42_entry: bool,
     pub has_m64_entry: bool,
+    pub has_emf_entry: bool,
+    pub has_qac_entry: bool,
     pub has_vibe_entry: bool,
     pub has_10d_entry: bool,
     pub uncooked_rasters: Vec<String>,
@@ -62,6 +64,8 @@ fn empty_report(label: &str, bytes: usize, format: &str) -> HmcReport {
         has_manifest_q42: false,
         has_q42_entry: false,
         has_m64_entry: false,
+        has_emf_entry: false,
+        has_qac_entry: false,
         has_vibe_entry: false,
         has_10d_entry: false,
         uncooked_rasters: Vec::new(),
@@ -89,6 +93,12 @@ fn record_entry_flags(report: &mut HmcReport, key: &str) {
     }
     if lower.ends_with(".m64") {
         report.has_m64_entry = true;
+    }
+    if lower.ends_with(".emf") {
+        report.has_emf_entry = true;
+    }
+    if lower.ends_with(".qac") {
+        report.has_qac_entry = true;
     }
     if lower.ends_with(".vibe") || lower.ends_with(".vbc") {
         report.has_vibe_entry = true;
@@ -288,6 +298,15 @@ pub fn inspect_hmc_file(path: &Path) -> Result<HmcReport> {
                                     .push(format!("{key}: {}", r10.violations.join(",")));
                             }
                         }
+                    } else if key.to_ascii_lowercase().ends_with(".emf") && len <= 256 * 1024 * 1024 {
+                        if let Ok(entry_bytes) = read_file_slice(path, off, len as usize) {
+                            let remf = super::emf::inspect_emf_bytes(&entry_bytes, &key);
+                            if !remf.valid {
+                                report
+                                    .embedded_violations
+                                    .push(format!("{key}: {}", remf.violations.join(",")));
+                            }
+                        }
                     }
                 }
             }
@@ -481,6 +500,33 @@ fn inspect_zip_hmc(data: &[u8], label: &str) -> HmcReport {
                                         report
                                             .embedded_violations
                                             .push(format!("{name}: {}", r10.violations.join(",")));
+                                    }
+                                }
+                            } else if name.to_ascii_lowercase().ends_with(".emf") {
+                                let raw = &data[payload_off..payload_end];
+                                let decoded = if method == 0 {
+                                    Some(raw.to_vec())
+                                } else if method == 8 {
+                                    let mut dec = DeflateDecoder::new(io::Cursor::new(raw))
+                                        .take(MAX_ZIP_DECOMP_BYTES + 1);
+                                    let mut out = Vec::new();
+                                    match dec.read_to_end(&mut out) {
+                                        Ok(_) if out.len() as u64 <= MAX_ZIP_DECOMP_BYTES => Some(out),
+                                        Ok(_) => {
+                                            report.violations.push(format!("zip_decompression_bomb:{name}"));
+                                            None
+                                        }
+                                        Err(_) => None,
+                                    }
+                                } else {
+                                    None
+                                };
+                                if let Some(bytes) = decoded {
+                                    let remf = super::emf::inspect_emf_bytes(&bytes, &name);
+                                    if !remf.valid {
+                                        report
+                                            .embedded_violations
+                                            .push(format!("{name}: {}", remf.violations.join(",")));
                                     }
                                 }
                             }

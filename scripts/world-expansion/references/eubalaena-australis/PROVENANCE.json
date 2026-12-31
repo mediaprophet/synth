@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Eubalaena australis (Southern right whale)",
+  "slug": "eubalaena-australis",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "steve b \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/150849220",
+  "creator": "steve b",
+  "origin_uri": "https://www.inaturalist.org/observations/150849220",
+  "sha256": "f61b1deb6ce05ecc0d427e5668a1ff39eaa8c047669771d0a59eb78204e00700",
+  "files": [
+    {
+      "filename": "eubalaena-australis-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "steve b \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/150849220",
+      "creator": "steve b",
+      "origin_uri": "https://www.inaturalist.org/observations/150849220",
+      "sha256": "f61b1deb6ce05ecc0d427e5668a1ff39eaa8c047669771d0a59eb78204e00700",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 673320
+    }
+  ]
+}

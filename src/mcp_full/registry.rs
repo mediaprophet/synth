@@ -416,7 +416,7 @@ impl StandaloneSynthMcp {
                 input_schema: object(
                     json!({
                         "target": {"type": "string", "maxLength": 4096},
-                        "shapes": {"type": "string", "enum": ["all", "hmc", "vibe", "spec", "licensing"]}
+                        "shapes": {"type": "string", "enum": ["all", "hmc", "vibe", "spec", "licensing", "quality", "dossier"]}
                     }),
                     vec!["target"],
                 ),
@@ -440,6 +440,36 @@ impl StandaloneSynthMcp {
                 name: "synth_audit_drivers".into(),
                 description: "List available multi-runtime AuditDriver backends (Chromium CDP, WebDriver BiDi, Chora IPC, Etalon GPU, Aether RSX)".into(),
                 input_schema: object(json!({}), vec![]),
+            },
+            AuthoringTool {
+                name: "synth_audit_image_pack".into(),
+                description: "Generate a multi-threaded Diagnostic Imaging Package (8-view + multi-AOV + parallel PNG triage + labeled light-box contact sheet PNG) from a .10d asset or PNG directory".into(),
+                input_schema: object(
+                    json!({
+                        "target": {"type": "string", "maxLength": 4096},
+                        "out": {"type": "string", "maxLength": 4096},
+                        "res": {"type": "integer", "minimum": 128, "maximum": 2048},
+                        "aovs": {"type": "string", "maxLength": 256},
+                        "slices": {"type": "boolean"},
+                        "workers": {"type": "integer", "minimum": 1, "maximum": 32},
+                        "standpoint": {"type": "string", "maxLength": 128},
+                        "epistemic_class": {"type": "string", "maxLength": 64}
+                    }),
+                    vec!["target", "out"],
+                ),
+            },
+            AuthoringTool {
+                name: "synth_audit_probe_portal".into(),
+                description: "Verify QualiaPortal PBR/SSAO/HDR JS exports, loader usage, and WASM SHA-256 before batch asset authoring".into(),
+                input_schema: object(
+                    json!({
+                        "portal_js": {"type": "string", "maxLength": 4096},
+                        "wasm": {"type": "string", "maxLength": 4096},
+                        "loaders": {"type": "array", "items": {"type": "string", "maxLength": 4096}},
+                        "out": {"type": "string", "maxLength": 4096}
+                    }),
+                    vec!["portal_js"],
+                ),
             },
             AuthoringTool {
                 name: "synth_audit_browser_check".into(),

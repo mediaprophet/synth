@@ -1,0 +1,14 @@
+{
+  "source": "OpenStreetMap 0.6 Map API (https://api.openstreetmap.org/api/0.6/map.json)",
+  "fetched_utc": "2026-12-11T00:36:35.090532+00:00",
+  "bbox": [
+    -35.335,
+    148.93,
+    -35.315,
+    148.96
+  ],
+  "element_count": 10851,
+  "cache_hit": false,
+  "sha256": "f579226b23a1d6ebe0c82b8a22094c7eee1e1da4ec912c8bab81ea43d6b6cb0d",
+  "cache_path": "C:\\github\\synth\\scripts\\world-expansion\\osm-cache\\highres-cotter-act.osm.json"
+}

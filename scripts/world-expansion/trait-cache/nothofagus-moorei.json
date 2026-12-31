@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "nothofagus-moorei",
+  "scientific_name": "Nothofagus moorei",
+  "vernacular_en": "Antarctic beech",
+  "kingdom": "Plantae",
+  "packet": "TW-26",
+  "dimensions_si": {
+    "adult_height_m": 30.0,
+    "adult_height_m_range": [
+      20.0,
+      40.0
+    ],
+    "dbh_m": 1.2,
+    "primary_extent_m": 30.0
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Boland, D.J. et al. Forest Trees of Australia; Flora of Australia and EUCLID eucalypt accounts. Adult typical height.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Nothofagus%20moorei",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Nothofagus%20moorei"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Nothofagus moorei",
+      "authorship": "(F.Muell.) Krasser",
+      "rank": "species",
+      "family": "Nothofagaceae",
+      "order": "Fagales",
+      "kingdom": "Plantae",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://id.biodiversity.org.au/node/apni/7726533",
+      "vernacular": "Antarctic Beech"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Ficus macrophylla (Moreton Bay fig)",
+  "slug": "ficus-macrophylla",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Jenny Christianson \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/165279901",
+  "creator": "Jenny Christianson",
+  "origin_uri": "https://www.inaturalist.org/observations/165279901",
+  "sha256": "e70fafe745b96770102ad965745496d953defb568c94e35320365bad75892057",
+  "files": [
+    {
+      "filename": "ficus-macrophylla-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Jenny Christianson \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/165279901",
+      "creator": "Jenny Christianson",
+      "origin_uri": "https://www.inaturalist.org/observations/165279901",
+      "sha256": "e70fafe745b96770102ad965745496d953defb568c94e35320365bad75892057",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 197361
+    }
+  ]
+}

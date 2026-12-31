@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Canberra Metro light rail",
+  "slug": "canberra-metro-lrv-tram",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Mairremena \u2014 Canberra light rail stage 1 featuring a CAF Urbos 3 vehicle or tram at Alinga Street terminus in Civic. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Canberra_red_LRV_Alinga_Street.jpg",
+  "creator": "Mairremena",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Canberra_red_LRV_Alinga_Street.jpg",
+  "sha256": "812a577b27822beba93a5b97d5a140dbafe9b37de5fd56c36aefb32ad951fd39",
+  "files": [
+    {
+      "filename": "canberra-metro-lrv-tram-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Mairremena \u2014 Canberra light rail stage 1 featuring a CAF Urbos 3 vehicle or tram at Alinga Street terminus in Civic. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Canberra_red_LRV_Alinga_Street.jpg",
+      "creator": "Mairremena",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Canberra_red_LRV_Alinga_Street.jpg",
+      "sha256": "812a577b27822beba93a5b97d5a140dbafe9b37de5fd56c36aefb32ad951fd39",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 266127
+    }
+  ]
+}

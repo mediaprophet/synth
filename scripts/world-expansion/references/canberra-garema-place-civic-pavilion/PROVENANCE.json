@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Garema Place Canberra",
+  "slug": "canberra-garema-place-civic-pavilion",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Nick-D \u2014 Earthworks in Garema Place during a major upgrade. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Earthworks_in_Garema_Place_July_2025.jpg",
+  "creator": "Nick-D",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Earthworks_in_Garema_Place_July_2025.jpg",
+  "sha256": "3f36624cfc7b45f65c6d5cd9c8e3cf77ec6bc9737733ed4cc1a110307aa3e2a0",
+  "files": [
+    {
+      "filename": "canberra-garema-place-civic-pavilion-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Nick-D \u2014 Earthworks in Garema Place during a major upgrade. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Earthworks_in_Garema_Place_July_2025.jpg",
+      "creator": "Nick-D",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Earthworks_in_Garema_Place_July_2025.jpg",
+      "sha256": "3f36624cfc7b45f65c6d5cd9c8e3cf77ec6bc9737733ed4cc1a110307aa3e2a0",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 370408
+    }
+  ]
+}

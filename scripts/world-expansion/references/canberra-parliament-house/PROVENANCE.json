@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Australian Parliament House",
+  "slug": "canberra-parliament-house",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Thennicke \u2014 Anzac Parade from the Australian War Memorial in Canberra , ACT . In the distance is Old Parliament House , and behind that is the new Parliament House .. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:ANZAC_Parade_from_the_Australian_War_Memorial,_Canberra_ACT.jpg",
+  "creator": "Thennicke",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:ANZAC_Parade_from_the_Australian_War_Memorial,_Canberra_ACT.jpg",
+  "sha256": "c1166f20627be85a4fe7332070ca0b1be1aa52255d788bf3e3cdc5dc22a6c92e",
+  "files": [
+    {
+      "filename": "canberra-parliament-house-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Thennicke \u2014 Anzac Parade from the Australian War Memorial in Canberra , ACT . In the distance is Old Parliament House , and behind that is the new Parliament House .. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:ANZAC_Parade_from_the_Australian_War_Memorial,_Canberra_ACT.jpg",
+      "creator": "Thennicke",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:ANZAC_Parade_from_the_Australian_War_Memorial,_Canberra_ACT.jpg",
+      "sha256": "c1166f20627be85a4fe7332070ca0b1be1aa52255d788bf3e3cdc5dc22a6c92e",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 371853
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Egernia cunninghami (Cunningham's skink)",
+  "slug": "egernia-cunninghami",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Sandra Pearce \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/335801034",
+  "creator": "Sandra Pearce",
+  "origin_uri": "https://www.inaturalist.org/observations/335801034",
+  "sha256": "5d7d4dd24cf553b60444c8c6e0b5a1bdd6b363f5668ce46a9d4c2b575c3056ba",
+  "files": [
+    {
+      "filename": "egernia-cunninghami-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Sandra Pearce \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/335801034",
+      "creator": "Sandra Pearce",
+      "origin_uri": "https://www.inaturalist.org/observations/335801034",
+      "sha256": "5d7d4dd24cf553b60444c8c6e0b5a1bdd6b363f5668ce46a9d4c2b575c3056ba",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 670690
+    }
+  ]
+}

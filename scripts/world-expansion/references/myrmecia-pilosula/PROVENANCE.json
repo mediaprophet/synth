@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Myrmecia pilosula (Jack jumper ant)",
+  "slug": "myrmecia-pilosula",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Cowirrie \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/107878980",
+  "creator": "Cowirrie",
+  "origin_uri": "https://www.inaturalist.org/observations/107878980",
+  "sha256": "0369713ac1ca5c7115056b3867030dbeb9d21adbb4f7b5ab0346b553f31a2df1",
+  "files": [
+    {
+      "filename": "myrmecia-pilosula-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Cowirrie \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/107878980",
+      "creator": "Cowirrie",
+      "origin_uri": "https://www.inaturalist.org/observations/107878980",
+      "sha256": "0369713ac1ca5c7115056b3867030dbeb9d21adbb4f7b5ab0346b553f31a2df1",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 510012
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Aquila audax",
+  "slug": "aquila-audax",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Charles J. Sharp \u2014 Tasmanian wedge-tailed eagle ( Aquila audax fleayi ) mobbed by forest ravens near Scottsdale, Tasmania, Australia. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Tasmanian_wedge-tailed_eagle_(Aquila_audax_fleayi)_mobbed_by_forest_ravens_Scottsdale.jpg",
+  "creator": "Charles J. Sharp",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Tasmanian_wedge-tailed_eagle_(Aquila_audax_fleayi)_mobbed_by_forest_ravens_Scottsdale.jpg",
+  "sha256": "17abba532e979aa38c7f8d34b903e05105884f7b7dad6161adb588dd101c2dd1",
+  "files": [
+    {
+      "filename": "aquila-audax-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Charles J. Sharp \u2014 Tasmanian wedge-tailed eagle ( Aquila audax fleayi ) mobbed by forest ravens near Scottsdale, Tasmania, Australia. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Tasmanian_wedge-tailed_eagle_(Aquila_audax_fleayi)_mobbed_by_forest_ravens_Scottsdale.jpg",
+      "creator": "Charles J. Sharp",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Tasmanian_wedge-tailed_eagle_(Aquila_audax_fleayi)_mobbed_by_forest_ravens_Scottsdale.jpg",
+      "sha256": "17abba532e979aa38c7f8d34b903e05105884f7b7dad6161adb588dd101c2dd1",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 74461
+    }
+  ]
+}

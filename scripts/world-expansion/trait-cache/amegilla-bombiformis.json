@@ -1,0 +1,36 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "amegilla-bombiformis",
+  "scientific_name": "Amegilla bombiformis",
+  "vernacular_en": "Teddy bear bee",
+  "kingdom": "Animalia",
+  "packet": "TW-17",
+  "dimensions_si": {
+    "body_length_m": 0.016,
+    "adult_mass_kg": 0.00015,
+    "primary_extent_m": 0.016
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Zborowski, P. and Storey, R. A Field Guide to Insects in Australia; CSIRO and ABRS species accounts. Adult typical body length or wingspan for rigging.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Amegilla%20bombiformis",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Amegilla%20bombiformis"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Amegilla (Asaropoda) bombiformis",
+      "authorship": "(Smith, 1854)",
+      "rank": "species",
+      "family": "Apidae",
+      "order": "Hymenoptera",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/839403a2-be1d-4a56-886c-87d65fa21102",
+      "vernacular": "Bee"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

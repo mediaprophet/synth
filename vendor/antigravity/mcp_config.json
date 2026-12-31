@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "synth": {
-      "command": "C:\\github\\synth\\target-prod\\debug\\synth-mcp.exe",
+      "command": "synth",
       "args": ["mcp"],
       "env": {
         "SYNTH_INPUT_ROOT": "C:\\github",

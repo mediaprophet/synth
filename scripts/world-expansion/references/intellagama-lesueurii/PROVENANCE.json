@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Intellagama lesueurii (Australian water dragon)",
+  "slug": "intellagama-lesueurii",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Cleo Falvey \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/179805601",
+  "creator": "Cleo Falvey",
+  "origin_uri": "https://www.inaturalist.org/observations/179805601",
+  "sha256": "5f92a61b0a9287d32ed16309693ba4adf6d6aeed189b18a5704e846ba247fbbf",
+  "files": [
+    {
+      "filename": "intellagama-lesueurii-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Cleo Falvey \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/179805601",
+      "creator": "Cleo Falvey",
+      "origin_uri": "https://www.inaturalist.org/observations/179805601",
+      "sha256": "5f92a61b0a9287d32ed16309693ba4adf6d6aeed189b18a5704e846ba247fbbf",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 846012
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Araucaria cunninghamii (Hoop pine)",
+  "slug": "araucaria-cunninghamii",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Richard Fuller \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/274182790",
+  "creator": "Richard Fuller",
+  "origin_uri": "https://www.inaturalist.org/observations/274182790",
+  "sha256": "c0f1e6f53787d73dc44bb109cf6ea17d4ba6c9007d9a14b2f623e35702d9eb91",
+  "files": [
+    {
+      "filename": "araucaria-cunninghamii-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Richard Fuller \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/274182790",
+      "creator": "Richard Fuller",
+      "origin_uri": "https://www.inaturalist.org/observations/274182790",
+      "sha256": "c0f1e6f53787d73dc44bb109cf6ea17d4ba6c9007d9a14b2f623e35702d9eb91",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 357910
+    }
+  ]
+}

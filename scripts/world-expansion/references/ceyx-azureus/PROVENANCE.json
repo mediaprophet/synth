@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Ceyx azureus (Azure kingfisher)",
+  "slug": "ceyx-azureus",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Barb \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/145570053",
+  "creator": "Barb",
+  "origin_uri": "https://www.inaturalist.org/observations/145570053",
+  "sha256": "04816d3aee6cbcd16eb194c7a9b647bf2f17bade642cdb20d165e1561d3d7f5c",
+  "files": [
+    {
+      "filename": "ceyx-azureus-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Barb \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/145570053",
+      "creator": "Barb",
+      "origin_uri": "https://www.inaturalist.org/observations/145570053",
+      "sha256": "04816d3aee6cbcd16eb194c7a9b647bf2f17bade642cdb20d165e1561d3d7f5c",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 605569
+    }
+  ]
+}

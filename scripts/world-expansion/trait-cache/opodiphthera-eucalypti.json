@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "opodiphthera-eucalypti",
+  "scientific_name": "Opodiphthera eucalypti",
+  "vernacular_en": "Emperor gum moth",
+  "kingdom": "Animalia",
+  "packet": "TW-16",
+  "dimensions_si": {
+    "wingspan_m": 0.12,
+    "body_length_m": 0.035,
+    "adult_mass_kg": 0.0015,
+    "primary_extent_m": 0.12
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Zborowski, P. and Storey, R. A Field Guide to Insects in Australia; CSIRO and ABRS species accounts. Adult typical body length or wingspan for rigging.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Opodiphthera%20eucalypti",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Opodiphthera%20eucalypti"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Opodiphthera eucalypti",
+      "authorship": "(Scott, 1864)",
+      "rank": "species",
+      "family": "Saturniidae",
+      "order": "Lepidoptera",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/34a88bce-6898-48a9-9d2a-f72c90de2e78",
+      "vernacular": "Emperor Gum Moth"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

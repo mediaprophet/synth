@@ -1,0 +1,7 @@
+requires [capability("capability.invoke")];
+let l=capability.invoke("hypermedia.layout.solve_box_tree",{width:640.0,height:360.0,direction:"column",padding:16.0,gap:12.0,grid_columns:2,boxes:[{id:"nav",role:"header",label:"LOCAL ASSET STUDIO",state:"default"},{id:"tools",role:"panel",label:"GEOMETRY",state:"focus"},{id:"view",role:"canvas",label:"MODEL REVIEW",state:"active"},{id:"export",role:"button",label:"PRODUCE HMC",state:"hover"}]});
+let t=capability.invoke("hypermedia.layout.bind_theme_scope",{scope:"app",mode:"holosonic-dark",corner_radius:10.0});
+let r=capability.invoke("hypermedia.layout.render_ui_sheet",{layout:l,theme:t,scale:1.0});
+let p=capability.invoke("hypermedia.radiance.encode_rgba_png",{image:r});
+let s=capability.invoke("hypermedia.layout.project_ui_svg",{layout:l,theme:t});
+let asset={files:[{key:"ui.png",resource:p},{key:"ui.svg",resource:s}]};

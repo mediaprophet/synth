@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Notamacropus irma (Western brush wallaby)",
+  "slug": "notamacropus-irma",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "bitsandbugs \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/341639898",
+  "creator": "bitsandbugs",
+  "origin_uri": "https://www.inaturalist.org/observations/341639898",
+  "sha256": "cb52c0e73935ad7d6505701b6b25fd67c22067e7024758b7628e3fb982c92f47",
+  "files": [
+    {
+      "filename": "notamacropus-irma-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "bitsandbugs \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/341639898",
+      "creator": "bitsandbugs",
+      "origin_uri": "https://www.inaturalist.org/observations/341639898",
+      "sha256": "cb52c0e73935ad7d6505701b6b25fd67c22067e7024758b7628e3fb982c92f47",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 579419
+    }
+  ]
+}

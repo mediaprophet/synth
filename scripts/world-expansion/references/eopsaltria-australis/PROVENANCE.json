@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Eopsaltria australis (Eastern yellow robin)",
+  "slug": "eopsaltria-australis",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "John Cull \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/235285591",
+  "creator": "John Cull",
+  "origin_uri": "https://www.inaturalist.org/observations/235285591",
+  "sha256": "f228cd3f5f1b63ec320e5fd5c76cf046d591b36d0af658daf13dc32ba50ad793",
+  "files": [
+    {
+      "filename": "eopsaltria-australis-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "John Cull \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/235285591",
+      "creator": "John Cull",
+      "origin_uri": "https://www.inaturalist.org/observations/235285591",
+      "sha256": "f228cd3f5f1b63ec320e5fd5c76cf046d591b36d0af658daf13dc32ba50ad793",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 174469
+    }
+  ]
+}

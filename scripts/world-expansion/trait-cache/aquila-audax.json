@@ -1,0 +1,41 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "aquila-audax",
+  "scientific_name": "Aquila audax",
+  "vernacular_en": "Wedge-tailed eagle",
+  "kingdom": "Animalia",
+  "packet": "TW-20",
+  "dimensions_si": {
+    "adult_body_length_m": 1.05,
+    "wingspan_m": 2.1,
+    "wingspan_m_range": [
+      1.8,
+      2.3
+    ],
+    "adult_mass_kg": 3.5,
+    "primary_extent_m": 1.05
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Pizzey, G. and Knight, F. The Field Guide to the Birds of Australia; Menkhorst, P. et al. The Australian Bird Guide. Adult typical length, wingspan, and mass. Concordant with AVONET morphometric class, not a raw AVONET row download.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Aquila%20audax",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Aquila%20audax"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Aquila (Uroaetus) audax",
+      "authorship": "(Latham, 1801)",
+      "rank": "species",
+      "family": "Accipitridae",
+      "order": "Accipitriformes",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/23e2ccef-06b0-4749-abc6-d8a710b94f69",
+      "vernacular": "Wedge-tailed Eagle"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

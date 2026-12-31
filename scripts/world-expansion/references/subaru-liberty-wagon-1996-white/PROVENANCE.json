@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Subaru Liberty BG wagon",
+  "slug": "subaru-liberty-wagon-1996-white",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "LicenseRef-Public-Domain",
+  "attribution_notice": "OSX \u2014 1993 Subaru Liberty (BF6) GX 2WD station wagon. Photographed in Gymea, New South Wales , Australia.. License LicenseRef-Public-Domain. Source https://commons.wikimedia.org/wiki/File:1993_Subaru_Liberty_(BF6)_GX_2WD_station_wagon_(2008-11-07).jpg",
+  "creator": "OSX",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:1993_Subaru_Liberty_(BF6)_GX_2WD_station_wagon_(2008-11-07).jpg",
+  "sha256": "a5d561c4829b188d4cd0ba1cd7fa2288c8bc36878de1053c088638fa78303ab8",
+  "files": [
+    {
+      "filename": "subaru-liberty-wagon-1996-white-reference.jpg",
+      "spdx_license": "LicenseRef-Public-Domain",
+      "attribution_notice": "OSX \u2014 1993 Subaru Liberty (BF6) GX 2WD station wagon. Photographed in Gymea, New South Wales , Australia.. License LicenseRef-Public-Domain. Source https://commons.wikimedia.org/wiki/File:1993_Subaru_Liberty_(BF6)_GX_2WD_station_wagon_(2008-11-07).jpg",
+      "creator": "OSX",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:1993_Subaru_Liberty_(BF6)_GX_2WD_station_wagon_(2008-11-07).jpg",
+      "sha256": "a5d561c4829b188d4cd0ba1cd7fa2288c8bc36878de1053c088638fa78303ab8",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 769689
+    }
+  ]
+}

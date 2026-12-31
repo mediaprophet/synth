@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Anas superciliosa (Pacific black duck)",
+  "slug": "anas-superciliosa",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Russ Namitz \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/192423715",
+  "creator": "Russ Namitz",
+  "origin_uri": "https://www.inaturalist.org/observations/192423715",
+  "sha256": "c6b138bfc88abef29caceef322565eb9aa3901a3e3a3fea17777150891aa3b5d",
+  "files": [
+    {
+      "filename": "anas-superciliosa-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Russ Namitz \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/192423715",
+      "creator": "Russ Namitz",
+      "origin_uri": "https://www.inaturalist.org/observations/192423715",
+      "sha256": "c6b138bfc88abef29caceef322565eb9aa3901a3e3a3fea17777150891aa3b5d",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 154290
+    }
+  ]
+}

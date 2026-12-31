@@ -1,0 +1,39 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "telopea-speciosissima",
+  "scientific_name": "Telopea speciosissima",
+  "vernacular_en": "New South Wales waratah",
+  "kingdom": "Plantae",
+  "packet": "TW-27",
+  "dimensions_si": {
+    "adult_height_m": 2.5,
+    "adult_height_m_range": [
+      1.5,
+      4.0
+    ],
+    "primary_extent_m": 2.5
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Flora of Australia and Australian National Botanic Gardens species profiles. Adult typical height.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Telopea%20speciosissima",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Telopea%20speciosissima"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Telopea speciosissima",
+      "authorship": "(Sm.) R.Br.",
+      "rank": "species",
+      "family": "Proteaceae",
+      "order": "Proteales",
+      "kingdom": "Plantae",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://id.biodiversity.org.au/taxon/apni/51293559",
+      "vernacular": "Waratah"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

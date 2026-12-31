@@ -1,0 +1,43 @@
+{
+  "production": true,
+  "command": [
+    "C:\\github\\synth\\production\\review-runtime-20261113-092726\\synth.exe",
+    "produce",
+    "--quality-profile",
+    "production16",
+    "--source",
+    "C:\\github\\synth\\production\\precision-20261113-115901-9a7ee393\\precision.vibe",
+    "--out",
+    "C:\\github\\synth\\production\\precision-20261113-115901-9a7ee393\\precision.hmc",
+    "--export-dir",
+    "C:\\github\\synth\\production\\precision-20261113-115901-9a7ee393\\export",
+    "--input",
+    "gradient.png",
+    "png",
+    "C:\\github\\synth\\production\\precision-20261113-115901-9a7ee393\\gradient.png",
+    "--input",
+    "tile0.png",
+    "png",
+    "C:\\github\\synth\\production\\precision-20261113-115901-9a7ee393\\tile0.png",
+    "--input",
+    "tile1.png",
+    "png",
+    "C:\\github\\synth\\production\\precision-20261113-115901-9a7ee393\\tile1.png"
+  ],
+  "dimensions": [
+    2048,
+    2048
+  ],
+  "bit_depth": 16,
+  "lossless_first_row": true,
+  "retained_transfer": {
+    "sRGB": "00"
+  },
+  "rational_timing": true,
+  "graded_distinct_red_values": 2048,
+  "beyond_8bit": true,
+  "frame_hashes": true,
+  "tile_continuity": true,
+  "passed": true
+}
+C:\github\synth\production\precision-20261113-115901-9a7ee393

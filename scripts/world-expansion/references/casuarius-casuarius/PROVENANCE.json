@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Casuarius casuarius",
+  "slug": "casuarius-casuarius",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "NasserHalaweh \u2014 Casuarius casuarius SOUTHERN CASSOWARY. Zoologischer Garten Berlin.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Casuariidae_Casuarius_casuarius_1.1.jpg",
+  "creator": "NasserHalaweh",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Casuariidae_Casuarius_casuarius_1.1.jpg",
+  "sha256": "48ea440f9cfe4778ad4a8f551dac42c097147047f52e939b60e495d4c8e34f28",
+  "files": [
+    {
+      "filename": "casuarius-casuarius-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "NasserHalaweh \u2014 Casuarius casuarius SOUTHERN CASSOWARY. Zoologischer Garten Berlin.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Casuariidae_Casuarius_casuarius_1.1.jpg",
+      "creator": "NasserHalaweh",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Casuariidae_Casuarius_casuarius_1.1.jpg",
+      "sha256": "48ea440f9cfe4778ad4a8f551dac42c097147047f52e939b60e495d4c8e34f28",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 601648
+    }
+  ]
+}

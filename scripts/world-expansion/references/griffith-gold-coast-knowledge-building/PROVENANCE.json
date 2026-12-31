@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Griffith University Gold Coast",
+  "slug": "griffith-gold-coast-knowledge-building",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "Nottashaa432 \u2014 Griffith University Library, Gold Coast Campus 2026. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:Griffith_University_Library_2026.jpg",
+  "creator": "Nottashaa432",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Griffith_University_Library_2026.jpg",
+  "sha256": "551488bc18244114a9f2777f88a0df1a428cdf454687888211947c744218d9e8",
+  "files": [
+    {
+      "filename": "griffith-gold-coast-knowledge-building-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "Nottashaa432 \u2014 Griffith University Library, Gold Coast Campus 2026. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:Griffith_University_Library_2026.jpg",
+      "creator": "Nottashaa432",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Griffith_University_Library_2026.jpg",
+      "sha256": "551488bc18244114a9f2777f88a0df1a428cdf454687888211947c744218d9e8",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 283043
+    }
+  ]
+}

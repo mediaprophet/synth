@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Canberra light rail station",
+  "slug": "canberra-metro-station-platform",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Alvinz \u2014 Alinga Street Light Rail Stop in Canberra, Australia. License CC0-1.0. Source https://commons.wikimedia.org/wiki/File:Alinga_Street_Light_Rail_Stop.jpg",
+  "creator": "Alvinz",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Alinga_Street_Light_Rail_Stop.jpg",
+  "sha256": "429bc6420b4e6b072ac4c85d0035ed9c1c46d5a8dc595c1a7910517a9071f030",
+  "files": [
+    {
+      "filename": "canberra-metro-station-platform-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Alvinz \u2014 Alinga Street Light Rail Stop in Canberra, Australia. License CC0-1.0. Source https://commons.wikimedia.org/wiki/File:Alinga_Street_Light_Rail_Stop.jpg",
+      "creator": "Alvinz",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Alinga_Street_Light_Rail_Stop.jpg",
+      "sha256": "429bc6420b4e6b072ac4c85d0035ed9c1c46d5a8dc595c1a7910517a9071f030",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 180580
+    }
+  ]
+}

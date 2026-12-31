@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "antigone-rubicunda",
+  "scientific_name": "Antigone rubicunda",
+  "vernacular_en": "Brolga",
+  "kingdom": "Animalia",
+  "packet": "TW-21",
+  "dimensions_si": {
+    "standing_height_m": 1.3,
+    "wingspan_m": 2.0,
+    "adult_mass_kg": 6.0,
+    "primary_extent_m": 1.3
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Pizzey, G. and Knight, F. The Field Guide to the Birds of Australia; Menkhorst, P. et al. The Australian Bird Guide. Adult typical length, wingspan, and mass. Concordant with AVONET morphometric class, not a raw AVONET row download.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Antigone%20rubicunda",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Antigone%20rubicunda"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Antigone rubicunda",
+      "authorship": "(Perry, 1810)",
+      "rank": "species",
+      "family": "Gruidae",
+      "order": "Gruiformes",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/44746d45-d033-4d44-9d2c-73ca21109366",
+      "vernacular": "Brolga"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

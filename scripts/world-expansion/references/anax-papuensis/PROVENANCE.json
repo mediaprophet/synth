@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Anax papuensis (Australian emperor dragonfly)",
+  "slug": "anax-papuensis",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Henry Hart \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/363290594",
+  "creator": "Henry Hart",
+  "origin_uri": "https://www.inaturalist.org/observations/363290594",
+  "sha256": "6242f84ff00b3849bffa968aaece15ec2eddcb7b6a5fb8fd2d5696340b5c01cf",
+  "files": [
+    {
+      "filename": "anax-papuensis-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Henry Hart \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/363290594",
+      "creator": "Henry Hart",
+      "origin_uri": "https://www.inaturalist.org/observations/363290594",
+      "sha256": "6242f84ff00b3849bffa968aaece15ec2eddcb7b6a5fb8fd2d5696340b5c01cf",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 556381
+    }
+  ]
+}

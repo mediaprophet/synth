@@ -1,0 +1,84 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.55s
+     Running `C:/github/synth/target-etalon-gpu-review\debug\etalon-xtask.exe test --test-threads 2`
+   Compiling nv-flip-sys v0.1.1
+   Compiling zstd-sys v2.1.2+zstd.1.5.7
+   Compiling zstd-safe v7.4.0
+   Compiling tracy-client-sys v0.30.0
+   Compiling tracy-client v0.19.0
+   Compiling zstd v0.13.4
+   Compiling etalon-render v0.0.2 (C:\github\etalon\crates\etalon-render)
+   Compiling etalon-benchmark v0.0.2 (C:\github\etalon\benches)
+   Compiling etalon-vibe v0.0.2 (C:\github\etalon\crates\etalon-vibe)
+   Compiling nv-flip v0.1.2
+   Compiling etalon-test v0.0.2 (C:\github\etalon\tests)
+   Compiling etalon-examples v0.0.2 (C:\github\etalon\examples\features)
+   Compiling etalon-reconstruct v0.0.2 (C:\github\etalon\crates\etalon-reconstruct)
+   Compiling etalon-tensor v0.0.2 (C:\github\etalon\crates\etalon-tensor)
+   Compiling etalon-sim v0.0.2 (C:\github\etalon\crates\etalon-sim)
+   Compiling etalon-hal v0.0.2 (C:\github\etalon\etalon-hal)
+   Compiling naga-cli v0.0.2 (C:\github\etalon\naga-cli)
+   Compiling etalon-core v0.0.2 (C:\github\etalon\etalon-core)
+   Compiling naga v0.0.2 (C:\github\etalon\naga)
+   Compiling etalon-inference-contract v0.0.2 (C:\github\etalon\crates\etalon-inference-contract)
+   Compiling player v0.0.2 (C:\github\etalon\player)
+   Compiling etalon-wasm v0.0.2 (C:\github\etalon\crates\etalon-wasm)
+   Compiling etalon-agent v0.0.2 (C:\github\etalon\crates\etalon-agent)
+   Compiling hlsl-snapshots v0.0.2 (C:\github\etalon\naga\hlsl-snapshots)
+   Compiling etalon-sense v0.0.2 (C:\github\etalon\crates\etalon-sense)
+   Compiling etalon-inference-lab v0.0.2 (C:\github\etalon\crates\etalon-inference-lab)
+   Compiling etalon-diagnostics v0.0.2 (C:\github\etalon\crates\etalon-diagnostics)
+   Compiling etalon-info v0.0.2 (C:\github\etalon\etalon-info)
+   Compiling etalon-sense-camera-windows v0.0.2 (C:\github\etalon\crates\etalon-sense-camera-windows)
+   Compiling etalon-sense-pcsc v0.0.2 (C:\github\etalon\crates\etalon-sense-pcsc)
+   Compiling etalon-sense-gpu v0.0.2 (C:\github\etalon\crates\etalon-sense-gpu)
+   Compiling naga-types v0.0.2 (C:\github\etalon\naga-types)
+   Compiling etalon-inference v0.0.2 (C:\github\etalon\crates\etalon-inference)
+   Compiling etalon-wgsl-forge v0.0.2 (C:\github\etalon\crates\etalon-wgsl-forge)
+   Compiling naga-test v0.0.2 (C:\github\etalon\naga-test)
+   Compiling etalon-bug-repro-02-present-bugs v0.0.0 (C:\github\etalon\examples\bug-repro\02_present_bugs)
+   Compiling etalon-example-03-hdr-surface v0.0.0 (C:\github\etalon\examples\standalone\03_hdr_surface)
+   Compiling etalon-example-02-hello-window v0.0.0 (C:\github\etalon\examples\standalone\02_hello_window)
+   Compiling etalon-bug-repro-01-texture-atomic-bug v0.0.0 (C:\github\etalon\examples\bug-repro\01_texture_atomic_bug)
+   Compiling etalon-model-io v0.0.2 (C:\github\etalon\crates\etalon-model-io)
+   Compiling lock-analyzer v0.0.2 (C:\github\etalon\lock-analyzer)
+   Compiling etalon-model v0.0.2 (C:\github\etalon\crates\etalon-model)
+   Compiling etalon-cuda v0.0.2 (C:\github\etalon\crates\etalon-cuda)
+   Compiling etalon-resources v0.0.2 (C:\github\etalon\crates\etalon-resources)
+   Compiling etalon-inference-kernel v0.0.2 (C:\github\etalon\crates\etalon-inference-kernel)
+   Compiling etalon-example-01-hello-compute v0.0.0 (C:\github\etalon\examples\standalone\01_hello_compute)
+   Compiling etalon-sense-host v0.0.2 (C:\github\etalon\crates\etalon-sense-host)
+   Compiling etalon-sense-sdr v0.0.2 (C:\github\etalon\crates\etalon-sense-sdr)
+   Compiling etalon-sense-runtime v0.0.2 (C:\github\etalon\crates\etalon-sense-runtime)
+   Compiling etalon-sense-windows-sensors v0.0.2 (C:\github\etalon\crates\etalon-sense-windows-sensors)
+   Compiling etalon-sense-wasapi v0.0.2 (C:\github\etalon\crates\etalon-sense-wasapi)
+   Compiling etalon-sense-wifi v0.0.2 (C:\github\etalon\crates\etalon-sense-wifi)
+   Compiling etalon-sense-cpu v0.0.2 (C:\github\etalon\crates\etalon-sense-cpu)
+   Compiling etalon-sense-nfc v0.0.2 (C:\github\etalon\crates\etalon-sense-nfc)
+   Compiling etalon-sense-ble v0.0.2 (C:\github\etalon\crates\etalon-sense-ble)
+   Compiling etalon-sense-cellular v0.0.2 (C:\github\etalon\crates\etalon-sense-cellular)
+   Compiling etalon-sense-camera v0.0.2 (C:\github\etalon\crates\etalon-sense-camera)
+   Compiling etalon-example-custom-backend v0.0.0 (C:\github\etalon\examples\standalone\custom_backend)
+   Compiling etalon-types v0.0.2 (C:\github\etalon\etalon-types)
+   Compiling etalon-nquin v0.0.2 (C:\github\etalon\crates\etalon-nquin)
+   Compiling wgpu v30.0.0 (C:\github\etalon\compat\wgpu)
+   Compiling etalon v0.0.2 (C:\github\etalon\etalon)
+   Compiling etalon-core-deps-windows v0.0.2 (C:\github\etalon\etalon-core\platform-deps\windows)
+   Compiling etalon-sync v0.0.2 (C:\github\etalon\etalon-sync)
+   Compiling etalon-browser-demo v0.0.2 (C:\github\etalon\crates\etalon-browser-demo)
+   Compiling etalon-naga-bridge v0.0.2 (C:\github\etalon\etalon-naga-bridge)
+   Compiling etalon-core-remote-types v0.0.2 (C:\github\etalon\etalon-core-remote-types)
+   Compiling etalon-sense-core v0.0.2 (C:\github\etalon\crates\etalon-sense-core)
+   Compiling etalon-core-deps-apple v0.0.2 (C:\github\etalon\etalon-core\platform-deps\apple)
+   Compiling etalon-qualification v0.0.2 (C:\github\etalon\crates\etalon-qualification)
+   Compiling etalon-signal v0.0.2 (C:\github\etalon\crates\etalon-signal)
+   Compiling etalon-core-deps-emscripten v0.0.2 (C:\github\etalon\etalon-core\platform-deps\emscripten)
+   Compiling etalon-core-deps-linux-android-bsd v0.0.2 (C:\github\etalon\etalon-core\platform-deps\linux-android-bsd)
+   Compiling etalon-core-deps-wasm v0.0.2 (C:\github\etalon\etalon-core\platform-deps\wasm)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 18m 32s
+────────────
+ Nextest run ID 80dca5c1-c54f-45de-972f-e1801f963bee with nextest profile: default
+    Starting 1 test across 1 binary (1 test and 119 binaries skipped)
+        PASS [   5.087s] (1/1) etalon-info::bin/etalon-info tests::generate_gpuconfig_report
+────────────
+     Summary [   5.100s] 1 test run: 1 passed, 1 skipped
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.95s

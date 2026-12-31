@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "dasyurus-maculatus",
+  "scientific_name": "Dasyurus maculatus",
+  "vernacular_en": "Spotted-tailed quoll",
+  "kingdom": "Animalia",
+  "packet": "TW-22",
+  "dimensions_si": {
+    "head_body_length_m": 0.5,
+    "tail_length_m": 0.45,
+    "adult_mass_kg": 3.0,
+    "primary_extent_m": 0.5
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Menkhorst, P. and Knight, F. Field Guide to Mammals of Australia. Adult typical length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Dasyurus%20maculatus",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Dasyurus%20maculatus"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Dasyurus maculatus",
+      "authorship": "(Kerr, 1792)",
+      "rank": "species",
+      "family": "Dasyuridae",
+      "order": "Dasyuromorphia",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/73c23669-c491-42d0-83b3-6fd84a03689a",
+      "vernacular": "Bindjulang"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

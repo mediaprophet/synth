@@ -1,0 +1,95 @@
+﻿name,description,properties,required,action_enums,additional_properties
+synth_capabilities,Inspect the admitted Vibe SDK providers and execute the SDK-to-Etalon 5-field NQuin48 parity probe,,,{},False
+synth_ontology_categories,Inspect the 12 canonical categories of the Hypermedia/Synth categorical ontology and NQuin48 triple counts,,,{},False
+synth_ontology_morphisms,"Inspect the 148 asset production morphisms, their Domain -> Codomain signatures, AgenticUtility teleology, and NQuin48 contracts",category,,{},False
+synth_operations,List the 148 admitted shared-library asset operations and ontological contracts from the live catalogue,,,{},False
+synth_profiles,List registered AssetProducer profiles and versions,,,{},False
+synth_environment_bootstrap,"Bootstrap Synth's self-produced Aether Tray & Studio environment (examples/tray_environment.vibe), probe Webizen Desktop presence, and scan the local LLM model vault",,,{},False
+synth_produce_present,"Evaluate VibeScript source in a bounded ProductionSession, verify strict replay, and optionally write create-only .hmc and Antigravity/Browser Preview .html showcase files",out_hmc; present_html; profile; source,source,{},False
+query_sparql,Execute a SPARQL query against the in-process daemon graph or a .q42 vault (pass vault_path: 'audit' for codebase.q42).,limit; query; vault_path,query,{},unspecified
+query_graph,Run bare-metal graph traversal against the in-memory daemon graph.,sanctuary_override,,{},unspecified
+codebase_audit,"Fast lookup of functions, signatures, methods, and files across the entire QualiaDB codebase audit (C:\github\qualiaDB\.audit\codebase.q42).",limit; query; search; vault_path,,{},unspecified
+get_graph_stats,"Return quin count, capacity, and utilization for the resident daemon graph.",,,{},unspecified
+list_ontologies,List startup ontology catalog entries and on-disk presence.,,,{},unspecified
+ingest_ontology,Parse TTL/N3/q42 ontology file and extend the daemon graph.,context_hash; path,path,{},unspecified
+get_did_info,Parse a did:q42 identifier into its topological pointer hash.,did,did,{},unspecified
+get_wallet_status,Inspect queued ILP micropayments from pending_payments.ndjson.,,,{},unspecified
+vibe_check,"Parse and typecheck VibeScript 0.1 source code. Returns diagnostics, AST validation, and evidential typing.",source,source,{},unspecified
+vibe_compile,Compile VibeScript source into stack-based bytecode Chunk for Webizen VM.,source,source,{},unspecified
+vibe_format,Canonical pretty-printer formatting for VibeScript source declarations.,source,source,{},unspecified
+vibe_invoke,"Invoke any VibeScript capability by ID across logic, math, physics, audio, and studio domains.",args; id,id,{},unspecified
+vibe_eval,Evaluate VibeScript source code against the live snapshot and return exported bindings and quin count.,source,source,{},unspecified
+vibe_catalog,List and query all bound VibeScript capability IDs filtered by prefix and/or architectural seam.,limit; prefix; seam,,{},unspecified
+etalon_vibe_sdk,"Inspect the 11 Etalon-Vibe SDK provider namespaces (mech, gpu, forge, render, signal, sense, p64, nquin, infer, qgraph, modality), 37 descriptors, and 5-field NQuin48 parity.",provider,,{},unspecified
+wgsl_forge,"Deterministic WGSL generation, Naga validation, Roofline arithmetic intensity, schedule pruning, and attention synthesis.",batch_tokens; context_tokens; head_count; head_dim; items_per_invocation; kernel; mode; n; op; source; target; vector_width; workgroup_size,,"{""op"": [""list_kernels"", ""generate"", ""validate"", ""roofline"", ""schedule_candidates"", ""attention_synthesize""]}",unspecified
+poet_authoring,"POET shell authoring and Shed catalog (shed_catalog, manifold_create, container_place, nested_link, toolchest_list, manifold_inspect, etc.).",args; op,,"{""op"": [""shed_catalog"", ""manifold_create"", ""container_place"", ""nested_link"", ""subject_declare"", ""participant_invite"", ""toolchest_list"", ""manifold_inspect"", ""toolchain_execute"", ""studio_configure"", ""ide_evaluate"", ""qapp_scaffold"", ""theme_configure"", ""inspector_bind"", ""timeline_scrub"", ""viewport_configure"", ""export_bundle""]}",unspecified
+poet_studio_domain,"Cross-cutting Shed capability runner: apply any toolbox (ComputationalGeometry, Logic, Semantics, Economics, Science, ML, Studio) across containers with target_container.",args; artifact_id; capability; domain; op; target_container; tool,,{},unspecified
+poet_artifact_lifecycle,"Full MCP lifecycle (create, edit, inspect, import, export, undo, redo, list) for POET Studio artifacts and QualiaDB/industry formats.",action; args; artifact_id; domain; format; mutation,,"{""action"": [""create"", ""edit"", ""inspect"", ""import"", ""export"", ""undo"", ""redo"", ""list_artifacts""]}",unspecified
+living_world_anatomy,Living-world botanical (Scales 1..4 PO: / APC:) and comparative vertebrate (Scale 5 UBERON: 18-joint PGA rig & 3-layer osteology/myology/integument peel) anatomical ontology and zero-heap ray-sphere Loupe picking.,base_radius; depth_m; explode; flare_factor; integument_vis; max_dist; myology_vis; op; osteology_vis; pin_id; ray_dir; ray_origin; scale,,"{""op"": [""catalog"", ""pins"", ""pin_by_id"", ""ray_pick"", ""root_flare"", ""layer_peel""]}",unspecified
+cosmic_coordinates,"Omniversal Coordinate System (OCS v2.2.0): celestial profiles, FLRW redshift cosmology, pulsar dispersion delay, warp velocity/Cochrane curves, HEALPix indexing, and USRI realm classes.",body; dm_pc_cm3; freq_hz; nside; op; realm; scale; total_z; warp_factor; x; y; z,,"{""op"": [""celestial_profile"", ""redshift"", ""pulsar_dispersion"", ""warp"", ""healpix"", ""usri_realm""], ""scale"": [""tos"", ""tng""]}",unspecified
+sim_soil_compaction,"Evaluate soil compaction, void ratio, and moisture-density Proctor curve for geotechnical engineering.",compaction_energy_knm_m3; moisture_ratio; specific_gravity,moisture_ratio,{},unspecified
+sim_trench_excavation,"Evaluate trench stability, active earth pressure, and cutting force using Mohr-Coulomb failure criteria.",cohesion_kpa; friction_angle_deg; soil_unit_weight_kn_m3; trench_depth_m; water_table_depth_m,trench_depth_m,{},unspecified
+sim_space_weather_eval,"Evaluate Schwabe/Hale solar cycles, solar irradiance (EUV/TSI), cosmic ray modulation, and magnetic reconnection.",imf_bz_nt; solar_wind_speed_km_s; year_ce,year_ce,{},unspecified
+sim_fire_ecology_eval,"Evaluate Olson fuel accumulation, dead fuel moisture (DFMC), Byram fireline intensity, and Rothermel rate of spread.",air_temp_c; relative_humidity_pct; stand_age_years; wind_speed_kmh,air_temp_c; relative_humidity_pct,{},unspecified
+geospatial_transform,"Transform 3D geodetic coordinates between WGS84, ECEF, ENU, and MGRS frames.",alt_m; lat_deg; lon_deg; op; ref_alt_m; ref_lat_deg; ref_lon_deg; x; y; z,op,"{""op"": [""wgs84_to_ecef"", ""ecef_to_wgs84"", ""ecef_to_enu"", ""wgs84_to_mgrs""]}",unspecified
+geospatial_hilbert,Encode and decode 2D and 3D Hilbert curve spatial indices for zero-heap spatial hashing.,index; op; order; x; y; z,op,"{""op"": [""encode_2d"", ""decode_2d"", ""encode_3d""]}",unspecified
+geospatial_strata,"Query geological strata, lithology, and hydrogeological properties from WFS catalogs.",easting; northing; unit_code,unit_code,{},unspecified
+computer_vision,"Native computer_vision specialized library: super-resolution, rgb_to_gray, mesh quality cleanup, class scoring.",class_hash; height; indices; kernel; op; positions; rgb; scale; score; weld_epsilon; width,op,"{""kernel"": [""nearest"", ""bilinear"", ""bicubic"", ""lanczos3""], ""op"": [""list"", ""capability_summary"", ""rgb_to_gray"", ""super_resolve"", ""mesh_quality_cleanup"", ""class_score_to_sigma""]}",unspecified
+vision_rppg,Remote photoplethysmography pulse estimation from raw RGB video channel traces.,b; fps; g; r,r; g; b,{},unspecified
+vision_respiration,Estimate respiration rate (breaths per minute) from motion and optical biosensing traces.,fps; trace,trace,{},unspecified
+vision_liveness_pad,Presentation Attack Detection (liveness analysis) on biometric facial tracking.,landmark_jitter; non_rigid_depth_var; profile_asymmetry,,{},unspecified
+audio_features,"Native qualia-audio features: log_mel spectrogram, pitch_yin (YIN fundamental frequency), loudness_r128 (EBU R128 LUFS).",n_mel; op; sample_rate; samples,op,"{""op"": [""list"", ""capability_summary"", ""log_mel"", ""pitch_yin"", ""loudness_r128""]}",unspecified
+audio_spatial_hrtf,"Zero-heap 3D spatial audio positioning, distance attenuation, and binaural stereo panning.",emitter_x; emitter_y; emitter_z; listener_x; listener_y; listener_z,emitter_x; emitter_y; emitter_z,{},unspecified
+evaluate_modality,"Evaluate logic modalities: LTL temporal traces, ASP stable models, deontic norms, epistemic belief/knowledge, paraconsistent merge.",agent_did_hash; formula; modality; now_unix; quins; trace; world_hash,modality,{},unspecified
+evaluate_logic_rules,Load N3 rules into RuleEngine and fire them in the Webizen VM.,n3_source; quin; ruleset_name,n3_source; quin,{},unspecified
+symbolic_logic_infer,"Defeasible forward-chaining or bounded SAT with caller facts, rules, and clauses.",clauses; facts; max_iterations; rules; solver,,"{""solver"": [""defeasible"", ""sat""]}",unspecified
+inject_test_quin,Inject a deterministic test Quin through the paraconsistent router.,,,{},unspecified
+validate_shacl,Validate quins for target subject/property against SHACL constraints.,constraints; quins; target_property; target_subject,quins; target_subject; target_property; constraints,{},unspecified
+validate_enumerated_identity,SHACL identity extension: validate identity as enumerated multi-attested state.,bindings; min_attested; min_distinct,bindings,{},unspecified
+shacl_credential_gate,Decide whether a verified W3C Verifiable Credential gates a SHACL target node.,credential; focus_node; gate,focus_node; gate; credential,{},unspecified
+shacl_degrade_violations,SHACL identity extension: real-time severity degradation off-grid.,mode; violations,violations,{},unspecified
+shacl_route,Decentralized shape-target routing between shapes and loci.,query_locus; query_shape; routes,routes,{},unspecified
+list_qapps,List installed qapps from storage Qapps directory.,,,{},unspecified
+get_qapp_manifest,Load qapp.json manifest for an installed or bundled qapp.,qapp_name,qapp_name,{},unspecified
+inspect_qapp_readiness,"Check manifest, entrypoints, and ontology readiness for a qapp.",qapp_name,qapp_name,{},unspecified
+list_qapp_updates,Compare installed qapp versions against bundled update offers.,,,{},unspecified
+describe_qapp_surface_schema,Describe the current QApp host surface schema exposed by Qualia.,,,{},unspecified
+matrix_operation,"Linear algebra: multiply, transpose, solve, or inverse matrices.",left; matrices; op; result_id; right,op,"{""op"": [""multiply"", ""transpose"", ""solve"", ""inverse""]}",unspecified
+algebra_solve_polynomial,Find all roots of a polynomial given descending coefficients.,coeffs,coeffs,{},unspecified
+algebra_matrix_analyze,"Determinant, eigenvalues, symmetric eigensystem, or SVD of a matrix.",cols; data; op; rows,op; rows; data,"{""op"": [""determinant"", ""eigenvalues"", ""eigen_symmetric"", ""svd""]}",unspecified
+cas,"Symbolic algebra: differentiate, simplify, expand, evaluate, solve quadratic, factor.",a; b; c; env; expr; op; var,op,"{""op"": [""differentiate"", ""simplify"", ""expand"", ""evaluate"", ""solve_quadratic"", ""factor""]}",unspecified
+ode_solve,Run configurable CFD or molecular-dynamics simulation step.,dx; nx; ny; time_step; total_time; type,,"{""type"": [""cfd"", ""distributed"", ""molecular_dynamics""]}",unspecified
+chemical_analysis,Predict molecular properties from SMILES or chemical formula.,formula; molecular_weight; prop; smiles,,{},unspecified
+chemical_descriptors,Compute Lipinski and Veber descriptors from a SMILES string.,smiles,smiles,{},unspecified
+statistical_analysis,"Descriptive statistics (mean, variance, correlation) on tabular data.",column; column_y; columns; rows; stat,rows,"{""stat"": [""mean"", ""variance"", ""correlation""]}",unspecified
+financial_model,Black-Scholes option pricing or portfolio risk analysis.,assets; cash_balance; op; strike; underlying_price; volatility,,"{""op"": [""option"", ""risk""]}",unspecified
+medical_score,Clinical diagnostic and prognostic score analysis.,patient; patient_id; score,,"{""score"": [""diagnosis"", ""treatment"", ""prognosis"", ""prevention""]}",unspecified
+clinical_risk,"Clinical risk scores: framingham, cha2ds2_vasc, sofa, egfr.",age; input; score,,"{""score"": [""framingham"", ""cha2ds2"", ""cha2ds2_vasc"", ""sofa"", ""egfr"", ""renal""]}",unspecified
+engineering_analysis_op,"Structural, thermal, or dynamic FEA analysis.",analysis; model; youngs_modulus,,"{""analysis"": [""structural"", ""thermal"", ""dynamic""]}",unspecified
+computational_geometry,"2D convex hull, Delaunay, Voronoi, nearest site, 3D primitive mesh generation.",depth; height; op; points; radius; width,op,"{""op"": [""orientation_2"", ""convex_hull_2"", ""triangle_topology"", ""delaunay_2"", ""voronoi_2"", ""nearest_site"", ""mesh_topology"", ""create_box"", ""create_sphere"", ""create_cylinder"", ""create_plane""]}",unspecified
+geometry_manifests,Per-op computational geometry capability manifests and resource budgets.,op,,{},unspecified
+geometric_algebra_op,"3D vector cross product, dot product, or angle.",a; b; op,a; b,"{""op"": [""cross"", ""angle"", ""dot""]}",unspecified
+bioinformatics_align,Pairwise nucleotide or protein sequence alignment (Smith-Waterman).,mode; query; target,query; target,"{""mode"": [""dna"", ""protein""]}",unspecified
+conditioning_compile,Compile conditioning profile into execution contract and budget plan.,profile,,{},unspecified
+conditioning_validate,Validate conditioning profile specification against schema rules.,profile,,{},unspecified
+parse_rdf,"Stream RDF formats (nt, turtle, nquads, trig, n3, jsonld, cbor) into quins.",file_path; format; ingest_to_graph; rdf_data,format,{},unspecified
+parse_json,Stream JSON objects into Quins via zero-heap field mappings.,field_mappings; file_path; json_data,field_mappings,{},unspecified
+parse_csv,Stream CSV tabular data into Quins via zero-heap field mappings.,csv_data; field_mappings; file_path,field_mappings,{},unspecified
+serialize_rdf,Serialize quins or graph slice to RDF/RDF-Star formats.,format; output; quins,,"{""output"": [""inline"", ""file""]}",unspecified
+serialize_json,Serialize quins to JSON array.,field_names; predicate_hashes; quins,field_names; predicate_hashes,{},unspecified
+serialize_csv,Serialize quins to CSV tabular output.,headers; predicate_hashes; quins,headers; predicate_hashes,{},unspecified
+values_check,Values abuse-check (human-rights dignity guard).,agentType; claimsDignityRight,agentType,{},unspecified
+values_evaluate,Deontic-contract reasoner in values terms.,action; modality; party,modality; party; action,"{""modality"": [""forbid"", ""oblige"", ""permit""]}",unspecified
+jural_correlate,Hohfeldian jural correlation and opposites for 8 positions.,position,position,"{""position"": [""claim"", ""duty"", ""privilege"", ""no-right"", ""power"", ""liability"", ""immunity"", ""disability""]}",unspecified
+deontic_govern,Interaction governance runtime PolicyMode mapping.,status,status,{},unspecified
+mcp_cooperate,Track-M agent cooperation gate authorization check.,caller; grounded; verified,caller; verified,{},unspecified
+qpu_optimize,Formulate a QUBO/circuit job from problem description and classical solve.,problem,problem,{},unspecified
+qpu_dft,Bounded Thomas-Fermi DFT ground-state energy evaluation.,grid_resolution; quins,,{},unspecified
+qpu_status,Return QPU bridge connection and job-queue status.,,,{},unspecified
+llm_infer,Run local GGUF autoregressive inference loop.,model_path; prompt,prompt,{},unspecified
+llm_chat,Multi-turn chat completion via local GGUF inference stack.,messages,messages,{},unspecified
+list_models,Discover GGUF models under storage and resident mounted models.,,,{},unspecified
+get_system_status,Return runtime status for the Qualia MCP surface.,,,{},unspecified
+list_capabilities,List the canonical Qualia capability catalogue.,domain,,{},unspecified
+get_pending_tasks,Get tasks pending in the ambient orchestrator.,,,{},unspecified
+run_docs_tests,"Run headless test suites (logic, wasm, native).",mode,,"{""mode"": [""logic"", ""wasm"", ""native"", ""both""]}",unspecified

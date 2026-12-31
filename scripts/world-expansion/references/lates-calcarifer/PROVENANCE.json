@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Lates calcarifer (Barramundi)",
+  "slug": "lates-calcarifer",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "Ged Tranter \u2014 (c) Ged Tranter, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/109829033",
+  "creator": "Ged Tranter",
+  "origin_uri": "https://www.inaturalist.org/observations/109829033",
+  "sha256": "f3c98a1d653778357c63cde42149fd6f6db9c6e5ffcd6d136853a6a7cbc223a9",
+  "files": [
+    {
+      "filename": "lates-calcarifer-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "Ged Tranter \u2014 (c) Ged Tranter, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/109829033",
+      "creator": "Ged Tranter",
+      "origin_uri": "https://www.inaturalist.org/observations/109829033",
+      "sha256": "f3c98a1d653778357c63cde42149fd6f6db9c6e5ffcd6d136853a6a7cbc223a9",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 221535
+    }
+  ]
+}

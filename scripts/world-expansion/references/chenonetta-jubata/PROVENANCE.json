@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Chenonetta jubata (Australian wood duck)",
+  "slug": "chenonetta-jubata",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Sean B \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/56524616",
+  "creator": "Sean B",
+  "origin_uri": "https://www.inaturalist.org/observations/56524616",
+  "sha256": "fa0328ec59c768d350eda2efdb094b8d0760931dd4959c6dd68f52e288166d7c",
+  "files": [
+    {
+      "filename": "chenonetta-jubata-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Sean B \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/56524616",
+      "creator": "Sean B",
+      "origin_uri": "https://www.inaturalist.org/observations/56524616",
+      "sha256": "fa0328ec59c768d350eda2efdb094b8d0760931dd4959c6dd68f52e288166d7c",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 690136
+    }
+  ]
+}

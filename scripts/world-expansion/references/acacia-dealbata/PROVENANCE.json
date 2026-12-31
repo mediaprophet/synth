@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Acacia dealbata (Silver wattle)",
+  "slug": "acacia-dealbata",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "Jose Castro \u2014 (c) Jose Castro, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/332988984",
+  "creator": "Jose Castro",
+  "origin_uri": "https://www.inaturalist.org/observations/332988984",
+  "sha256": "9a6a2e93bde7dc9b688b6e175fa4179be9df676318618491b4091e23020bfdc1",
+  "files": [
+    {
+      "filename": "acacia-dealbata-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "Jose Castro \u2014 (c) Jose Castro, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/332988984",
+      "creator": "Jose Castro",
+      "origin_uri": "https://www.inaturalist.org/observations/332988984",
+      "sha256": "9a6a2e93bde7dc9b688b6e175fa4179be9df676318618491b4091e23020bfdc1",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 859705
+    }
+  ]
+}

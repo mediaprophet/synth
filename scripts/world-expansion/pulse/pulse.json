@@ -1,0 +1,17 @@
+{
+  "schema": "grok.swarm-pulse/v1",
+  "name": "timeline-world-pass4-swarm-2",
+  "started_at": "2026-12-08T12:10:00Z",
+  "stall_seconds": 5400,
+  "session_dir": "C:\\Users\\Hp\\.grok\\sessions\\C%3A%5Cgithub\\01a24f9e-4f07-7a60-b5eb-98749624a5bb",
+  "workers": [
+    {
+      "id": "timeline-world-pass4-swarm-2",
+      "role": "workflow",
+      "write_root": "C:\\Users\\Hp\\.grok\\sessions\\C%3A%5Cgithub\\01a24f9e-4f07-7a60-b5eb-98749624a5bb\\workflows\\wf_01a2558484787810b11dd08f43eadce2",
+      "expected": "C:\\github\\synth\\scripts\\world-expansion\\pass4-verdicts.json",
+      "min_bytes": 200,
+      "started_at": "2026-12-08T12:10:00Z"
+    }
+  ]
+}

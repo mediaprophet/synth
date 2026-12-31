@@ -1,0 +1,39 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "wahlenbergia-gloriosa",
+  "scientific_name": "Wahlenbergia gloriosa",
+  "vernacular_en": "Royal bluebell",
+  "kingdom": "Plantae",
+  "packet": "TW-27",
+  "dimensions_si": {
+    "adult_height_m": 0.25,
+    "adult_height_m_range": [
+      0.1,
+      0.4
+    ],
+    "primary_extent_m": 0.25
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Flora of Australia and Australian National Botanic Gardens species profiles. Adult typical height.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Wahlenbergia%20gloriosa",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Wahlenbergia%20gloriosa"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Wahlenbergia gloriosa",
+      "authorship": "Lothian",
+      "rank": "species",
+      "family": "Campanulaceae",
+      "order": "Asterales",
+      "kingdom": "Plantae",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://id.biodiversity.org.au/node/apni/2892148",
+      "vernacular": "Royal Bluebell"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

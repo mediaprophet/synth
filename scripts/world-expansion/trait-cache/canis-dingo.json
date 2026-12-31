@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "canis-dingo",
+  "scientific_name": "Canis dingo",
+  "vernacular_en": "Dingo",
+  "kingdom": "Animalia",
+  "packet": "TW-23",
+  "dimensions_si": {
+    "shoulder_height_m": 0.56,
+    "head_body_length_m": 0.9,
+    "adult_mass_kg": 16.0,
+    "primary_extent_m": 0.56
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Menkhorst, P. and Knight, F. Field Guide to Mammals of Australia. Adult typical length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Canis%20dingo",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Canis%20dingo"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Canis familiaris",
+      "authorship": "Linnaeus, 1758",
+      "rank": "species",
+      "family": "Canidae",
+      "order": "Carnivora",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/c2056f1b-fcde-45b9-904b-1cab280368d1",
+      "vernacular": "Dingo"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

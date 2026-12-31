@@ -1,0 +1,36 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "chelodina-longicollis",
+  "scientific_name": "Chelodina longicollis",
+  "vernacular_en": "Eastern long-necked turtle",
+  "kingdom": "Animalia",
+  "packet": "TW-24",
+  "dimensions_si": {
+    "carapace_length_m": 0.25,
+    "adult_mass_kg": 1.0,
+    "primary_extent_m": 0.25
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Cogger, H. Reptiles and Amphibians of Australia. Adult typical total length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Chelodina%20longicollis",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Chelodina%20longicollis"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Chelodina (Chelodina) longicollis",
+      "authorship": "(Shaw, 1794)",
+      "rank": "species",
+      "family": "Chelidae",
+      "order": "Testudines",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/68eba403-5689-4a10-8c58-e3e6e4151cb4",
+      "vernacular": "Snake-necked Turtle"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

@@ -1,0 +1,3 @@
+requires [capability("capability.invoke")];
+let b=capability.invoke("hypermedia.manifold.compile_botanical_organ_10d",{scale:4,peel_01:0.5});
+let asset={files:[{key:"leaf.10d",resource:b.container_10d},{key:"leaf.png",resource:b.turntable_png},{key:"leaf.svg",resource:b.blueprint_svg}]};

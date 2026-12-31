@@ -1,0 +1,2 @@
+PASS: actual browser module syntax; exact-clock comparator distinguishes adjacent integers above 2^53 and numeric/string types
+PASS: Portal shell JavaScript syntax; staging Python syntax

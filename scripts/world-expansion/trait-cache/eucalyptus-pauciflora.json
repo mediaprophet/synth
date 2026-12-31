@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "eucalyptus-pauciflora",
+  "scientific_name": "Eucalyptus pauciflora",
+  "vernacular_en": "Snow gum",
+  "kingdom": "Plantae",
+  "packet": "TW-25",
+  "dimensions_si": {
+    "adult_height_m": 12.0,
+    "adult_height_m_range": [
+      4.0,
+      20.0
+    ],
+    "dbh_m": 0.6,
+    "primary_extent_m": 12.0
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Boland, D.J. et al. Forest Trees of Australia; Flora of Australia and EUCLID eucalypt accounts. Adult typical height.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Eucalyptus%20pauciflora",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Eucalyptus%20pauciflora"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Eucalyptus pauciflora",
+      "authorship": "Sieber ex Spreng.",
+      "rank": "species",
+      "family": "Myrtaceae",
+      "order": "Myrtales",
+      "kingdom": "Plantae",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://id.biodiversity.org.au/node/apni/2897845",
+      "vernacular": "White Sally"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

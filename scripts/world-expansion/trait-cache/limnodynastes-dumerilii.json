@@ -1,0 +1,36 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "limnodynastes-dumerilii",
+  "scientific_name": "Limnodynastes dumerilii",
+  "vernacular_en": "Eastern banjo frog",
+  "kingdom": "Animalia",
+  "packet": "TW-24",
+  "dimensions_si": {
+    "snout_vent_m": 0.07,
+    "adult_mass_kg": 0.025,
+    "primary_extent_m": 0.07
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Cogger, H. Reptiles and Amphibians of Australia. Adult typical total length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Limnodynastes%20dumerilii",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Limnodynastes%20dumerilii"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Limnodynastes dumerilii",
+      "authorship": "Peters, 1863",
+      "rank": "species",
+      "family": "Limnodynastidae",
+      "order": "Anura",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/7563d311-9e7c-42a7-bd63-4b9fbb8fa10c",
+      "vernacular": "Eastern Banjo Frog"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

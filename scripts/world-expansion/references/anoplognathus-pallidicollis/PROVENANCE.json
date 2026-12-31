@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Anoplognathus pallidicollis (Christmas beetle)",
+  "slug": "anoplognathus-pallidicollis",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "jaimshae \u2014 (c) jaimshae, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/145332197",
+  "creator": "jaimshae",
+  "origin_uri": "https://www.inaturalist.org/observations/145332197",
+  "sha256": "94a2d2d4c707fb4494c304eed30ae6a9ba6aa44eeab517e200b9cbdbdc5a84c5",
+  "files": [
+    {
+      "filename": "anoplognathus-pallidicollis-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "jaimshae \u2014 (c) jaimshae, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/145332197",
+      "creator": "jaimshae",
+      "origin_uri": "https://www.inaturalist.org/observations/145332197",
+      "sha256": "94a2d2d4c707fb4494c304eed30ae6a9ba6aa44eeab517e200b9cbdbdc5a84c5",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 464039
+    }
+  ]
+}

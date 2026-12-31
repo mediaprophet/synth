@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Alisterus scapularis (Australian king-parrot)",
+  "slug": "alisterus-scapularis",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "John Cull \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/139713121",
+  "creator": "John Cull",
+  "origin_uri": "https://www.inaturalist.org/observations/139713121",
+  "sha256": "26713d42237284926b7defdc6cfc77007651bab1d96580655fe8af851c268d6a",
+  "files": [
+    {
+      "filename": "alisterus-scapularis-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "John Cull \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/139713121",
+      "creator": "John Cull",
+      "origin_uri": "https://www.inaturalist.org/observations/139713121",
+      "sha256": "26713d42237284926b7defdc6cfc77007651bab1d96580655fe8af851c268d6a",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 121731
+    }
+  ]
+}

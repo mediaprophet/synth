@@ -406,7 +406,12 @@ pub fn enrich_10d_file(opts: &AutoRealismOptions) -> Result<AutoRealismReport, S
                 (SvtPbrChannel::Orm, need_orm, "metallic_roughness_texture", &baked.orm),
             ] {
                 let digest: [u8; 32] = Sha256::digest(&pair.ktx2_bytes).into();
-                let ktx_path = opts.out_dir.join("textures").join("svt").join(format!("{}.ktx2", sha256_hex(&pair.ktx2_bytes)));
+                let mut ktx_hex = String::with_capacity(64);
+                for b in &digest {
+                    use std::fmt::Write;
+                    let _ = write!(&mut ktx_hex, "{b:02x}");
+                }
+                let ktx_path = opts.out_dir.join("textures").join("svt").join(format!("{ktx_hex}.ktx2"));
                 if write_cas(&ktx_path, &pair.ktx2_bytes, &mut written_cas)? { cooked_ktx2_files.push(ktx_path); }
                 let png_path = opts.out_dir.join("textures").join("png").join(format!("{}.png", sha256_hex(&pair.png_bytes)));
                 if write_cas(&png_path, &pair.png_bytes, &mut written_cas)? { cooked_png_files.push(png_path); }
@@ -467,7 +472,27 @@ pub fn enrich_10d_file(opts: &AutoRealismOptions) -> Result<AutoRealismReport, S
     write_create_only(&rig_path, &encode_realism_rig_yaml_ld(&canonical_uri, &rig)?)?;
     write_create_only(&rig_vibe_path, &encode_realism_rig_vibe(&rig))?;
 
-    let input_sha256_after = sha256_hex(&fs::read(&opts.input_path).map_err(|e| format!("re-read input: {e}"))?);
+    let input_sha256_after = {
+        use std::io::{BufReader, Read};
+        let f = fs::File::open(&opts.input_path).map_err(|e| format!("re-open input: {e}"))?;
+        let mut r = BufReader::with_capacity(64 * 1024, f);
+        let mut hasher = Sha256::new();
+        let mut chunk = [0u8; 64 * 1024];
+        loop {
+            let n = r.read(&mut chunk).map_err(|e| format!("re-read input: {e}"))?;
+            if n == 0 {
+                break;
+            }
+            hasher.update(&chunk[..n]);
+        }
+        let d = hasher.finalize();
+        let mut s = String::with_capacity(64);
+        for b in d {
+            use std::fmt::Write;
+            let _ = write!(&mut s, "{b:02x}");
+        }
+        s
+    };
     let master_immutable = input_sha256_after == input_sha256_before;
     if !master_immutable { return Err("Source master .10d SHA-256 changed during enrichment".into()); }
 
@@ -479,6 +504,9 @@ pub fn enrich_10d_file(opts: &AutoRealismOptions) -> Result<AutoRealismReport, S
         materials_processed: mats.len(), archetypes_applied, fields_auto_populated,
         cooked_ktx2_files, cooked_png_files, cooked_exr_files, cooked_dag_recipes,
         biosphere_profile, sclerophyll_profile, foliage_card_stats,
-        techniques_active: technique_catalog().len(),
+        techniques_active: {
+            static COUNT: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
+            *COUNT.get_or_init(|| technique_catalog().len())
+        },
     })
 }

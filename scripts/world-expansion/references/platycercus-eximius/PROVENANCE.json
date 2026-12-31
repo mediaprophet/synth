@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Platycercus eximius (Eastern rosella)",
+  "slug": "platycercus-eximius",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "John Cull \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/221771233",
+  "creator": "John Cull",
+  "origin_uri": "https://www.inaturalist.org/observations/221771233",
+  "sha256": "fd6aaff7ec549576d1b6000055f166dcfe217c09ded9511b93fa99b0efec89a1",
+  "files": [
+    {
+      "filename": "platycercus-eximius-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "John Cull \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/221771233",
+      "creator": "John Cull",
+      "origin_uri": "https://www.inaturalist.org/observations/221771233",
+      "sha256": "fd6aaff7ec549576d1b6000055f166dcfe217c09ded9511b93fa99b0efec89a1",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 338157
+    }
+  ]
+}

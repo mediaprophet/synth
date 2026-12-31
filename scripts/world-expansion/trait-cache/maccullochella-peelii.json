@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "maccullochella-peelii",
+  "scientific_name": "Maccullochella peelii",
+  "vernacular_en": "Murray cod",
+  "kingdom": "Animalia",
+  "packet": "TW-24",
+  "dimensions_si": {
+    "adult_total_length_m": 0.9,
+    "adult_total_length_m_range": [
+      0.6,
+      1.2
+    ],
+    "adult_mass_kg": 12.0,
+    "primary_extent_m": 0.9
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Allen, Midgley and Allen, Field Guide to the Freshwater Fishes of Australia; coastal accounts for barramundi. Adult typical length and mass, not a record specimen.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Maccullochella%20peelii",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Maccullochella%20peelii"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Maccullochella peelii",
+      "authorship": "(Mitchell, 1838)",
+      "rank": "species",
+      "family": "Percichthyidae",
+      "order": "Perciformes",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/3dc33778-3467-40f8-918a-3d8a2ef087a5",
+      "vernacular": "Murray Cod"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

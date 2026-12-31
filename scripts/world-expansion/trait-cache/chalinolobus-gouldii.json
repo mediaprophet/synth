@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "chalinolobus-gouldii",
+  "scientific_name": "Chalinolobus gouldii",
+  "vernacular_en": "Gould's wattled bat",
+  "kingdom": "Animalia",
+  "packet": "TW-23",
+  "dimensions_si": {
+    "wingspan_m": 0.3,
+    "head_body_length_m": 0.07,
+    "adult_mass_kg": 0.014,
+    "primary_extent_m": 0.3
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Menkhorst, P. and Knight, F. Field Guide to Mammals of Australia. Adult typical length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Chalinolobus%20gouldii",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Chalinolobus%20gouldii"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Chalinolobus gouldii",
+      "authorship": "(J.E. Gray, 1841)",
+      "rank": "species",
+      "family": "Vespertilionidae",
+      "order": "Chiroptera",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/a81efb3f-d451-422d-ab56-470256022261",
+      "vernacular": "Gould's Wattled Bat"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

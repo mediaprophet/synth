@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Collins Street Melbourne",
+  "slug": "melbourne-collins-street-heritage-building",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Andrew Kozlow \u2014 The Baptist Church. The fa\u00e7ade of the building is modelled on a Roman temple in the Corinthian Order. The shop fronting Collins Street was also added during this period to provide revenue.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:170-174_Collins_Street,_Melbourne_City.jpg",
+  "creator": "Andrew Kozlow",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:170-174_Collins_Street,_Melbourne_City.jpg",
+  "sha256": "e35fde9333d37bb1a9c212f856c96899f8834f3318c7e18b52fbbc6922c932dd",
+  "files": [
+    {
+      "filename": "melbourne-collins-street-heritage-building-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Andrew Kozlow \u2014 The Baptist Church. The fa\u00e7ade of the building is modelled on a Roman temple in the Corinthian Order. The shop fronting Collins Street was also added during this period to provide revenue.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:170-174_Collins_Street,_Melbourne_City.jpg",
+      "creator": "Andrew Kozlow",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:170-174_Collins_Street,_Melbourne_City.jpg",
+      "sha256": "e35fde9333d37bb1a9c212f856c96899f8834f3318c7e18b52fbbc6922c932dd",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 584551
+    }
+  ]
+}

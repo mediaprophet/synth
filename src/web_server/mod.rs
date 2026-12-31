@@ -117,16 +117,24 @@ pub fn open_in_system_browser(url: &str) {
 /// and returns its bound localhost URL.
 pub fn spawn_background_server(preferred_port: Option<u16>) -> Result<String, String> {
     let (listener, port) = bind_studio_listener(preferred_port)?;
+    const MAX_CONCURRENT_HTTP: usize = 16;
+    static IN_FLIGHT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
     let url = format!("http://127.0.0.1:{port}");
     thread::Builder::new()
         .name("synth-studio-http".into())
         .spawn(move || {
             for stream in listener.incoming().flatten() {
+                if IN_FLIGHT.load(std::sync::atomic::Ordering::Relaxed) >= MAX_CONCURRENT_HTTP {
+                    let _ = handle_connection(stream);
+                    continue;
+                }
+                IN_FLIGHT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
                 let _ = thread::Builder::new()
                     .name("synth-http-worker".into())
-                    .stack_size(16 * 1024 * 1024)
+                    .stack_size(2 * 1024 * 1024)
                     .spawn(move || {
                         let _ = handle_connection(stream);
+                        IN_FLIGHT.fetch_sub(1, std::sync::atomic::Ordering::Relaxed);
                     });
             }
         })
@@ -169,25 +177,29 @@ pub fn handle_connection(mut stream: TcpStream) -> Result<(), String> {
     let _ = stream.set_read_timeout(Some(Duration::from_secs(3)));
     let _ = stream.set_write_timeout(Some(Duration::from_secs(5)));
     const SMALL_MAX: usize = 256 * 1024;
-    let mut buf = vec![0u8; SMALL_MAX];
-    let mut read_total = 0usize;
+    let mut buf = Vec::with_capacity(8192);
+    let mut chunk = [0u8; 8192];
     let mut header_end = None;
-    while read_total < buf.len() {
-        match stream.read(&mut buf[read_total..]) {
+    let mut scan_from = 0usize;
+    while buf.len() < SMALL_MAX {
+        let want = chunk.len().min(SMALL_MAX - buf.len());
+        match stream.read(&mut chunk[..want]) {
             Ok(0) => break,
             Ok(n) => {
-                read_total += n;
-                if let Some(pos) = buf[..read_total]
+                buf.extend_from_slice(&chunk[..n]);
+                if let Some(rel) = buf[scan_from..]
                     .windows(4)
                     .position(|w| w == b"\r\n\r\n")
                 {
-                    header_end = Some(pos + 4);
+                    header_end = Some(scan_from + rel + 4);
                     break;
                 }
+                scan_from = buf.len().saturating_sub(3);
             }
             Err(_) => break,
         }
     }
+    let mut read_total = buf.len();
     let Some(body_offset) = header_end else {
         return Err("Incomplete HTTP header".into());
     };

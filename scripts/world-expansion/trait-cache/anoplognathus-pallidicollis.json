@@ -1,0 +1,36 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "anoplognathus-pallidicollis",
+  "scientific_name": "Anoplognathus pallidicollis",
+  "vernacular_en": "Christmas beetle",
+  "kingdom": "Animalia",
+  "packet": "TW-17",
+  "dimensions_si": {
+    "body_length_m": 0.022,
+    "adult_mass_kg": 0.0005,
+    "primary_extent_m": 0.022
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Zborowski, P. and Storey, R. A Field Guide to Insects in Australia; CSIRO and ABRS species accounts. Adult typical body length or wingspan for rigging.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Anoplognathus%20pallidicollis",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Anoplognathus%20pallidicollis"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Anoplognathus pallidicollis",
+      "authorship": "Blanchard, 1851",
+      "rank": "species",
+      "family": "Scarabaeidae",
+      "order": "Coleoptera",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/dd3a6c0e-af5a-43cb-a3ed-1e449f359837",
+      "vernacular": "Christmas Beetle"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

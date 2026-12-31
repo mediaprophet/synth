@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Perth Convention and Exhibition Centre",
+  "slug": "perth-convention-exhibition-centre",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "-wuppertaler \u2014 Im Central Business District, Perth, Western Australia, Australien.. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:AUS_Perth,_Central_Business_District,_Perth_Convention_and_Exhibition_Centre_001.jpg",
+  "creator": "-wuppertaler",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:AUS_Perth,_Central_Business_District,_Perth_Convention_and_Exhibition_Centre_001.jpg",
+  "sha256": "470ab72bd987158d32c143d8436335d1f398bf539a5edf2a6f137ea2d4d33b06",
+  "files": [
+    {
+      "filename": "perth-convention-exhibition-centre-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "-wuppertaler \u2014 Im Central Business District, Perth, Western Australia, Australien.. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:AUS_Perth,_Central_Business_District,_Perth_Convention_and_Exhibition_Centre_001.jpg",
+      "creator": "-wuppertaler",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:AUS_Perth,_Central_Business_District,_Perth_Convention_and_Exhibition_Centre_001.jpg",
+      "sha256": "470ab72bd987158d32c143d8436335d1f398bf539a5edf2a6f137ea2d4d33b06",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 355065
+    }
+  ]
+}

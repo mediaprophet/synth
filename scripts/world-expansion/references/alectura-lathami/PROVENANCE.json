@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Alectura lathami (Australian brushturkey)",
+  "slug": "alectura-lathami",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "andrew2285 \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/248710055",
+  "creator": "andrew2285",
+  "origin_uri": "https://www.inaturalist.org/observations/248710055",
+  "sha256": "40a26fa6facec5ca210fc17eca310a51a4ea19a4011f9e1563db971b77bc6ed4",
+  "files": [
+    {
+      "filename": "alectura-lathami-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "andrew2285 \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/248710055",
+      "creator": "andrew2285",
+      "origin_uri": "https://www.inaturalist.org/observations/248710055",
+      "sha256": "40a26fa6facec5ca210fc17eca310a51a4ea19a4011f9e1563db971b77bc6ed4",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 692197
+    }
+  ]
+}

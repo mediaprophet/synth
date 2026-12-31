@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Doryanthes excelsa (Gymea lily)",
+  "slug": "doryanthes-excelsa",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Stanley Lopez \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/405163275",
+  "creator": "Stanley Lopez",
+  "origin_uri": "https://www.inaturalist.org/observations/405163275",
+  "sha256": "59106ab7753dca291ee780a1b94cbf697de566adffcdc226fa036c484bf40084",
+  "files": [
+    {
+      "filename": "doryanthes-excelsa-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Stanley Lopez \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/405163275",
+      "creator": "Stanley Lopez",
+      "origin_uri": "https://www.inaturalist.org/observations/405163275",
+      "sha256": "59106ab7753dca291ee780a1b94cbf697de566adffcdc226fa036c484bf40084",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 560335
+    }
+  ]
+}

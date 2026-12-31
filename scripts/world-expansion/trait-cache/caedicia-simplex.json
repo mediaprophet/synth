@@ -1,0 +1,36 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "caedicia-simplex",
+  "scientific_name": "Caedicia simplex",
+  "vernacular_en": "Garden katydid",
+  "kingdom": "Animalia",
+  "packet": "TW-18",
+  "dimensions_si": {
+    "body_length_m": 0.045,
+    "adult_mass_kg": 0.0008,
+    "primary_extent_m": 0.045
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Zborowski, P. and Storey, R. A Field Guide to Insects in Australia; CSIRO and ABRS species accounts. Adult typical body length or wingspan for rigging.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Caedicia%20simplex",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Caedicia%20simplex"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Caedicia simplex",
+      "authorship": "(Walker, 1869)",
+      "rank": "species",
+      "family": "Tettigoniidae",
+      "order": "Orthoptera",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/82d2cd55-c804-4fb2-8913-812e6cb358b6",
+      "vernacular": "Common Garden Katydid"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

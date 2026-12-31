@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Melopsittacus undulatus (Budgerigar)",
+  "slug": "melopsittacus-undulatus",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "eb50 \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/178240746",
+  "creator": "eb50",
+  "origin_uri": "https://www.inaturalist.org/observations/178240746",
+  "sha256": "4ce0c33ecdab05bb2e65adc6a048e23bf99e45ac1ad6f2a88ffc129f184196bd",
+  "files": [
+    {
+      "filename": "melopsittacus-undulatus-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "eb50 \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/178240746",
+      "creator": "eb50",
+      "origin_uri": "https://www.inaturalist.org/observations/178240746",
+      "sha256": "4ce0c33ecdab05bb2e65adc6a048e23bf99e45ac1ad6f2a88ffc129f184196bd",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 394351
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "University of Melbourne Old Quadrangle",
+  "slug": "unimelb-old-quadrangle",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Gracchus250 \u2014 Old Quad lawn, University of Melbourne 2018. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Old_Quad_lawn_University_of_Melbourne_2018.jpg",
+  "creator": "Gracchus250",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Old_Quad_lawn_University_of_Melbourne_2018.jpg",
+  "sha256": "71d0af49da7f6a41ce417f08e1e2f9a18828ca38262c02d98cf994691c7ea053",
+  "files": [
+    {
+      "filename": "unimelb-old-quadrangle-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Gracchus250 \u2014 Old Quad lawn, University of Melbourne 2018. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Old_Quad_lawn_University_of_Melbourne_2018.jpg",
+      "creator": "Gracchus250",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Old_Quad_lawn_University_of_Melbourne_2018.jpg",
+      "sha256": "71d0af49da7f6a41ce417f08e1e2f9a18828ca38262c02d98cf994691c7ea053",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 872120
+    }
+  ]
+}

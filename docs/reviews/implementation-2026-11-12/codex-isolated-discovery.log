@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "C:\github\synth\scripts\verify-codex-client.py", line 259, in <module>
+    main()
+    ~~~~^^
+  File "C:\github\synth\scripts\verify-codex-client.py", line 139, in main
+    request("initialize", {"clientInfo": {"name": "synth-local-review", "version": "1.0"},
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           "capabilities": {"experimentalApi": True}})
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\github\synth\scripts\verify-codex-client.py", line 127, in request
+    raise RuntimeError(reply["protocol_error"])
+RuntimeError: Codex stdout closed

@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "rhipidura-leucophrys",
+  "scientific_name": "Rhipidura leucophrys",
+  "vernacular_en": "Willie wagtail",
+  "kingdom": "Animalia",
+  "packet": "TW-20",
+  "dimensions_si": {
+    "adult_body_length_m": 0.2,
+    "wingspan_m": 0.28,
+    "adult_mass_kg": 0.02,
+    "primary_extent_m": 0.2
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Pizzey, G. and Knight, F. The Field Guide to the Birds of Australia; Menkhorst, P. et al. The Australian Bird Guide. Adult typical length, wingspan, and mass. Concordant with AVONET morphometric class, not a raw AVONET row download.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Rhipidura%20leucophrys",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Rhipidura%20leucophrys"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Rhipidura (Sauloprocta) leucophrys",
+      "authorship": "(Latham, 1801)",
+      "rank": "species",
+      "family": "Rhipiduridae",
+      "order": "Passeriformes",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/1c4dce12-16f6-49ab-b578-0673551214fd",
+      "vernacular": "Willie Wagtail"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

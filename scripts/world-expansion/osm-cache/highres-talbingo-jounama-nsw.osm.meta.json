@@ -1,0 +1,14 @@
+{
+  "source": "OpenStreetMap 0.6 Map API (https://api.openstreetmap.org/api/0.6/map.json)",
+  "fetched_utc": "2026-12-11T00:37:50.681925+00:00",
+  "bbox": [
+    -35.61,
+    148.275,
+    -35.56,
+    148.325
+  ],
+  "element_count": 11036,
+  "cache_hit": false,
+  "sha256": "de0a9d8e9b3a8bb7f2bc9cf9b67c120b981255b9ef0319b3a2576aa1ccdd1209",
+  "cache_path": "C:\\github\\synth\\scripts\\world-expansion\\osm-cache\\highres-talbingo-jounama-nsw.osm.json"
+}

@@ -7,9 +7,11 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::{
+    collections::HashMap,
     fs,
     io::Read,
     path::{Path, PathBuf},
+    sync::{Mutex, OnceLock},
     time::{SystemTime, UNIX_EPOCH},
 };
 
@@ -73,6 +75,19 @@ pub(super) fn active_output_root() -> Option<PathBuf> {
 }
 
 fn file_sha256(path: &Path) -> Option<String> {
+    static FILE_SHA_CACHE: OnceLock<Mutex<HashMap<PathBuf, (u64, Option<SystemTime>, String)>>> =
+        OnceLock::new();
+    let meta = fs::metadata(path).ok()?;
+    let len = meta.len();
+    let modified = meta.modified().ok();
+    let cache = FILE_SHA_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
+    if let Ok(guard) = cache.lock() {
+        if let Some((c_len, c_mod, c_sha)) = guard.get(path) {
+            if *c_len == len && *c_mod == modified {
+                return Some(c_sha.clone());
+            }
+        }
+    }
     let mut file = fs::File::open(path).ok()?;
     let mut hasher = Sha256::new();
     let mut buf = [0u8; 64 * 1024];
@@ -83,7 +98,11 @@ fn file_sha256(path: &Path) -> Option<String> {
         }
         hasher.update(&buf[..n]);
     }
-    Some(format!("{:x}", hasher.finalize()))
+    let sha = format!("{:x}", hasher.finalize());
+    if let Ok(mut guard) = cache.lock() {
+        guard.insert(path.to_path_buf(), (len, modified, sha.clone()));
+    }
+    Some(sha)
 }
 
 /// REQ-1.1 & REQ-1.2: Unified Build Identity & Sidecar Binary Drift Check.

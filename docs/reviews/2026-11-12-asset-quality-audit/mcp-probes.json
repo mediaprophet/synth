@@ -1,0 +1,321 @@
+[
+  {
+    "id": "init",
+    "jsonrpc": "2.0",
+    "result": {
+      "capabilities": {
+        "tools": {
+          "listChanged": false
+        }
+      },
+      "protocolVersion": "2025-11-25",
+      "serverInfo": {
+        "name": "qualia-mcp-authoring",
+        "version": "0.0.41"
+      }
+    }
+  },
+  {
+    "id": "catalog_hypermedia",
+    "jsonrpc": "2.0",
+    "result": {
+      "content": [
+        {
+          "text": "{\"matches\":[],\"status\":\"ok\",\"total_bound\":1261}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": {
+        "matches": [],
+        "status": "ok",
+        "total_bound": 1261
+      }
+    }
+  },
+  {
+    "id": "invoke_hypermedia",
+    "jsonrpc": "2.0",
+    "result": {
+      "content": [
+        {
+          "text": "{\"error\":\"E300@0..0: capability.invoke(hypermedia.locus.construct): unbound; add poet_host/invoke/<seam>/<family>.rs\",\"id\":\"hypermedia.locus.construct\",\"seam\":\"unbound\",\"status\":\"error\"}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": {
+        "error": "E300@0..0: capability.invoke(hypermedia.locus.construct): unbound; add poet_host/invoke/<seam>/<family>.rs",
+        "id": "hypermedia.locus.construct",
+        "seam": "unbound",
+        "status": "error"
+      }
+    }
+  },
+  {
+    "id": "eval_hypermedia",
+    "jsonrpc": "2.0",
+    "result": {
+      "content": [
+        {
+          "text": "{\"error\":{\"code\":\"unknown_or_failed_tool\",\"message\":\"MCP operation is unknown or refused execution\"}}",
+          "type": "text"
+        }
+      ],
+      "isError": true,
+      "structuredContent": {
+        "error": {
+          "code": "unknown_or_failed_tool",
+          "message": "MCP operation is unknown or refused execution"
+        }
+      }
+    }
+  },
+  {
+    "id": "produce_hypermedia",
+    "jsonrpc": "2.0",
+    "result": {
+      "content": [
+        {
+          "text": "{\"antigravity_embed_hint\":null,\"document_digest\":\"e7b3a2e647607ff8b16083bd399971eb4f90de1b5dda857fb7158656427b10a0\",\"package_sha256\":\"712deec73bea26e45b40b4cede5f0490b1116a348d51c111c5aec38f4f18c8f2\",\"presentation_html\":null,\"producer\":\"files\",\"producer_version\":\"1\",\"resources\":[{\"bytes\":1608,\"key\":\"probe.10d\",\"kind\":\"10d\",\"modality\":\"spatial\",\"sha256\":\"b3f0ec7a2f90e42d092cdc56b1e743c0507bcadf9ded3810794c4d512abb6bdd\"}],\"revision\":1,\"saved_hmc\":null,\"schema\":\"synth.presentation-html/v1\",\"strict_replay_verified\":true}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": {
+        "antigravity_embed_hint": null,
+        "document_digest": "e7b3a2e647607ff8b16083bd399971eb4f90de1b5dda857fb7158656427b10a0",
+        "package_sha256": "712deec73bea26e45b40b4cede5f0490b1116a348d51c111c5aec38f4f18c8f2",
+        "presentation_html": null,
+        "producer": "files",
+        "producer_version": "1",
+        "resources": [
+          {
+            "bytes": 1608,
+            "key": "probe.10d",
+            "kind": "10d",
+            "modality": "spatial",
+            "sha256": "b3f0ec7a2f90e42d092cdc56b1e743c0507bcadf9ded3810794c4d512abb6bdd"
+          }
+        ],
+        "revision": 1,
+        "saved_hmc": null,
+        "schema": "synth.presentation-html/v1",
+        "strict_replay_verified": true
+      }
+    }
+  },
+  {
+    "id": "produce_inputs",
+    "jsonrpc": "2.0",
+    "result": {
+      "content": [
+        {
+          "text": "{\"error\":{\"code\":\"invalid_arguments\",\"message\":\"Invalid synth_produce_present arguments\"}}",
+          "type": "text"
+        }
+      ],
+      "isError": true,
+      "structuredContent": {
+        "error": {
+          "code": "invalid_arguments",
+          "message": "Invalid synth_produce_present arguments"
+        }
+      }
+    }
+  },
+  {
+    "id": "anatomy_catalog",
+    "jsonrpc": "2.0",
+    "result": {
+      "content": [
+        {
+          "text": "{\"botanical_constants\":{\"golden_angle_rad\":2.399963140487671,\"pipe_exponent_eucalyptus\":2.49},\"op\":\"catalog\",\"pin_count\":6,\"pins\":[{\"anchor_xyz\":[-0.07999999821186066,0.7200000286102295,0.11999999731779099],\"curie\":\"UBERON:0003661\",\"pin_id\":\"pin_s5_epipubic_bone\",\"scale\":5,\"scientific_term\":\"Epipubic Bone (Os Epipubicum) & Pouch Support\"},{\"anchor_xyz\":[-0.14000000059604645,0.2800000011920929,-0.07999999821186066],\"curie\":\"UBERON:0001434\",\"pin_id\":\"pin_s5_achilles_tendon\",\"scale\":5,\"scientific_term\":\"Elastic Achilles Tendon Energy-Recovery Spring\"},{\"anchor_xyz\":[0.0,0.949999988079071,0.41999998688697815],\"curie\":\"UBERON:0001759\",\"pin_id\":\"pin_s5_diprotodont_incisors\",\"scale\":5,\"scientific_term\":\"Diprotodont Dentition & Procumbent Lower Incisors\"},{\"anchor_xyz\":[-0.11999999731779099,0.019999999552965164,0.1599999964237213],\"curie\":\"UBERON:0001452\",\"pin_id\":\"pin_s5_syndactyl_grooming_pes\",\"scale\":5,\"scientific_term\":\"Syndactyl Grooming Digits II & III and Hopping Digit IV\"},{\"anchor_xyz\":[0.0,0.550000011920929,0.2199999988079071],\"curie\":\"UBERON:0001006\",\"pin_id\":\"pin_s5_keeled_carina\",\"scale\":5,\"scientific_term\":\"Avian Keeled Carina Sternum & Furcula Wishbone\"},{\"anchor_xyz\":[0.0,0.44999998807907104,-0.6499999761581421],\"curie\":\"UBERON:0002415\",\"pin_id\":\"pin_s5_caudal_counterbalance\",\"scale\":5,\"scientific_term\":\"Caudal Vertebrae & Ventral Chevron Bones (Pentapedal Limb)\"}],\"scale_filter\":5,\"status\":\"ok\",\"vertebrate_rig\":{\"max_joints\":18,\"parent_indices\":[-1,0,1,2,3,4,0,6,7,0,9,10,2,12,13,0,15,16]}}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": {
+        "botanical_constants": {
+          "golden_angle_rad": 2.399963140487671,
+          "pipe_exponent_eucalyptus": 2.49
+        },
+        "op": "catalog",
+        "pin_count": 6,
+        "pins": [
+          {
+            "anchor_xyz": [
+              -0.07999999821186066,
+              0.7200000286102295,
+              0.11999999731779099
+            ],
+            "curie": "UBERON:0003661",
+            "pin_id": "pin_s5_epipubic_bone",
+            "scale": 5,
+            "scientific_term": "Epipubic Bone (Os Epipubicum) & Pouch Support"
+          },
+          {
+            "anchor_xyz": [
+              -0.14000000059604645,
+              0.2800000011920929,
+              -0.07999999821186066
+            ],
+            "curie": "UBERON:0001434",
+            "pin_id": "pin_s5_achilles_tendon",
+            "scale": 5,
+            "scientific_term": "Elastic Achilles Tendon Energy-Recovery Spring"
+          },
+          {
+            "anchor_xyz": [
+              0.0,
+              0.949999988079071,
+              0.41999998688697815
+            ],
+            "curie": "UBERON:0001759",
+            "pin_id": "pin_s5_diprotodont_incisors",
+            "scale": 5,
+            "scientific_term": "Diprotodont Dentition & Procumbent Lower Incisors"
+          },
+          {
+            "anchor_xyz": [
+              -0.11999999731779099,
+              0.019999999552965164,
+              0.1599999964237213
+            ],
+            "curie": "UBERON:0001452",
+            "pin_id": "pin_s5_syndactyl_grooming_pes",
+            "scale": 5,
+            "scientific_term": "Syndactyl Grooming Digits II & III and Hopping Digit IV"
+          },
+          {
+            "anchor_xyz": [
+              0.0,
+              0.550000011920929,
+              0.2199999988079071
+            ],
+            "curie": "UBERON:0001006",
+            "pin_id": "pin_s5_keeled_carina",
+            "scale": 5,
+            "scientific_term": "Avian Keeled Carina Sternum & Furcula Wishbone"
+          },
+          {
+            "anchor_xyz": [
+              0.0,
+              0.44999998807907104,
+              -0.6499999761581421
+            ],
+            "curie": "UBERON:0002415",
+            "pin_id": "pin_s5_caudal_counterbalance",
+            "scale": 5,
+            "scientific_term": "Caudal Vertebrae & Ventral Chevron Bones (Pentapedal Limb)"
+          }
+        ],
+        "scale_filter": 5,
+        "status": "ok",
+        "vertebrate_rig": {
+          "max_joints": 18,
+          "parent_indices": [
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4,
+            0,
+            6,
+            7,
+            0,
+            9,
+            10,
+            2,
+            12,
+            13,
+            0,
+            15,
+            16
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "cosmic_profile",
+    "jsonrpc": "2.0",
+    "result": {
+      "content": [
+        {
+          "text": "{\"body\":\"Earth\",\"equatorial_radius_m\":6378137.0,\"mass_kg\":5.972e+24,\"op\":\"celestial_profile\",\"rotation_period_s\":86164.0905,\"status\":\"ok\",\"surface_gravity_m_s2\":9.7982854791873,\"usri\":\"urn:omni:v1:physical:observable:standard:sol:earth\"}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": {
+        "body": "Earth",
+        "equatorial_radius_m": 6378137.0,
+        "mass_kg": 5.972e+24,
+        "op": "celestial_profile",
+        "rotation_period_s": 86164.0905,
+        "status": "ok",
+        "surface_gravity_m_s2": 9.7982854791873,
+        "usri": "urn:omni:v1:physical:observable:standard:sol:earth"
+      }
+    }
+  },
+  {
+    "id": "cosmic_total_z_3",
+    "jsonrpc": "2.0",
+    "result": {
+      "content": [
+        {
+          "text": "{\"healpix_index\":8587,\"nside\":64,\"op\":\"healpix\",\"status\":\"ok\"}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": {
+        "healpix_index": 8587,
+        "nside": 64,
+        "op": "healpix",
+        "status": "ok"
+      }
+    }
+  },
+  {
+    "id": "cosmic_total_z_900",
+    "jsonrpc": "2.0",
+    "result": {
+      "content": [
+        {
+          "text": "{\"healpix_index\":8587,\"nside\":64,\"op\":\"healpix\",\"status\":\"ok\"}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": {
+        "healpix_index": 8587,
+        "nside": 64,
+        "op": "healpix",
+        "status": "ok"
+      }
+    }
+  },
+  {
+    "id": "cosmic_z_900",
+    "jsonrpc": "2.0",
+    "result": {
+      "content": [
+        {
+          "text": "{\"healpix_index\":8203,\"nside\":64,\"op\":\"healpix\",\"status\":\"ok\"}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": {
+        "healpix_index": 8203,
+        "nside": 64,
+        "op": "healpix",
+        "status": "ok"
+      }
+    }
+  }
+]

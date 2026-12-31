@@ -212,29 +212,51 @@ pub(super) fn morphisms(args: Value) -> Result<Value, ToolError> {
     ))
 }
 
+fn cached_morphism_index() -> &'static std::collections::HashMap<
+    &'static str,
+    &'static crate::production::assets::ontology::AgenticMorphismSpec,
+> {
+    static INDEX: std::sync::OnceLock<
+        std::collections::HashMap<
+            &'static str,
+            &'static crate::production::assets::ontology::AgenticMorphismSpec,
+        >,
+    > = std::sync::OnceLock::new();
+    INDEX.get_or_init(|| {
+        crate::production::assets::ontology::MORPHISMS
+            .iter()
+            .map(|m| (m.id, m))
+            .collect()
+    })
+}
+
+fn cached_contracts_catalogue() -> &'static Value {
+    static CATALOG: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    CATALOG.get_or_init(contracts::catalogue)
+}
+
 pub(super) fn contracts(args: Value) -> Result<Value, ToolError> {
     let parsed: CatalogArg = serde_json::from_value(args)
         .map_err(|_| ToolError::new("invalid_arguments", "Invalid contracts filter"))?;
     let detail = Detail::parse(parsed.detail.as_deref())?;
     let requested_id = requested_catalogue_id(&parsed);
     let tokens = query_tokens(&parsed);
-    let full = contracts::catalogue();
-    let all = full["operations"].as_array().cloned().unwrap_or_default();
-    let filtered: Vec<Value> = all
-        .into_iter()
+    let full = cached_contracts_catalogue();
+    let index = cached_morphism_index();
+    let empty: [Value; 0] = [];
+    let ops = full["operations"].as_array().map(Vec::as_slice).unwrap_or(&empty);
+    let filtered: Vec<&Value> = ops
+        .iter()
         .filter(|op| {
             let id = op["id"].as_str().unwrap_or("");
-            requested_id.is_none_or(|want| id == want)
-                && parsed.category.as_deref().is_none_or(|cat| {
-                    crate::production::assets::ontology::MORPHISMS
-                        .iter()
-                        .find(|m| m.id == id)
-                        .is_some_and(|m| m.category == cat)
-                })
-                && crate::production::assets::ontology::MORPHISMS
-                    .iter()
-                    .find(|m| m.id == id)
-                    .is_some_and(|m| crate::agent_index::morphism_matches(m, &tokens))
+            if requested_id.is_some_and(|want| id != want) {
+                return false;
+            }
+            let Some(m) = index.get(id) else {
+                return false;
+            };
+            parsed.category.as_deref().is_none_or(|cat| m.category == cat)
+                && crate::agent_index::morphism_matches(m, &tokens)
         })
         .collect();
     let (start, end, next, limit) = page_bounds(filtered.len(), parsed.offset, parsed.limit)?;

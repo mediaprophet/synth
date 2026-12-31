@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Corymbia aparrerinja",
+  "slug": "corymbia-aparrerinja",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "John Robert McPherson \u2014 Ghost gums (Corymbia aparrerinja) of arid Australia were made famous in the landscape paintings of the renowned Albert Namatjira.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Corymbia_aparrerinja_Burke_River_floodplain_Boulia_Shire_Queensland_P1060885.jpg",
+  "creator": "John Robert McPherson",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Corymbia_aparrerinja_Burke_River_floodplain_Boulia_Shire_Queensland_P1060885.jpg",
+  "sha256": "5bd71b6b6a484e591dc510be01826b2292bd5d8edeb2a27c12be664846de5ccd",
+  "files": [
+    {
+      "filename": "corymbia-aparrerinja-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "John Robert McPherson \u2014 Ghost gums (Corymbia aparrerinja) of arid Australia were made famous in the landscape paintings of the renowned Albert Namatjira.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Corymbia_aparrerinja_Burke_River_floodplain_Boulia_Shire_Queensland_P1060885.jpg",
+      "creator": "John Robert McPherson",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Corymbia_aparrerinja_Burke_River_floodplain_Boulia_Shire_Queensland_P1060885.jpg",
+      "sha256": "5bd71b6b6a484e591dc510be01826b2292bd5d8edeb2a27c12be664846de5ccd",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 1106613
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "tiliqua-scincoides",
+  "scientific_name": "Tiliqua scincoides",
+  "vernacular_en": "Eastern blue-tongue lizard",
+  "kingdom": "Animalia",
+  "packet": "TW-24",
+  "dimensions_si": {
+    "total_length_m": 0.45,
+    "snout_vent_m": 0.3,
+    "adult_mass_kg": 0.5,
+    "primary_extent_m": 0.45
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Cogger, H. Reptiles and Amphibians of Australia. Adult typical total length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Tiliqua%20scincoides",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Tiliqua%20scincoides"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Tiliqua scincoides",
+      "authorship": "(White, 1790)",
+      "rank": "species",
+      "family": "Scincidae",
+      "order": "Squamata",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/1735279c-f968-470a-94f1-215c91f89e8c",
+      "vernacular": "Eastern Blue-tongue"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

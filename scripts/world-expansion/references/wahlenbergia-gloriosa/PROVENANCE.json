@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Wahlenbergia gloriosa",
+  "slug": "wahlenbergia-gloriosa",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "Nina Kerr \u2014 (c) Nina Kerr, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/71938411",
+  "creator": "Nina Kerr",
+  "origin_uri": "https://www.inaturalist.org/observations/71938411",
+  "sha256": "1e9c2e00b21a507fe883e10419a7fd1c85ba838a62e2a9a16f8ce821f61c4425",
+  "files": [
+    {
+      "filename": "wahlenbergia-gloriosa-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "Nina Kerr \u2014 (c) Nina Kerr, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/71938411",
+      "creator": "Nina Kerr",
+      "origin_uri": "https://www.inaturalist.org/observations/71938411",
+      "sha256": "1e9c2e00b21a507fe883e10419a7fd1c85ba838a62e2a9a16f8ce821f61c4425",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 551549
+    }
+  ]
+}

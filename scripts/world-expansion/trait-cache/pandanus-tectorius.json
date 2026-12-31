@@ -1,0 +1,36 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "pandanus-tectorius",
+  "scientific_name": "Pandanus tectorius",
+  "vernacular_en": "Coastal pandanus",
+  "kingdom": "Plantae",
+  "packet": "TW-26",
+  "dimensions_si": {
+    "adult_height_m": 8.0,
+    "crown_diameter_m": 6.0,
+    "primary_extent_m": 8.0
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Boland, D.J. et al. Forest Trees of Australia; Flora of Australia and EUCLID eucalypt accounts. Adult typical height.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Pandanus%20tectorius",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Pandanus%20tectorius"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Pandanus tectorius",
+      "authorship": "Parkinson",
+      "rank": "species",
+      "family": "Pandanaceae",
+      "order": "Pandanales",
+      "kingdom": "Plantae",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://id.biodiversity.org.au/node/apni/2891749",
+      "vernacular": "Screw Pine"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

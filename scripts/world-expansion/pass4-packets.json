@@ -1,0 +1,369 @@
+{
+  "schema": "webizen.timeline-world-pass4-packets/v1",
+  "revision": 1,
+  "date": "2026-12-08",
+  "default_locale": "en-AU",
+  "status": "turnkey Grok .rhai Pass 4 swarm: 0/266 parent-child contiguity & rigging repairs + wagon side-window/paint polish + Swan/Kangaroo/Ghost-Fungus/Mud-Crab fixes + Wikimedia showground/town photos + Colab Queue v4 (Waves 0-3, TQ-00..TQ-07)",
+  "id_series": "TQ",
+  "pass4_contract": "C:/github/synth/scripts/world-expansion/PASS4-CONTRACT.md",
+  "pass3_contract": "C:/github/synth/scripts/world-expansion/PASS3-CONTRACT.md",
+  "refinement_contract": "C:/github/synth/scripts/world-expansion/REFINEMENT-CONTRACT.md",
+  "base_design_contract": "C:/github/synth/scripts/world-expansion/DESIGN-CONTRACT.md",
+  "synth_binaries": {
+    "cli": "C:/github/synth/target-prod/debug/synth.exe",
+    "mcp": "C:/github/synth/target-prod/debug/synth-mcp-04123.exe",
+    "version": "0.0.41.23",
+    "morphisms_count": 1186,
+    "categories_count": 84
+  },
+  "max_active_specialists": 3,
+  "integrator_slots": 1,
+  "shared_file_owner": "tq-integrator",
+  "integrator_exclusive_paths": [
+    "C:/github/synth/scripts/world-expansion/pass4-registry.json",
+    "C:/github/synth/scripts/world-expansion/pass4-verdicts.json"
+  ],
+  "global_forbidden_paths": [
+    "C:/github/webizen-website/**",
+    "C:/github/synth/src/**",
+    "C:/github/synth/Cargo.toml",
+    "C:/github/synth/Cargo.lock",
+    "C:/github/synth/target/**",
+    "C:/github/synth/target-studio/**",
+    "C:/github/hypermedia-production/**",
+    "C:/github/qualiaDB/**",
+    "C:/github/etalon/**",
+    "C:/github/Aether/**",
+    "C:/github/anatomy/**",
+    "C:/github/eco-intent/homo-sapiens/**",
+    "C:/github/synth/scripts/world-expansion/references/buddy/**"
+  ],
+  "execution_rules": [
+    "Read PASS4-CONTRACT.md before modifying any file. Preserve 100% of the 6-layer hmc-asset-schema/v2 binary, SKL2, MRP1, EONT, GTOP, .qac, .emf, .m64, actuation.vibe, and multi-material 2048x2048 preview contracts.",
+    "Never modify references/buddy/** (hash-locked), global_forbidden_paths, or any of the 131 pre-existing non-TW repositories.",
+    "Every modified repository MUST pass verify_expansion_repos.py, verify_refinement_quality.py, AND verify_pass3_polish.py (0 parent-child gap failures, 0 monochrome/2-cluster clay failures, and visual read_file inspection of three-quarter-view-assumed.png & turnaround.png).",
+    "Zero scripts (.py/.ps1/.js/.ts/.rs/.toml) inside C:\\github\\eco-intent\\**; zero DOM-AX-1 violations; zero Timeline.json/ChIJ/HOME/INFERRED_* leaks; zero prohibited S-word terms; zero live Colab launches; zero git commits or pushes."
+  ],
+  "waves": [
+    {
+      "id": "Wave 0",
+      "wave_index": 0,
+      "title": "Visual & Chromatic Repair (3 Wagons, Black Swan, Red Kangaroo, Ghost Fungus, Waratah, Mud Crab) & All 20 Woody Trees/Palms/Mangroves Rigging Contiguity",
+      "parallel_packets": ["TQ-00", "TQ-01"],
+      "sequential_packets": []
+    },
+    {
+      "id": "Wave 1",
+      "wave_index": 1,
+      "title": "Articulated 5-Car Canberra Tram, All 46 National Landmarks, 5 Biome Terrains & All 22 Highway Corridors Zero-Gap Contiguity",
+      "parallel_packets": ["TQ-02", "TQ-03", "TQ-04"],
+      "sequential_packets": []
+    },
+    {
+      "id": "Wave 2",
+      "wave_index": 2,
+      "title": "All 41 Showground Kit & Regional Town Precincts Zero-Gap Contiguity + Open-Licensed Wikimedia Town/Esplanade Photo Harvest",
+      "parallel_packets": ["TQ-05", "TQ-06"],
+      "sequential_packets": []
+    },
+    {
+      "id": "Wave 3",
+      "wave_index": 3,
+      "title": "Turnkey `colab-enrichment-queue.json` v4 & Full 266-Repo Triple-Verifier Zero-Failure Gate",
+      "parallel_packets": [],
+      "sequential_packets": ["TQ-07"]
+    }
+  ],
+  "packets": [
+    {
+      "id": "TQ-00",
+      "wave": 0,
+      "title": "Wagon Side-Window & Volvo Fender-Block Repair, Black Swan Wing-Tips, Red Kangaroo Pelage/Feet, Ghost Fungus Rosette & Mud Crab Contiguity (`9` Slugs)",
+      "owned_paths": [
+        "C:/github/poiesis/subaru-liberty-wagon-1996-white/**",
+        "C:/github/poiesis/volvo-xc70-2006-grey/**",
+        "C:/github/poiesis/audi-a4-avant-2009-silver/**",
+        "C:/github/eco-intent/cygnus-atratus/**",
+        "C:/github/eco-intent/osphranter-rufus/**",
+        "C:/github/eco-intent/notamacropus-rufogriseus/**",
+        "C:/github/eco-intent/omphalotus-nidiformis/**",
+        "C:/github/eco-intent/telopea-speciosissima/**",
+        "C:/github/eco-intent/scylla-serrata/**",
+        "C:/github/synth/scripts/world-expansion/gen_tr02_vehicles_a.py",
+        "C:/github/synth/scripts/world-expansion/gen_tr03_vehicles_b.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw18_odonata_arachnids_crustacea.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw21_waterbirds.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw23_macropods_cetaceans.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw27_wildflowers_fungi.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/pass4-registry.json"
+      ],
+      "scope": "Fix every visual & verifier regression in these 9 slugs without touching sibling slugs: (1) volvo-xc70-2006-grey: shrink & recess side_repeater_l/_r into flush [0.045, 0.016, 0.008]m amber fender repeaters (eliminating the 2 giant orange blocks & 0.146m gap!), set painted_body to metallic slate-grey [0.38, 0.42, 0.47] contrasting clearly with matte-black [0.08, 0.08, 0.09] Cross Country cladding, crimson taillamps, ivory headlamps, and visible deep teal-blue [0.10, 0.28, 0.36] side/windshield glass (>= 3 chromatic clusters in side-view-assumed.png!); (2) subaru-liberty-wagon-1996-white & audi-a4-avant-2009-silver: inset the painted upper greenhouse core along the window beltline by 25mm so deep teal-blue [0.10, 0.28, 0.36] windshield, front/rear side door windows, cargo quarter glass, and tailgate glass are unmistakably visible on the exterior between the A/B/C/D pillars (bilaterally X-mirrored within 1e-4m, min_dist <= 0.006m, zero protruding shards!); (3) cygnus-atratus: replace the giant puffy white bubble spheres on its flanks with flat, sleek, folded opaque-white [0.95, 0.94, 0.90] primary flight-feather wing tips tucked neatly along the posterior black/dark-mahogany wing coverts + vivid crimson bill [0.84, 0.12, 0.14] with white band (>= 3 chromatic clusters in three-quarter & front views!); (4) osphranter-rufus & notamacropus-rufogriseus: give osphranter-rufus rich terracotta-rufous coat [0.74, 0.32, 0.16], cream-buff chest/belly [0.88, 0.82, 0.70], and dark charcoal ear-tips/muzzle/claws (>= 3 chromatic clusters in three-quarter & front views!), and taper hind_pes into smooth natural kangaroo feet without front dowel pegs; (5) omphalotus-nidiformis & telopea-speciosissima: rebuild omphalotus-nidiformis as overlapping fan/funnel-shaped cream-ochre pleurotoid caps growing laterally from a grounded dark eucalypt stump base at y=0 with pale bioluminescent mint-green gills strictly underneath (delete brown spider-legs & vertical green rods!), and ground telopea-speciosissima on a woody lignotuber collar at y=0 without y<0 root spikes; (6) scylla-serrata: socket all 9 carapace serrations and cheliped/pereopod/paddle coxa/merus joints 8mm inside carapace rim so all 13 gap failures become 0. Re-render 2048x2048 multi-material previews and inspect ALL 9 PNGs with read_file!",
+      "acceptance": [
+        "read_file inspection of three-quarter-view-assumed.png and side-view-assumed.png / turnaround.png across all 9 slugs confirms visible contrasting side windows on all 3 wagons, zero orange blocks on Volvo XC70, sleek folded white wing-tips on Black Swan, terracotta-rufous Red Kangaroo with natural feet, stump-grown funnel Ghost Fungus, and grounded Waratah",
+        "verify_expansion_repos.py, verify_refinement_quality.py, and verify_pass3_polish.py exit 0 across all 9 slugs"
+      ]
+    },
+    {
+      "id": "TQ-01",
+      "wave": 0,
+      "title": "All 20 Australian Canopy Eucalypts, Rainforest Figs, Palms & Mangroves Hierarchical Branch/Foliage Contiguity (`TW-25..26`)",
+      "owned_paths": [
+        "C:/github/eco-intent/eucalyptus-mannifera/**",
+        "C:/github/eco-intent/eucalyptus-rossii/**",
+        "C:/github/eco-intent/eucalyptus-pauciflora/**",
+        "C:/github/eco-intent/eucalyptus-blakelyi/**",
+        "C:/github/eco-intent/eucalyptus-viminalis/**",
+        "C:/github/eco-intent/corymbia-maculata/**",
+        "C:/github/eco-intent/angophora-costata/**",
+        "C:/github/eco-intent/eucalyptus-diversicolor/**",
+        "C:/github/eco-intent/casuarina-cunninghamiana/**",
+        "C:/github/eco-intent/acacia-dealbata/**",
+        "C:/github/eco-intent/brachychiton-populneus/**",
+        "C:/github/eco-intent/araucaria-cunninghamii/**",
+        "C:/github/eco-intent/nothofagus-moorei/**",
+        "C:/github/eco-intent/ficus-macrophylla/**",
+        "C:/github/eco-intent/ficus-virens/**",
+        "C:/github/eco-intent/melaleuca-quinquenervia/**",
+        "C:/github/eco-intent/licuala-ramsayi/**",
+        "C:/github/eco-intent/pandanus-tectorius/**",
+        "C:/github/eco-intent/rhizophora-stylosa/**",
+        "C:/github/eco-intent/macrozamia-communis/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw25_canopy_eucalypts.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw26_tropical_subtropical_flora.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/pass4-registry.json"
+      ],
+      "scope": "Eliminate 100% of branch, petiole, root, and foliar-spray parent-child gap failures across all 20 woody trees, palms, cycads, and mangroves in TW-25 and TW-26: (1) anchor every primary bough's initial loft station 0.5*r(y) inside the exact trunk_bole centreline [x(y), y, z(y)] at its emergence height (eliminating the 0.8-1.9m air gaps!); (2) parent every secondary limb to its host primary bough and anchor its base inside that bough, and parent every foliar_spray / flower_cluster / cone to the exact terminal branchlet or petiole tip it grows from with 15-25mm stem overlap (min_dist <= 0.005m) so SKL2 wind-sway animation bends hierarchically; (3) on licuala-ramsayi, pandanus-tectorius, araucaria-cunninghamii & macrozamia-communis, embed every petiole / whorl branch base 25mm inside the crownshaft / upper trunk apex and embed every fan blade / frond spray onto its petiole distal tip; (4) replace dangling sub-ground (y < 0) spider-leg root spikes with grounded surface root-flare buttresses resting flat on y = 0 (keeping above-ground arched stilt roots from y = 0 mud into trunk_bole on rhizophora-stylosa and pandanus-tectorius). Re-produce, re-render 2048x2048 previews, visually inspect >= 4 representative species (eucalyptus-rossii, ficus-macrophylla, licuala-ramsayi, rhizophora-stylosa) with read_file, and pass all 3 verifiers!",
+      "acceptance": [
+        "verify_expansion_repos.py, verify_refinement_quality.py, and verify_pass3_polish.py exit 0 across all 20 TW-25..26 slugs (0 parent-child gap failures!)",
+        "read_file visual inspection of eucalyptus-rossii, ficus-macrophylla, licuala-ramsayi, and rhizophora-stylosa confirms connected boughs/petioles and grounded y=0 root collars without dangling spider spikes"
+      ]
+    },
+    {
+      "id": "TQ-02",
+      "wave": 1,
+      "title": "Articulated 5-Module `canberra-metro-lrv-tram` & All 19 Canberra Parliamentary, Campus & Cityscape Landmarks (`TW-04..06`, `20` Slugs)",
+      "owned_paths": [
+        "C:/github/poiesis/canberra-parliament-house/**",
+        "C:/github/poiesis/canberra-old-parliament-house/**",
+        "C:/github/poiesis/aboriginal-tent-embassy-precinct/**",
+        "C:/github/poiesis/reconciliation-place-promenade-canberra/**",
+        "C:/github/poiesis/federation-mall-civics-stage-canberra/**",
+        "C:/github/poiesis/canberra-early-morning-centre/**",
+        "C:/github/poiesis/anu-hanna-neumann-hackathon-hub/**",
+        "C:/github/poiesis/anu-kambri-cultural-pavilion/**",
+        "C:/github/poiesis/unsw-canberra-reid-campus/**",
+        "C:/github/poiesis/unsw-adfa-innovation-auditorium/**",
+        "C:/github/poiesis/national-convention-centre-canberra/**",
+        "C:/github/poiesis/telstra-tower-black-mountain/**",
+        "C:/github/poiesis/canberra-metro-lrv-tram/**",
+        "C:/github/poiesis/canberra-metro-station-platform/**",
+        "C:/github/poiesis/commonwealth-avenue-bridge-canberra/**",
+        "C:/github/poiesis/kings-avenue-bridge-canberra/**",
+        "C:/github/poiesis/national-carillon-canberra/**",
+        "C:/github/poiesis/captain-cook-memorial-jet-canberra/**",
+        "C:/github/poiesis/canberra-garema-place-civic-pavilion/**",
+        "C:/github/poiesis/canberra-griffin-midrise-office-building/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw04_parliamentary.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw05_canberra_campuses.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw06_canberra_cityscape.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/pass4-registry.json"
+      ],
+      "scope": "Eliminate all parent-child gap failures across all 20 Canberra repositories (including all 275 failures on canberra-metro-lrv-tram and 25 on canberra-parliament-house): (1) on canberra-metro-lrv-tram, replace flat Car-1 parenting with an articulated 5-car chain (carbody_0 -> bellows_0 -> carbody_1 -> bellows_1 -> carbody_2 -> bellows_2 -> carbody_3 -> bellows_3 -> carbody_4) and parent every door, window strip, bogie, wheelset, roof pod, and central pantograph to the exact carbody_k or bogie_k it physically touches (min_dist <= 0.008m!); (2) across all 19 Canberra landmarks/campuses/bridges, ensure the root site/foundation plinth spans the precinct footprint at y=0 so every terrace, boomerang wall, pavilion, and bridge abutment rests directly on its declared parent slab (<= 10mm socket), and ensure every column (e.g. verandah_column_*), beam, roof shell, flagpole mast, carillon shaft, and bridge girder physically contacts its parent structural member (0 floating architecture!). Re-produce, re-render 2048x2048 previews, inspect canberra-parliament-house & canberra-metro-lrv-tram PNGs with read_file, and pass all 3 verifiers!",
+      "acceptance": [
+        "verify_expansion_repos.py, verify_refinement_quality.py, and verify_pass3_polish.py exit 0 across all 20 Canberra slugs (canberra-metro-lrv-tram 275 -> 0 failures, canberra-parliament-house 25 -> 0 failures!)",
+        "read_file inspection of canberra-parliament-house and canberra-metro-lrv-tram previews confirms intact multi-material architecture & 5-car red LRV tram"
+      ]
+    },
+    {
+      "id": "TQ-03",
+      "wave": 1,
+      "title": "Melbourne, Sydney & Interstate Civic/Campus Landmarks + 5 Biome Terrains/Rivers Zero-Gap Contiguity (`TW-07..10`, `32` Slugs)",
+      "owned_paths": [
+        "C:/github/poiesis/melbourne-convention-exhibition-centre/**",
+        "C:/github/poiesis/state-library-victoria/**",
+        "C:/github/poiesis/rmit-swanston-academic-building/**",
+        "C:/github/poiesis/parliament-house-victoria/**",
+        "C:/github/poiesis/melbourne-collins-street-heritage-building/**",
+        "C:/github/poiesis/unimelb-old-quadrangle/**",
+        "C:/github/poiesis/unimelb-melbourne-connect/**",
+        "C:/github/poiesis/melbourne-goods-shed-docklands/**",
+        "C:/github/poiesis/melbourne-southbank-pedestrian-bridge/**",
+        "C:/github/poiesis/icc-sydney-convention-centre/**",
+        "C:/github/poiesis/circular-quay-ferry-wharf/**",
+        "C:/github/poiesis/the-rocks-sandstone-heritage-terrace/**",
+        "C:/github/poiesis/sydney-central-clocktower-concourse/**",
+        "C:/github/poiesis/uts-broadway-innovation-podium/**",
+        "C:/github/poiesis/south-eveleigh-locomotive-workshop/**",
+        "C:/github/poiesis/usyd-main-quadrangle/**",
+        "C:/github/poiesis/unsw-sydney-scientia-pavilion/**",
+        "C:/github/poiesis/brisbane-convention-exhibition-centre/**",
+        "C:/github/poiesis/south-bank-grand-arbour-brisbane/**",
+        "C:/github/poiesis/qut-gardens-point-stem-hub/**",
+        "C:/github/poiesis/brisbane-tc-beirne-startup-precinct/**",
+        "C:/github/poiesis/griffith-gold-coast-knowledge-building/**",
+        "C:/github/poiesis/cairns-convention-centre/**",
+        "C:/github/poiesis/cairns-reef-fleet-terminal-wharf/**",
+        "C:/github/poiesis/jcu-cairns-tropical-research-hub/**",
+        "C:/github/poiesis/perth-convention-exhibition-centre/**",
+        "C:/github/poiesis/elizabeth-quay-footbridge-perth/**",
+        "C:/github/eco-intent/snowy-high-country-terrain/**",
+        "C:/github/eco-intent/alpine-boulder-river/**",
+        "C:/github/eco-intent/northern-rivers-caldera-terrain/**",
+        "C:/github/eco-intent/wilsons-brunswick-river/**",
+        "C:/github/eco-intent/southern-ocean-cliff-surf/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw07_melbourne.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw08_sydney.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw09_interstate_venues.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw10_biomes.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/pass4-registry.json"
+      ],
+      "scope": "Eliminate 100% of parent-child gap failures across all 27 Melbourne, Sydney, Brisbane, Gold Coast, Cairns & Perth landmarks (TW-07..09) and the 5 natural terrains/rivers (TW-10): (1) ensure every landmark's root foundation/wharf/concourse slab underpins the full site footprint and every colonnade pillar, dome drum, clocktower stage, arbour arch, footbridge cable/arch/deck, and roof canopy physically touches its parent member within <= 10mm; (2) in gen_tw10_biomes.py, embed granite tors, river boulders, basalt outcrops, and sea-stack bases 25-40mm into their parent terrain_mantle / river_channel_bed so 0 boulders or foam crests float above the surface (remember: zero scripts inside eco-intent!). Re-produce, re-render 2048x2048 previews, inspect >= 3 representative PNGs with read_file, and pass all 3 verifiers!",
+      "acceptance": [
+        "verify_expansion_repos.py, verify_refinement_quality.py, and verify_pass3_polish.py exit 0 across all 32 TW-07..10 slugs (0 parent-child gap failures!)"
+      ]
+    },
+    {
+      "id": "TQ-04",
+      "wave": 1,
+      "title": "All 22 Named Australian Highway & Touring Corridors Zero-Gap Contiguity (`TW-11..12`, `22` Slugs)",
+      "owned_paths": [
+        "C:/github/poiesis/corridor-northbourne-commonwealth-axis/**",
+        "C:/github/poiesis/corridor-barton-highway-a25/**",
+        "C:/github/poiesis/corridor-federal-highway-m23/**",
+        "C:/github/poiesis/corridor-kings-highway-b52/**",
+        "C:/github/poiesis/corridor-monaro-highway-b23/**",
+        "C:/github/poiesis/corridor-snowy-mountains-highway-b72/**",
+        "C:/github/poiesis/corridor-hume-highway-m31/**",
+        "C:/github/poiesis/corridor-olympic-highway-a41/**",
+        "C:/github/poiesis/corridor-sturt-highway-a20/**",
+        "C:/github/poiesis/corridor-princes-highway-south-a1/**",
+        "C:/github/poiesis/corridor-maroondah-high-country-b300/**",
+        "C:/github/poiesis/corridor-great-ocean-road-b100/**",
+        "C:/github/poiesis/corridor-newell-highway-a39/**",
+        "C:/github/poiesis/corridor-gwydir-highway-b76/**",
+        "C:/github/poiesis/corridor-bruxner-highway-b60/**",
+        "C:/github/poiesis/corridor-new-england-highway-a15/**",
+        "C:/github/poiesis/corridor-pacific-highway-m1/**",
+        "C:/github/poiesis/corridor-sunshine-motorway-mary-valley/**",
+        "C:/github/poiesis/corridor-bruce-highway-north-a1/**",
+        "C:/github/poiesis/corridor-captain-cook-highway-fnq/**",
+        "C:/github/poiesis/corridor-eyre-highway-nullarbor-a1/**",
+        "C:/github/poiesis/corridor-sw-wa-karri-coast-highway/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw11_corridors_south.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw12_corridors_continental.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/pass4-registry.json"
+      ],
+      "scope": "Eliminate 100% of parent-child gap failures across all 22 highway corridors (TW-11 & TW-12): ensure the root roadbed_formation / corridor_embankment spans the full width (carriageway + shoulders + verges) and length of the corridor segment so every asphalt deck, gravel shoulder, guardrail post, guardrail beam (parented to carriageway/shoulder or continuous barrier base), lane-marking strip, guidepost, route-shield sign_post, sign_board (parented directly to its supporting sign_post!), streetlamp mast, luminaire arm (parented to its mast!), and culvert headwall touches its declared parent within <= 10mm (0 floating corridor parts!). Preserve all AREF verge planting sockets (zero biological meshes inside poiesis!). Re-produce, re-render 2048x2048 previews, inspect >= 2 highway PNGs with read_file, and pass all 3 verifiers!",
+      "acceptance": [
+        "verify_expansion_repos.py, verify_refinement_quality.py, and verify_pass3_polish.py exit 0 across all 22 highway corridor slugs (0 parent-child gap failures!)"
+      ]
+    },
+    {
+      "id": "TQ-05",
+      "wave": 2,
+      "title": "Regional Showground Architectural Kit & Southern Showground Precincts Zero-Gap Contiguity (`TW-13..14`, `27` Slugs)",
+      "owned_paths": [
+        "C:/github/poiesis/showground-heritage-grandstand/**",
+        "C:/github/poiesis/showground-poultry-craft-pavilion/**",
+        "C:/github/poiesis/showground-caretaker-gatehouse/**",
+        "C:/github/poiesis/caravan-park-boom-gate-office/**",
+        "C:/github/poiesis/dump-point-water-fill-station/**",
+        "C:/github/poiesis/highway-rest-area-shelter-bay/**",
+        "C:/github/poiesis/country-main-street-verandah-shopfront/**",
+        "C:/github/poiesis/country-bakery-general-store/**",
+        "C:/github/poiesis/regional-war-memorial-cenotaph/**",
+        "C:/github/poiesis/cfs-rfs-rural-fire-shed/**",
+        "C:/github/poiesis/ev-highway-service-roadhouse/**",
+        "C:/github/poiesis/port-douglas-sugar-wharf-pavilion/**",
+        "C:/github/poiesis/daintree-cable-ferry/**",
+        "C:/github/poiesis/nullarbor-roadhouse-waypoint/**",
+        "C:/github/poiesis/showground-epic-canberra/**",
+        "C:/github/poiesis/showground-queanbeyan/**",
+        "C:/github/poiesis/showground-bungendore/**",
+        "C:/github/poiesis/showground-braidwood/**",
+        "C:/github/poiesis/showground-captains-flat/**",
+        "C:/github/poiesis/showground-yass/**",
+        "C:/github/poiesis/showground-tumbarumba/**",
+        "C:/github/poiesis/showground-tumut/**",
+        "C:/github/poiesis/campground-talbingo-jounama/**",
+        "C:/github/poiesis/showground-albury/**",
+        "C:/github/poiesis/showground-mansfield/**",
+        "C:/github/poiesis/showground-moruya/**",
+        "C:/github/poiesis/showground-eden/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw13_showground_town_kit.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw14_showgrounds_south.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/pass4-registry.json"
+      ],
+      "scope": "Eliminate 100% of parent-child gap failures across all 14 country town/showground kit archetypes (TW-13) and all 13 ACT/NSW/VIC southern showground & campground precincts (TW-14): ensure every verandah post, awning roof, gable fascia, roller door, boom-gate pivot & arm, cenotaph plinth/steps/obelisk, ferry hull/ramp/sheave, and roadhouse canopy column touches its declared parent within <= 10mm, and ensure every TW-14 showground precinct's continuous precinct_ground_pad underpins its oval track, fence rails, pavilions, grandstand, and entry gatehouse with <= 10mm ground-socket overlap (0 floating parts!). Re-produce, re-render 2048x2048 previews, inspect >= 2 PNGs with read_file, and pass all 3 verifiers!",
+      "acceptance": [
+        "verify_expansion_repos.py, verify_refinement_quality.py, and verify_pass3_polish.py exit 0 across all 27 TW-13..14 slugs (0 parent-child gap failures!)"
+      ]
+    },
+    {
+      "id": "TQ-06",
+      "wave": 2,
+      "title": "Northern/Coastal Showgrounds & Esplanades Zero-Gap Contiguity (`TW-15`, `14` Slugs) + Open-Licensed Wikimedia Regional Town Photo Harvest",
+      "owned_paths": [
+        "C:/github/poiesis/showground-coffs-harbour/**",
+        "C:/github/poiesis/showground-bellingen/**",
+        "C:/github/poiesis/showground-karuah/**",
+        "C:/github/poiesis/showground-moree/**",
+        "C:/github/poiesis/showground-lismore/**",
+        "C:/github/poiesis/showground-casino/**",
+        "C:/github/poiesis/showground-mullumbimby/**",
+        "C:/github/poiesis/noosa-main-beach-boardwalk/**",
+        "C:/github/poiesis/pomona-majestic-rail-precinct/**",
+        "C:/github/poiesis/gympie-mary-valley-station-hall/**",
+        "C:/github/poiesis/gold-coast-southport-broadwater-pier/**",
+        "C:/github/poiesis/airlie-beach-lagoon-esplanade/**",
+        "C:/github/poiesis/port-douglas-rex-four-mile-lookout/**",
+        "C:/github/poiesis/mossman-gorge-visitor-gateway/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw15_showgrounds_north.py",
+        "C:/github/synth/scripts/world-expansion/fetch_wikimedia_cc_references.py",
+        "C:/github/synth/scripts/world-expansion/references/**"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/pass4-registry.json"
+      ],
+      "scope": "(1) Eliminate 100% of parent-child gap failures across all 14 North Coast, Northern Rivers, Sunshine Coast, Whitsundays & FNQ showground/esplanade/pier/station precincts in TW-15 (ensuring continuous precinct_ground_pad / boardwalk_deck / pier_piling contact <= 10mm across every shelter, railing, timber pile, station awning, and lookout deck — 0 floating parts!), re-produce, re-render 2048x2048 previews, and inspect >= 2 PNGs with read_file; (2) NEVER touch references/buddy/** or overwrite any existing verified species/car/landmark photo folder, and extend fetch_wikimedia_cc_references.py to harvest open-licensed (CC0-1.0, CC-BY-4.0, CC-BY-SA-4.0, Public Domain — zero -NC/-ND!) Wikimedia Commons photographs + PROVENANCE.json for as many of the remaining 49 regional showground/esplanade/historic-station slugs as exist on Wikimedia Commons (e.g. Noosa Main Beach boardwalk, Pomona railway station / Majestic Theatre, Gympie railway station, Southport Pier, Airlie Beach Lagoon, Port Douglas Sugar Wharf, Rex Lookout, Mossman Gorge, Daintree River Ferry, EPIC Canberra, Braidwood/Bellingen/Lismore/Mullumbimby/Albury/Queanbeyan showgrounds & heritage streetscapes).",
+      "acceptance": [
+        "verify_expansion_repos.py, verify_refinement_quality.py, and verify_pass3_polish.py exit 0 across all 14 TW-15 slugs AND --check-references passes with >= 200 total verified open-licensed photo folders while references/buddy/ remains byte-identical"
+      ]
+    },
+    {
+      "id": "TQ-07",
+      "wave": 3,
+      "title": "Turnkey `colab-enrichment-queue.json` v4 & Full 266-Repository Zero-Failure Triple-Verifier Gate",
+      "owned_paths": [
+        "C:/github/synth/scripts/world-expansion/build_colab_and_plenum_queues.py",
+        "C:/github/synth/scripts/world-expansion/stage_colab_arguments.py",
+        "C:/github/synth/scripts/world-expansion/colab-enrichment-queue.json",
+        "C:/github/synth/scripts/world-expansion/plenum-forge-queue.json",
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json",
+        "C:/github/synth/scripts/world-expansion/FLEET-EXPANSION-REPORT.md"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/pass4-registry.json"
+      ],
+      "scope": "Refresh colab-enrichment-queue.json to schema webizen.colab-enrichment-queue/v4 (launched: false — zero live Colab calls while wellfair_human_anatomy_atlas runs!) wiring every newly harvested regional town/esplanade open-licensed Wikimedia photograph alongside the existing 183+ verified species/vehicle/landmark photos (and keeping updated Pass 4 2048x2048 multi-material studio plates only for generic archetype buildings without a specific landmark photo), refresh expansion-registry.json SHA-256 digests and triangle counts across all 266 repositories, run ALL THREE VERIFIERS across all 266 repositories (verify_expansion_repos.py --all-waves, verify_refinement_quality.py --all-waves, and verify_pass3_polish.py --all-repos --check-references), and record the clean 266/266 (0-failure) verdicts in FLEET-EXPANSION-REPORT.md.",
+      "acceptance": [
+        "verify_expansion_repos.py --all-waves exits 0 (266/266 PASS, 0 failures)",
+        "verify_refinement_quality.py --all-waves exits 0 (266/266 PASS, 0 failures)",
+        "verify_pass3_polish.py --all-repos --check-references exits 0 (266/266 PASS, 0 parent-child gap failures!)",
+        "colab-enrichment-queue.json v4 has launched == false and 0 missing input paths"
+      ]
+    }
+  ]
+}

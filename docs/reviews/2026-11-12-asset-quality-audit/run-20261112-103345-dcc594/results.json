@@ -1,0 +1,214 @@
+[
+  {
+    "name": "assembly_materials",
+    "expected_success": true,
+    "returncode": 0,
+    "stdout": "Synth files/1 candidate saved: \\\\?\\C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\assembly_materials.hmc\nSHA-256: bb9409abc865d82f45fe99d571b6994284c28e54bd699ed48a6962c19dc0a7a7; outputs: 5; revision: 1\nExported: C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\assembly_materials\n",
+    "stderr": "",
+    "command": [
+      "C:\\github\\synth\\target-gap-review\\debug\\synth.exe",
+      "produce",
+      "--source",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\assembly_materials.vibe",
+      "--out",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\assembly_materials.hmc",
+      "--export-dir",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\assembly_materials"
+    ],
+    "outputs": {
+      "assembly.10d": "11ae52cc830467414b774705a3f4ad61d9b8a25d022affb70fd88f61d910c19b",
+      "assembly.png": "2ed4273c7a26c5c43b7e9072ad2c84447c6f32893c48dc78c48751454b20682b",
+      "assembly.svg": "668f62867f17953e881844f43e34af46b722de4a4de1922993c729f3e2bc1b4a",
+      "sss.json": "dc61290ba08b7698c80dc3484309bba97f7bd40bac32a110be4fad07f3b559bf",
+      "sss.png": "3149fc8fcdf9ffeea4d3391f11676c10205eb9f6d0cfc84133a2f345a3b37d9e"
+    }
+  },
+  {
+    "name": "material_binding_refused",
+    "expected_success": false,
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Synth: Revision 0 retained: {\"valid\":false,\"error_code\":\"E701\",\"civics_code\":\"E701\",\"span\":[0,0],\"message\":\"Unknown argument: roughness\",\"suggested_fix\":null,\"evidential\":null,\"shacl_violations\":[]}\n",
+    "command": [
+      "C:\\github\\synth\\target-gap-review\\debug\\synth.exe",
+      "produce",
+      "--source",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\material_binding_refused.vibe",
+      "--out",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\material_binding_refused.hmc",
+      "--export-dir",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\material_binding_refused"
+    ],
+    "outputs": {}
+  },
+  {
+    "name": "rig_binding_refused",
+    "expected_success": false,
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Synth: Revision 0 retained: {\"valid\":false,\"error_code\":\"E701\",\"civics_code\":\"E701\",\"span\":[0,0],\"message\":\"Unknown argument: mesh\",\"suggested_fix\":null,\"evidential\":null,\"shacl_violations\":[]}\n",
+    "command": [
+      "C:\\github\\synth\\target-gap-review\\debug\\synth.exe",
+      "produce",
+      "--source",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\rig_binding_refused.vibe",
+      "--out",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\rig_binding_refused.hmc",
+      "--export-dir",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\rig_binding_refused"
+    ],
+    "outputs": {}
+  },
+  {
+    "name": "flora",
+    "expected_success": true,
+    "returncode": 0,
+    "stdout": "Synth files/1 candidate saved: \\\\?\\C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\flora.hmc\nSHA-256: c5484e35444a8e8f3e2e14e3d22c8f900245d316c182d3adeeb9c84695b9a06d; outputs: 3; revision: 1\nExported: C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\flora\n",
+    "stderr": "",
+    "command": [
+      "C:\\github\\synth\\target-gap-review\\debug\\synth.exe",
+      "produce",
+      "--source",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\flora.vibe",
+      "--out",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\flora.hmc",
+      "--export-dir",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\flora"
+    ],
+    "outputs": {
+      "leaf.10d": "ace382eb9867eb130edb775c96adf902ca70f103b20f7885d3bd0fd1397c2df0",
+      "leaf.png": "13206dd68d6c156ac57d61dc1861d7eea0e57bca87c026f8976fe60d5a2e6188",
+      "leaf.svg": "96c5f88dfbe681dfafc8888e6f668b3177e491ea1e4e38c48c9909c2a930d481"
+    }
+  },
+  {
+    "name": "terrain",
+    "expected_success": true,
+    "returncode": 0,
+    "stdout": "Synth files/1 candidate saved: \\\\?\\C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\terrain.hmc\nSHA-256: 6688664b0fd24d19763cf685d67c600d5dbe665b8a7e030a7b0fa80794e44610; outputs: 2; revision: 1\nExported: C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\terrain\n",
+    "stderr": "",
+    "command": [
+      "C:\\github\\synth\\target-gap-review\\debug\\synth.exe",
+      "produce",
+      "--source",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\terrain.vibe",
+      "--out",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\terrain.hmc",
+      "--export-dir",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\terrain"
+    ],
+    "outputs": {
+      "sculpt-relief.png": "d4d915ec7da4822e0dfce3b644230fe62c7b85e2c21c1735c1537a26343aa0f5",
+      "separate-erosion.10d": "368505984bea67e3d1262d083667f57e526ea10900658bb5f3ce2cf22f5b731e"
+    }
+  },
+  {
+    "name": "ui",
+    "expected_success": true,
+    "returncode": 0,
+    "stdout": "Synth files/1 candidate saved: \\\\?\\C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\ui.hmc\nSHA-256: 3f8527e7215de4ebdac8205992c97fa86f713164cb49053e0366d3bb2a04ae75; outputs: 2; revision: 1\nExported: C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\ui\n",
+    "stderr": "",
+    "command": [
+      "C:\\github\\synth\\target-gap-review\\debug\\synth.exe",
+      "produce",
+      "--source",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\ui.vibe",
+      "--out",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\ui.hmc",
+      "--export-dir",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\ui"
+    ],
+    "outputs": {
+      "ui.png": "a629474b511a9a0a003d35a07f2ca69ac7d0fa6178a000d7726ab044d7d72a3d",
+      "ui.svg": "c7c770e5a79735a81a1f4383b704936ab9d831b560211762131730ed50557e46"
+    }
+  },
+  {
+    "name": "import_red",
+    "expected_success": true,
+    "returncode": 0,
+    "stdout": "Synth files/1 candidate saved: \\\\?\\C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\import_red.hmc\nSHA-256: 59aca4c54069a3966c9f50e16936139a7fbe19760b1ae3ba03592c7ca8fc7e7c; outputs: 1; revision: 1\nExported: C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\import_red\n",
+    "stderr": "",
+    "command": [
+      "C:\\github\\synth\\target-gap-review\\debug\\synth.exe",
+      "produce",
+      "--source",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\import_red.vibe",
+      "--out",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\import_red.hmc",
+      "--export-dir",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\import_red",
+      "--input",
+      "fixture.glb",
+      "glb",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\red.glb"
+    ],
+    "outputs": {
+      "import.10d": "b4b454ee87211cddfde0b3983e4297dace21df2a08187bc0d80bc69313d08e81"
+    }
+  },
+  {
+    "name": "import_blue",
+    "expected_success": true,
+    "returncode": 0,
+    "stdout": "Synth files/1 candidate saved: \\\\?\\C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\import_blue.hmc\nSHA-256: 2432e5e3596e0ba3491cfe4a8a1cb545c0d4c0c4cacee9ba97fd8d6477572d42; outputs: 1; revision: 1\nExported: C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\import_blue\n",
+    "stderr": "",
+    "command": [
+      "C:\\github\\synth\\target-gap-review\\debug\\synth.exe",
+      "produce",
+      "--source",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\import_blue.vibe",
+      "--out",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\import_blue.hmc",
+      "--export-dir",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\import_blue",
+      "--input",
+      "fixture.glb",
+      "glb",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\blue.glb"
+    ],
+    "outputs": {
+      "import.10d": "b4b454ee87211cddfde0b3983e4297dace21df2a08187bc0d80bc69313d08e81"
+    }
+  },
+  {
+    "name": "replay_a",
+    "expected_success": true,
+    "returncode": 0,
+    "stdout": "Synth files/1 candidate saved: \\\\?\\C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\replay_a.hmc\nSHA-256: e1b73ab359f572d4d9fb7448c23cd0dc8c1bebf46cbe65a8403006fb1f8815d2; outputs: 1; revision: 1\nExported: C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\replay_a\n",
+    "stderr": "",
+    "command": [
+      "C:\\github\\synth\\target-gap-review\\debug\\synth.exe",
+      "produce",
+      "--source",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\replay_a.vibe",
+      "--out",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\replay_a.hmc",
+      "--export-dir",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\replay_a"
+    ],
+    "outputs": {
+      "mesh.10d": "ce5e5fe9548613f63844f0c90f8eae9f7aaee3ae9de05c81eb487e12a2cf4b52"
+    }
+  },
+  {
+    "name": "replay_b",
+    "expected_success": true,
+    "returncode": 0,
+    "stdout": "Synth files/1 candidate saved: \\\\?\\C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\replay_b.hmc\nSHA-256: e1b73ab359f572d4d9fb7448c23cd0dc8c1bebf46cbe65a8403006fb1f8815d2; outputs: 1; revision: 1\nExported: C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\replay_b\n",
+    "stderr": "",
+    "command": [
+      "C:\\github\\synth\\target-gap-review\\debug\\synth.exe",
+      "produce",
+      "--source",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\replay_b.vibe",
+      "--out",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\replay_b.hmc",
+      "--export-dir",
+      "C:\\github\\synth\\docs\\reviews\\2026-11-12-asset-quality-audit\\run-20261112-103345-dcc594\\replay_b"
+    ],
+    "outputs": {
+      "mesh.10d": "ce5e5fe9548613f63844f0c90f8eae9f7aaee3ae9de05c81eb487e12a2cf4b52"
+    }
+  }
+]

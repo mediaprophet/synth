@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Tetragonula carbonaria (Sugarbag stingless bee)",
+  "slug": "tetragonula-carbonaria",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Julie Overton \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/193103526",
+  "creator": "Julie Overton",
+  "origin_uri": "https://www.inaturalist.org/observations/193103526",
+  "sha256": "9f774edab688aed992ab759e2d23dec235b2d1ddd7ffd3d8900de58d3fd8fcc4",
+  "files": [
+    {
+      "filename": "tetragonula-carbonaria-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Julie Overton \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/193103526",
+      "creator": "Julie Overton",
+      "origin_uri": "https://www.inaturalist.org/observations/193103526",
+      "sha256": "9f774edab688aed992ab759e2d23dec235b2d1ddd7ffd3d8900de58d3fd8fcc4",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 246230
+    }
+  ]
+}

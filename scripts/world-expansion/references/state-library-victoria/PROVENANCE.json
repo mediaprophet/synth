@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "State Library Victoria",
+  "slug": "state-library-victoria",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "Mike Dickison \u2014 Wikimedia meetup at the State Library Victoria, Melbourne, Australia. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:State_Library_Victoria_MRD_02.jpg",
+  "creator": "Mike Dickison",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:State_Library_Victoria_MRD_02.jpg",
+  "sha256": "7ba6ca3ef576b909a733e35865d2180d4aa6228c649d0f27a3b82e876fa23e89",
+  "files": [
+    {
+      "filename": "state-library-victoria-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "Mike Dickison \u2014 Wikimedia meetup at the State Library Victoria, Melbourne, Australia. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:State_Library_Victoria_MRD_02.jpg",
+      "creator": "Mike Dickison",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:State_Library_Victoria_MRD_02.jpg",
+      "sha256": "7ba6ca3ef576b909a733e35865d2180d4aa6228c649d0f27a3b82e876fa23e89",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 235281
+    }
+  ]
+}

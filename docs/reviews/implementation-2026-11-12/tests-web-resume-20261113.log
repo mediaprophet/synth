@@ -1,0 +1,18 @@
+
+running 13 tests
+test web_server::tests::confine_qualia_rel_rejects_parent_and_encoded_dotdot ... ok
+test web_server::tests::mime_for_qualia_webp_is_image_webp_not_jpeg ... ok
+test web_server::tests::extra_static_headers_coep_on_js_wasm_and_html ... ok
+test web_server::tests::get_wasm_lite_js_is_200_javascript_with_coep ... ok
+test web_server::tests::post_hmc_bridge_empty_files_is_error ... ok
+test web_server::tests::post_radiance_compose_invalid_json_is_ok_false ... ok
+test web_server::tests::invalid_range_on_produced_hmc_is_not_200 ... ok
+test web_server::tests::get_qualia_index_is_200_html_with_coep ... ok
+test web_server::tests::range_request_on_produced_hmc_and_bag_member_returns_206_slice ... ok
+test web_server::tests::malformed_and_suffix_ranges_fail_closed_or_slice ... ok
+test web_server::tests::get_qualia_shell_js_is_200_js_and_path_escape_is_404 ... ok
+test web_server::tests::handle_connection_range_on_project_file_is_206_missing_is_200_blank_is_416 ... ok
+test web_server::tests::root_and_project_stay_200 ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 49 filtered out; finished in 8.97s
+

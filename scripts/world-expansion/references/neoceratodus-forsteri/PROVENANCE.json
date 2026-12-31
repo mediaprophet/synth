@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Neoceratodus forsteri (Australian lungfish)",
+  "slug": "neoceratodus-forsteri",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "Marilyn Connell \u2014 (c) Marilyn Connell, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/98750788",
+  "creator": "Marilyn Connell",
+  "origin_uri": "https://www.inaturalist.org/observations/98750788",
+  "sha256": "e1e755901921c27210cb96e85be938834b69e5a4dd9edfa01c595b8cb9271c79",
+  "files": [
+    {
+      "filename": "neoceratodus-forsteri-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "Marilyn Connell \u2014 (c) Marilyn Connell, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/98750788",
+      "creator": "Marilyn Connell",
+      "origin_uri": "https://www.inaturalist.org/observations/98750788",
+      "sha256": "e1e755901921c27210cb96e85be938834b69e5a4dd9edfa01c595b8cb9271c79",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 260511
+    }
+  ]
+}

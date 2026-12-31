@@ -1,0 +1,35 @@
+{
+  "albedo_luminance": 0.22979,
+  "base_color": [
+    0.65,
+    0.12,
+    0.08
+  ],
+  "closure": "random_walk_sss",
+  "coat_weight": 0.2,
+  "energy_conserving": true,
+  "ior": 1.5,
+  "metallic": 0.0,
+  "nodes": [
+    {
+      "inputs": {
+        "Base Color": [
+          0.65,
+          0.12,
+          0.08,
+          1.0
+        ],
+        "Coat Weight": 0.2,
+        "IOR": 1.5,
+        "Metallic": 0.0,
+        "Roughness": 0.25,
+        "Thin Film Thickness": 0.0
+      },
+      "name": "Cycles BSDF Closure Node",
+      "type": "random_walk_sss"
+    }
+  ],
+  "roughness": 0.25,
+  "schema": "cycles.bsdf.closure/v2",
+  "thin_film_nm": 0.0
+}

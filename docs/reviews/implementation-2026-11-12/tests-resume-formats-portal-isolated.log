@@ -1,0 +1,11 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+error: failed to run custom build command for `quote v1.0.47`
+
+Caused by:
+  could not execute process `C:/github/synth/target-gap-review-formats-portal\debug\build\quote-e167a30f3768d6a4\build-script-build` (never executed)
+
+Caused by:
+  An Application Control policy has blocked this file. (os error 4551)
+warning: build failed, waiting for other jobs to finish...

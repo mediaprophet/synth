@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "perameles-nasuta",
+  "scientific_name": "Perameles nasuta",
+  "vernacular_en": "Long-nosed bandicoot",
+  "kingdom": "Animalia",
+  "packet": "TW-22",
+  "dimensions_si": {
+    "head_body_length_m": 0.38,
+    "tail_length_m": 0.14,
+    "adult_mass_kg": 1.0,
+    "primary_extent_m": 0.38
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Menkhorst, P. and Knight, F. Field Guide to Mammals of Australia. Adult typical length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Perameles%20nasuta",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Perameles%20nasuta"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Perameles nasuta",
+      "authorship": "Geoffroy, 1804",
+      "rank": "species",
+      "family": "Peramelidae",
+      "order": "Peramelemorphia",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/ff90b63a-00eb-479a-803e-cde04b4c05b0",
+      "vernacular": "Long-nosed Bandicoot"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

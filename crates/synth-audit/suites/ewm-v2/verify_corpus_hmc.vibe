@@ -33,7 +33,7 @@ let _conf_lic = capability.invoke("audit.conform.validate", {
     assert_conforms: true
 });
 let _conf_vibe = capability.invoke("audit.conform.validate", {
-    path: "suites",
+    path: "../synth/crates/synth-audit/suites",
     shapes: "vibe-runtime",
     assert_conforms: true
 });

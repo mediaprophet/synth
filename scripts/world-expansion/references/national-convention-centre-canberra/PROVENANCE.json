@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "National Convention Centre Canberra",
+  "slug": "national-convention-centre-canberra",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Nick-D \u2014 The northern entrance to the National Convention Centre in Canberra. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Northern_entrance_to_the_National_Convention_Centre_February_2026.jpg",
+  "creator": "Nick-D",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Northern_entrance_to_the_National_Convention_Centre_February_2026.jpg",
+  "sha256": "c55518fb25e95df13735deaf4eddb445fff7dae8073f797e350e553ed7cdfb50",
+  "files": [
+    {
+      "filename": "national-convention-centre-canberra-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Nick-D \u2014 The northern entrance to the National Convention Centre in Canberra. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Northern_entrance_to_the_National_Convention_Centre_February_2026.jpg",
+      "creator": "Nick-D",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Northern_entrance_to_the_National_Convention_Centre_February_2026.jpg",
+      "sha256": "c55518fb25e95df13735deaf4eddb445fff7dae8073f797e350e553ed7cdfb50",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 335021
+    }
+  ]
+}

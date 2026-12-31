@@ -1,0 +1,7 @@
+
+running 2 tests
+test unrelated_file_formats_share_the_same_pipeline ... ok
+test unrelated_producer_generates_edits_packages_and_reopens_through_public_api ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+

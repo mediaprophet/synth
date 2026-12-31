@@ -1,0 +1,80 @@
+crates/gpu-command-profiler/Cargo.toml:24: trailing whitespace.
++description = "Simple profiler scopes for etalon using timer queries"
+crates/gpu-command-profiler/Cargo.toml:42: trailing whitespace.
++name = "etalon_profiler"
+crates/gpu-command-profiler/Cargo.toml:67: trailing whitespace.
++[dependencies.etalon]
+crates/gpu-command-profiler/Cargo.toml:86: trailing whitespace.
++[dev-dependencies.etalon]
+crates/gpu-device-context/Cargo.toml:23: trailing whitespace.
++description = "Context for managing Etalon surfaces"
+crates/gpu-device-context/Cargo.toml:31: trailing whitespace.
++name = "etalon_context"
+crates/gpu-device-context/Cargo.toml:37: trailing whitespace.
++[dependencies.etalon]
+crates/pixel-buffer-output/Cargo.toml:64: trailing whitespace.
++[dependencies.etalon]
+crates/pixel-buffer-output/Cargo.toml:76: trailing whitespace.
++[target.'cfg(target_arch = "wasm32")'.dependencies.etalon]
+crates/vector-compute-renderer/Cargo.toml:44: trailing whitespace.
++# Legacy feature spellings forward to the Etalon implementation.
+crates/vector-compute-renderer/Cargo.toml:45: trailing whitespace.
++wgpu = ["etalon"]
+crates/vector-compute-renderer/Cargo.toml:46: trailing whitespace.
++wgpu_default = ["etalon-default"]
+crates/vector-compute-renderer/Cargo.toml:47: trailing whitespace.
++wgpu-profiler = ["etalon-profiler"]
+crates/vector-compute-renderer/Cargo.toml:51: trailing whitespace.
++    "etalon",
+crates/vector-compute-renderer/Cargo.toml:52: trailing whitespace.
++    "etalon-default",
+crates/vector-compute-renderer/Cargo.toml:55: trailing whitespace.
++etalon = [
+crates/vector-compute-renderer/Cargo.toml:56: trailing whitespace.
++    "dep:etalon",
+crates/vector-compute-renderer/Cargo.toml:60: trailing whitespace.
++etalon-profiler = ["dep:etalon-profiler"]
+crates/vector-compute-renderer/Cargo.toml:61: trailing whitespace.
++etalon-default = [
+crates/vector-compute-renderer/Cargo.toml:62: trailing whitespace.
++    "etalon",
+crates/vector-compute-renderer/Cargo.toml:63: trailing whitespace.
++    "etalon/default",
+crates/vector-compute-renderer/Cargo.toml:112: trailing whitespace.
++[dependencies.etalon]
+crates/vector-compute-renderer/Cargo.toml:124: trailing whitespace.
++[dependencies.etalon-profiler]
+crates/vector-gpu-render-adapter/Cargo.toml:60: trailing whitespace.
++features = ["etalon"]
+crates/vector-gpu-render-adapter/Cargo.toml:62: trailing whitespace.
++[dependencies.etalon]
+crates/vector-gpu-render-adapter/Cargo.toml:68: trailing whitespace.
++[dependencies.etalon-context]
+crates/vector-hybrid-render-adapter/Cargo.toml:68: trailing whitespace.
++[dependencies.etalon]
+crates/vector-hybrid-render-adapter/Cargo.toml:74: trailing whitespace.
++[dependencies.etalon-context]
+crates/vector-hybrid-renderer/Cargo.toml:44: trailing whitespace.
++# Legacy feature spellings forward to the Etalon implementation.
+crates/vector-hybrid-renderer/Cargo.toml:45: trailing whitespace.
++wgpu = ["etalon"]
+crates/vector-hybrid-renderer/Cargo.toml:46: trailing whitespace.
++wgpu_default = ["etalon-default"]
+crates/vector-hybrid-renderer/Cargo.toml:48: trailing whitespace.
++    "etalon",
+crates/vector-hybrid-renderer/Cargo.toml:49: trailing whitespace.
++    "etalon-default",
+crates/vector-hybrid-renderer/Cargo.toml:71: trailing whitespace.
++etalon = [
+crates/vector-hybrid-renderer/Cargo.toml:72: trailing whitespace.
++    "dep:etalon",
+crates/vector-hybrid-renderer/Cargo.toml:75: trailing whitespace.
++etalon-default = [
+crates/vector-hybrid-renderer/Cargo.toml:76: trailing whitespace.
++    "etalon",
+crates/vector-hybrid-renderer/Cargo.toml:77: trailing whitespace.
++    "etalon/default",
+crates/vector-hybrid-renderer/Cargo.toml:87: trailing whitespace.
++required-features = ["etalon"]
+crates/vector-hybrid-renderer/Cargo.toml:146: trailing whitespace.
++[dependencies.etalon]

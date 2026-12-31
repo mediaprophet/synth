@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Zanda funerea (Yellow-tailed black-cockatoo)",
+  "slug": "zanda-funerea",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "John Cull \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/206516906",
+  "creator": "John Cull",
+  "origin_uri": "https://www.inaturalist.org/observations/206516906",
+  "sha256": "94fe2eb17b6bc8bbeb4f708e984beb65c24b91c9e759aabb7d8572b2f10b1f44",
+  "files": [
+    {
+      "filename": "zanda-funerea-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "John Cull \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/206516906",
+      "creator": "John Cull",
+      "origin_uri": "https://www.inaturalist.org/observations/206516906",
+      "sha256": "94fe2eb17b6bc8bbeb4f708e984beb65c24b91c9e759aabb7d8572b2f10b1f44",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 345569
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Crocodylus porosus",
+  "slug": "crocodylus-porosus",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Adam Jackson \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/14789694",
+  "creator": "Adam Jackson",
+  "origin_uri": "https://www.inaturalist.org/observations/14789694",
+  "sha256": "6ea796317a369f6352da39e28fa3086acc11f3e7e388cd923c6aa1f589517469",
+  "files": [
+    {
+      "filename": "crocodylus-porosus-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Adam Jackson \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/14789694",
+      "creator": "Adam Jackson",
+      "origin_uri": "https://www.inaturalist.org/observations/14789694",
+      "sha256": "6ea796317a369f6352da39e28fa3086acc11f3e7e388cd923c6aa1f589517469",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 762893
+    }
+  ]
+}

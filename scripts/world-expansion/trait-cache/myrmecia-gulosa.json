@@ -1,0 +1,36 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "myrmecia-gulosa",
+  "scientific_name": "Myrmecia gulosa",
+  "vernacular_en": "Red bull ant",
+  "kingdom": "Animalia",
+  "packet": "TW-17",
+  "dimensions_si": {
+    "body_length_m": 0.022,
+    "adult_mass_kg": 0.00015,
+    "primary_extent_m": 0.022
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Zborowski, P. and Storey, R. A Field Guide to Insects in Australia; CSIRO and ABRS species accounts. Adult typical body length or wingspan for rigging.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Myrmecia%20gulosa",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Myrmecia%20gulosa"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Myrmecia gulosa",
+      "authorship": "(Fabricius, 1775)",
+      "rank": "species",
+      "family": "Formicidae",
+      "order": "Hymenoptera",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/f7e12840-5d29-42a2-b19c-3e196889b4ea",
+      "vernacular": "Giant Bull Ant"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

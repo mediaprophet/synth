@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "pteropus-poliocephalus",
+  "scientific_name": "Pteropus poliocephalus",
+  "vernacular_en": "Grey-headed flying-fox",
+  "kingdom": "Animalia",
+  "packet": "TW-22",
+  "dimensions_si": {
+    "forearm_wingspan_m": 1.0,
+    "head_body_length_m": 0.25,
+    "adult_mass_kg": 0.8,
+    "primary_extent_m": 1.0
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Menkhorst, P. and Knight, F. Field Guide to Mammals of Australia. Adult typical length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Pteropus%20poliocephalus",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Pteropus%20poliocephalus"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Pteropus poliocephalus",
+      "authorship": "Temminck, 1825",
+      "rank": "species",
+      "family": "Pteropodidae",
+      "order": "Chiroptera",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/77bcae99-0037-44c6-9769-957a93215eba",
+      "vernacular": "Grey-headed Flying-fox"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

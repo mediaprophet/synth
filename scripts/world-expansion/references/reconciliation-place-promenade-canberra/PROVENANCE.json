@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Reconciliation Place Canberra",
+  "slug": "reconciliation-place-promenade-canberra",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "-wuppertaler \u2014 In Canberra Central, Canberra, Australian Capital Territory, Australien.. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:AUS_Canberra,_Central,_Reconciliation_Place_001.jpg",
+  "creator": "-wuppertaler",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:AUS_Canberra,_Central,_Reconciliation_Place_001.jpg",
+  "sha256": "392524ad0c37ce1d1824ea3c06ef273d62f42162cc5cd8b320c7f18013ac838f",
+  "files": [
+    {
+      "filename": "reconciliation-place-promenade-canberra-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "-wuppertaler \u2014 In Canberra Central, Canberra, Australian Capital Territory, Australien.. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:AUS_Canberra,_Central,_Reconciliation_Place_001.jpg",
+      "creator": "-wuppertaler",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:AUS_Canberra,_Central,_Reconciliation_Place_001.jpg",
+      "sha256": "392524ad0c37ce1d1824ea3c06ef273d62f42162cc5cd8b320c7f18013ac838f",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 631604
+    }
+  ]
+}

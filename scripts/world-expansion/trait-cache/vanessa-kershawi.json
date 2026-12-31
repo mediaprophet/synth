@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "vanessa-kershawi",
+  "scientific_name": "Vanessa kershawi",
+  "vernacular_en": "Australian painted lady",
+  "kingdom": "Animalia",
+  "packet": "TW-16",
+  "dimensions_si": {
+    "wingspan_m": 0.048,
+    "body_length_m": 0.018,
+    "adult_mass_kg": 0.00015,
+    "primary_extent_m": 0.048
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Zborowski, P. and Storey, R. A Field Guide to Insects in Australia; CSIRO and ABRS species accounts. Adult typical body length or wingspan for rigging.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Vanessa%20kershawi",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Vanessa%20kershawi"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Vanessa kershawi",
+      "authorship": "(McCoy, 1868)",
+      "rank": "species",
+      "family": "Nymphalidae",
+      "order": "Lepidoptera",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/a4ecf6b8-f2c3-48f5-a998-5c1021d63efd",
+      "vernacular": "Australian Painted Lady"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

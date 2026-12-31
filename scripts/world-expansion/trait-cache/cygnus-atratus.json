@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "cygnus-atratus",
+  "scientific_name": "Cygnus atratus",
+  "vernacular_en": "Black swan",
+  "kingdom": "Animalia",
+  "packet": "TW-21",
+  "dimensions_si": {
+    "adult_body_length_m": 1.2,
+    "wingspan_m": 2.0,
+    "adult_mass_kg": 6.0,
+    "primary_extent_m": 1.2
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Pizzey, G. and Knight, F. The Field Guide to the Birds of Australia; Menkhorst, P. et al. The Australian Bird Guide. Adult typical length, wingspan, and mass. Concordant with AVONET morphometric class, not a raw AVONET row download.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Cygnus%20atratus",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Cygnus%20atratus"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Cygnus atratus",
+      "authorship": "(Latham, 1801)",
+      "rank": "species",
+      "family": "Anatidae",
+      "order": "Anseriformes",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/e848916c-5f2d-43ef-8cba-8e32a9034377",
+      "vernacular": "Black Swan"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

@@ -59,9 +59,12 @@ VIAddVersionKey "ProductVersion" "${SYNTH_VERSION}"
 
 Section "Install"
   nsExec::ExecToLog 'taskkill /F /IM synth.exe'
+  nsExec::ExecToLog 'taskkill /F /IM synth-mcp.exe'
   Sleep 400
   SetOutPath "$INSTDIR"
   File "/oname=synth.exe" "${SYNTH_BIN}"
+  Delete "$INSTDIR\synth-mcp.exe"
+  CopyFiles /SILENT /FILESONLY "$INSTDIR\synth.exe" "$INSTDIR\synth-mcp.exe"
   File "/oname=icon.ico" "${SYNTH_ICON}"
   CreateDirectory "$SMPROGRAMS\Webizen AI Synth"
   CreateShortCut "$SMPROGRAMS\Webizen AI Synth\Webizen AI Synth.lnk" "$INSTDIR\synth.exe" "operator" "$INSTDIR\icon.ico"
@@ -93,11 +96,15 @@ Section "Install"
 SectionEnd
 
 Section "Uninstall"
+  nsExec::ExecToLog 'taskkill /F /IM synth.exe'
+  nsExec::ExecToLog 'taskkill /F /IM synth-mcp.exe'
+  Sleep 400
   Delete "$DESKTOP\Webizen AI Synth.lnk"
   Delete "$SMPROGRAMS\Webizen AI Synth\Webizen AI Synth.lnk"
   Delete "$SMPROGRAMS\Webizen AI Synth\Uninstall.lnk"
   RMDir "$SMPROGRAMS\Webizen AI Synth"
   Delete "$INSTDIR\synth.exe"
+  Delete "$INSTDIR\synth-mcp.exe"
   Delete "$INSTDIR\icon.ico"
   Delete "$INSTDIR\Uninstall.exe"
   RMDir "$INSTDIR"

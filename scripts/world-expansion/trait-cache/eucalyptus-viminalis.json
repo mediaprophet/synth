@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "eucalyptus-viminalis",
+  "scientific_name": "Eucalyptus viminalis",
+  "vernacular_en": "Manna gum",
+  "kingdom": "Plantae",
+  "packet": "TW-25",
+  "dimensions_si": {
+    "adult_height_m": 30.0,
+    "adult_height_m_range": [
+      20.0,
+      50.0
+    ],
+    "dbh_m": 1.0,
+    "primary_extent_m": 30.0
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Boland, D.J. et al. Forest Trees of Australia; Flora of Australia and EUCLID eucalypt accounts. Adult typical height.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Eucalyptus%20viminalis",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Eucalyptus%20viminalis"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Eucalyptus viminalis",
+      "authorship": "Labill.",
+      "rank": "species",
+      "family": "Myrtaceae",
+      "order": "Myrtales",
+      "kingdom": "Plantae",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://id.biodiversity.org.au/taxon/apni/51290421",
+      "vernacular": "Ribbon Gum"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

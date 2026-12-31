@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360">
+  <style>
+    .bg { fill: #0f172a; }
+    .plot-bg { fill: #1e293b; }
+    .grid { stroke: #334155; stroke-dasharray: 4,4; stroke-width: 1; }
+    .axis { stroke: #64748b; stroke-width: 1.5; }
+    .title { font-family: system-ui, -apple-system, sans-serif; font-size: 16px; font-weight: 600; fill: #f8fafc; text-anchor: middle; }
+    .axis-label { font-family: system-ui, -apple-system, sans-serif; font-size: 11px; fill: #94a3b8; }
+    .legend-text { font-family: system-ui, -apple-system, sans-serif; font-size: 12px; fill: #cbd5e1; }
+  </style>
+  <rect width="720" height="360" rx="8" class="bg"/>
+  <rect x="60.0" y="50.0" width="525.0" height="260.0" rx="4" class="plot-bg"/>
+  <text x="360.0" y="30" class="title">Wallabia bicolor — Saltatorial Achilles Tendon Recoil &amp; Vertical Hop Profile</text>
+  <line x1="60.0" y1="310.0" x2="585.0" y2="310.0" class="grid"/>
+  <text x="52.0" y="314.0" text-anchor="end" class="axis-label">1.1</text>
+  <line x1="60.0" y1="245.0" x2="585.0" y2="245.0" class="grid"/>
+  <text x="52.0" y="249.0" text-anchor="end" class="axis-label">23.9</text>
+  <line x1="60.0" y1="180.0" x2="585.0" y2="180.0" class="grid"/>
+  <text x="52.0" y="184.0" text-anchor="end" class="axis-label">46.7</text>
+  <line x1="60.0" y1="115.0" x2="585.0" y2="115.0" class="grid"/>
+  <text x="52.0" y="119.0" text-anchor="end" class="axis-label">69.5</text>
+  <line x1="60.0" y1="50.0" x2="585.0" y2="50.0" class="grid"/>
+  <text x="52.0" y="54.0" text-anchor="end" class="axis-label">92.3</text>
+  <line x1="60.0" y1="310.0" x2="585.0" y2="310.0" class="axis"/>
+  <line x1="60.0" y1="50.0" x2="60.0" y2="310.0" class="axis"/>
+  <text x="103.8" y="330.0" text-anchor="middle" class="axis-label">0% Crouch</text>
+  <text x="191.2" y="330.0" text-anchor="middle" class="axis-label">20% Launch</text>
+  <text x="278.8" y="330.0" text-anchor="middle" class="axis-label">40% Apex</text>
+  <text x="366.2" y="330.0" text-anchor="middle" class="axis-label">60% Reach</text>
+  <text x="453.8" y="330.0" text-anchor="middle" class="axis-label">80% Touchdown</text>
+  <text x="541.2" y="330.0" text-anchor="middle" class="axis-label">100% Recoil</text>
+  <polyline points="60.0,220.5 165.0,147.8 270.0,73.6 375.0,125.0 480.0,210.5 585.0,220.5" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="60.0" cy="220.5" r="3.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="165.0" cy="147.8" r="3.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="270.0" cy="73.6" r="3.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="375.0" cy="125.0" r="3.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="480.0" cy="210.5" r="3.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="585.0" cy="220.5" r="3.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+  <polyline points="60.0,293.7 165.0,301.2 270.0,310.0 375.0,307.4 480.0,292.0 585.0,293.7" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="60.0" cy="293.7" r="3.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="165.0" cy="301.2" r="3.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="270.0" cy="310.0" r="3.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="375.0" cy="307.4" r="3.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="480.0" cy="292.0" r="3.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="585.0" cy="293.7" r="3.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+  <polyline points="60.0,261.8 165.0,193.4 270.0,230.5 375.0,213.3 480.0,182.0 585.0,259.0" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="60.0" cy="261.8" r="3.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="165.0" cy="193.4" r="3.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="270.0" cy="230.5" r="3.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="375.0" cy="213.3" r="3.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="480.0" cy="182.0" r="3.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="585.0" cy="259.0" r="3.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="600.0" y="50.0" width="12" height="12" rx="2" fill="#10b981"/>
+  <text x="618.0" y="60.0" class="legend-text">Pelvis Height (cm)</text>
+  <rect x="600.0" y="70.0" width="12" height="12" rx="2" fill="#f59e0b"/>
+  <text x="618.0" y="80.0" class="legend-text">Achilles Elastic Strain (%)</text>
+  <rect x="600.0" y="90.0" width="12" height="12" rx="2" fill="#38bdf8"/>
+  <text x="618.0" y="100.0" class="legend-text">Tail Counter-Torque (N.m)</text>
+</svg>

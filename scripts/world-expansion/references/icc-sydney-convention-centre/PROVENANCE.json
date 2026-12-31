@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "ICC Sydney",
+  "slug": "icc-sydney-convention-centre",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Philip Terry Graham \u2014 View of the International Convention Center Sydney's Convention Halls, under construction, on 26 April 2016.. License CC0-1.0. Source https://commons.wikimedia.org/wiki/File:ICC_Sydney_Convention_Center_-_Under_Construction,_April_2016_(1).JPG",
+  "creator": "Philip Terry Graham",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:ICC_Sydney_Convention_Center_-_Under_Construction,_April_2016_(1).JPG",
+  "sha256": "0b51bd0733e08509555a7beb49a157571a395af9e84a28d37a62213ff2609699",
+  "files": [
+    {
+      "filename": "icc-sydney-convention-centre-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Philip Terry Graham \u2014 View of the International Convention Center Sydney's Convention Halls, under construction, on 26 April 2016.. License CC0-1.0. Source https://commons.wikimedia.org/wiki/File:ICC_Sydney_Convention_Center_-_Under_Construction,_April_2016_(1).JPG",
+      "creator": "Philip Terry Graham",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:ICC_Sydney_Convention_Center_-_Under_Construction,_April_2016_(1).JPG",
+      "sha256": "0b51bd0733e08509555a7beb49a157571a395af9e84a28d37a62213ff2609699",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 422723
+    }
+  ]
+}

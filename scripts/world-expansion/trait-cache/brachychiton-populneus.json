@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "brachychiton-populneus",
+  "scientific_name": "Brachychiton populneus",
+  "vernacular_en": "Kurrajong",
+  "kingdom": "Plantae",
+  "packet": "TW-26",
+  "dimensions_si": {
+    "adult_height_m": 15.0,
+    "adult_height_m_range": [
+      8.0,
+      20.0
+    ],
+    "dbh_m": 0.6,
+    "primary_extent_m": 15.0
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Boland, D.J. et al. Forest Trees of Australia; Flora of Australia and EUCLID eucalypt accounts. Adult typical height.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Brachychiton%20populneus",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Brachychiton%20populneus"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Brachychiton populneus",
+      "authorship": "(Schott & Endl.) R.Br.",
+      "rank": "species",
+      "family": "Malvaceae",
+      "order": "Malvales",
+      "kingdom": "Plantae",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://id.biodiversity.org.au/taxon/apni/51777365",
+      "vernacular": "Kurrajong"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

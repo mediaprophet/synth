@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Cairns Convention Centre",
+  "slug": "cairns-convention-centre",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Chris Olszewski \u2014 Cairns Convention Centre, 2025. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Cairns_Convention_Centre,_2025,_02.jpg",
+  "creator": "Chris Olszewski",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Cairns_Convention_Centre,_2025,_02.jpg",
+  "sha256": "b38cc4c7743f1243bdaf0454b696015a0de4bc37cfa3b3e9669278c28682688d",
+  "files": [
+    {
+      "filename": "cairns-convention-centre-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Chris Olszewski \u2014 Cairns Convention Centre, 2025. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Cairns_Convention_Centre,_2025,_02.jpg",
+      "creator": "Chris Olszewski",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Cairns_Convention_Centre,_2025,_02.jpg",
+      "sha256": "b38cc4c7743f1243bdaf0454b696015a0de4bc37cfa3b3e9669278c28682688d",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 325615
+    }
+  ]
+}

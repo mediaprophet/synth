@@ -1,0 +1,36 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "archimantis-latistyla",
+  "scientific_name": "Archimantis latistyla",
+  "vernacular_en": "Large brown mantis",
+  "kingdom": "Animalia",
+  "packet": "TW-18",
+  "dimensions_si": {
+    "body_length_m": 0.09,
+    "adult_mass_kg": 0.0015,
+    "primary_extent_m": 0.09
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Zborowski, P. and Storey, R. A Field Guide to Insects in Australia; CSIRO and ABRS species accounts. Adult typical body length or wingspan for rigging.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Archimantis%20latistyla",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Archimantis%20latistyla"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Archimantis latistyla",
+      "authorship": "(Serville, 1838)",
+      "rank": "species",
+      "family": "Mantidae",
+      "order": "Mantodea",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/657ebf7e-4d2d-468b-ba68-0f283329aa0e",
+      "vernacular": null
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

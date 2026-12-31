@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Corymbia maculata (Spotted gum)",
+  "slug": "corymbia-maculata",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "Thomas Mesaglio \u2014 (c) Thomas Mesaglio, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/200969074",
+  "creator": "Thomas Mesaglio",
+  "origin_uri": "https://www.inaturalist.org/observations/200969074",
+  "sha256": "869a2d7f9dcf1ba3d15883d195f084e78f5a36d548701991b6ca4b16b8a0d31a",
+  "files": [
+    {
+      "filename": "corymbia-maculata-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "Thomas Mesaglio \u2014 (c) Thomas Mesaglio, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/200969074",
+      "creator": "Thomas Mesaglio",
+      "origin_uri": "https://www.inaturalist.org/observations/200969074",
+      "sha256": "869a2d7f9dcf1ba3d15883d195f084e78f5a36d548701991b6ca4b16b8a0d31a",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 564286
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Calyptorhynchus banksii (Red-tailed black-cockatoo)",
+  "slug": "calyptorhynchus-banksii",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Brecht Verstraete \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/287909838",
+  "creator": "Brecht Verstraete",
+  "origin_uri": "https://www.inaturalist.org/observations/287909838",
+  "sha256": "d714da572187eb26bfc0b2577a8085c3436dc0525d1b24a0b602c9aabb8245be",
+  "files": [
+    {
+      "filename": "calyptorhynchus-banksii-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Brecht Verstraete \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/287909838",
+      "creator": "Brecht Verstraete",
+      "origin_uri": "https://www.inaturalist.org/observations/287909838",
+      "sha256": "d714da572187eb26bfc0b2577a8085c3436dc0525d1b24a0b602c9aabb8245be",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 569224
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Endoxyla cinereus (Giant wood moth)",
+  "slug": "endoxyla-cinereus",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Richard Fuller \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/22678827",
+  "creator": "Richard Fuller",
+  "origin_uri": "https://www.inaturalist.org/observations/22678827",
+  "sha256": "d02ee90499e433b0c989a9abad257563f1413b46fef51bb353ea0d7dc4e38210",
+  "files": [
+    {
+      "filename": "endoxyla-cinereus-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Richard Fuller \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/22678827",
+      "creator": "Richard Fuller",
+      "origin_uri": "https://www.inaturalist.org/observations/22678827",
+      "sha256": "d02ee90499e433b0c989a9abad257563f1413b46fef51bb353ea0d7dc4e38210",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 358856
+    }
+  ]
+}

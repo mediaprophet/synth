@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Ranoidea caerulea (Australian green tree frog)",
+  "slug": "ranoidea-caerulea",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Bethlea Bell \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/103241396",
+  "creator": "Bethlea Bell",
+  "origin_uri": "https://www.inaturalist.org/observations/103241396",
+  "sha256": "1d8fbfbdfc73ca5c7e2f4ffdf08571bdaaabdf1c21756276f41e530013b266e0",
+  "files": [
+    {
+      "filename": "ranoidea-caerulea-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Bethlea Bell \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/103241396",
+      "creator": "Bethlea Bell",
+      "origin_uri": "https://www.inaturalist.org/observations/103241396",
+      "sha256": "1d8fbfbdfc73ca5c7e2f4ffdf08571bdaaabdf1c21756276f41e530013b266e0",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 431136
+    }
+  ]
+}

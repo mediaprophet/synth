@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Threskiornis molucca (Australian white ibis)",
+  "slug": "threskiornis-molucca",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Sean B \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/59987626",
+  "creator": "Sean B",
+  "origin_uri": "https://www.inaturalist.org/observations/59987626",
+  "sha256": "b86ba1cf694e78bd6633f23995967d21af365bd6b37210689631450086ba50a7",
+  "files": [
+    {
+      "filename": "threskiornis-molucca-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Sean B \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/59987626",
+      "creator": "Sean B",
+      "origin_uri": "https://www.inaturalist.org/observations/59987626",
+      "sha256": "b86ba1cf694e78bd6633f23995967d21af365bd6b37210689631450086ba50a7",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 597169
+    }
+  ]
+}

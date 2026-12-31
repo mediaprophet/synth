@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Cyclochila australasiae (Green grocer cicada)",
+  "slug": "cyclochila-australasiae",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "bunjaree_cottages \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/244077070",
+  "creator": "bunjaree_cottages",
+  "origin_uri": "https://www.inaturalist.org/observations/244077070",
+  "sha256": "821230e1241318c4d3e12611a3f69f4a7bceebd68eca56e2fc4ef3e1c3dd5289",
+  "files": [
+    {
+      "filename": "cyclochila-australasiae-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "bunjaree_cottages \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/244077070",
+      "creator": "bunjaree_cottages",
+      "origin_uri": "https://www.inaturalist.org/observations/244077070",
+      "sha256": "821230e1241318c4d3e12611a3f69f4a7bceebd68eca56e2fc4ef3e1c3dd5289",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 190356
+    }
+  ]
+}

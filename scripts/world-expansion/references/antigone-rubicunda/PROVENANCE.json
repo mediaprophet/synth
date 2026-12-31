@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Antigone rubicunda (Brolga)",
+  "slug": "antigone-rubicunda",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "Paul Whitington \u2014 (c) Paul Whitington, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/131039159",
+  "creator": "Paul Whitington",
+  "origin_uri": "https://www.inaturalist.org/observations/131039159",
+  "sha256": "435d49cde5a532013fc28447f9bc8936e2a2d502940291f4676e30d14ef4f5e2",
+  "files": [
+    {
+      "filename": "antigone-rubicunda-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "Paul Whitington \u2014 (c) Paul Whitington, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/131039159",
+      "creator": "Paul Whitington",
+      "origin_uri": "https://www.inaturalist.org/observations/131039159",
+      "sha256": "435d49cde5a532013fc28447f9bc8936e2a2d502940291f4676e30d14ef4f5e2",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 277307
+    }
+  ]
+}

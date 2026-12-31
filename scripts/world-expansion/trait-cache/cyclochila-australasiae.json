@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "cyclochila-australasiae",
+  "scientific_name": "Cyclochila australasiae",
+  "vernacular_en": "Green grocer cicada",
+  "kingdom": "Animalia",
+  "packet": "TW-16",
+  "dimensions_si": {
+    "wingspan_m": 0.11,
+    "body_length_m": 0.045,
+    "adult_mass_kg": 0.004,
+    "primary_extent_m": 0.11
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Zborowski, P. and Storey, R. A Field Guide to Insects in Australia; CSIRO and ABRS species accounts. Adult typical body length or wingspan for rigging.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Cyclochila%20australasiae",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Cyclochila%20australasiae"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Cyclochila australasiae",
+      "authorship": "(Donovan, 1805)",
+      "rank": "species",
+      "family": "Cicadidae",
+      "order": "Hemiptera",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/37c0b9c1-6722-4a79-89a9-068f03c09af8",
+      "vernacular": "Greengrocer (green Form)"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "psaltoda-plaga",
+  "scientific_name": "Psaltoda plaga",
+  "vernacular_en": "Black prince cicada",
+  "kingdom": "Animalia",
+  "packet": "TW-16",
+  "dimensions_si": {
+    "wingspan_m": 0.1,
+    "body_length_m": 0.04,
+    "adult_mass_kg": 0.003,
+    "primary_extent_m": 0.1
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Zborowski, P. and Storey, R. A Field Guide to Insects in Australia; CSIRO and ABRS species accounts. Adult typical body length or wingspan for rigging.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Psaltoda%20plaga",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Psaltoda%20plaga"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Psaltoda plaga",
+      "authorship": "(Walker, 1850)",
+      "rank": "species",
+      "family": "Cicadidae",
+      "order": "Hemiptera",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/c5330d64-a6f0-44c3-add8-4b40844aeda3",
+      "vernacular": "Black Prince"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

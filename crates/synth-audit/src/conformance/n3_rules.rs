@@ -215,6 +215,116 @@ pub fn run_n3_rules_stage(session: &mut AuditGraphSession) -> Result<Vec<Forensi
             }
         }
 
+        // Rule 9: Untextured flat placeholder.
+        if session.get_value(node, "audit:primitiveBoxLoftOnly") == Some("true") {
+            node_defects += 1;
+            defects.push(ForensicDefect {
+                code: "untextured-flat-placeholder".into(),
+                focus_node: node.clone(),
+                message: "Asset uses box/loft primitives without hypermedia-production CAD/PBR detailing".into(),
+                remediation_morphism: "hypermedia.surface.unwrap_slim".into(),
+            });
+        }
+
+        // Rule 10: Monolithic SKU duplication / web budget exceeded.
+        if session.get_value(node, "audit:monolithicSkuDuplication") == Some("true") {
+            node_defects += 1;
+            defects.push(ForensicDefect {
+                code: "monolithic-sku-duplication".into(),
+                focus_node: node.clone(),
+                message: "Multi-SKU family duplicates geometry without shared AREF/INST sub-assemblies".into(),
+                remediation_morphism: "hypermedia.scene.compose_aref_inst".into(),
+            });
+        }
+        if let Some(dim) = session.get_value(node, "audit:maxTextureDim").and_then(|v| v.parse::<u32>().ok()) {
+            if dim > 2048 {
+                node_defects += 1;
+                defects.push(ForensicDefect {
+                    code: "web-budget-exceeded".into(),
+                    focus_node: node.clone(),
+                    message: format!("Texture dimension {dim}px exceeds 2048px web delivery cap"),
+                    remediation_morphism: "hypermedia.surface.cook_ktx2_svt".into(),
+                });
+            }
+        }
+        if let Some(bytes) = session.get_value(node, "audit:fileBytes").and_then(|v| v.parse::<u64>().ok()) {
+            if bytes > 25 * 1024 * 1024 {
+                node_defects += 1;
+                defects.push(ForensicDefect {
+                    code: "web-budget-exceeded".into(),
+                    focus_node: node.clone(),
+                    message: format!("Asset size {bytes}B exceeds 25 MiB web delivery budget"),
+                    remediation_morphism: "hypermedia.manifold.simplify".into(),
+                });
+            }
+        }
+
+        // Rule 11: Unverified QualiaPortal PBR probe.
+        if session.get_value(node, "audit:portalProbeVerified") == Some("false") {
+            node_defects += 1;
+            defects.push(ForensicDefect {
+                code: "unverified-portal-pbr-probe".into(),
+                focus_node: node.clone(),
+                message: "QualiaPortal PBR/SSAO/HDR capability probe missing or unverified for active WASM SHA-256".into(),
+                remediation_morphism: "synth.audit.probe_portal".into(),
+            });
+        }
+
+        // Rule 12: Unapproved batch scaling (> 3 assets without QECP-verified 3-piece benchmark).
+        if types.iter().any(|t| t == "audit:ScaledAssetFamily")
+            && session.get_value(node, "audit:benchmarkApproved") != Some("true")
+        {
+            node_defects += 1;
+            defects.push(ForensicDefect {
+                code: "unapproved-batch-scaling".into(),
+                focus_node: node.clone(),
+                message: "Batch family scaling (> 3 assets) requires QECP-verified 3-piece Golden Visual Benchmark".into(),
+                remediation_morphism: "synth.audit.image_pack".into(),
+            });
+        }
+
+        // Rule 13: Incomplete or stale production dossier.
+        if types.iter().any(|t| t == "audit:ProductionDossier") {
+            let rows = session.get_value(node, "audit:totalDossierRows").and_then(|v| v.parse::<i64>().ok()).unwrap_or(0);
+            let stale = session.get_value(node, "audit:staleArtifactCount").and_then(|v| v.parse::<i64>().ok()).unwrap_or(0);
+            let miss_rev = session.get_value(node, "audit:missingRevImagingCount").and_then(|v| v.parse::<i64>().ok()).unwrap_or(0);
+            let unv = session.get_value(node, "audit:unverifiedHumanApprovalCount").and_then(|v| v.parse::<i64>().ok()).unwrap_or(0);
+            let miss_p = session.get_value(node, "audit:missingPrefixCount").and_then(|v| v.parse::<i64>().ok()).unwrap_or(0);
+            if rows < 193 || stale > 0 || miss_rev > 0 || unv > 0 || miss_p > 0 {
+                node_defects += 1;
+                defects.push(ForensicDefect {
+                    code: "incomplete-or-stale-dossier".into(),
+                    focus_node: node.clone(),
+                    message: format!("Production dossier invalid (rows={rows}, stale={stale}, missing_rev_imaging={miss_rev}, unverified_approvals={unv}, missing_prefixes={miss_p})"),
+                    remediation_morphism: "synth.audit.conform.dossier".into(),
+                });
+            }
+        }
+
+        // Rule 14: Missing or invalid .emf wave profile.
+        if types.iter().any(|t| t == "qdb:EmfWaveProfile")
+            && session.get_value(node, "audit:hasValidEmfProfile") != Some("true")
+        {
+            node_defects += 1;
+            defects.push(ForensicDefect {
+                code: "missing-or-invalid-emf".into(),
+                focus_node: node.clone(),
+                message: "EMF wave profile failed v3/Q42EMF64 v4/Schema 134 validation".into(),
+                remediation_morphism: "hypermedia.emf.emit_v4".into(),
+            });
+        }
+        if types.iter().any(|t| t == "audit:WaveProfileRequiredSubject")
+            && session.get_value(node, "audit:hasValidEmfProfile") != Some("true")
+        {
+            node_defects += 1;
+            defects.push(ForensicDefect {
+                code: "missing-or-invalid-emf".into(),
+                focus_node: node.clone(),
+                message: "Asset declaring wave/optical/spectral strata lacks a valid .emf profile".into(),
+                remediation_morphism: "hypermedia.emf.emit_v4".into(),
+            });
+        }
+
         counts.push((node.clone(), node_defects));
     }
 

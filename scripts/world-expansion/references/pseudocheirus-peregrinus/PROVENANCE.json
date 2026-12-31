@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Pseudocheirus peregrinus (Common ringtail possum)",
+  "slug": "pseudocheirus-peregrinus",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Mike Youdale \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/132900962",
+  "creator": "Mike Youdale",
+  "origin_uri": "https://www.inaturalist.org/observations/132900962",
+  "sha256": "bdece4b404a4fb55916a03273686a6870718782a7d43c6ef4382d9249f03ff2d",
+  "files": [
+    {
+      "filename": "pseudocheirus-peregrinus-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Mike Youdale \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/132900962",
+      "creator": "Mike Youdale",
+      "origin_uri": "https://www.inaturalist.org/observations/132900962",
+      "sha256": "bdece4b404a4fb55916a03273686a6870718782a7d43c6ef4382d9249f03ff2d",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 244923
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Cherax destructor",
+  "slug": "cherax-destructor",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "5snake5 \u2014 Cherax destructor volcano - Baby, ~ 2cm, eine Variante des Yabby, im Aquarium.. License CC0-1.0. Source https://commons.wikimedia.org/wiki/File:Cherax_destructor_volcano_-_baby(2).jpg",
+  "creator": "5snake5",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Cherax_destructor_volcano_-_baby(2).jpg",
+  "sha256": "c2d0e7e7ba67d2a4a671150d8799ae993611595fc9cf581009818ad0c2f2994b",
+  "files": [
+    {
+      "filename": "cherax-destructor-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "5snake5 \u2014 Cherax destructor volcano - Baby, ~ 2cm, eine Variante des Yabby, im Aquarium.. License CC0-1.0. Source https://commons.wikimedia.org/wiki/File:Cherax_destructor_volcano_-_baby(2).jpg",
+      "creator": "5snake5",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Cherax_destructor_volcano_-_baby(2).jpg",
+      "sha256": "c2d0e7e7ba67d2a4a671150d8799ae993611595fc9cf581009818ad0c2f2994b",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 258813
+    }
+  ]
+}

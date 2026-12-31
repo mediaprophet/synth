@@ -1,0 +1,7 @@
+{
+  "status": "sdk_configuration_and_mcp_transport_verified",
+  "receipt": "C:\\github\\synth\\production\\antigravity-20261113-123021-a5450242\\verification.json",
+  "config_constructed": true,
+  "mcp_transport_verified": true,
+  "antigravity_ide_verified": false
+}

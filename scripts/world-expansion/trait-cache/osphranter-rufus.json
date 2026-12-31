@@ -1,0 +1,41 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "osphranter-rufus",
+  "scientific_name": "Osphranter rufus",
+  "vernacular_en": "Red kangaroo",
+  "kingdom": "Animalia",
+  "packet": "TW-23",
+  "dimensions_si": {
+    "male_standing_height_m": 1.5,
+    "head_body_length_m": 1.2,
+    "adult_mass_kg": 55.0,
+    "adult_mass_kg_range": [
+      25.0,
+      85.0
+    ],
+    "primary_extent_m": 1.5
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Menkhorst, P. and Knight, F. Field Guide to Mammals of Australia. Adult typical length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Osphranter%20rufus",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Osphranter%20rufus"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Osphranter rufus",
+      "authorship": "(Desmarest, 1822)",
+      "rank": "species",
+      "family": "Macropodidae",
+      "order": "Diprotodontia",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/7e6e134b-2bc7-43c4-b23a-6e3f420f57ad",
+      "vernacular": "Red Kangaroo"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

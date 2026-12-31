@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Melbourne Convention and Exhibition Centre",
+  "slug": "melbourne-convention-exhibition-centre",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Mike Wilson mkwlsn \u2014 Melbourne by Mike Wilson 2016-09-23. License CC0-1.0. Source https://commons.wikimedia.org/wiki/File:Cranes_in_a_skyline_(Unsplash).jpg",
+  "creator": "Mike Wilson mkwlsn",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Cranes_in_a_skyline_(Unsplash).jpg",
+  "sha256": "029dc1214d7ec07f1e2e34032e15344a442eb3443d2eb4ecb868bed882b96dcf",
+  "files": [
+    {
+      "filename": "melbourne-convention-exhibition-centre-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Mike Wilson mkwlsn \u2014 Melbourne by Mike Wilson 2016-09-23. License CC0-1.0. Source https://commons.wikimedia.org/wiki/File:Cranes_in_a_skyline_(Unsplash).jpg",
+      "creator": "Mike Wilson mkwlsn",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Cranes_in_a_skyline_(Unsplash).jpg",
+      "sha256": "029dc1214d7ec07f1e2e34032e15344a442eb3443d2eb4ecb868bed882b96dcf",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 436456
+    }
+  ]
+}

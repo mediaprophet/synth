@@ -1,0 +1,26 @@
+   Compiling qualia-container-format-conformance v0.1.0 (C:\github\qualiaDB\tools\container-format-conformance)
+warning: hard linking files in the incremental compilation cache failed. copying files instead. consider moving the cache directory to a file system which supports hard linking in session dir `\\?\C:\github\synth\target-gap-review-formats\debug\incremental\qualia_container_format_conformance-2mla2er5qj9lk\s-ho3br05711-0nt5wl3-working`
+
+warning: hard linking files in the incremental compilation cache failed. copying files instead. consider moving the cache directory to a file system which supports hard linking in session dir `\\?\C:\github\synth\target-gap-review-formats\debug\incremental\qualia_container_format_conformance-0xxq32rv454t5\s-ho3br035fe-17dy40s-working`
+
+warning: unexpected `cfg` condition value: `portal`
+   --> ..\..\crates\qualia-core-db\src\render\portal_emf_state.rs:129:35
+    |
+129 | #[cfg(all(target_arch = "wasm32", feature = "portal"))]
+    |                                   ^^^^^^^^^^^^^^^^^^ help: remove the condition
+    |
+    = note: no expected values for `feature`
+    = help: consider adding `portal` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: `qualia-container-format-conformance` (lib) generated 2 warnings
+error: linking with `link.exe` failed: exit code: 1104
+  |
+  = note: "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe" "/NOLOGO" "C:/github/synth/target-gap-review-formats\\debug\\deps\\rustcsixczo\\symbols.o" "<191 object files omitted>" "C:\\github\\synth\\target-gap-review-formats\\debug\\deps/{libblake3-ac6ebced67e81c81,libconstant_time_eq-c0d3c1ae8c0755fd,libcpufeatures-abcbe0425e668a87,libcfg_if-16ed30e64ce9445d,libarrayvec-38954f1eb5b9cfb8,libserde_json-1d490b03320b4cc3,libmemchr-643242b05dc7a774,libitoa-d6391659dd20ef70,libzmij-c74556d1f6330f7d}.rlib" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-msvc\\lib/{libtest-*,libgetopts-*,librustc_std_workspace_std-*}.rlib" "C:\\github\\synth\\target-gap-review-formats\\debug\\deps/{libserde-f44eaa9e8a0e59ea,libserde_core-9a87ce9dbbac2f0f,libbytemuck-c468f9d0b63940f1}.rlib" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-msvc\\lib/{libstd-*,libpanic_unwind-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libunwind-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "kernel32.lib" "kernel32.lib" "kernel32.lib" "kernel32.lib" "ntdll.lib" "userenv.lib" "ws2_32.lib" "dbghelp.lib" "/defaultlib:msvcrt" "/NXCOMPAT" "/LIBPATH:C:/github/synth/target-gap-review-formats\\debug\\build\\blake3-cf1747b2473547f2\\out" "/OUT:C:/github/synth/target-gap-review-formats\\debug\\deps\\qualia_container_format_conformance-86d4faaa2c1d2d9b.exe" "/OPT:REF,NOICF" "/DEBUG" "/PDBALTPATH:%_PDB%" "/NATVIS:<sysroot>\\lib\\rustlib\\etc\\intrinsic.natvis" "/NATVIS:<sysroot>\\lib\\rustlib\\etc\\liballoc.natvis" "/NATVIS:<sysroot>\\lib\\rustlib\\etc\\libcore.natvis" "/NATVIS:<sysroot>\\lib\\rustlib\\etc\\libstd.natvis"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: LINK : fatal error LNK1104: cannot open file 'C:\github\synth\target-gap-review-formats\debug\deps\qualia_container_format_conformance-86d4faaa2c1d2d9b.exe'
+          
+
+warning: `qualia-container-format-conformance` (lib test) generated 2 warnings (1 duplicate)
+error: could not compile `qualia-container-format-conformance` (lib test) due to 1 previous error; 2 warnings emitted

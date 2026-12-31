@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Limnodynastes dumerilii (Eastern banjo frog)",
+  "slug": "limnodynastes-dumerilii",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "unmotivated_frog \u2014 (c) unmotivated_frog, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/319925124",
+  "creator": "unmotivated_frog",
+  "origin_uri": "https://www.inaturalist.org/observations/319925124",
+  "sha256": "8a48c1b9fc623bc3fb723fb484e81c72f62626f9c438f966e8b23ddfc4f75ffe",
+  "files": [
+    {
+      "filename": "limnodynastes-dumerilii-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "unmotivated_frog \u2014 (c) unmotivated_frog, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/319925124",
+      "creator": "unmotivated_frog",
+      "origin_uri": "https://www.inaturalist.org/observations/319925124",
+      "sha256": "8a48c1b9fc623bc3fb723fb484e81c72f62626f9c438f966e8b23ddfc4f75ffe",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 549055
+    }
+  ]
+}

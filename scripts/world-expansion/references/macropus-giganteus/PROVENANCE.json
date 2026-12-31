@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Macropus giganteus",
+  "slug": "macropus-giganteus",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Thennicke \u2014 Eastern Grey kangaroos at Majura Nature Reserve, ACT.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Eastern_Grey_kangaroo,_Majura_Nature_Reserve_ACT_02.jpg",
+  "creator": "Thennicke",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Eastern_Grey_kangaroo,_Majura_Nature_Reserve_ACT_02.jpg",
+  "sha256": "a2ab75c233bdef8c1b08a7ce738fae1b167bd977419ae9458c456b412190277d",
+  "files": [
+    {
+      "filename": "macropus-giganteus-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Thennicke \u2014 Eastern Grey kangaroos at Majura Nature Reserve, ACT.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Eastern_Grey_kangaroo,_Majura_Nature_Reserve_ACT_02.jpg",
+      "creator": "Thennicke",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Eastern_Grey_kangaroo,_Majura_Nature_Reserve_ACT_02.jpg",
+      "sha256": "a2ab75c233bdef8c1b08a7ce738fae1b167bd977419ae9458c456b412190277d",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 233818
+    }
+  ]
+}

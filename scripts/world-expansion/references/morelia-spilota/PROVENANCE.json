@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Morelia spilota",
+  "slug": "morelia-spilota",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "John Robert McPherson \u2014 Morelia spilota Carpet python Jourama Falls National Park Queensland 1986. License CC0-1.0. Source https://commons.wikimedia.org/wiki/File:Morelia_spilota_Carpet_python_Jourama_Falls_National_Park_Queensland_1986_IMG_0003.jpg",
+  "creator": "John Robert McPherson",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Morelia_spilota_Carpet_python_Jourama_Falls_National_Park_Queensland_1986_IMG_0003.jpg",
+  "sha256": "7d761e0c925dd39f5d2191d889389c6f68f7900bedcd509e279a63d7d9ddd4e2",
+  "files": [
+    {
+      "filename": "morelia-spilota-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "John Robert McPherson \u2014 Morelia spilota Carpet python Jourama Falls National Park Queensland 1986. License CC0-1.0. Source https://commons.wikimedia.org/wiki/File:Morelia_spilota_Carpet_python_Jourama_Falls_National_Park_Queensland_1986_IMG_0003.jpg",
+      "creator": "John Robert McPherson",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Morelia_spilota_Carpet_python_Jourama_Falls_National_Park_Queensland_1986_IMG_0003.jpg",
+      "sha256": "7d761e0c925dd39f5d2191d889389c6f68f7900bedcd509e279a63d7d9ddd4e2",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 536547
+    }
+  ]
+}

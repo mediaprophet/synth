@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "The Rocks Sydney",
+  "slug": "the-rocks-sandstone-heritage-terrace",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Whiteghost.ink \u2014 One third of sandstone sculpture \"First Impressions\" at The Rocks, Sydney. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Dumas_(1979)_%22The_Settlers%22.jpg",
+  "creator": "Whiteghost.ink",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Dumas_(1979)_%22The_Settlers%22.jpg",
+  "sha256": "98eee4bdac27dc013856584106e165ad2a3bf851490e368d76861bf4c95fd9b2",
+  "files": [
+    {
+      "filename": "the-rocks-sandstone-heritage-terrace-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Whiteghost.ink \u2014 One third of sandstone sculpture \"First Impressions\" at The Rocks, Sydney. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Dumas_(1979)_%22The_Settlers%22.jpg",
+      "creator": "Whiteghost.ink",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Dumas_(1979)_%22The_Settlers%22.jpg",
+      "sha256": "98eee4bdac27dc013856584106e165ad2a3bf851490e368d76861bf4c95fd9b2",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 646662
+    }
+  ]
+}

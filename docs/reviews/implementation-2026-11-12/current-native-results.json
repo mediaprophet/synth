@@ -1,0 +1,32 @@
+[
+  {
+    "exit_code": 0,
+    "sha256": "6CA7B50DE23A01CCDD660C1E766370DD619BCD9BD4A1398AC2012C83EC659C58",
+    "test": "asset_production_vibe-e0b3e7a76591d445"
+  },
+  {
+    "exit_code": 0,
+    "sha256": "EA76FBA96FD8A7E0859E33434915E75ED51228064FDE8AAF0A509D8BDC0637B0",
+    "test": "synth-ba1a85047281fa25"
+  },
+  {
+    "exit_code": 0,
+    "sha256": "5B16C3A474A4B50802D8B6A384908B3FA98F78B7FCEECF67E663CBFF08D45124",
+    "test": "synth-c2a5738b7afcdcc2"
+  },
+  {
+    "exit_code": 0,
+    "sha256": "9678A66D31FF6113DC4D10CAB8D4F6B025C857695F26CE71B87D1E3D8FA2DD39",
+    "test": "asset_operations-8133f5b69e571242"
+  },
+  {
+    "exit_code": 0,
+    "sha256": "E80CD879FF91E4335A839F40C82A57C9C0200CFFA198CD17BED411EC29A362B2",
+    "test": "authenticated_host-1870526a90607c8b"
+  },
+  {
+    "exit_code": 0,
+    "sha256": "0AAE4804F9A85E31DDF73035D0919B6170DE795A924E9AB94466CA626FF42F79",
+    "test": "general_production-7f0dd8efa2c8a74c"
+  }
+]

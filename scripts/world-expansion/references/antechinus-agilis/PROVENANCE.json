@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Antechinus agilis (Agile antechinus)",
+  "slug": "antechinus-agilis",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "graeme lunt \u2014 (c) graeme lunt, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/202753356",
+  "creator": "graeme lunt",
+  "origin_uri": "https://www.inaturalist.org/observations/202753356",
+  "sha256": "df9d7381931b90bf38a73b4dc74ee22f7861b790891fc9a568bd0ee744aa640c",
+  "files": [
+    {
+      "filename": "antechinus-agilis-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "graeme lunt \u2014 (c) graeme lunt, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/202753356",
+      "creator": "graeme lunt",
+      "origin_uri": "https://www.inaturalist.org/observations/202753356",
+      "sha256": "df9d7381931b90bf38a73b4dc74ee22f7861b790891fc9a568bd0ee744aa640c",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 254001
+    }
+  ]
+}

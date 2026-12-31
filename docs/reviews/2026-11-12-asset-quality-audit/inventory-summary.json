@@ -1,0 +1,37 @@
+{
+  "runtime_operations": 148,
+  "source_operations": 148,
+  "source_runtime_id_difference": [],
+  "mcp_tools": 94,
+  "provider_count": 11,
+  "abi_descriptor_count": 147,
+  "abi_omitted_operations": [
+    "qualia.species.assemble_corpus"
+  ],
+  "stale_binary_operations": 144,
+  "stale_binary_missing": [
+    "hypermedia.radiance.pack_nine_slice",
+    "hypermedia.radiance.pack_sprite_sheet",
+    "hypermedia.surface.pack_pbr_set",
+    "qualia.species.assemble_corpus"
+  ],
+  "unresolved_composable_with": [],
+  "repositories": {
+    "C:\\github\\synth": {
+      "head": "4379de3d8a018979c51e4d2b72306a88dc7d8182",
+      "status": " M Cargo.lock\n M Cargo.toml\n M src/present.rs\n M src/present_3d.rs\n M src/project.rs\n M src/web_server.rs\n?? .grok/\n?? GAP_ANALYSIS.md\n?? docs/reviews/\n?? target-cam/\n?? target-gap-review/\n?? target-prod/\n"
+    },
+    "C:\\github\\hypermedia-production": {
+      "head": "75e9007bfc7e06633a94548e8b02e233381c640b",
+      "status": "?? .cargo/\n"
+    },
+    "C:\\github\\qualiaDB": {
+      "head": "afbe431195167fde0fadc233ed79fd2fe85f73f0",
+      "status": "?? docs/graph-theatre-foaf-framed.png\n?? docs/graph-theatre-foaf.png\n?? docs/graph-theatre-star.png\n?? docs/graph-theatre-webgl2.png\n"
+    },
+    "C:\\github\\etalon": {
+      "head": "032837f72559fa7ddf724b2b74d2b474dd5ba724",
+      "status": " M CHANGELOG.md\n M Cargo.lock\n M crates/etalon-inference-kernel/src/moe/routing.rs\n M crates/etalon-inference/src/gpu_resources/shaders/dequant_template.wgsl\n M crates/etalon-inference/src/gpu_resources/shaders/fused_attention.wgsl\n M crates/etalon-inference/src/gpu_resources/shaders/fused_transformer.wgsl\n M crates/etalon-inference/src/gpu_resources/shaders/wasm/dequant_template.wgsl\n M crates/etalon-inference/src/gpu_resources/shaders/wasm/fused_transformer.wgsl\n M crates/etalon-inference/src/ordinary/attention/layer.rs\n M crates/etalon-inference/src/ordinary/attention/token.rs\n M crates/etalon-inference/src/ordinary/ffn.rs\n M crates/etalon-inference/src/ordinary/layer.rs\n M crates/etalon-inference/src/ordinary/rope.rs\n M crates/etalon-inference/src/ordinary/ssm_layout.rs\n M crates/etalon-inference/src/ordinary/ssm_qwen.rs\n M crates/etalon-model/src/ggml/blocks.rs\n M crates/etalon-model/src/ggml/kquants.rs\n M crates/etalon-model/src/ggml/layout.rs\n M crates/etalon-model/src/ggml/mod.rs\n M crates/etalon-model/src/inference/extension.rs\n M crates/etalon-model/src/inference/hyperparams.rs\n M crates/etalon-model/src/inference/lookup.rs\n M crates/etalon-model/src/inference/metadata.rs\n M crates/etalon-model/src/inference/mod.rs\n M crates/etalon-model/src/inference/parse.rs\n M crates/etalon-model/src/inference/types.rs\n?? crates/etalon-reconstruct/\n"
+    }
+  }
+}

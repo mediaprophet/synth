@@ -209,17 +209,9 @@ pub fn inspect_m64_file(path: &Path) -> Result<FormatReport> {
     inspect_magic_header(path, "m64", &[b"M64\0", b"MAT6", b"MAT5"], 64, 1)
 }
 
-pub fn inspect_emf_file(path: &Path) -> Result<FormatReport> {
-    inspect_magic_header(path, "emf", &[b"EMF\0", b"EMF1"], 64, 1)
-}
-
 /// Header-only streaming `.p64` weight vault check (never loads multi-GiB weights into RAM).
 pub fn inspect_p64_file(path: &Path) -> Result<FormatReport> {
     inspect_magic_header(path, "p64", &[b"P64\0", b"Q42W", b"P64V"], 64, 64)
-}
-
-pub fn inspect_qac_file(path: &Path) -> Result<FormatReport> {
-    inspect_magic_header(path, "qac", &[b"QAC\0", b"OggS", b"RIFF"], 32, 1)
 }
 
 pub fn inspect_qap_file(path: &Path) -> Result<FormatReport> {

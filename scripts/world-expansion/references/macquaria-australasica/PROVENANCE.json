@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Macquaria australasica (Macquarie perch)",
+  "slug": "macquaria-australasica",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Ethmostigmus \u2014 A Macquarie perch ( Macquaria australasica ) in captivity at Sea Life Melbourne Aquarium in Victoria, Australia.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Macquarie_perch_(Macquaria_australasica)_at_Sea_Life_Melbourne_Aquarium.jpg",
+  "creator": "Ethmostigmus",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Macquarie_perch_(Macquaria_australasica)_at_Sea_Life_Melbourne_Aquarium.jpg",
+  "sha256": "55b918c2faa5b96e1749f45fa075332fe779a8e052455bfb965576739c696b3d",
+  "files": [
+    {
+      "filename": "macquaria-australasica-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Ethmostigmus \u2014 A Macquarie perch ( Macquaria australasica ) in captivity at Sea Life Melbourne Aquarium in Victoria, Australia.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Macquarie_perch_(Macquaria_australasica)_at_Sea_Life_Melbourne_Aquarium.jpg",
+      "creator": "Ethmostigmus",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Macquarie_perch_(Macquaria_australasica)_at_Sea_Life_Melbourne_Aquarium.jpg",
+      "sha256": "55b918c2faa5b96e1749f45fa075332fe779a8e052455bfb965576739c696b3d",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 230126
+    }
+  ]
+}

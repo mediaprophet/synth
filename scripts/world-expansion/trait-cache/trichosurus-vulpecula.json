@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "trichosurus-vulpecula",
+  "scientific_name": "Trichosurus vulpecula",
+  "vernacular_en": "Common brushtail possum",
+  "kingdom": "Animalia",
+  "packet": "TW-22",
+  "dimensions_si": {
+    "head_body_length_m": 0.4,
+    "tail_length_m": 0.35,
+    "adult_mass_kg": 2.5,
+    "primary_extent_m": 0.4
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Menkhorst, P. and Knight, F. Field Guide to Mammals of Australia. Adult typical length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Trichosurus%20vulpecula",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Trichosurus%20vulpecula"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Trichosurus vulpecula",
+      "authorship": "(Kerr, 1792)",
+      "rank": "species",
+      "family": "Phalangeridae",
+      "order": "Diprotodontia",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/ee2cb6a9-e17c-4ca7-8aef-76d69eb969ed",
+      "vernacular": "Common Brushtail Possum"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

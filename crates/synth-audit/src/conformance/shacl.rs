@@ -17,6 +17,10 @@ pub const SPEC_CONFORMANCE_SHAPES_TTL: &str =
     include_str!("../../ontology/shapes/spec-conformance-shapes.shacl.ttl");
 pub const LICENSING_SHAPES_TTL: &str =
     include_str!("../../ontology/shapes/licensing-provenance-shapes.shacl.ttl");
+pub const ASSET_QUALITY_SHAPES_TTL: &str =
+    include_str!("../../ontology/shapes/asset-quality-shapes.shacl.ttl");
+pub const DOSSIER_SHAPES_TTL: &str =
+    include_str!("../../ontology/shapes/dossier-conformance-shapes.shacl.ttl");
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ShaclViolationRecord {
@@ -137,6 +141,60 @@ fn build_compiled_shapes(pack: ConformancePack) -> Vec<qualia_core_db::modalitie
         ));
     }
 
+    if want(ConformancePack::Quality) {
+        shapes.push(compiler.compile_class(
+            "audit:AssetQualitySubject",
+            "audit:primitiveBoxLoftOnly",
+            ShaclConstraint::HasValue("false".into()),
+            ShaclSeverity::Violation,
+        ));
+        shapes.push(compiler.compile_class(
+            "audit:ScaledAssetFamily",
+            "audit:benchmarkApproved",
+            ShaclConstraint::HasValue("true".into()),
+            ShaclSeverity::Violation,
+        ));
+        shapes.push(compiler.compile_class(
+            "qdb:EmfWaveProfile",
+            "audit:hasValidEmfProfile",
+            ShaclConstraint::HasValue("true".into()),
+            ShaclSeverity::Violation,
+        ));
+    }
+
+    if want(ConformancePack::Dossier) {
+        shapes.push(compiler.compile_class(
+            "audit:ProductionDossier",
+            "audit:totalDossierRows",
+            ShaclConstraint::MinInclusive(193.0),
+            ShaclSeverity::Violation,
+        ));
+        shapes.push(compiler.compile_class(
+            "audit:ProductionDossier",
+            "audit:staleArtifactCount",
+            ShaclConstraint::MaxInclusive(0.0),
+            ShaclSeverity::Violation,
+        ));
+        shapes.push(compiler.compile_class(
+            "audit:ProductionDossier",
+            "audit:missingRevImagingCount",
+            ShaclConstraint::MaxInclusive(0.0),
+            ShaclSeverity::Violation,
+        ));
+        shapes.push(compiler.compile_class(
+            "audit:ProductionDossier",
+            "audit:unverifiedHumanApprovalCount",
+            ShaclConstraint::MaxInclusive(0.0),
+            ShaclSeverity::Violation,
+        ));
+        shapes.push(compiler.compile_class(
+            "audit:ProductionDossier",
+            "audit:missingPrefixCount",
+            ShaclConstraint::MaxInclusive(0.0),
+            ShaclSeverity::Violation,
+        ));
+    }
+
     shapes
 }
 
@@ -151,6 +209,14 @@ fn count_pack_targets(session: &AuditGraphSession, pack: ConformancePack) -> usi
         }
         ConformancePack::SpecConformance => count("spec:Node") + count("spec:Revision"),
         ConformancePack::LicensingProvenance => count("qdb:LicensedArtifact"),
+        ConformancePack::Quality => {
+            count("audit:AssetQualitySubject")
+                + count("audit:ScaledAssetFamily")
+                + count("audit:WaveProfileRequiredSubject")
+                + count("qdb:EmfWaveProfile")
+                + count("qdb:Container10d")
+        }
+        ConformancePack::Dossier => count("audit:ProductionDossier"),
         ConformancePack::All => {
             count("qdb:ChronicleContainer")
                 + count("qdb:Container10d")
@@ -160,7 +226,13 @@ fn count_pack_targets(session: &AuditGraphSession, pack: ConformancePack) -> usi
                 + count("spec:Revision")
                 + count("qdb:LicensedArtifact")
                 + count("qdb:Q42Volume")
+                + count("qdb:QacAudioProfile")
+                + count("qdb:EmfWaveProfile")
                 + count("qdb:OntologyDocument")
+                + count("audit:AssetQualitySubject")
+                + count("audit:ScaledAssetFamily")
+                + count("audit:WaveProfileRequiredSubject")
+                + count("audit:ProductionDossier")
         }
     }
 }
@@ -300,6 +372,46 @@ pub fn run_shacl_stage(session: &AuditGraphSession, pack: ConformancePack) -> Sh
                 }
                 if session.get_value(&n, "audit:prohibitedVocabCount").and_then(|v| v.parse::<i64>().ok()).unwrap_or(0) > 0 {
                     violations.push(ShaclViolationRecord { focus_node: n.clone(), path: Some("audit:prohibitedVocabCount".into()), message: "prohibited vocabulary detected".into() });
+                }
+            }
+        }
+        if want(ConformancePack::Quality) {
+            for n in session.subjects_of_type("audit:AssetQualitySubject") {
+                checked += 1;
+                if session.get_value(&n, "audit:primitiveBoxLoftOnly") == Some("true") {
+                    violations.push(ShaclViolationRecord { focus_node: n, path: Some("audit:primitiveBoxLoftOnly".into()), message: "placeholder box/loft script bypassed CAD/PBR morphisms".into() });
+                }
+            }
+            for n in session.subjects_of_type("audit:ScaledAssetFamily") {
+                checked += 1;
+                if session.get_value(&n, "audit:benchmarkApproved") != Some("true") {
+                    violations.push(ShaclViolationRecord { focus_node: n, path: Some("audit:benchmarkApproved".into()), message: "batch scaling requires QECP-verified 3-piece benchmark".into() });
+                }
+            }
+            for n in session.subjects_of_type("qdb:EmfWaveProfile") {
+                checked += 1;
+                if session.get_value(&n, "audit:hasValidEmfProfile") != Some("true") {
+                    violations.push(ShaclViolationRecord { focus_node: n, path: Some("audit:hasValidEmfProfile".into()), message: "EMF wave profile validation failed".into() });
+                }
+            }
+        }
+        if want(ConformancePack::Dossier) {
+            for n in session.subjects_of_type("audit:ProductionDossier") {
+                checked += 5;
+                if session.get_value(&n, "audit:totalDossierRows").and_then(|v| v.parse::<i64>().ok()).unwrap_or(0) < 193 {
+                    violations.push(ShaclViolationRecord { focus_node: n.clone(), path: Some("audit:totalDossierRows".into()), message: "dossier row count < 193".into() });
+                }
+                if session.get_value(&n, "audit:staleArtifactCount").and_then(|v| v.parse::<i64>().ok()).unwrap_or(0) > 0 {
+                    violations.push(ShaclViolationRecord { focus_node: n.clone(), path: Some("audit:staleArtifactCount".into()), message: "stale dossier artifact digest".into() });
+                }
+                if session.get_value(&n, "audit:missingRevImagingCount").and_then(|v| v.parse::<i64>().ok()).unwrap_or(0) > 0 {
+                    violations.push(ShaclViolationRecord { focus_node: n.clone(), path: Some("audit:missingRevImagingCount".into()), message: "missing diagnostic imaging receipt on review row".into() });
+                }
+                if session.get_value(&n, "audit:unverifiedHumanApprovalCount").and_then(|v| v.parse::<i64>().ok()).unwrap_or(0) > 0 {
+                    violations.push(ShaclViolationRecord { focus_node: n.clone(), path: Some("audit:unverifiedHumanApprovalCount".into()), message: "unverified human approval claim".into() });
+                }
+                if session.get_value(&n, "audit:missingPrefixCount").and_then(|v| v.parse::<i64>().ok()).unwrap_or(0) > 0 {
+                    violations.push(ShaclViolationRecord { focus_node: n, path: Some("audit:missingPrefixCount".into()), message: "missing required dossier row prefixes".into() });
                 }
             }
         }

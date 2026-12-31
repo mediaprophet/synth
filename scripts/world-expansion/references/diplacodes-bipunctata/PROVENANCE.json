@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Diplacodes bipunctata (Wandering percher)",
+  "slug": "diplacodes-bipunctata",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Joshua S. Martin \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/316292035",
+  "creator": "Joshua S. Martin",
+  "origin_uri": "https://www.inaturalist.org/observations/316292035",
+  "sha256": "395e79aca1029aad1da64281aa8081b96f381cc67482a12d76dfae1e3d5a7c75",
+  "files": [
+    {
+      "filename": "diplacodes-bipunctata-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Joshua S. Martin \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/316292035",
+      "creator": "Joshua S. Martin",
+      "origin_uri": "https://www.inaturalist.org/observations/316292035",
+      "sha256": "395e79aca1029aad1da64281aa8081b96f381cc67482a12d76dfae1e3d5a7c75",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 507323
+    }
+  ]
+}

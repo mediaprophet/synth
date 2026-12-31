@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "lamprima-aurata",
+  "scientific_name": "Lamprima aurata",
+  "vernacular_en": "Golden stag beetle",
+  "kingdom": "Animalia",
+  "packet": "TW-17",
+  "dimensions_si": {
+    "body_length_m": 0.025,
+    "body_length_m_range": [
+      0.015,
+      0.032
+    ],
+    "adult_mass_kg": 0.001,
+    "primary_extent_m": 0.025
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Zborowski, P. and Storey, R. A Field Guide to Insects in Australia; CSIRO and ABRS species accounts. Adult typical body length or wingspan for rigging.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Lamprima%20aurata",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Lamprima%20aurata"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Lamprima aurata",
+      "authorship": "Latreille, 1817",
+      "rank": "species",
+      "family": "Lucanidae",
+      "order": "Coleoptera",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/59fede41-4359-40c9-bff7-c0cbcab02440",
+      "vernacular": "Golden Stag Beetle"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

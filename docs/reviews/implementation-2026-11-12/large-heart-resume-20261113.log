@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "fixture_sha256": "208d8934507f2816aa98784486af137d1e90b2195eda36af2353ce57c08df0ea",
+  "source_bytes": 92574,
+  "hmc_sha256": "f6f62e3d9ebb438722d784d19f2ce7763a410a4be761dd73758fb60acd6e0005",
+  "receipt": "C:\\github\\synth\\production\\source-budget-20261113-092925-c4669b46\\mcp-export\\.synth\\review-completion.json",
+  "native_views": "C:\\github\\synth\\production\\source-budget-20261113-092925-c4669b46\\mcp-export-review-0",
+  "visual_acceptance": "pending inspection",
+  "commands": [
+    {
+      "name": "cli-first",
+      "returncode": 0,
+      "log": "C:\\github\\synth\\production\\source-budget-20261113-092925-c4669b46\\cli-first.log"
+    },
+    {
+      "name": "cli-repeat",
+      "returncode": 0,
+      "log": "C:\\github\\synth\\production\\source-budget-20261113-092925-c4669b46\\cli-repeat.log"
+    },
+    {
+      "name": "cli-reopen",
+      "returncode": 0,
+      "log": "C:\\github\\synth\\production\\source-budget-20261113-092925-c4669b46\\cli-reopen.log"
+    },
+    {
+      "name": "mcp",
+      "returncode": 0,
+      "log": "C:\\github\\synth\\production\\source-budget-20261113-092925-c4669b46\\mcp.log"
+    }
+  ]
+}

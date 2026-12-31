@@ -1,0 +1,12 @@
+CLI retained fixture True
+MCP contracts True
+MCP production True
+MCP unknown True
+MCP outside True
+MCP wrong_host True
+CLI/MCP identical HMC True
+Grok shared helper True
+Grok/CLI identical HMC True
+Grok JSON typed helper True
+Shared quality profile help True
+C:\github\synth\production\client-parity-20261113-122907-3d02092c

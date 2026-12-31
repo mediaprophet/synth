@@ -1,0 +1,315 @@
+{
+  "schema": "webizen.timeline-world-pass3-packets/v1",
+  "revision": 1,
+  "date": "2026-12-08",
+  "default_locale": "en-AU",
+  "status": "turnkey Grok .rhai Pass 3 swarm: 100% open-licensed iNaturalist/Wikimedia photo harvest + colour-verified cars + parent-child contiguity/anatomy repairs + webizen-epoch-corridor-navigator (#266) + Colab Queue v3 (Waves 0-3, TP-00..TP-07)",
+  "id_series": "TP",
+  "pass3_contract": "C:/github/synth/scripts/world-expansion/PASS3-CONTRACT.md",
+  "refinement_contract": "C:/github/synth/scripts/world-expansion/REFINEMENT-CONTRACT.md",
+  "base_design_contract": "C:/github/synth/scripts/world-expansion/DESIGN-CONTRACT.md",
+  "synth_binaries": {
+    "cli": "C:/github/synth/target-prod/debug/synth.exe",
+    "mcp": "C:/github/synth/target-prod/debug/synth-mcp-04123.exe",
+    "version": "0.0.41.23",
+    "morphisms_count": 1186,
+    "categories_count": 84
+  },
+  "max_active_specialists": 3,
+  "integrator_slots": 1,
+  "shared_file_owner": "tp-integrator",
+  "integrator_exclusive_paths": [
+    "C:/github/synth/scripts/world-expansion/pass3-registry.json",
+    "C:/github/synth/scripts/world-expansion/pass3-verdicts.json"
+  ],
+  "global_forbidden_paths": [
+    "C:/github/webizen-website/**",
+    "C:/github/synth/src/**",
+    "C:/github/synth/Cargo.toml",
+    "C:/github/synth/Cargo.lock",
+    "C:/github/synth/target/**",
+    "C:/github/synth/target-studio/**",
+    "C:/github/hypermedia-production/**",
+    "C:/github/qualiaDB/**",
+    "C:/github/etalon/**",
+    "C:/github/Aether/**",
+    "C:/github/anatomy/**",
+    "C:/github/eco-intent/homo-sapiens/**",
+    "C:/github/synth/scripts/world-expansion/references/buddy/**"
+  ],
+  "execution_rules": [
+    "Read PASS3-CONTRACT.md before modifying any file. Preserve 100% of the 6-layer hmc-asset-schema/v2 binary, SKL2, MRP1, EONT, GTOP, .qac, .emf, .m64, actuation.vibe, and multi-material 2048x2048 preview contracts.",
+    "Never modify references/buddy/** (hash-locked), global_forbidden_paths, or any of the 131 pre-existing non-TW repositories.",
+    "Every modified 3D asset MUST pass verify_expansion_repos.py, verify_refinement_quality.py, AND verify_pass3_polish.py (enforcing parent-child mesh contiguity min_dist <= 0.015m so zero floating parts exist, bilateral X-mirror symmetry on vehicles, and visual read_file inspection of three-quarter-view-assumed.png & turnaround.png).",
+    "Zero scripts (.py/.ps1/.js/.ts/.rs/.toml) inside C:\\github\\eco-intent\\**; zero DOM-AX-1 violations; zero Timeline.json/ChIJ/HOME/INFERRED_* leaks; zero prohibited S-word terms; zero live Colab launches; zero git commits or pushes."
+  ],
+  "waves": [
+    {
+      "id": "Wave 0",
+      "wave_index": 0,
+      "title": "Contiguity/Symmetry/Photo-Hue Verifier & Full 185+ Open-Licensed iNaturalist/Wikimedia Photo Harvest",
+      "parallel_packets": ["TP-00", "TP-01"],
+      "sequential_packets": []
+    },
+    {
+      "id": "Wave 1",
+      "wave_index": 1,
+      "title": "Surgical Mesh & Anatomy Repairs Batch A: Buddy, 4 Personal Vehicles, Echidna, Macropods & Raptors/Waterbirds",
+      "parallel_packets": ["TP-02", "TP-03", "TP-04"],
+      "sequential_packets": []
+    },
+    {
+      "id": "Wave 2",
+      "wave_index": 2,
+      "title": "Surgical Mesh Repairs Batch B (Herps, Ghost Fungus, Wildflowers) & 2013-2026 Epoch/Story-Capsule Navigator (#266)",
+      "parallel_packets": ["TP-05", "TP-06"],
+      "sequential_packets": []
+    },
+    {
+      "id": "Wave 3",
+      "wave_index": 3,
+      "title": "Turnkey `colab-enrichment-queue.json` v3 (Real Photo Plates + Colour-Matched Cars) & Full 266-Repo Gate",
+      "parallel_packets": [],
+      "sequential_packets": ["TP-07"]
+    }
+  ],
+  "packets": [
+    {
+      "id": "TP-00",
+      "wave": 0,
+      "title": "Parent-Child 3D Contiguity, Bilateral Vehicle Symmetry & Reference-Photo Paint-Hue Verifier (`verify_pass3_polish.py`)",
+      "owned_paths": [
+        "C:/github/synth/scripts/world-expansion/verify_pass3_polish.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/pass3-registry.json"
+      ],
+      "scope": "Write verify_pass3_polish.py (--slugs / --all-repos / --check-references / --self-test): (1) parses sweep_assembly_profile parts and hypermedia.manifold.loft vertex coordinates in source/<slug>.vibe and enforces parent-child 3D contiguity (every child part's vertex cloud must come within <= 0.015 m or <= 3% of model primary_extent of its parent part's vertex cloud — catching floating mushroom caps, detached lizard legs, tail-root gaps, floating swan discs, and protruding window shards); (2) on the 4 personal vehicles, verifies bilateral _l / _r part symmetry (matching Y and Z bounds within 1e-3 m and mirrored X bounds within车身 envelope) and verifies Buddy's tongue does not protrude > 0.015 m past the lower jaw tip; (3) in --check-references mode, verifies references/buddy/ hashes are untouched, checks every references/<slug>/PROVENANCE.json has an allowed SPDX license (CC0-1.0, CC-BY-4.0, CC-BY-SA-4.0, LicenseRef-Public-Domain) + matching SHA-256, and runs an RGB paint-hue check on peugeot-306-cabriolet-red (must contain red-dominant vehicle pixels R > 1.32*G and R > 1.32*B, rejecting yellow!) and audi-a4-avant-2009-silver (neutral metallic silver luminance, rejecting pure white!).",
+      "acceptance": [
+        "python C:\\github\\synth\\scripts\\world-expansion\\verify_pass3_polish.py --self-test exits 0 (proving negative fixtures catch a floating mushroom cap, an asymmetrical protruding car window, and a yellow 306 photo)"
+      ]
+    },
+    {
+      "id": "TP-01",
+      "wave": 0,
+      "title": "Full 136-Species iNaturalist/Wikimedia Open-Licensed Photo Harvest, 47 Landmarks & Colour-Matched Red 306 / Silver A4",
+      "owned_paths": [
+        "C:/github/synth/scripts/world-expansion/fetch_wikimedia_cc_references.py",
+        "C:/github/synth/scripts/world-expansion/references/**"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/pass3-registry.json"
+      ],
+      "scope": "NEVER open or modify references/buddy/**, and keep the already-good references/subaru-liberty-wagon-1996-white/ and references/volvo-xc70-2006-grey/ intact! Upgrade fetch_wikimedia_cc_references.py to dynamically harvest open-licensed (CC0-1.0, CC-BY-4.0, CC-BY-SA-4.0, Public Domain — zero -NC/-ND!) photographs + PROVENANCE.json for: (1) ALL 136 wild Australian species in work-packets.json (Waves 6-9: 32 arthropods, 34 birds, 42 mammals/whales/herps/fishes, 28 trees/palms/wildflowers/fungi) by querying the iNaturalist API (https://api.inaturalist.org/v1/observations?taxon_name=<Scientific+Binomial>&photos=true&photo_license=cc0,cc-by,cc-by-sa&quality_grade=research&per_page=15) AND Wikimedia Commons API with polite pacing/retries; (2) ALL 47 Canberra & Interstate landmarks/bridges/tram (Waves 2-3) via Wikimedia Commons search/categories; (3) REPLACE references/peugeot-306-cabriolet-red/ with an actual RED Peugeot 306 Cabriolet open-licensed Wikimedia Commons photo (inspect with read_file to confirm it is RED, not yellow!), and REPLACE references/audi-a4-avant-2009-silver/ with an actual SILVER Audi A4 B8 Avant open-licensed Wikimedia Commons photo (inspect with read_file to confirm metallic silver, not white!).",
+      "acceptance": [
+        "read_file inspection of references/peugeot-306-cabriolet-red/*.jpg confirms a RED Peugeot 306 Cabriolet and references/audi-a4-avant-2009-silver/*.jpg confirms a SILVER Audi A4 B8 Avant",
+        ">= 125 of the 136 wild Australian species and >= 35 of the 47 landmarks have verified open-licensed photographs + PROVENANCE.json on disk under references/<slug>/, and references/buddy/ remains byte-identical"
+      ]
+    },
+    {
+      "id": "TP-02",
+      "wave": 1,
+      "title": "Hero Companion Buddy & 4 Personal Era Vehicles Surgical Coordinate, Symmetry & Coachwork Polish",
+      "owned_paths": [
+        "C:/github/eco-intent/canis-lupus-familiaris-border-collie/**",
+        "C:/github/poiesis/peugeot-306-cabriolet-red/**",
+        "C:/github/poiesis/subaru-liberty-wagon-1996-white/**",
+        "C:/github/poiesis/volvo-xc70-2006-grey/**",
+        "C:/github/poiesis/audi-a4-avant-2009-silver/**",
+        "C:/github/synth/scripts/world-expansion/gen_tr01_buddy_sculpt.py",
+        "C:/github/synth/scripts/world-expansion/gen_tr02_vehicles_a.py",
+        "C:/github/synth/scripts/world-expansion/gen_tr03_vehicles_b.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/pass3-registry.json"
+      ],
+      "scope": "Fix every visual coordinate defect caught in Pass 2 on Buddy and the 4 personal cars while preserving all SKL2/MRP1/EONT/GTOP/.qac/actuation.vibe contracts: (1) Buddy (canis-lupus-familiaris-border-collie): retract the pink tongue inside the lower jaw with only a subtle 8mm happy pant tip at the incisors (delete the 14cm plank sticking out past his chin!), and move the caudal tail root 22mm forward into the posterior pelvis so side-view turnaround.png has zero rump-to-tail air gap; (2) volvo-xc70-2006-grey & audi-a4-avant-2009-silver: fix the right-side blue side-window glass & stray front-fender rod coordinate bug so _l and _r side windows sit symmetrically flush inside the A/B/C/D-pillar door frames (zero protruding blue shards!), and brighten volvo-xc70-2006-grey body paint slightly to authentic charcoal-slate metallic [0.30, 0.32, 0.35] so it contrasts clearly against the matte-black [0.08, 0.08, 0.09] Cross Country wheel-arch cladding; (3) peugeot-306-cabriolet-red & subaru-liberty-wagon-1996-white: widen the front hood/fender planform all the way to the front headlamps/bumper (half-width 0.78..0.84m — eliminate the pointed narrow nose!), seat the hinged doors flush into the sill/quarter line, and on subaru-liberty-wagon-1996-white enclose the white C-pillar, D-pillar, and rear quarter-panel wagon bodywork around the cargo glass. Re-render 2048x2048 multi-material previews and inspect ALL 5 assets' three-quarter-view-assumed.png & turnaround.png with read_file!",
+      "acceptance": [
+        "read_file inspection of three-quarter-view-assumed.png and turnaround.png for Buddy and all 4 cars confirms: retracted natural tongue & seamless tail root on Buddy; zero protruding right-side glass shards on XC70 & A4 Avant; wide Pininfarina/Subaru front ends & enclosed wagon C/D-pillars on 306 & Liberty",
+        "verify_expansion_repos.py, verify_refinement_quality.py, and verify_pass3_polish.py exit 0 across all 5 slugs"
+      ]
+    },
+    {
+      "id": "TP-03",
+      "wave": 1,
+      "title": "Australian Mammals Rebuild Polish — Monotreme Echidna & Exemplar-Cloned Macropods (`TW-22` & `TW-23` 22 Slugs)",
+      "owned_paths": [
+        "C:/github/eco-intent/tachyglossus-aculeatus/**",
+        "C:/github/eco-intent/trichosurus-vulpecula/**",
+        "C:/github/eco-intent/pseudocheirus-peregrinus/**",
+        "C:/github/eco-intent/petaurus-breviceps/**",
+        "C:/github/eco-intent/petauroides-volans/**",
+        "C:/github/eco-intent/dasyurus-maculatus/**",
+        "C:/github/eco-intent/antechinus-agilis/**",
+        "C:/github/eco-intent/perameles-nasuta/**",
+        "C:/github/eco-intent/hydromys-chrysogaster/**",
+        "C:/github/eco-intent/pteropus-poliocephalus/**",
+        "C:/github/eco-intent/pteropus-conspicillatus/**",
+        "C:/github/eco-intent/notamacropus-rufogriseus/**",
+        "C:/github/eco-intent/osphranter-rufus/**",
+        "C:/github/eco-intent/dendrolagus-lumholtzi/**",
+        "C:/github/eco-intent/thylogale-thetis/**",
+        "C:/github/eco-intent/setonix-brachyurus/**",
+        "C:/github/eco-intent/notamacropus-irma/**",
+        "C:/github/eco-intent/chalinolobus-gouldii/**",
+        "C:/github/eco-intent/canis-dingo/**",
+        "C:/github/eco-intent/eubalaena-australis/**",
+        "C:/github/eco-intent/megaptera-novaeangliae/**",
+        "C:/github/eco-intent/tursiops-aduncus/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw22_marsupials_monotreme_chiroptera.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw23_macropods_cetaceans.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/pass3-registry.json"
+      ],
+      "scope": "Fix the mammal anatomy defects caught in Pass 2: (1) Short-beaked Echidna (tachyglossus-aculeatus): DELETE the bright magenta-pink bunny ears (echidnas have NO external ear pinnae!), delete the white balloon belly and jagged sawtooth legs; sculpt a low-slung dark-umber furred oval body [0.22, 0.15, 0.10] with flush dark-brown underbelly, smooth stout digging limbs + 5 spatulate claws at y=0, small dark eyes flush at the base of the slender dark-keratinous snout [0.16, 0.13, 0.12], and >=130 tapered cream-shaft / black-tipped spines radiating naturally across the dorsal and lateral mantle; (2) Macropods (notamacropus-rufogriseus, osphranter-rufus, thylogale-thetis, setonix-brachyurus, notamacropus-irma, dendrolagus-lumholtzi): read C:\\github\\eco-intent\\macropus-giganteus\\source\\macropus-giganteus.vibe directly and adapt its exact sculpted head, muzzle, ear, axial torso, muscular thigh, syndactylous hind pes, and grounded tail proportions scaled to each species' trait-cache SI dimensions & diagnostic coat colours (DELETE the 35cm cylindrical Pinocchio tube snouts and stick thighs!); (3) check all remaining TW-22 & TW-23 species (Possums, Gliders, Quoll, Rakali, Flying-foxes, Dingo, Whales, Dolphin) for 100% parent-child contiguity (<= 0.015m) and smooth limb joins. Re-render 2048x2048 previews and inspect with read_file!",
+      "acceptance": [
+        "read_file inspection of tachyglossus-aculeatus, notamacropus-rufogriseus, osphranter-rufus, setonix-brachyurus, canis-dingo & megaptera-novaeangliae three-quarter-view-assumed.png confirms earless natural Echidna spine dome and macropus-giganteus-grade sculpted kangaroos/wallabies/quokka",
+        "verify_expansion_repos.py, verify_refinement_quality.py, and verify_pass3_polish.py exit 0 across all 22 slugs"
+      ]
+    },
+    {
+      "id": "TP-04",
+      "wave": 1,
+      "title": "Australian Birds Feathered Wing-Chord & Waterbird Contiguity Polish (`TW-19..21` 34 Slugs)",
+      "owned_paths": [
+        "C:/github/eco-intent/callocephalon-fimbriatum/**",
+        "C:/github/eco-intent/platycercus-elegans/**",
+        "C:/github/eco-intent/platycercus-eximius/**",
+        "C:/github/eco-intent/cacatua-galerita/**",
+        "C:/github/eco-intent/eolophus-roseicapilla/**",
+        "C:/github/eco-intent/cacatua-leadbeateri/**",
+        "C:/github/eco-intent/trichoglossus-moluccanus/**",
+        "C:/github/eco-intent/alisterus-scapularis/**",
+        "C:/github/eco-intent/calyptorhynchus-banksii/**",
+        "C:/github/eco-intent/zanda-funerea/**",
+        "C:/github/eco-intent/melopsittacus-undulatus/**",
+        "C:/github/eco-intent/gymnorhina-tibicen/**",
+        "C:/github/eco-intent/malurus-cyaneus/**",
+        "C:/github/eco-intent/menura-novaehollandiae/**",
+        "C:/github/eco-intent/strepera-graculina/**",
+        "C:/github/eco-intent/rhipidura-leucophrys/**",
+        "C:/github/eco-intent/grallina-cyanoleuca/**",
+        "C:/github/eco-intent/eopsaltria-australis/**",
+        "C:/github/eco-intent/podargus-strigoides/**",
+        "C:/github/eco-intent/aquila-audax/**",
+        "C:/github/eco-intent/casuarius-casuarius/**",
+        "C:/github/eco-intent/alectura-lathami/**",
+        "C:/github/eco-intent/ptilinopus-magnificus/**",
+        "C:/github/eco-intent/cygnus-atratus/**",
+        "C:/github/eco-intent/chenonetta-jubata/**",
+        "C:/github/eco-intent/anas-superciliosa/**",
+        "C:/github/eco-intent/vanellus-miles/**",
+        "C:/github/eco-intent/pelecanus-conspicillatus/**",
+        "C:/github/eco-intent/threskiornis-molucca/**",
+        "C:/github/eco-intent/antigone-rubicunda/**",
+        "C:/github/eco-intent/platalea-regia/**",
+        "C:/github/eco-intent/pandion-cristatus/**",
+        "C:/github/eco-intent/ceyx-azureus/**",
+        "C:/github/eco-intent/eudyptula-minor/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw19_psittaciformes.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw20_passerines_raptors_ratites.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw21_waterbirds.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/pass3-registry.json"
+      ],
+      "scope": "Fix the avian wing-chord and dorsal-disc glitches caught in Pass 2 across TW-19..21: (1) aquila-audax (Wedge-tailed Eagle), pandion-cristatus (Eastern Osprey), and any spread-wing bird: replace thin bare stick-arms with full continuous cambered feathered wing surfaces (overlapping covert mantle + broad secondary feather fan + slotted fingered primary blades spanning the full chord from shoulder to wingtip!) + broad diamond wedge tail on aquila-audax; (2) cygnus-atratus (Black Swan): DELETE the flat horizontal white pancake disc sitting on its back — sculpt ruffled charcoal-black tertial wing curls along the back with subtle tucked white primary tips showing naturally at the posterior wing fold, plus white subterminal bar near the tip of the crimson bill (not a grey block floating on top of the bill!); (3) verify parent-child contiguity (<= 0.015m) across all 34 birds (beaks, wattles, crests, wings, legs, talons). Re-render 2048x2048 previews and inspect with read_file!",
+      "acceptance": [
+        "read_file inspection of aquila-audax, pandion-cristatus, cygnus-atratus, pelecanus-conspicillatus, menura-novaehollandiae & trichoglossus-moluccanus three-quarter-view-assumed.png confirms full feathered Eagle/Osprey wings and clean Black Swan back without a white pancake disc",
+        "verify_expansion_repos.py, verify_refinement_quality.py, and verify_pass3_polish.py exit 0 across all 34 bird slugs"
+      ]
+    },
+    {
+      "id": "TP-05",
+      "wave": 2,
+      "title": "Herps Hip-Contiguity, Ghost Fungus Underside-Gill/Stipe & Waratah Foliage Repair (`TW-24` & `TW-27` 28 Slugs)",
+      "owned_paths": [
+        "C:/github/eco-intent/intellagama-lesueurii/**",
+        "C:/github/eco-intent/tiliqua-scincoides/**",
+        "C:/github/eco-intent/tiliqua-rugosa/**",
+        "C:/github/eco-intent/egernia-cunninghami/**",
+        "C:/github/eco-intent/lophosaurus-boydii/**",
+        "C:/github/eco-intent/chlamydosaurus-kingii/**",
+        "C:/github/eco-intent/morelia-spilota/**",
+        "C:/github/eco-intent/pseudechis-porphyriacus/**",
+        "C:/github/eco-intent/crocodylus-porosus/**",
+        "C:/github/eco-intent/chelonia-mydas/**",
+        "C:/github/eco-intent/chelodina-longicollis/**",
+        "C:/github/eco-intent/pseudophryne-corroboree/**",
+        "C:/github/eco-intent/ranoidea-caerulea/**",
+        "C:/github/eco-intent/limnodynastes-dumerilii/**",
+        "C:/github/eco-intent/litoria-peronii/**",
+        "C:/github/eco-intent/limnodynastes-peronii/**",
+        "C:/github/eco-intent/maccullochella-peelii/**",
+        "C:/github/eco-intent/macquaria-australasica/**",
+        "C:/github/eco-intent/lates-calcarifer/**",
+        "C:/github/eco-intent/neoceratodus-forsteri/**",
+        "C:/github/eco-intent/wahlenbergia-gloriosa/**",
+        "C:/github/eco-intent/telopea-speciosissima/**",
+        "C:/github/eco-intent/swainsona-formosa/**",
+        "C:/github/eco-intent/nuytsia-floribunda/**",
+        "C:/github/eco-intent/doryanthes-excelsa/**",
+        "C:/github/eco-intent/pterostylis-nutans/**",
+        "C:/github/eco-intent/omphalotus-nidiformis/**",
+        "C:/github/eco-intent/mycena-interrupta/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw24_herps_fishes.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw27_wildflowers_fungi.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/pass3-registry.json"
+      ],
+      "scope": "Fix every contiguity & orientation defect caught in TW-24 and TW-27: (1) chlamydosaurus-kingii & all quadruped lizards/croc/turtles/frogs: root every forelimb shoulder and hindlimb hip 15mm INSIDE the lateral pectoral/pelvic body wall (ZERO floating detached hind legs!) and replace bright cyan eyes on chlamydosaurus-kingii with natural warm amber-gold/black pupil eyes; (2) omphalotus-nidiformis (Bioluminescent Ghost Fungus) & mycena-interrupta (Pixie's Parasol): give EVERY outer and inner mushroom cap its own curved stipe rooted continuously into the basal cluster/substrate (ZERO floating detached mushroom caps!), and position all >=28 decurrent glowing green (omphalotus) / cyan (mycena) gill lamellae strictly UNDERNEATH the concave underside of each cap (max gill Y strictly below cap upper epidermis — ZERO green tubes poking through the top of the cap!); (3) telopea-speciosissima (NSW Waratah) & wildflowers: clothe the bare brown Waratah stems with 20+ serrated dark-green obovate leathery stem leaves beneath the crimson bracts and flower domes. Re-render 2048x2048 previews and inspect with read_file!",
+      "acceptance": [
+        "read_file inspection of chlamydosaurus-kingii, omphalotus-nidiformis, mycena-interrupta & telopea-speciosissima three-quarter-view-assumed.png confirms attached lizard hips, stipe-connected mushroom caps with glowing gills strictly underneath, and leafy Waratah stems",
+        "verify_expansion_repos.py, verify_refinement_quality.py, and verify_pass3_polish.py exit 0 across all 28 slugs"
+      ]
+    },
+    {
+      "id": "TP-06",
+      "wave": 2,
+      "title": "Standalone `2013–2026` Epoch Sundial, Corridor Router & Story-Capsule Navigator (`poiesis/webizen-epoch-corridor-navigator`)",
+      "owned_paths": [
+        "C:/github/poiesis/webizen-epoch-corridor-navigator/**",
+        "C:/github/synth/scripts/world-expansion/gen_tp06_epoch_story_navigator.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/pass3-registry.json"
+      ],
+      "scope": "Create standalone repository #266 at C:\\github\\poiesis\\webizen-epoch-corridor-navigator\\ (strict 6-layer hmc-asset-schema/v2, >=14,000 tris, multi-material 2048x2048 previews, <24 MiB .hmc): (1) 3D Architectural Embodiment: Canberra limestone, weathered bronze & brushed-brass Epoch Sundial & Continental Route Wayfinder Plinth (octagonal stepped granite base at y=0.0m, sculpted limestone pedestal, rotating 2013-2026 bronze concentric year-ring dial + compass gnomon arm +relief-map table + hinged Story-Capsule Solid-pod reader cradle, SKL2 dial/gnomon/cradle rig, MRP1 ActiveEpochMeridianGlow morphs, EONT triggers trigger_select_epoch_year_2013_2026, trigger_bind_era_vehicle_and_buddy, trigger_route_highway_to_showground, trigger_mount_w3c_email_story_capsule, GTOP sockets including poiesis:hasPlantingSocket, harmonic brass .qac chime, and source/actuation.vibe implementing temporal year selection & Story Capsule socket dispatch); (2) Semantic World-Routing & Story-Capsule Ontology (ontology/artefact.n3 + ontology/epochs-and-corridors.n3 + ontology/shapes.shacl.ttl compiled to dist/artefact.q42, dist/index.q42 & dist/epochs-and-corridors.q42): maps HistoricalEpochClock (2013..2026), links the 4 personal era vehicles + Buddy, connects all 7 Biomes, 22 Single-Highway Corridors, 27 Showgrounds/Precincts & 47 Canberra/Interstate Landmarks into a queryable topological route graph, and defines the W3C/Email Story Capsule RDF vocabulary (story:StoryCapsule, story:w3cListArchiveURI, story:standardsWorkingGroup, story:civicsMilestone, story:epochYear, story:anchoredAtRepoSlug, story:anchoredAtGtopSocket) with ZERO private Timeline.json/ChIJ/HOME/INFERRED_* data.",
+      "acceptance": [
+        "read_file inspection of previews/three-quarter-view-assumed.png and turnaround.png confirms a sculpted multi-material limestone-and-brass Epoch Sundial & Wayfinder Plinth grounded at y=0.0m",
+        "dist/epochs-and-corridors.q42 compiles cleanly via synth.exe compile, and verify_expansion_repos.py / verify_refinement_quality.py / verify_pass3_polish.py exit 0 on webizen-epoch-corridor-navigator"
+      ]
+    },
+    {
+      "id": "TP-07",
+      "wave": 3,
+      "title": "Turnkey `colab-enrichment-queue.json` v3 (Full Open-Licensed Photo Wiring) & 266-Repository Final Gate",
+      "owned_paths": [
+        "C:/github/synth/scripts/world-expansion/work-packets.json",
+        "C:/github/synth/scripts/world-expansion/refinement-packets.json",
+        "C:/github/synth/scripts/world-expansion/build_colab_and_plenum_queues.py",
+        "C:/github/synth/scripts/world-expansion/stage_colab_arguments.py",
+        "C:/github/synth/scripts/world-expansion/colab-enrichment-queue.json",
+        "C:/github/synth/scripts/world-expansion/colab-argument-staging-receipt.json",
+        "C:/github/synth/scripts/world-expansion/plenum-zone-staging.json",
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json",
+        "C:/github/synth/scripts/world-expansion/FLEET-EXPANSION-REPORT.md",
+        "C:/github/synth/scripts/world-expansion/bundles/**",
+        "C:/github/synth/scripts/world-expansion/mesh-exports/**"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/pass3-registry.json",
+        "C:/github/synth/scripts/world-expansion/pass3-verdicts.json"
+      ],
+      "scope": "Register webizen-epoch-corridor-navigator as expansion repo #266 (115 poiesis + 151 eco-intent = 266 standalone expansion repos), re-export updated .obj meshes into mesh-exports/, re-bundle both Profile B national .q42/.qar source zips (now including dist/epochs-and-corridors.q42!), and emit colab-enrichment-queue.json v3 (schema: 'webizen.colab-enrichment-queue/v3', launched: false) wiring ALL newly harvested open-licensed iNaturalist & Wikimedia Commons photographs from TP-01 (including the colour-verified RED Peugeot 306 Cabriolet and SILVER 2009 Audi A4 B8 Avant!) across TRELLIS.2 + UniRig (Buddy + wild fauna/fungi/flora) and Hunyuan3D shape_and_pbr + PartCrafter + UniRig (4 personal vehicles + landmarks/showgrounds + epoch wayfinder). Run verify_expansion_repos.py --all-waves, verify_refinement_quality.py --all-waves, AND verify_pass3_polish.py --check-references across all 266 repositories, and update FLEET-EXPANSION-REPORT.md with exact photo-plate vs fallback counts and SHA-256 digests.",
+      "acceptance": [
+        "verify_expansion_repos.py --all-waves exits 0 (266/266 PASS)",
+        "verify_refinement_quality.py --all-waves exits 0 (266/266 PASS)",
+        "verify_pass3_polish.py --check-references exits 0 (Buddy hashes intact, red 306 & silver A4 hue checks pass, >=160 open-licensed photo folders verified, 0 contiguity/symmetry failures across repaired cohorts)",
+        "colab-enrichment-queue.json validates as webizen.colab-enrichment-queue/v3 with launched=false and 0 missing file paths"
+      ]
+    }
+  ]
+}

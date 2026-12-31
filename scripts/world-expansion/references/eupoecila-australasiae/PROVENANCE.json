@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Eupoecila australasiae (Fiddler beetle)",
+  "slug": "eupoecila-australasiae",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Isaiah Findley \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/336010371",
+  "creator": "Isaiah Findley",
+  "origin_uri": "https://www.inaturalist.org/observations/336010371",
+  "sha256": "cb04290a6a40a840c56f40e8a8743dc853765661a50180895145f012a163aad0",
+  "files": [
+    {
+      "filename": "eupoecila-australasiae-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Isaiah Findley \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/336010371",
+      "creator": "Isaiah Findley",
+      "origin_uri": "https://www.inaturalist.org/observations/336010371",
+      "sha256": "cb04290a6a40a840c56f40e8a8743dc853765661a50180895145f012a163aad0",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 741750
+    }
+  ]
+}

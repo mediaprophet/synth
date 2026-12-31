@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Casuarina cunninghamiana (River oak)",
+  "slug": "casuarina-cunninghamiana",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Jean-Paul Boerekamps \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/127532924",
+  "creator": "Jean-Paul Boerekamps",
+  "origin_uri": "https://www.inaturalist.org/observations/127532924",
+  "sha256": "d322bb68c3d38d5a1ae98ce57ab23974f05f124439594da7988ef6aad2604fc2",
+  "files": [
+    {
+      "filename": "casuarina-cunninghamiana-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Jean-Paul Boerekamps \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/127532924",
+      "creator": "Jean-Paul Boerekamps",
+      "origin_uri": "https://www.inaturalist.org/observations/127532924",
+      "sha256": "d322bb68c3d38d5a1ae98ce57ab23974f05f124439594da7988ef6aad2604fc2",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 292242
+    }
+  ]
+}

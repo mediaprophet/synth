@@ -1,0 +1,43 @@
+   Compiling naga v0.0.2 (C:\github\etalon\naga)
+   Compiling windows v0.62.2
+   Compiling glutin_wgl_sys v0.6.1
+   Compiling parking_lot v0.12.5
+   Compiling libc v0.2.191
+   Compiling ash v0.38.0+1.3.281
+   Compiling etalon-hal v0.0.2 (C:\github\etalon\etalon-hal)
+   Compiling pkg-config v0.3.34
+   Compiling presser v0.3.1
+   Compiling gpu-allocator v0.28.0
+   Compiling zstd-sys v2.1.2+zstd.1.5.7
+   Compiling khronos-egl v6.0.0
+   Compiling etalon-sync v0.0.2 (C:\github\etalon\etalon-sync)
+   Compiling etalon-naga-bridge v0.0.2 (C:\github\etalon\etalon-naga-bridge)
+   Compiling ordered-float v5.4.0
+   Compiling profiling v1.0.18
+   Compiling range-alloc v0.1.5
+   Compiling renderdoc-sys v1.1.0
+   Compiling glow v0.18.0
+   Compiling etalon-core v0.0.2 (C:\github\etalon\etalon-core)
+   Compiling litrs v1.0.0
+   Compiling document-features v0.2.12
+   Compiling etalon-core-deps-windows v0.0.2 (C:\github\etalon\etalon-core\platform-deps\windows)
+   Compiling etalon v0.0.2 (C:\github\etalon\etalon)
+   Compiling zstd-safe v7.4.0
+   Compiling crc32fast v1.5.2
+   Compiling simd-adler32 v0.3.10
+   Compiling adler2 v2.0.1
+   Compiling miniz_oxide v0.9.1
+   Compiling flate2 v1.1.10
+   Compiling etalon-wasm v0.0.2 (C:\github\etalon\crates\etalon-wasm)
+   Compiling zstd v0.13.4
+   Compiling etalon-render v0.0.2 (C:\github\etalon\crates\etalon-render)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7m 31s
+     Running unittests src\lib.rs (C:/github/synth/target-etalon-gpu-review\debug\deps\etalon_render-73b190123dc24d39.exe)
+
+running 3 tests
+test shadow_math::receiver::tests::receiver_plane_singular_grazing_and_nonfinite_inputs_have_bounded_fallback ... ok
+test shadow_math::receiver::tests::receiver_plane_pcf_lights_sloped_receivers_but_keeps_nearby_caster_shadows ... ok
+test shadow_math::receiver::tests::mesh_receiver_derivatives_and_cascades_validate_as_one_production_shader ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 551 filtered out; finished in 0.09s
+

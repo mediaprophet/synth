@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Volvo XC70 P2",
+  "slug": "volvo-xc70-2006-grey",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Ethan Llamas \u2014 Graphite Gray Metallic Volvo XC70 P2 Cross Country 2.5T AWD. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Volvo_XC70_P2_Cross_Country_2.5T_AWD_Graphite_Gray_Metallic_01.jpg",
+  "creator": "Ethan Llamas",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Volvo_XC70_P2_Cross_Country_2.5T_AWD_Graphite_Gray_Metallic_01.jpg",
+  "sha256": "94559839693158adeed7b3340954c5307ebfe73c37d5c899578b466ced204443",
+  "files": [
+    {
+      "filename": "volvo-xc70-2006-grey-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Ethan Llamas \u2014 Graphite Gray Metallic Volvo XC70 P2 Cross Country 2.5T AWD. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Volvo_XC70_P2_Cross_Country_2.5T_AWD_Graphite_Gray_Metallic_01.jpg",
+      "creator": "Ethan Llamas",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Volvo_XC70_P2_Cross_Country_2.5T_AWD_Graphite_Gray_Metallic_01.jpg",
+      "sha256": "94559839693158adeed7b3340954c5307ebfe73c37d5c899578b466ced204443",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 406584
+    }
+  ]
+}

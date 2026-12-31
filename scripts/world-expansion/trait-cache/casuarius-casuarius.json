@@ -1,0 +1,41 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "casuarius-casuarius",
+  "scientific_name": "Casuarius casuarius",
+  "vernacular_en": "Southern cassowary",
+  "kingdom": "Animalia",
+  "packet": "TW-20",
+  "dimensions_si": {
+    "standing_height_m": 1.6,
+    "adult_body_length_m": 1.5,
+    "adult_mass_kg": 44.0,
+    "adult_mass_kg_range": [
+      29.0,
+      70.0
+    ],
+    "primary_extent_m": 1.6
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Pizzey, G. and Knight, F. The Field Guide to the Birds of Australia; Menkhorst, P. et al. The Australian Bird Guide. Adult typical length, wingspan, and mass. Concordant with AVONET morphometric class, not a raw AVONET row download.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Casuarius%20casuarius",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Casuarius%20casuarius"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Casuarius casuarius",
+      "authorship": "(Linnaeus, 1758)",
+      "rank": "species",
+      "family": "Casuariidae",
+      "order": "Struthioniformes",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/5fc1b9fe-ccdd-4c3a-adfc-6f6e5c5c396b",
+      "vernacular": "Southern Cassowary"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

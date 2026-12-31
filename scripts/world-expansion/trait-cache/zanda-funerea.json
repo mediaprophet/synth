@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "zanda-funerea",
+  "scientific_name": "Zanda funerea",
+  "vernacular_en": "Yellow-tailed black-cockatoo",
+  "kingdom": "Animalia",
+  "packet": "TW-19",
+  "dimensions_si": {
+    "adult_body_length_m": 0.62,
+    "wingspan_m": 1.1,
+    "adult_mass_kg": 0.8,
+    "primary_extent_m": 0.62
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Pizzey, G. and Knight, F. The Field Guide to the Birds of Australia; Menkhorst, P. et al. The Australian Bird Guide. Adult typical length, wingspan, and mass. Concordant with AVONET morphometric class, not a raw AVONET row download.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Zanda%20funerea",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Zanda%20funerea"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Zanda funerea",
+      "authorship": "(Shaw, 1794)",
+      "rank": "species",
+      "family": "Cacatuidae",
+      "order": "Psittaciformes",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/145b081d-eca7-4d9b-9171-b97e2d061536",
+      "vernacular": "Yellow-tailed Black-cockatoo"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

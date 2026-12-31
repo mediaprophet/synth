@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Vanellus miles (Masked lapwing)",
+  "slug": "vanellus-miles",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Philipp Hoenle \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/189947280",
+  "creator": "Philipp Hoenle",
+  "origin_uri": "https://www.inaturalist.org/observations/189947280",
+  "sha256": "a9f3f6b451064fa19085a4426fed466f40f354e50fb1757a40854c543b36057e",
+  "files": [
+    {
+      "filename": "vanellus-miles-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Philipp Hoenle \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/189947280",
+      "creator": "Philipp Hoenle",
+      "origin_uri": "https://www.inaturalist.org/observations/189947280",
+      "sha256": "a9f3f6b451064fa19085a4426fed466f40f354e50fb1757a40854c543b36057e",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 865444
+    }
+  ]
+}

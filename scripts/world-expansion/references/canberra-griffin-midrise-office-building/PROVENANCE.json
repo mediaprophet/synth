@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Canberra Civic office building",
+  "slug": "canberra-griffin-midrise-office-building",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "-wuppertaler \u2014 In Canberra Central, Canberra, Australian Capital Territory, Australien.. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:AUS_Canberra,_Central,_London_Circuit_005.jpg",
+  "creator": "-wuppertaler",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:AUS_Canberra,_Central,_London_Circuit_005.jpg",
+  "sha256": "4784f78a1e3020889e93e898642c29da27724a9dee1069efaa9fb3f4e63be538",
+  "files": [
+    {
+      "filename": "canberra-griffin-midrise-office-building-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "-wuppertaler \u2014 In Canberra Central, Canberra, Australian Capital Territory, Australien.. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:AUS_Canberra,_Central,_London_Circuit_005.jpg",
+      "creator": "-wuppertaler",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:AUS_Canberra,_Central,_London_Circuit_005.jpg",
+      "sha256": "4784f78a1e3020889e93e898642c29da27724a9dee1069efaa9fb3f4e63be538",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 514274
+    }
+  ]
+}

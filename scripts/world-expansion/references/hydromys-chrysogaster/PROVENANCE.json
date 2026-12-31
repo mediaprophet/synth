@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Hydromys chrysogaster (Rakali)",
+  "slug": "hydromys-chrysogaster",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Damo O \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/40314817",
+  "creator": "Damo O",
+  "origin_uri": "https://www.inaturalist.org/observations/40314817",
+  "sha256": "6d50ad415b53c9e043e36dd224a13ee7055befc9b164ae85706002e07afa38a9",
+  "files": [
+    {
+      "filename": "hydromys-chrysogaster-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Damo O \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/40314817",
+      "creator": "Damo O",
+      "origin_uri": "https://www.inaturalist.org/observations/40314817",
+      "sha256": "6d50ad415b53c9e043e36dd224a13ee7055befc9b164ae85706002e07afa38a9",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 117487
+    }
+  ]
+}

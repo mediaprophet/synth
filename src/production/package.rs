@@ -80,6 +80,10 @@ fn build_envelope(
     entry_selectors: bool,
     toc_capability_meta: bool,
 ) -> Result<Vec<u8>, String> {
+    let input_digests: Vec<[u8; 32]> = inputs
+        .iter()
+        .map(|r| Sha256::digest(&r.bytes).into())
+        .collect();
     let manifest = Manifest {
         schema: SCHEMA.into(),
         producer: producer.id().into(),
@@ -87,10 +91,11 @@ fn build_envelope(
         sources: sources.to_vec(),
         inputs: inputs
             .iter()
-            .map(|r| Entry {
+            .zip(input_digests.iter())
+            .map(|(r, d)| Entry {
                 key: r.key.clone(),
                 kind: r.kind.clone(),
-                sha256: digest(&r.bytes),
+                sha256: d.iter().map(|b| format!("{b:02x}")).collect(),
             })
             .collect(),
     };
@@ -145,9 +150,13 @@ fn build_envelope(
     let resources = inputs.iter().map(|resource| ("inputs", resource))
         .chain(outputs.iter().map(|resource| ("outputs", resource)));
     for (index, (prefix, resource)) in resources.enumerate() {
-        let content_digest = Sha256::digest(&resource.bytes);
-        let content_iri = format!("urn:sha256:{content_digest:x}");
-        let content_digest: [u8; 32] = content_digest.into();
+        let content_digest: [u8; 32] = if index < input_digests.len() {
+            input_digests[index]
+        } else {
+            Sha256::digest(&resource.bytes).into()
+        };
+        let content_hex: String = content_digest.iter().map(|b| format!("{b:02x}")).collect();
+        let content_iri = format!("urn:sha256:{content_hex}");
         let spatial = spatial_entries.remove(&index);
         let iri = spatial.as_ref().map_or(content_iri.as_str(), |meta| meta.root_entity_iri.as_str());
         semantic_model = semantic_model

@@ -1,0 +1,24 @@
+warning: patch `asset-production-vibe v0.1.0 (C:\github\hypermedia-production\crates\asset-production-vibe)` was not used in the crate graph
+warning: patch `pixel-buffer-output v0.17.2 (C:\github\hypermedia-production\crates\pixel-buffer-output)` was not used in the crate graph
+warning: patch `pixel-window-render-adapter v0.9.0 (C:\github\hypermedia-production\crates\pixel-window-render-adapter)` was not used in the crate graph
+warning: patch `vector-cpu-render-adapter v0.18.0 (C:\github\hypermedia-production\crates\vector-cpu-render-adapter)` was not used in the crate graph
+warning: patch `qualia-geospatial v0.0.41 (C:\github\qualiaDB\crates\qualia-geospatial)` was not used in the crate graph
+warning: patch `qualia-mcp v0.0.41 (C:\github\qualiaDB\crates\qualia-mcp)` was not used in the crate graph
+warning: patch `qualia-sim v0.0.41 (C:\github\qualiaDB\crates\qualia-sim)` was not used in the crate graph
+warning: patch `qualia-vision v0.0.41 (C:\github\qualiaDB\crates\qualia-vision)` was not used in the crate graph
+warning: patch `webizen-render v0.0.41 (C:\github\qualiaDB\crates\webizen-render)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+ Downloading crates ...
+warning: spurious network error (3 tries remaining): [6] Could not resolve hostname (Could not resolve host: static.crates.io)
+warning: spurious network error (3 tries remaining): [6] Could not resolve hostname (Could not resolve host: static.crates.io)
+warning: spurious network error (2 tries remaining): [6] Could not resolve hostname (Could not resolve host: static.crates.io)
+warning: spurious network error (2 tries remaining): [6] Could not resolve hostname (Could not resolve host: static.crates.io)
+warning: spurious network error (1 try remaining): [6] Could not resolve hostname (Could not resolve host: static.crates.io)
+warning: spurious network error (1 try remaining): [6] Could not resolve hostname (Could not resolve host: static.crates.io)
+error: failed to download from `https://static.crates.io/crates/wasm-bindgen-futures/0.4.80/download`
+
+Caused by:
+  [6] Could not resolve hostname (Could not resolve host: static.crates.io)

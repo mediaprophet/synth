@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "C:\github\synth\scripts\verify-local-browser.py", line 5, in <module>
+    from websockets.sync.client import connect
+ModuleNotFoundError: No module named 'websockets'

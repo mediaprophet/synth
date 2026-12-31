@@ -1,0 +1,1729 @@
+warning: Cargo.toml: file `C:\github\synth\src\main.rs` found to be present in multiple build targets:
+  * `bin` target `synth`
+  * `bin` target `synth-atlas`
+warning: `synth` (manifest) generated 1 warning
+warning: this lint expectation is unfulfilled
+  --> C:\github\etalon\etalon-core\src\lock\ranked.rs:83:34
+   |
+83 |     #[cfg_attr(not(miri), expect(unused))] // but `Drop` has important side effects
+   |                                  ^^^^^^
+   |
+   = note: `#[warn(unfulfilled_lint_expectations)]` on by default
+
+warning: this lint expectation is unfulfilled
+   --> C:\github\etalon\etalon-core\src\lock\ranked.rs:293:34
+    |
+293 |     #[cfg_attr(not(miri), expect(unused))] // but `Drop` has important side effects
+    |                                  ^^^^^^
+
+warning: `etalon-core` (lib) generated 2 warnings
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> C:\github\etalon\crates\etalon-wasm\src\worker_steward.rs:109:14
+    |
+109 |             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |id| {
+    |              ^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+    |
+109 -             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |id| {
+109 +             .try_update(Ordering::Relaxed, Ordering::Relaxed, |id| {
+    |
+
+warning: `etalon-wasm` (lib) generated 1 warning (run `cargo fix --lib -p etalon-wasm` to apply 1 suggestion)
+warning: unused import: `excavation::*`
+  --> C:\github\etalon\crates\etalon-sim\src\environment\mod.rs:14:9
+   |
+14 | pub use excavation::*;
+   |         ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `etalon-sim` (lib) generated 1 warning (run `cargo fix --lib -p etalon-sim` to apply 1 suggestion)
+warning: unused import: `ParamSpec`
+  --> C:\github\qualiaDB\crates\vibe\src\extension_registry\eval_router.rs:26:86
+   |
+26 |     q_hash_str, BorrowedSliceView, CallerOutputSlice, ExecutionMode, FuncDescriptor, ParamSpec,
+   |                                                                                      ^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `vibe` (lib) generated 1 warning (run `cargo fix --lib -p vibe` to apply 1 suggestion)
+warning: unused import: `WorkspacePageAttempt`
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\sparse_workspace\mod.rs:13:44
+   |
+13 | pub(crate) use types::{SparseWorkspaceKey, WorkspacePageAttempt};
+   |                                            ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `derive_segment`
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\object_stream\mod.rs:18:26
+   |
+18 | pub(crate) use segment::{derive_segment, open_leaf_raw, seal_leaf_raw};
+   |                          ^^^^^^^^^^^^^^
+
+warning: unused import: `open::UnwrappedMetadata`
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\specialized_libs\cryptographic_library\key_management\managed_object\mod.rs:9:16
+  |
+9 | pub(crate) use open::UnwrappedMetadata;
+  |                ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\inference\inference_bench\prepared_domino.rs:51:14
+   |
+51 |             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |n| n.checked_add(1))
+   |              ^^^^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+   |
+51 -             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |n| n.checked_add(1))
+51 +             .try_update(Ordering::AcqRel, Ordering::Acquire, |n| n.checked_add(1))
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\inference\compute_universe_epoch.rs:36:10
+   |
+36 |         .fetch_update(Ordering::AcqRel, Ordering::Acquire, |value| {
+   |          ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+36 -         .fetch_update(Ordering::AcqRel, Ordering::Acquire, |value| {
+36 +         .try_update(Ordering::AcqRel, Ordering::Acquire, |value| {
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\inference\qwen\retained.rs:74:37
+   |
+74 |         let generation = GENERATION.fetch_update(Ordering::AcqRel, Ordering::Acquire,
+   |                                     ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+74 -         let generation = GENERATION.fetch_update(Ordering::AcqRel, Ordering::Acquire,
+74 +         let generation = GENERATION.try_update(Ordering::AcqRel, Ordering::Acquire,
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\sensing\local_custody\quota\recovery.rs:10:10
+   |
+10 |         .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+   |          ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+10 -         .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+10 +         .try_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\owner.rs:63:14
+   |
+63 |             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+   |              ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+63 -             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+63 +             .try_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+   |
+
+warning: variable does not need to be mutable
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\storage\native\recovery.rs:77:29
+   |
+77 |                         let mut material = UnacceptedMaterial { proof, payload };
+   |                             ----^^^^^^^^
+   |                             |
+   |                             help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `open_leaf_raw` is never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\object_stream\segment.rs:147:15
+    |
+147 | pub(crate) fn open_leaf_raw(
+    |               ^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `key` is never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\object_stream\wrap.rs:130:4
+    |
+130 | fn key(kem: &[u8; 32], dh: &[u8; 32], aad: &[u8], out: &mut [u8; 32]) -> Result<(), Error> {
+    |    ^^^
+
+warning: function `seal_master_raw` is never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\object_stream\wrap.rs:142:15
+    |
+142 | pub(crate) fn seal_master_raw(
+    |               ^^^^^^^^^^^^^^^
+
+warning: function `open_master_raw` is never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\object_stream\wrap.rs:162:15
+    |
+162 | pub(crate) fn open_master_raw(
+    |               ^^^^^^^^^^^^^^^
+
+warning: struct `UnwrappedMetadata` is never constructed
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\specialized_libs\cryptographic_library\key_management\managed_object\open.rs:10:19
+   |
+10 | pub(crate) struct UnwrappedMetadata<'a> {
+   |                   ^^^^^^^^^^^^^^^^^
+
+warning: method `decrypt_next` is never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\specialized_libs\cryptographic_library\key_management\managed_object\open.rs:20:19
+   |
+17 | impl UnwrappedMetadata<'_> {
+   | -------------------------- method in this implementation
+...
+20 |     pub(crate) fn decrypt_next(&mut self, buffer: &mut [u8], tag: &[u8; 16]) -> Result<(), E> {
+   |                   ^^^^^^^^^^^^
+
+warning: field `wraps` is never read
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\specialized_libs\cryptographic_library\key_management\managed_object\publication.rs:42:5
+   |
+33 | pub struct ManagedObjectPublication<'a> {
+   |            ------------------------ field in this struct
+...
+42 |     wraps: u8,
+   |     ^^^^^
+
+warning: methods `metadata_master_row` and `wrap_for` are never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\specialized_libs\cryptographic_library\key_management\managed_object\publication.rs:243:19
+    |
+ 88 | impl<'a> ManagedObjectPublication<'a> {
+    | ------------------------------------- methods in this implementation
+...
+243 |     pub(crate) fn metadata_master_row(&self, ordinal: usize, out: &mut [u8; 32]) -> Result<(), E> {
+    |                   ^^^^^^^^^^^^^^^^^^^
+...
+255 |     pub(crate) fn wrap_for(
+    |                   ^^^^^^^^
+
+warning: field `clock` is never read
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\specialized_libs\cryptographic_library\key_management\managed_object\recipient.rs:35:16
+   |
+31 | pub struct ManagedRecipientUnwrap<'a> {
+   |            ---------------------- field in this struct
+...
+35 |     pub(super) clock: &'a dyn Fn() -> u64,
+   |                ^^^^^
+
+warning: method `unwrap` is never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\specialized_libs\cryptographic_library\key_management\managed_object\recipient.rs:95:19
+   |
+54 | impl<'a> ManagedRecipientUnwrap<'a> {
+   | ----------------------------------- method in this implementation
+...
+95 |     pub(crate) fn unwrap(self, wrap: Wrap<'_>) -> Result<super::open::UnwrappedMetadata<'a>, E> {
+   |                   ^^^^^^
+
+warning: `qualia-core-db` (lib) generated 19 warnings (run `cargo fix --lib -p qualia-core-db` to apply 9 suggestions)
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\video-prores-codec\src\decode.rs:201:9
+    |
+201 |     let mut run_band = |(row, band): (usize, &mut Band), scratch: &mut Scratch| -> Result<()> {
+    |         ----^^^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `video-prores-codec` (lib) generated 1 warning (run `cargo fix --lib -p video-prores-codec` to apply 1 suggestion)
+warning: unused variable: `deg`
+   --> C:\github\hypermedia-production\crates\layout-paged-typesetter\src\equation\layout.rs:163:26
+    |
+163 |             MNode::Rad { deg, e, .. } => {
+    |                          ^^^ help: try ignoring the field: `deg: _`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `sub`
+   --> C:\github\hypermedia-production\crates\layout-paged-typesetter\src\equation\layout.rs:221:32
+    |
+221 |             MNode::Nary { chr, sub, sup, e, .. } => {
+    |                                ^^^ help: try ignoring the field: `sub: _`
+
+warning: unused variable: `sup`
+   --> C:\github\hypermedia-production\crates\layout-paged-typesetter\src\equation\layout.rs:221:37
+    |
+221 |             MNode::Nary { chr, sub, sup, e, .. } => {
+    |                                     ^^^ help: try ignoring the field: `sup: _`
+
+warning: unused variable: `figures`
+  --> C:\github\hypermedia-production\crates\layout-paged-typesetter\src\pagination\flow.rs:76:47
+   |
+76 |     pub fn paginate(&self, paras: &[ParaDoc], figures: &[Rect]) -> Vec<Page> {
+   |                                               ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_figures`
+
+warning: unused import: `crate::icc::curve::Curve`
+ --> C:\github\hypermedia-production\crates\color-transforms\src\icc\synth.rs:7:5
+  |
+7 | use crate::icc::curve::Curve;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `crate::icc::math::Mat3`
+ --> C:\github\hypermedia-production\crates\color-transforms\src\icc\write.rs:4:5
+  |
+4 | use crate::icc::math::Mat3;
+  |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `ColorSpace` and `ProfileClass`
+ --> C:\github\hypermedia-production\crates\color-transforms\src\icc\write.rs:5:27
+  |
+5 | use crate::icc::profile::{ColorSpace, Pcs, Profile, ProfileClass};
+  |                           ^^^^^^^^^^                ^^^^^^^^^^^^
+
+warning: unused variable: `i`
+   --> C:\github\hypermedia-production\crates\color-transforms\src\palette\grd.rs:128:10
+    |
+128 |     for (i, grad) in gradients.iter().enumerate() {
+    |          ^ help: if this is intentional, prefix it with an underscore: `_i`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `u16` is never used
+   --> C:\github\hypermedia-production\crates\color-transforms\src\icc\profile.rs:311:8
+    |
+304 | impl<'a> Reader<'a> {
+    | ------------------- method in this implementation
+...
+311 |     fn u16(&self, off: usize) -> Result<u16, CmsError> {
+    |        ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `layout-paged-typesetter` (lib) generated 4 warnings (run `cargo fix --lib -p layout-paged-typesetter` to apply 4 suggestions)
+warning: `color-transforms` (lib) generated 5 warnings (run `cargo fix --lib -p color-transforms` to apply 4 suggestions)
+warning: unused import: `Array`
+ --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\calc\recalc.rs:8:26
+  |
+8 | use crate::core::value::{Array, CellError, Value};
+  |                          ^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Sheet`
+  --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\calc\recalc.rs:10:26
+   |
+10 | use crate::calc::model::{Sheet, Workbook};
+   |                          ^^^^^
+
+warning: unused import: `MONTHS`
+ --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\core\parse.rs:3:37
+  |
+3 | use crate::core::date::{DateSystem, MONTHS, serial_from_ymd, time_fraction};
+  |                                     ^^^^^^
+
+warning: unused imports: `MAX_COLS` and `MAX_ROWS`
+ --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\formula\ast.rs:6:34
+  |
+6 | use crate::core::addr::{CellRef, MAX_COLS, MAX_ROWS, RangeRef};
+  |                                  ^^^^^^^^  ^^^^^^^^
+
+warning: unused import: `crate::core::value::CellError`
+ --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\formula\parser.rs:7:5
+  |
+7 | use crate::core::value::CellError;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::fmt::Write`
+ --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\formula\printer.rs:3:5
+  |
+3 | use std::fmt::Write;
+  |     ^^^^^^^^^^^^^^^
+
+warning: unnecessary parentheses around method argument
+   --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\functions\financial.rs:371:59
+    |
+371 |     Ok(Value::Number(int_part + frac_part * 10.0_f64.powf((f.log10().ceil())) / f))
+    |                                                           ^                ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+371 -     Ok(Value::Number(int_part + frac_part * 10.0_f64.powf((f.log10().ceil())) / f))
+371 +     Ok(Value::Number(int_part + frac_part * 10.0_f64.powf(f.log10().ceil()) / f))
+    |
+
+warning: unnecessary parentheses around method argument
+   --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\functions\financial.rs:381:63
+    |
+381 |     Ok(Value::Number(int_part + frac_part * f / 10.0_f64.powf((f.log10().ceil()))))
+    |                                                               ^                ^
+    |
+help: remove these parentheses
+    |
+381 -     Ok(Value::Number(int_part + frac_part * f / 10.0_f64.powf((f.log10().ceil()))))
+381 +     Ok(Value::Number(int_part + frac_part * f / 10.0_f64.powf(f.log10().ceil())))
+    |
+
+warning: unused import: `as_array`
+ --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\functions\text.rs:4:33
+  |
+4 | use crate::functions::util::{R, as_array, num, opt_num};
+  |                                 ^^^^^^^^
+
+warning: unused import: `std::sync::Arc`
+ --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\numfmt\mod.rs:8:5
+  |
+8 | use std::sync::Arc;
+  |     ^^^^^^^^^^^^^^
+
+warning: unused variable: `i`
+   --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\functions\dynamic.rs:107:14
+    |
+107 |         for (i, r) in rows.iter().enumerate() {
+    |              ^ help: if this is intentional, prefix it with an underscore: `_i`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\functions\stat.rs:157:9
+    |
+157 |     let mut x = xx;
+    |         ----^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\numfmt\parse.rs:115:13
+    |
+115 |         let mut exp = false;
+    |             ----^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: unused import: `Xfrm`
+ --> C:\github\hypermedia-production\crates\layout-presentation-deck\src\model\master.rs:4:77
+  |
+4 | use super::types::{ColorScheme, LayoutId, MasterId, ShapeId, Size, SlideId, Xfrm};
+  |                                                                             ^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `Placeholder`, `ShapeContent`, and `TextBody`
+ --> C:\github\hypermedia-production\crates\layout-presentation-deck\src\model\resolve.rs:6:20
+  |
+6 | use super::shape::{Placeholder, Shape, ShapeContent, TextBody};
+  |                    ^^^^^^^^^^^         ^^^^^^^^^^^^  ^^^^^^^^
+
+warning: unused import: `Rgba`
+ --> C:\github\hypermedia-production\crates\layout-presentation-deck\src\model\resolve.rs:7:53
+  |
+7 | use super::types::{ColorScheme, Fill, Line, PhType, Rgba, Xfrm};
+  |                                                     ^^^^
+
+warning: unused import: `Rgba`
+ --> C:\github\hypermedia-production\crates\layout-presentation-deck\src\model\shape.rs:4:56
+  |
+4 | use super::types::{ColorRef, Fill, Line, PhType, Rect, Rgba, ShapeId, ShapeKind, Xfrm};
+  |                                                        ^^^^
+
+warning: unused import: `TransitionKind`
+ --> C:\github\hypermedia-production\crates\layout-presentation-deck\src\morph\transition.rs:4:34
+  |
+4 | use crate::model::shape::{Shape, TransitionKind};
+  |                                  ^^^^^^^^^^^^^^
+
+warning: unused import: `Animation`
+ --> C:\github\hypermedia-production\crates\layout-presentation-deck\src\timeline\timeline.rs:3:41
+  |
+3 | use super::anim::{AnimClass, AnimStart, Animation, EffectTiming, Sequence};
+  |                                         ^^^^^^^^^
+
+warning: value assigned to `last_end_time` is never read
+  --> C:\github\hypermedia-production\crates\layout-presentation-deck\src\timeline\timeline.rs:40:21
+   |
+40 |                     last_end_time = 0.0;
+   |                     ^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+58 |             last_end_time = end_time;
+   |             ------------------------ `last_end_time` is overwritten here before the previous value is read
+   |
+   = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: `chronicle-tabular-engine` (lib) generated 13 warnings (run `cargo fix --lib -p chronicle-tabular-engine` to apply 13 suggestions)
+warning: `layout-presentation-deck` (lib) generated 7 warnings (run `cargo fix --lib -p layout-presentation-deck` to apply 6 suggestions)
+warning: variable `distance_travelled` is assigned to, but never used
+   --> C:\github\hypermedia-production\crates\raster-layer-mask-adapter\src\brush.rs:194:9
+    |
+194 |     let mut distance_travelled = 0.0;
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider using `_distance_travelled` instead
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `distance_travelled` is never read
+   --> C:\github\hypermedia-production\crates\raster-layer-mask-adapter\src\brush.rs:245:9
+    |
+245 |         distance_travelled += seg_len;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: `raster-layer-mask-adapter` (lib) generated 2 warnings
+warning: unused import: `FlowListInfo`
+ --> C:\github\hypermedia-production\crates\chronicle-office-codecs\src\document\html.rs:4:66
+  |
+4 |     FlowBlock, FlowCell, FlowDoc, FlowFmt, FlowInline, FlowKind, FlowListInfo, FlowPara, FlowRow,
+  |                                                                  ^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `FlowCell`, `FlowFmt`, `FlowListInfo`, `FlowRow`, and `FlowTable`
+ --> C:\github\hypermedia-production\crates\chronicle-office-codecs\src\document\latex.rs:4:16
+  |
+4 |     FlowBlock, FlowCell, FlowDoc, FlowFmt, FlowInline, FlowKind, FlowListInfo, FlowPara, FlowRow,
+  |                ^^^^^^^^           ^^^^^^^                        ^^^^^^^^^^^^            ^^^^^^^
+5 |     FlowTable,
+  |     ^^^^^^^^^
+
+warning: unused imports: `FlowRow` and `FlowTable`
+ --> C:\github\hypermedia-production\crates\chronicle-office-codecs\src\document\rtf.rs:4:66
+  |
+4 |     FlowBlock, FlowDoc, FlowFmt, FlowInline, FlowKind, FlowPara, FlowRow, FlowTable,
+  |                                                                  ^^^^^^^  ^^^^^^^^^
+
+warning: unused imports: `XEl` and `XNode`
+ --> C:\github\hypermedia-production\crates\chronicle-office-codecs\src\presentation\pptx.rs:3:46
+  |
+3 | use crate::xml::dom::{escape_xml, parse_xml, XEl, XNode};
+  |                                              ^^^  ^^^^^
+
+warning: unused imports: `XEl` and `XNode`
+ --> C:\github\hypermedia-production\crates\chronicle-office-codecs\src\spreadsheet\xlsx.rs:3:46
+  |
+3 | use crate::xml::dom::{escape_xml, parse_xml, XEl, XNode};
+  |                                              ^^^  ^^^^^
+
+warning: unused imports: `CellRef` and `parse_a1_prefix`
+ --> C:\github\hypermedia-production\crates\chronicle-office-codecs\src\spreadsheet\xlsx.rs:5:76
+  |
+5 | use chronicle_tabular_engine::core::addr::{col_to_letters, letters_to_col, parse_a1_prefix, CellRef};
+  |                                                                            ^^^^^^^^^^^^^^^  ^^^^^^^
+
+warning: unused import: `XEl`
+ --> C:\github\hypermedia-production\crates\chronicle-office-codecs\src\wordprocessing\docx.rs:6:46
+  |
+6 | use crate::xml::dom::{escape_xml, parse_xml, XEl, XNode};
+  |                                              ^^^
+
+warning: unused variable: `url`
+   --> C:\github\hypermedia-production\crates\chronicle-office-codecs\src\document\markdown.rs:404:29
+    |
+404 |                 if let Some(url) = &fmt.link {
+    |                             ^^^ help: if this is intentional, prefix it with an underscore: `_url`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `chronicle-office-codecs` (lib) generated 8 warnings (run `cargo fix --lib -p chronicle-office-codecs` to apply 8 suggestions)
+warning: unused import: `scale_rgba`
+ --> C:\github\hypermedia-production\crates\video-h264-preview\src\movie.rs:8:46
+  |
+8 | use crate::convert::{Matrix, planar_to_rgba, scale_rgba};
+  |                                              ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `video-h264-preview` (lib) generated 1 warning (run `cargo fix --lib -p video-h264-preview` to apply 1 suggestion)
+warning: unused imports: `BezPath`, `CubicBez`, `ParamCurve`, and `PathEl`
+ --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\boolean.rs:8:13
+  |
+8 | use kurbo::{BezPath, CubicBez, ParamCurve, PathEl, Point, Rect, Shape as _, Vec2};
+  |             ^^^^^^^  ^^^^^^^^  ^^^^^^^^^^  ^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `end_tangent`, `is_straight`, and `start_tangent`
+  --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\boolean.rs:11:27
+   |
+11 | use crate::pathops::fit::{end_tangent, fit_cubics, is_straight, sample, start_tangent};
+   |                           ^^^^^^^^^^^              ^^^^^^^^^^^          ^^^^^^^^^^^^^
+
+warning: unnecessary parentheses around assigned value
+   --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\boolean.rs:436:22
+    |
+436 |             let v0 = (curr - prev);
+    |                      ^           ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+436 -             let v0 = (curr - prev);
+436 +             let v0 = curr - prev;
+    |
+
+warning: unnecessary parentheses around assigned value
+   --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\boolean.rs:437:22
+    |
+437 |             let v1 = (next - curr);
+    |                      ^           ^
+    |
+help: remove these parentheses
+    |
+437 -             let v1 = (next - curr);
+437 +             let v1 = next - curr;
+    |
+
+warning: unused import: `fit_single_from`
+ --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\edit.rs:9:64
+  |
+9 | use crate::pathops::fit::{end_tangent, fit_cubics, fit_single, fit_single_from, is_straight, sample, start_tangent};
+  |                                                                ^^^^^^^^^^^^^^^
+
+warning: unused imports: `FillRule` and `SubPath`
+ --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\offset.rs:6:29
+  |
+6 | use vector_locus_geometry::{FillRule, PathData, SubPath};
+  |                             ^^^^^^^^            ^^^^^^^
+
+warning: unused imports: `DEFAULT_PRECISION` and `rings_to_path`
+  --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\offset.rs:10:40
+   |
+10 | use crate::pathops::boolean::{boolean, rings_to_path, BoolOp, DEFAULT_PRECISION};
+   |                                        ^^^^^^^^^^^^^          ^^^^^^^^^^^^^^^^^
+
+warning: unused import: `flatten_subpath`
+ --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\pathfinder.rs:7:40
+  |
+7 | use crate::pathops::boolean::{boolean, flatten_subpath, BoolOp};
+  |                                        ^^^^^^^^^^^^^^^
+
+warning: unused import: `Rect`
+ --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\planar.rs:5:20
+  |
+5 | use kurbo::{Point, Rect};
+  |                    ^^^^
+
+warning: unused import: `SubPath`
+ --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\planar.rs:6:39
+  |
+6 | use vector_locus_geometry::{PathData, SubPath};
+  |                                       ^^^^^^^
+
+warning: unused imports: `flatten_subpath` and `polygon_area`
+ --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\planar.rs:8:40
+  |
+8 | use crate::pathops::boolean::{boolean, flatten_subpath, polygon_area, BoolOp};
+  |                                        ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^
+
+warning: unused import: `Rect`
+ --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\three_d\bevel.rs:5:20
+  |
+5 | use kurbo::{Point, Rect};
+  |                    ^^^^
+
+warning: unused import: `SubPath`
+ --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\three_d\bevel.rs:6:39
+  |
+6 | use vector_locus_geometry::{PathData, SubPath};
+  |                                       ^^^^^^^
+
+warning: unused import: `SubPath`
+ --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\three_d\revolve.rs:6:39
+  |
+6 | use vector_locus_geometry::{PathData, SubPath};
+  |                                       ^^^^^^^
+
+warning: unused import: `Shape`
+ --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\boolean.rs:8:65
+  |
+8 | use kurbo::{BezPath, CubicBez, ParamCurve, PathEl, Point, Rect, Shape as _, Vec2};
+  |                                                                 ^^^^^
+
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\pathfinder.rs:164:13
+    |
+164 |         let mut curr = s.path.clone();
+    |             ----^^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+  --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\planar.rs:39:13
+   |
+39 |         let mut curr = p.clone();
+   |             ----^^^^
+   |             |
+   |             help: remove this `mut`
+
+warning: field `alpha` is never read
+   --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\boolean.rs:167:9
+    |
+162 |     struct Vertex {
+    |            ------ field in this struct
+...
+167 |         alpha: f64,
+    |         ^^^^^
+    |
+    = note: `Vertex` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `vector-locus-pathops` (lib) generated 18 warnings (run `cargo fix --lib -p vector-locus-pathops` to apply 16 suggestions)
+warning: unused import: `Vec2`
+ --> C:\github\hypermedia-production\crates\vector-surface-brush\src\art.rs:5:51
+  |
+5 | use kurbo::{Affine, BezPath, PathEl, Point, Rect, Vec2};
+  |                                                   ^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Track`
+ --> C:\github\hypermedia-production\crates\vector-surface-brush\src\art.rs:9:20
+  |
+9 | use crate::track::{Track, tracks};
+  |                    ^^^^^
+
+warning: unused imports: `AnchorKind`, `Anchor`, and `PathData`
+ --> C:\github\hypermedia-production\crates\vector-surface-brush\src\calligraphic.rs:5:29
+  |
+5 | use vector_locus_geometry::{Anchor, AnchorKind, PathData, SubPath};
+  |                             ^^^^^^  ^^^^^^^^^^  ^^^^^^^^
+
+warning: unused imports: `Point` and `Vec2`
+ --> C:\github\hypermedia-production\crates\vector-surface-brush\src\pattern.rs:3:30
+  |
+3 | use kurbo::{Affine, BezPath, Point, Rect, Vec2};
+  |                              ^^^^^        ^^^^
+
+warning: unused imports: `Track` and `normal`
+ --> C:\github\hypermedia-production\crates\vector-surface-brush\src\pattern.rs:7:20
+  |
+7 | use crate::track::{Track, normal, tracks};
+  |                    ^^^^^  ^^^^^^
+
+warning: unused imports: `Point` and `Vec2`
+ --> C:\github\hypermedia-production\crates\vector-surface-brush\src\scatter.rs:3:30
+  |
+3 | use kurbo::{Affine, BezPath, Point, Rect, Vec2};
+  |                              ^^^^^        ^^^^
+
+warning: unused import: `Track`
+ --> C:\github\hypermedia-production\crates\vector-surface-brush\src\scatter.rs:8:25
+  |
+8 | use crate::track::{Rng, Track, normal, seed_of, tracks};
+  |                         ^^^^^
+
+warning: unused import: `Vec2`
+  --> C:\github\hypermedia-production\crates\vector-surface-brush\src\lib.rs:12:29
+   |
+12 | use kurbo::{BezPath, Point, Vec2};
+   |                             ^^^^
+
+warning: variable does not need to be mutable
+  --> C:\github\hypermedia-production\crates\vector-surface-brush\src\art.rs:63:9
+   |
+63 |     let mut sp = SubPath::polyline(
+   |         ----^^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `art_h`
+  --> C:\github\hypermedia-production\crates\vector-surface-brush\src\art.rs:81:21
+   |
+81 |         let (art_w, art_h) = (b.width().max(1.0), b.height().max(1.0));
+   |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_art_h`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `vector-surface-brush` (lib) generated 10 warnings (run `cargo fix --lib -p vector-surface-brush` to apply 10 suggestions)
+warning: unused import: `Vec2`
+ --> C:\github\hypermedia-production\crates\vector-glyph-shaping\src\layout.rs:5:26
+  |
+5 | use kurbo::{Point, Rect, Vec2};
+  |                          ^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `std::collections::HashMap`
+ --> C:\github\hypermedia-production\crates\vector-glyph-shaping\src\subset.rs:5:5
+  |
+5 | use std::collections::HashMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `cand_idx`
+   --> C:\github\hypermedia-production\crates\vector-glyph-shaping\src\composer.rs:123:10
+    |
+123 |     for (cand_idx, brk) in breaks.iter().enumerate() {
+    |          ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_cand_idx`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `avail_h`
+  --> C:\github\hypermedia-production\crates\vector-glyph-shaping\src\layout.rs:72:9
+   |
+72 |     let avail_h = (bounds.height() - top_inset - bottom_inset).max(0.0);
+   |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_avail_h`
+
+warning: `vector-glyph-shaping` (lib) generated 4 warnings (run `cargo fix --lib -p vector-glyph-shaping` to apply 4 suggestions)
+warning: unused import: `SampleTime`
+ --> C:\github\hypermedia-production\crates\kinetics-block-simulation\src\model.rs:3:27
+  |
+3 | use crate::block::{Block, SampleTime};
+  |                           ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `HashSet`
+ --> C:\github\hypermedia-production\crates\kinetics-block-simulation\src\model.rs:6:33
+  |
+6 | use std::collections::{HashMap, HashSet};
+  |                                 ^^^^^^^
+
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\kinetics-block-simulation\src\sim.rs:178:13
+    |
+178 |         let mut rejected = 0u64;
+    |             ----^^^^^^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\kinetics-block-simulation\src\sim.rs:188:13
+    |
+188 |         let mut h = self.config.dt;
+    |             ----^
+    |             |
+    |             help: remove this `mut`
+
+warning: `kinetics-block-simulation` (lib) generated 4 warnings (run `cargo fix --lib -p kinetics-block-simulation` to apply 4 suggestions)
+warning: unused import: `CaptionCue`
+ --> C:\github\hypermedia-production\crates\chronicle-timeline-interchange\src\captions\align.rs:5:23
+  |
+5 | use crate::captions::{CaptionCue, CaptionDocument};
+  |                       ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Tick`
+ --> C:\github\hypermedia-production\crates\chronicle-timeline-interchange\src\interchange\edl.rs:8:30
+  |
+8 | use crate::time::{FrameRate, Tick, format_timecode, parse_timecode};
+  |                              ^^^^
+
+warning: variable `drop_frame` is assigned to, but never used
+  --> C:\github\hypermedia-production\crates\chronicle-timeline-interchange\src\interchange\edl.rs:21:9
+   |
+21 |     let mut drop_frame = false;
+   |         ^^^^^^^^^^^^^^
+   |
+   = note: consider using `_drop_frame` instead
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `drop_frame` is never read
+  --> C:\github\hypermedia-production\crates\chronicle-timeline-interchange\src\interchange\edl.rs:36:17
+   |
+36 |                 drop_frame = true;
+   |                 ^^^^^^^^^^^^^^^^^
+   |
+   = help: maybe it is overwritten before being read?
+   = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\chronicle-timeline-interchange\src\xml.rs:171:13
+    |
+171 |         let mut tokens = tokenize(xml)?;
+    |             ----^^^^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `PI` and `TAU`
+  --> C:\github\hypermedia-production\crates\manifold-bim-csg\src\parametric.rs:10:24
+   |
+10 | use std::f64::consts::{PI, TAU};
+   |                        ^^  ^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `p_y`
+   --> C:\github\hypermedia-production\crates\manifold-bim-csg\src\ifc.rs:171:9
+    |
+171 |     let p_y = writer.write_entity("IFCDIRECTION", "((0., 1.))");
+    |         ^^^ help: if this is intentional, prefix it with an underscore: `_p_y`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `chronicle-timeline-interchange` (lib) generated 5 warnings (run `cargo fix --lib -p chronicle-timeline-interchange` to apply 3 suggestions)
+warning: `manifold-bim-csg` (lib) generated 2 warnings (run `cargo fix --lib -p manifold-bim-csg` to apply 2 suggestions)
+warning: unused import: `shape_quad4`
+ --> C:\github\hypermedia-production\crates\kinetics-continuum-multiphysics\src\fem\structural.rs:6:60
+  |
+6 | use crate::fem::shape::{gauss_quad_2x2, shape_deriv_quad4, shape_quad4};
+  |                                                            ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `AUDIO_MODELS_REQUIRING_AUDIO_REF` is never used
+  --> C:\github\hypermedia-production\crates\multimodal-synthesis-schema\src\catalog.rs:20:7
+   |
+20 | const AUDIO_MODELS_REQUIRING_AUDIO_REF: [&str; 2] = ["suno_remix", "suno_sample"];
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `kinetics-continuum-multiphysics` (lib) generated 1 warning (run `cargo fix --lib -p kinetics-continuum-multiphysics` to apply 1 suggestion)
+warning: `multimodal-synthesis-schema` (lib) generated 1 warning
+warning: unused import: `LottieTransform`
+ --> C:\github\hypermedia-production\crates\kinetics-motion-compositor\src\lottie\eval.rs:5:77
+  |
+5 | use crate::lottie::schema::{LottieLayer, LottiePropMulti, LottiePropScalar, LottieTransform};
+  |                                                                             ^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\kinetics-motion-compositor\src\track\klt.rs:157:9
+    |
+157 |     let mut cur_x = start_x;
+    |         ----^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\kinetics-motion-compositor\src\track\klt.rs:158:9
+    |
+158 |     let mut cur_y = start_y;
+    |         ----^^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\kinetics-motion-compositor\src\track\klt.rs:165:13
+    |
+165 |         let mut p_x = cur_x * scale;
+    |             ----^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\kinetics-motion-compositor\src\track\klt.rs:166:13
+    |
+166 |         let mut p_y = cur_y * scale;
+    |             ----^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: unused import: `json`
+  --> C:\github\hypermedia-production\crates\discourse-academic-tex\src\review\snippets.rs:15:18
+   |
+15 | use serde_json::{json, Value};
+   |                  ^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `kinetics-motion-compositor` (lib) generated 5 warnings (run `cargo fix --lib -p kinetics-motion-compositor` to apply 5 suggestions)
+warning: `discourse-academic-tex` (lib) generated 1 warning (run `cargo fix --lib -p discourse-academic-tex` to apply 1 suggestion)
+warning: unused imports: `FRAC_PI_2` and `PI`
+ --> C:\github\hypermedia-production\crates\acoustics-daw-session\src\dsp\pan.rs:4:24
+  |
+4 | use std::f32::consts::{FRAC_PI_2, FRAC_PI_4, PI};
+  |                        ^^^^^^^^^             ^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unnecessary parentheses around assigned value
+   --> C:\github\hypermedia-production\crates\radiance-camera-raw\src\develop.rs:204:22
+    |
+204 |     let temp_ratio = (temp_ref / settings.wb.temp.clamp(2000.0, 50000.0) as f32);
+    |                      ^                                                         ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+204 -     let temp_ratio = (temp_ref / settings.wb.temp.clamp(2000.0, 50000.0) as f32);
+204 +     let temp_ratio = temp_ref / settings.wb.temp.clamp(2000.0, 50000.0) as f32;
+    |
+
+warning: `acoustics-daw-session` (lib) generated 1 warning (run `cargo fix --lib -p acoustics-daw-session` to apply 1 suggestion)
+warning: `radiance-camera-raw` (lib) generated 1 warning (run `cargo fix --lib -p radiance-camera-raw` to apply 1 suggestion)
+warning: unused variable: `thickness`
+  --> C:\github\hypermedia-production\crates\terrain-erosion-solvers\src\fractal_terrace.rs:64:9
+   |
+64 |     let thickness = 0.5 + (hash - 0.5) * config.thickness_randomness;
+   |         ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_thickness`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `terrain-erosion-solvers` (lib) generated 1 warning (run `cargo fix --lib -p terrain-erosion-solvers` to apply 1 suggestion)
+warning: unused import: `crate::grid::GridDivision`
+ --> C:\github\hypermedia-production\crates\audio-timebase\src\transport.rs:3:5
+  |
+3 | use crate::grid::GridDivision;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `eig_symmetric`
+ --> C:\github\hypermedia-production\crates\discourse-scientific-matlang\src\interpreter\eval.rs:5:27
+  |
+5 | use crate::matrix::{chol, eig_symmetric, lu, qr, svd, Matrix};
+  |                           ^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `audio-timebase` (lib) generated 1 warning (run `cargo fix --lib -p audio-timebase` to apply 1 suggestion)
+warning: `discourse-scientific-matlang` (lib) generated 1 warning (run `cargo fix --lib -p discourse-scientific-matlang` to apply 1 suggestion)
+warning: unused variable: `k_size`
+   --> C:\github\hypermedia-production\crates\raster-spatial-operators\src\convolve.rs:184:9
+    |
+184 |     let k_size = kernel.len();
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_k_size`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `leaf_count` is never read
+  --> C:\github\hypermedia-production\crates\raster-spatial-operators\src\octree.rs:68:5
+   |
+66 | pub struct OctreeQuantizer {
+   |            --------------- field in this struct
+67 |     root: OctreeNode,
+68 |     leaf_count: usize,
+   |     ^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `raster-spatial-operators` (lib) generated 2 warnings (run `cargo fix --lib -p raster-spatial-operators` to apply 1 suggestion)
+warning: unnecessary parentheses around assigned value
+  --> C:\github\hypermedia-production\crates\electromagnetics-rf-sensing\src\beamforming.rs:88:25
+   |
+88 |         let a_norm_sq = (m as f32); // Each element has magnitude 1
+   |                         ^        ^
+   |
+   = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+   |
+88 -         let a_norm_sq = (m as f32); // Each element has magnitude 1
+88 +         let a_norm_sq = m as f32; // Each element has magnitude 1
+   |
+
+warning: `electromagnetics-rf-sensing` (lib) generated 1 warning (run `cargo fix --lib -p electromagnetics-rf-sensing` to apply 1 suggestion)
+warning: unused imports: `Grid` and `Waveform`
+ --> C:\github\hypermedia-production\crates\radiance-color-grading\src\scopes\summary.rs:6:21
+  |
+6 | use crate::scopes::{Grid, Signal, Vectorscope, Waveform, angle_deg};
+  |                     ^^^^                       ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `ColorInfo` and `Transfer`
+ --> C:\github\hypermedia-production\crates\radiance-color-grading\src\spaces.rs:9:21
+  |
+9 | use crate::matrix::{ColorInfo, Primaries, Transfer};
+  |                     ^^^^^^^^^             ^^^^^^^^
+
+warning: unused imports: `from_linear` and `to_linear`
+  --> C:\github\hypermedia-production\crates\radiance-color-grading\src\transform.rs:9:27
+   |
+ 9 |     REFERENCE_WHITE_NITS, from_linear, hlg_inverse_oetf, hlg_oetf, linear_to_srgb, pq_eotf,
+   |                           ^^^^^^^^^^^
+10 |     pq_inverse_eotf, srgb_to_linear, to_linear,
+   |                                      ^^^^^^^^^
+
+warning: unused import: `Gamut`
+  --> C:\github\hypermedia-production\crates\radiance-color-grading\src\transform.rs:13:24
+   |
+13 |     ColorSpace, Curve, Gamut, WorkingSpace, apply3, gamut_matrix, to_f32,
+   |                        ^^^^^
+
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\layout-box-autolayout\src\flex.rs:216:10
+    |
+216 |     let (mut cross_start_offset, effective_cross_gap) = if n_lines > 1 {
+    |          ----^^^^^^^^^^^^^^^^^^
+    |          |
+    |          help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `radiance-color-grading` (lib) generated 4 warnings (run `cargo fix --lib -p radiance-color-grading` to apply 4 suggestions)
+warning: `layout-box-autolayout` (lib) generated 1 warning (run `cargo fix --lib -p layout-box-autolayout` to apply 1 suggestion)
+warning: unused imports: `Cur` and `Rational`
+ --> C:\github\hypermedia-production\crates\chronicle-broadcast-containers\src\mxf\demux.rs:3:23
+  |
+3 | use crate::mxf::klv::{Cur, KeyClass, Rational, Ul, ber_length, classify};
+  |                       ^^^            ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `SeekFrom`
+ --> C:\github\hypermedia-production\crates\chronicle-broadcast-containers\src\mxf\writer.rs:3:21
+  |
+3 | use std::io::{Seek, SeekFrom, Write};
+  |                     ^^^^^^^^
+
+warning: unused import: `Ul`
+ --> C:\github\hypermedia-production\crates\chronicle-broadcast-containers\src\mxf\writer.rs:4:33
+  |
+4 | use crate::mxf::klv::{Rational, Ul, write_ber4};
+  |                                 ^^
+
+warning: unused variable: `needed_af_len`
+  --> C:\github\hypermedia-production\crates\chronicle-broadcast-containers\src\mpegts\ts.rs:98:9
+   |
+98 |     let needed_af_len = if has_pcr { 7 } else { 0 };
+   |         ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_needed_af_len`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `rip_pos`
+   --> C:\github\hypermedia-production\crates\chronicle-broadcast-containers\src\mxf\writer.rs:248:13
+    |
+248 |         let rip_pos = self.w.stream_position().map_err(|e| e.to_string())? + footer.len() as u64;
+    |             ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_rip_pos`
+
+warning: fields `material_package_uid` and `source_package_uid` are never read
+  --> C:\github\hypermedia-production\crates\chronicle-broadcast-containers\src\mxf\writer.rs:78:5
+   |
+69 | pub struct MxfWriter<W: Write + Seek> {
+   |            --------- fields in this struct
+...
+78 |     material_package_uid: Umid,
+   |     ^^^^^^^^^^^^^^^^^^^^
+79 |     source_package_uid: Umid,
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Category`
+ --> C:\github\hypermedia-production\crates\discourse-pdf-compliance\src\a11y\checker.rs:7:20
+  |
+7 | use super::rules::{Category, Rule};
+  |                    ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `chronicle-broadcast-containers` (lib) generated 6 warnings (run `cargo fix --lib -p chronicle-broadcast-containers` to apply 5 suggestions)
+warning: `discourse-pdf-compliance` (lib) generated 1 warning (run `cargo fix --lib -p discourse-pdf-compliance` to apply 1 suggestion)
+warning: unused import: `DocumentNode`
+ --> C:\github\hypermedia-production\crates\layout-nodegraph-compiler\src\compiler\flatten.rs:7:19
+  |
+7 | use super::node::{DocumentNode, NodeId, NodeImplementation, NodeInput, NodeNetwork};
+  |                   ^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `std::collections::HashMap`
+ --> C:\github\hypermedia-production\crates\geodesy-spatial-analysis\src\cartography.rs:8:5
+  |
+8 | use std::collections::HashMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `std::f64::consts::PI`
+ --> C:\github\hypermedia-production\crates\geodesy-spatial-analysis\src\cartography.rs:9:5
+  |
+9 | use std::f64::consts::PI;
+  |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `FRAC_PI_2`
+ --> C:\github\hypermedia-production\crates\geodesy-spatial-analysis\src\geodesy.rs:8:24
+  |
+8 | use std::f64::consts::{FRAC_PI_2, PI};
+  |                        ^^^^^^^^^
+
+warning: unused import: `std::f64::consts::PI`
+ --> C:\github\hypermedia-production\crates\geodesy-spatial-analysis\src\morphometry.rs:8:5
+  |
+8 | use std::f64::consts::PI;
+  |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `HashMap`
+ --> C:\github\hypermedia-production\crates\geodesy-spatial-analysis\src\network_topology.rs:7:36
+  |
+7 | use std::collections::{BinaryHeap, HashMap};
+  |                                    ^^^^^^^
+
+warning: value assigned to `sin_sigma` is never read
+   --> C:\github\hypermedia-production\crates\geodesy-spatial-analysis\src\geodesy.rs:191:25
+    |
+191 |       let mut sin_sigma = 0.0;
+    |                           ^^^ this value is reassigned later and never used
+...
+199 | /         sin_sigma = ((cos_u2 * sin_lambda).powi(2)
+200 | |             + (cos_u1 * sin_u2 - sin_u1 * cos_u2 * cos_lambda).powi(2))
+201 | |         .sqrt();
+    | |_______________- `sin_sigma` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `cos_sigma` is never read
+   --> C:\github\hypermedia-production\crates\geodesy-spatial-analysis\src\geodesy.rs:192:25
+    |
+192 |     let mut cos_sigma = 0.0;
+    |                         ^^^ this value is reassigned later and never used
+...
+208 |         cos_sigma = sin_u1 * sin_u2 + cos_u1 * cos_u2 * cos_lambda;
+    |         ---------------------------------------------------------- `cos_sigma` is overwritten here before the previous value is read
+
+warning: value assigned to `sigma` is never read
+   --> C:\github\hypermedia-production\crates\geodesy-spatial-analysis\src\geodesy.rs:193:21
+    |
+193 |     let mut sigma = 0.0;
+    |                     ^^^ this value is reassigned later and never used
+...
+209 |         sigma = sin_sigma.atan2(cos_sigma);
+    |         ---------------------------------- `sigma` is overwritten here before the previous value is read
+
+warning: value assigned to `cos_sq_alpha` is never read
+   --> C:\github\hypermedia-production\crates\geodesy-spatial-analysis\src\geodesy.rs:194:28
+    |
+194 |     let mut cos_sq_alpha = 0.0;
+    |                            ^^^ this value is reassigned later and never used
+...
+211 |         cos_sq_alpha = 1.0 - sin_alpha * sin_alpha;
+    |         ------------------------------------------ `cos_sq_alpha` is overwritten here before the previous value is read
+
+warning: value assigned to `cos_2sigma_m` is never read
+   --> C:\github\hypermedia-production\crates\geodesy-spatial-analysis\src\geodesy.rs:195:28
+    |
+195 |       let mut cos_2sigma_m = 0.0;
+    |                              ^^^ this value is reassigned later and never used
+...
+213 | /         cos_2sigma_m = if cos_sq_alpha.abs() > 1e-12 {
+214 | |             cos_sigma - 2.0 * sin_u1 * sin_u2 / cos_sq_alpha
+215 | |         } else {
+216 | |             0.0
+217 | |         };
+    | |_________- `cos_2sigma_m` is overwritten here before the previous value is read
+
+warning: unused variable: `centre`
+   --> C:\github\hypermedia-production\crates\geodesy-spatial-analysis\src\geodesy.rs:525:9
+    |
+525 |     let centre = project(c)?;
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_centre`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `layout-nodegraph-compiler` (lib) generated 1 warning (run `cargo fix --lib -p layout-nodegraph-compiler` to apply 1 suggestion)
+warning: `geodesy-spatial-analysis` (lib) generated 11 warnings (run `cargo fix --lib -p geodesy-spatial-analysis` to apply 6 suggestions)
+warning: unused import: `Shape`
+ --> C:\github\hypermedia-production\crates\asset-production-vibe\src\layout_ops\label_outline.rs:3:36
+  |
+3 | use kurbo::{Affine, BezPath, Rect, Shape};
+  |                                    ^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `asset-production-vibe` (lib) generated 1 warning (run `cargo fix --lib -p asset-production-vibe` to apply 1 suggestion)
+warning: unused import: `std::collections::BTreeMap`
+ --> src\production\atlas.rs:9:5
+  |
+9 | use std::collections::BTreeMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `Mutex` and `OnceLock`
+  --> src\production\atlas.rs:10:17
+   |
+10 | use std::sync::{Mutex, OnceLock};
+   |                 ^^^^^  ^^^^^^^^
+
+warning: function `arg_string` is never used
+  --> src\production\atlas.rs:30:4
+   |
+30 | fn arg_string<'a>(args: &'a Value, key: &str) -> Result<&'a str, String> {
+   |    ^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `optional_string` is never used
+  --> src\production\atlas.rs:41:4
+   |
+41 | fn optional_string<'a>(args: &'a Value, key: &str) -> Option<&'a str> {
+   |    ^^^^^^^^^^^^^^^
+
+warning: `synth` (lib) generated 4 warnings (run `cargo fix --lib -p synth` to apply 2 suggestions)
+warning: `synth` (lib test) generated 4 warnings (4 duplicates)
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\asset-production-vibe\src\electromagnetics_v3\tests.rs:174:60
+    |
+174 |     let small=ToolLimits{resource_bytes:1024,..limits};let mut host=host(&oversized,&cancel,&small);
+    |                                                            ----^^^^
+    |                                                            |
+    |                                                            help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `asset-production-vibe` (lib test) generated 1 warning (run `cargo fix --lib -p asset-production-vibe --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized] target(s) in 3.87s
+     Running unittests src\lib.rs (target-gap-review\debug\deps\asset_production_vibe-e0b3e7a76591d445.exe)
+
+running 223 tests
+test acoustics_discourse_chronicle_ext::acoustics_bus_spatial::tests::test_spatialize_pga_zone_inverse_distance_object ... ok
+test domain_extensions::glyph_knuth_plass::tests::compose_knuth_plass_newline_splits_paragraphs ... ok
+test domain_extensions::glyph_knuth_plass::tests::compose_knuth_plass_mixed_bidi_is_produce_safe ... ok
+test domain_extensions::layout_autolayout_foliation_nodegraph::tests::test_layout_paged_foliation_monotonic_pages ... ok
+test acoustics_discourse_chronicle_ext::acoustics_bus_spatial::tests::test_route_bus_dag_master_is_non_silent_object ... ok
+test acoustics_discourse_chronicle_ext::tests::test_inspect_engine_telemetry ... ok
+test acoustics_discourse_chronicle_ext::tests::test_route_bus_dag_cycle_detection ... ok
+test acoustics_discourse_chronicle_ext::tests::test_capture_deterministic_movie ... ok
+test acoustics_discourse_chronicle_ext::tests::test_verify_fiduciary_rid ... ok
+test acoustics_discourse_chronicle_ext::tests::test_route_bus_dag_3_buses ... ok
+test acoustics_discourse_chronicle_ext::tests::test_spatialize_pga_zone ... ok
+test chronicle_ops::tests::chronicle_mux_mp4_origin_still_returns_mp4 ... ok
+test discourse_docs::tests::audit_tex_pdf_ua_matlang_emits_tagged_pdf_ua_object ... ok
+test chronicle_ops::tests::chronicle_locked_dt_movie_otio_ledger_objects ... ok
+test discourse_docs::tests::compile_deck_pptx_emits_openxml_object ... ok
+test discourse_docs::tests::compile_pdf_emits_tagged_pdf_ua_object ... ok
+test discourse_docs::tests::review_gallery_presents_10d_m64_emf_q42_maps ... ok
+test domain_extensions::glyph_knuth_plass::tests::compose_knuth_plass_rtl_latin_n1_and_arabic_indic_produce ... ok
+test domain_extensions::glyph_knuth_plass::tests::visual_reorder_line_i1_n1_an_matches_bidi_msdf ... ok
+test chronicle_ops::tests::muxed_media_timing_is_exact_at_integer_and_ntsc_rates ... ok
+test acoustics_discourse_chronicle_ext::tests::test_sync_spatial_motors ... ok
+test domain_extensions::locus_sketch_warp_geospatial::tests::locus_sketch_svg_path_roundtrip_bit_stable ... ok
+test boolean_conforming::tests::topology_postcondition_requires_closed_opposite_edge_pairs ... ok
+test domain_extensions::locus_sketch_warp_geospatial::tests::locus_warp_live_corners_90deg_setback_not_l_vs_c ... ok
+test domain_extensions::kinetics_fem_garment_blocks::tests::layout_kinetics_domain_composable_artifacts_and_handles ... ok
+test discourse_docs::tests::compile_deck_pptx_emits_one_paragraph_per_bullet ... ok
+test discourse_docs::tests::review_gallery_e64_magic_fallback_presents_m64_without_kind_sibling ... ok
+test discourse_docs::tests::compile_prose_docx_emits_openxml_object ... ok
+test chronicle_sequence::tests::final_sequence_uses_exact_ntsc_timing_and_preserves_png16_resource_leaves ... ok
+test boolean_conforming::tests::crossing_closed_tetrahedra_produce_one_closed_union ... ok
+test domain_extensions::radiance_raw_cdl_trace::tests::test_radiance_cdl_scopes_nontrivial_pixel ... ok
+test domain_extensions::kinetics_fem_garment_blocks::tests::kinetics_fem_cloth_ticks_two_produces_match ... ok
+test domain_extensions::manifold_assembly_bim_erosion::tests::test_manifold_compile_bim_ifc4_roundtrip ... ok
+test domain_extensions::layout_autolayout_foliation_nodegraph::tests::test_layout_flex_grid_exact_fill_and_fr ... ok
+test domain_extensions::locus_sketch_warp_geospatial::tests::locus_warp_print_density_svg_path_roundtrip ... ok
+test domain_extensions::acoustics_rf_kriging_cpm::tests::test_ebu_r128_loudness_object_not_floor ... ok
+test electromagnetics_ops::tests::test_render_spectral_slice_default_exposure_non_black ... ok
+test electromagnetics_ops::tests::test_electromagnetics_csi_vitals_aoa_object_two_produces ... ok
+test domain_extensions::radiance_raw_cdl_trace::tests::test_radiance_cdl_scopes_profile_admit_and_charge ... ok
+test domain_extensions::radiance_raw_cdl_trace::tests::test_radiance_raw_hdr_profile_refuses_outside_lattice ... ok
+test electromagnetics_ops::tests::test_render_spectral_slice_tampered_emf_fails_closed ... ok
+test domain_extensions::glyph_knuth_plass::tests::compose_knuth_plass_paragraph_converges_and_two_produces_match ... ok
+test electromagnetics_geodesy_ext::tests::test_advect_m64_grid_divergence_reduction ... ok
+test electromagnetics_geodesy_ext::tests::test_couple_continuum_xpbd_physics ... ok
+test electromagnetics_geodesy_ext::tests::test_dispatch_aliases_and_errors ... ok
+test electromagnetics_geodesy_ext::vox0_metamer::tests::test_electromagnetics_metamer_nullspace_produce_safe_map ... ok
+test electromagnetics_geodesy_ext::tests::test_raymarch_vox0_dda_sealed_emf_non_black ... ok
+test domain_extensions::radiance_raw_cdl_trace::tests::test_radiance_raw_hdr_nontrivial_pixel ... ok
+test electromagnetics_ops::tests::test_bruton_spectral_mapping_visible_and_false_color ... ok
+test electromagnetics_geodesy_ext::m64_continuum::tests::advect_m64_grid_strata_kriging_erosion_two_produces_match ... ok
+test electromagnetics_ops::tests::test_spectral_display_irradiance_visible_for_compiled_amplitude ... ok
+test electromagnetics_ops::tests::test_verify_emf_refuses_crc_consistent_bao_omitted ... ok
+test electromagnetics_v3::tests::default_v2_compile_admits_combined_cells_and_output_before_field_work ... ok
+test electromagnetics_geodesy_ext::tests::test_project_metamer_nullspace_invariance ... ok
+test electromagnetics_v3::tests::both_emf_previews_select_same_key_time_slices_and_default_to_zero ... ok
+test electromagnetics_ops::tests::test_compile_verify_and_render_spectral_slice_roundtrip ... ok
+test electromagnetics_v3::tests::emf_source_resolution_admits_encoded_or_retained_backing_and_clone_before_copy ... ok
+test electromagnetics_geodesy_ext::tests::test_raymarch_vox0_dda_procedural ... ok
+test electromagnetics_v3::tests::compile_v3_preserves_original_pcm_bits_and_reports_typed_metadata_while_default_stays_v2 ... ok
+test electromagnetics_v3::tests::compile_v3_refuses_ambiguous_metadata_and_both_previews_refuse_unsupported_rgb_conversion ... ok
+test electromagnetics_v3::tests::v3_admits_combined_owned_tracks_workspace_inputs_and_output_before_pcm_copy ... ok
+test glyph::shaping_svg::tests::glyph_measure_bounds_kerning_and_wrap ... ok
+test glyph_layout_diegetic::bidi_msdf::tests::shape_harfbuzz_bidi_mixed_and_rtl_numbers_l2 ... ok
+test electromagnetics_v3::tests::v3_metadata_aggregate_is_admitted_before_json_clone_or_typed_deserialization ... ok
+test glyph::shaping_svg::tests::glyph_project_svg_two_produces_match ... ok
+test geodesy_ops::tests::geodesy_strata_holo_kriging_e64_objects ... ok
+test glyph::shaping_svg::tests::glyph_rasterize_rgba_non_empty_and_two_produces_match ... ok
+test geodesy_ops::tests::sculpt_erosion_and_m64_share_physical_samples ... ok
+test glyph_layout_diegetic::bidi_msdf::tests::pack_msdf_font_atlas_metrics_map_em_box_and_two_produces_match ... ok
+test geodesy_ops::tests::compile_m64_point_occupancy_omits_record_crc ... ok
+test glyph_layout_diegetic::diegetic_input::tests::test_layout_diegetic_projection_invertible ... ok
+test glyph_layout_diegetic::tests::test_pack_msdf_font_atlas ... ok
+test glyph_layout_diegetic::tests::test_shape_harfbuzz_bidi_rtl_hebrew ... ok
+test geodesy_ops::tests::compile_m64_strata_default_and_e64_magic_alias_round_trip ... ok
+test graphics::tests::test_radiance_2k_lattice_and_named_1024_profile ... ok
+test glyph_layout_diegetic::tests::test_route_input_action_stages ... ok
+test glyph_layout_diegetic::tests::test_shape_harfbuzz_bidi_ltr ... ok
+test geodesy_ops::tests::compile_m64_holo_occupancy_omits_record_crc ... ok
+test graphics::tests::test_radiance_png_16bit_be_high_byte ... ok
+test glyph_layout_diegetic::tests::test_project_diegetic_surface ... ok
+test kinetics_sim::tests::test_evaluate_nla_channelbag ... ok
+test kinetics_ops::tests::test_solve_two_bone_ik_unreachable ... ok
+test graphics::tests::test_radiance_png_psd_lattice_roundtrip_nontrivial ... ok
+test kinetics_sim::tests::test_evaluate_nla_channelbag_two_produces_match ... ok
+test kinetics_sim::tests::test_interpolate_motor_fti_sclerp ... ok
+test kinetics_sim::tests::test_step_island_xpbd_ground_and_islands ... ok
+test layout_ops::tests::test_layout_framlock_crc32c ... ok
+test layout_ops::label_outline::tests::label_is_glyph_geometry_and_respects_its_box ... ok
+test layout_ops::tests::test_layout_box_tree_flex_grid_nonoverlapping ... ok
+test kinetics_ops::tests::test_export_lottie ... ok
+test kinetics_ops::tests::test_interpolate_keyframes ... ok
+test kinetics_sim::tests::test_interpolate_motor_fti_teleport ... ok
+test kinetics_sim::tests::test_navigate_funnel_orca ... ok
+test kinetics_ops::tests::test_solve_two_bone_ik_reachable ... ok
+test kinetics_sim::tests::test_query_direct_space_cast_motion ... ok
+test kinetics_sim::tests::test_query_direct_space_intersect_ray ... ok
+test kinetics_ops::tests::test_solve_two_bone_ik_skl1_10d_two_produces_match ... ok
+test kinetics_sim::tests::test_step_island_xpbd_area_override ... ok
+test kinetics_sim::tests::test_step_simulation_zone_two_produces_match ... ok
+test kinetics_sim::tests::test_step_island_xpbd_two_produces_match_permuted_ids ... ok
+test kinetics_sim::tests::test_step_simulation_zone ... ok
+test living_world_anatomy::portable_scaffold::portable_bind::knee_loft_regression::authored_wallaby_knee_has_continuous_ring_frames ... ok
+test layout_ops::sheet_render::state_parity_tests::exported_state_artwork_does_not_apply_a_second_visual_effect ... ok
+test domain_extensions::locus_sketch_warp_geospatial::tests::locus_manifold_domain_composable_artifacts_and_handles ... ok
+test living_world_anatomy::portable_scaffold::portable_bind::tests::portable_authored_bind_seals_bilateral_weights_and_twenty_one_joints ... ok
+test living_world_anatomy::portable_scaffold::portable_bind::tests::incomplete_or_unknown_bind_landmarks_refuse ... ok
+test living_world_anatomy::species_spec_tests::rules_value_parsing_fails_closed ... ok
+test living_world_anatomy::species_spec_tests::rule_pack_validation_rejects_corruption ... ok
+test living_world_anatomy::species_spec_tests::rule_pack_reproduces_legacy_hardcoded_packs ... ok
+test locus_generative::tests::test_locus_bishop_rmf_cyclic ... ok
+test living_world_anatomy::botanical_visual_tests::flower_capsule_layout_is_separate_in_front_and_side_projections ... ok
+test living_world_anatomy::species_spec_tests::joint_rom_parses_classifies_and_compiles ... ok
+test living_world_anatomy::species_spec_tests::joint_rom_fails_closed ... ok
+test living_world_anatomy::botanical_visual_tests::sealed_leaf_keeps_opaque_lamina_and_translucent_tissue_draws_separate ... ok
+test electromagnetics_v3::tests::emf_preview_admits_clone_plus_outputs_and_raymarch_checks_actual_phases ... ok
+test living_world_anatomy::species_spec_tests::vertebrate_op_rejects_non_vibescript_specs ... ok
+test living_world_anatomy::tests::authored_mesh_skin_is_sealed_and_checked ... ok
+test living_world_anatomy::whitegum_canopy::foliage::tests::deformed_foliage_has_outward_faces_finite_normals_and_no_pole_or_wrap_cracks ... ok
+test living_world_anatomy::species_spec_tests::measured_joint_without_an_assertion_id_is_rejected ... ok
+test locus_generative::tests::test_locus_resample_length_and_curvature ... ok
+test locus_generative::tests::test_locus_fillet_chamfer ... ok
+test locus_generative::tests::test_locus_fillet_g2_print_density_svg_path_roundtrip ... ok
+test locus_generative::tests::test_locus_fillet_square ... ok
+test locus_generative::tests::test_locus_resample_count ... ok
+test locus_generative::tests::test_locus_shortest_edge_path ... ok
+test locus_generative::tests::test_unknown_op ... ok
+test locus_generative::tests::test_locus_trim ... ok
+test manifold_fields_sdf::tests::test_evaluate_field_clay_add_displaces_near_brush ... ok
+test manifold_fields_sdf::tests::test_evaluate_field_lazy_chunking ... ok
+test manifold_ops::tests::test_manifold_project_dxf_mesh_roundtrip ... ok
+test manifold_fields_sdf::tests::test_fspm_vascular_grow_botany ... ok
+test manifold_ops::tests::imported_frames_and_uv_survive_pbr_compile ... ok
+test manifold_ops::tests::loft_caps_close_with_opposite_edge_winding_for_linear_and_cubic ... ok
+test manifold_ops::tests::static_import_refuses_unpreserved_extensions_and_duplicate_documents ... ok
+test manifold_ops::tests::test_manifold_simplify_anisotropic_indefinite_metric_errors ... ok
+test manifold_ops::tests::test_manifold_simplify_anisotropic_target_edge_differs ... ok
+test manifold_ops::tests::test_manifold_simplify_decimate_default_qem ... ok
+test manifold_ops::tests::test_manifold_boolean_3d_production_union_difference ... ok
+test manifold_ops::tests::test_manifold_loft_linear_remains_ruled_cubic_bends ... ok
+test manifold_ops::tests::test_manifold_simplify_remesh_and_anisotropic_small_mesh ... ok
+test manifold_ops::tests::test_manifold_loft_nurbs_optional_keeps_linear_cubic ... ok
+test manifold_topology::radial_bevel_inset::splice_tests::test_jfke_fails_closed_when_cycles_share_same_orientation ... ok
+test manifold_topology::radial_bevel_inset::splice_tests::test_jfke_fails_closed_when_vertices_not_adjacent ... ok
+test manifold_fields_sdf::tests::test_instance_on_points_and_realize ... ok
+test manifold_ops::tests::authored_graph_and_maps_bind_to_material_and_dependencies ... ok
+test manifold_fields_sdf::tests::test_mesh_to_sdf_brick_and_dual_contouring_roundtrip ... ok
+test manifold_topology::tests::test_manifold_bisect_plane ... ok
+test manifold_topology::tests::test_manifold_inset ... ok
+test manifold_topology::tests::test_manifold_solidify ... ok
+test manifold_topology::tests::test_radial_euler_explicit_ops ... ok
+test manifold_ops::tests::test_manifold_boolean_3d_union_volume_and_independent_replay ... ok
+test manifold_topology::tests::test_manifold_subdivide_catmull_clark_rejects_oob_triangle ... ok
+test manifold_topology::tests::test_manifold_subdivide_catmull_clark_produce_safe_and_rounds ... ok
+test manifold_topology::radial_bevel_inset::splice_tests::test_jfke_tetrahedron_splice_is_quad_not_set_union ... ok
+test manifold_topology::tests::test_radial_euler_default_refinement_and_m64_serialization ... ok
+test manifold_topology::tests::test_manifold_bevel ... ok
+test manifold_topology::tests::test_radial_euler_jfke_fails_closed_on_boundary_edge ... ok
+test manifold_topology::tests::test_manifold_subdivide_catmull_clark ... ok
+test manifold_topology::tests::test_radial_euler_e64_magic_alias_round_trip ... ok
+test manifold_topology::tests::test_radial_euler_jfke_fan_diagonals_not_edge_zero ... ok
+test manifold_topology::tests::test_radial_euler_jfke_tetrahedron_quad_cycle_and_m64_shell ... ok
+test mesh_edit_policy::tests::attributed_edit_requires_explicit_new_geometry_revision ... ok
+test ontology::tests::all_ontology_nquins_verify_five_field_parity_and_spans ... ok
+test operations_catalog::tests::catalog_dispatch_nurbs_loft_and_revolve_optional ... ok
+test ontology::vibe_descriptors::tests::every_catalog_morphism_has_exactly_one_metadata_descriptor ... ok
+test operations_catalog::tests::catalog_compile_10d_pbr_albedo_samples_unwrap_uv01 ... ok
+test operations_catalog::tests::catalog_compile_10d_pbr_auto_unwraps_albedo_without_source_10d ... ok
+test operations_catalog::tests::catalog_compile_10d_pbr_consumes_unwrap_uv01 ... ok
+test operations_catalog::tests::catalog_compile_10d_pbr_source_10d_uv_mismatch_fails_closed ... ok
+test operations_catalog::tests::catalog_dispatch_cubic_loft_not_interpolation_rejected ... ok
+test operations_catalog::tests::catalog_pack_nine_slice_insets_sidecar ... ok
+test operations_catalog::tests::catalog_dispatch_csi_hits_csiframe ... ok
+test ontology::tests::zero_craft_names_in_canonical_categories_or_morphism_ids ... ok
+test operations_catalog::tests::catalog_pack_sprite_sheet_unknown_argument ... ok
+test operations_catalog::tests::catalog_pack_sprite_sheet_frames_no_overlap ... ok
+test operations_catalog::tests::catalog_pack_pbr_set_encoded_png ... ok
+test operations_catalog::tests::catalog_pack_sprite_sheet_autotile_wrap_repeat ... ok
+test radiance_compositor_gi::tests::test_error_handling ... ok
+test operations_catalog::tests::catalog_pack_sprite_sheet_autotile_two_produce_sha256 ... ok
+test operations_catalog::tests::catalog_pack_sprite_sheet_two_produce_sha256 ... ok
+test radiance_compositor_gi::tests::test_decode_cryptomatte_q42 ... ok
+test operations_catalog::tests::catalog_emf_spectral_png_is_non_black ... ok
+test operations_catalog::tests::catalog_rows_raise_wave_b_objects ... ok
+test radiance_compositor_gi::tests::test_build_light_tree ... ok
+test radiance_compositor_gi::tests::test_solve_sdfgi_froxel ... ok
+test radiance_photo::tests::test_develop_photo_default_identity ... ok
+test radiance_compositor_gi::tests::test_solve_sdfgi_froxel_backend_cpu ... ok
+test radiance_compositor_gi::tests::test_filter_kuwahara_anisotropic ... ok
+test radiance_compositor_gi::tests::test_solve_sdfgi_froxel_unknown_arg_fail_closed ... ok
+test radiance_photo::tests::test_develop_photo_adjustments ... ok
+test radiance_compositor_gi::tests::test_solve_sdfgi_froxel_unknown_backend ... ok
+test radiance_compositor_gi::tests::test_vector_motion_blur ... ok
+test domain_extensions::tests::wave13_domain_extension_morphisms_roundtrip ... ok
+test radiance_photo::tests::test_packbits_decode ... ok
+test radiance_photo::tests::test_srgb_roundtrip ... ok
+test radiance_photo::tests::test_psd_encode_import_roundtrip ... ok
+test radiance_precision::tests::declared_unsupported_png_profile_refuses_and_untagged_grade_requires_interpretation ... ok
+test surface_bsdf_uv::tests::atlas_returns_split_mesh_and_vertex_remap_for_seam ... ok
+test surface_bsdf_uv::tests::slim_preserves_imported_normals_and_material_and_rebuilds_tangents ... ok
+test surface_bsdf_uv::tests::atlas_preserves_imported_frames_material_ranges_and_tangent_basis ... ok
+test surface_bsdf_uv::tests::test_bsdf_and_brush_nontrivial_preview_pixels ... ok
+test surface_bsdf_uv::tests::test_compile_bsdf_graph_all_closures ... ok
+test surface_bsdf_uv::tests::test_compile_bsdf_graph_ior_affects_preview ... ok
+test surface_bsdf_uv::tests::test_compute_mikktspace_tetrahedron ... ok
+test surface_bsdf_uv::tests::test_sample_procedural_field_all_bases ... ok
+test surface_bsdf_uv::tests::test_unwrap_slim_mode_slim_default_and_atlas ... ok
+test surface_bsdf_uv::tests::test_unwrap_slim_planar_quad ... ok
+test radiance_precision::tests::imported_gradient_keeps_more_than_8bit_precision_through_grade_transfer_and_png_reload ... ok
+test surface_bsdf_uv::tests::test_unwrap_slim_uv_island_10d_roundtrip ... ok
+test sound::tests::test_acoustics_bus_loudness_emf_sonic_objects ... ok
+test domain_extensions::manifold_assembly_bim_erosion::tests::test_manifold_sweep_assembly_linear_and_cubic ... ok
+test living_world_anatomy::species_spec_tests::vertebrate_op_accepts_cbor_ld_spec_input ... ok
+test living_world_anatomy::species_spec_tests::vertebrate_op_accepts_validated_q42_input ... ok
+test living_world_anatomy::species_spec_tests::corpus_joint_ranges_cite_assertion_ids_and_unsourced_rules_stay_assumptions ... ok
+test living_world_anatomy::species_spec_tests::vertebrate_op_compiles_vibescript_spec_with_rules ... ok
+test living_world_anatomy::species_spec_tests::vertebrate_op_appends_joint_rules ... ok
+test domain_extensions::manifold_assembly_bim_erosion::tests::assembly_smooth_shading_retains_shared_vertex_normals ... ok
+test domain_extensions::manifold_assembly_bim_erosion::tests::test_manifold_sweep_cubic_densify_caps_at_4096 ... ok
+test living_world_anatomy::species_spec_tests::compile_vertebrate_anatomy_10d_is_stacked_ellipsoids_not_a_clinic_heart ... ok
+test living_world_anatomy::species_spec_tests::vertebrate_op_default_rules_use_spec_species_id ... ok
+test operations_catalog::tests::catalog_synthesize_maps_side_1024_envelope ... ok
+test living_world_anatomy::tests::wave12_living_world_morphisms_roundtrip ... ok
+test radiance_compositor_gi::tests::test_solve_sdfgi_froxel_backend_gpu ... ok
+
+test result: ok. 223 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.29s
+
+     Running unittests src\lib.rs (target-gap-review\debug\deps\profile_authoring-686e260e44999431.exe)
+
+running 10 tests
+test tests::authored_normals_use_full_world_inverse_transpose_and_uvs_survive ... ok
+test frames::tests::finite_small_triangle_has_unit_normal_and_degenerate_fails ... ok
+test tests::malformed_profiles_are_rejected ... ok
+test tests::malformed_profiles_and_primitive_budgets_are_rejected ... ok
+test tests::concave_channel_caps_preserve_wall_void_and_volume ... ok
+test tests::invalid_assemblies_and_expanded_output_budget_fail_without_mutating_inputs ... ok
+test tests::changed_profile_parameters_change_section_dimensions_and_area ... ok
+test tests::open_channel_section_retains_wall_void_and_refuses_caller_budget ... ok
+test tests::parent_relative_parts_retain_semantics_material_ranges_and_flat_frames ... ok
+test tests::rounded_profile_edit_changes_real_geometry_and_rejects_stale_revision ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target-gap-review\debug\deps\synth-ba1a85047281fa25.exe)
+
+running 62 tests
+test present_portal::tests::portal_boot_js_loads_inline_b64_without_fetch ... ok
+test mcp_full::contracts::tests::default_preview_forwards_canonical_package_and_asset_key_without_shell ... ok
+test present_3d::hmc_kind_tests::e64_is_matter_not_emf ... ok
+test mcp_full::tests::produce_present_schema_caps_source_and_out_hmc_pattern ... ok
+test present::tests::ten_d_card_html_contains_inline_mesh_b64 ... ok
+test mcp_full::interface_tests::wrong_host_error_reaches_mcp_is_error_and_initialize_names_production_host ... ok
+test mcp_full::interface_tests::full_operation_catalogue_fits_real_stdio_transport_and_smaller_budget_refuses_cleanly ... FAILED
+test present_portal::tests::related_png_matches_stem_and_view_names ... ok
+test present_portal::tests::sibling_ext_replaces_trailing_10d_only ... ok
+test production::tests::explicitly_fixed_evaluator_steps_are_not_expanded ... ok
+test production::tests::original_files_v1_package_writer_keeps_reserved_looking_images_under_outputs ... ok
+test production::files::tests::selected_encoded_asset_retains_verified_shared_texture_once_and_rejects_tampering ... ok
+test production::tests::original_files_v1_packages_reopen_with_original_semantics ... ok
+test present_3d::hmc_kind_tests::m64_card_accepts_lowercase_magic ... ok
+test production::tests::adaptive_source_budget_accounts_for_inputs_history_and_overflow ... ok
+test production::tests::heterogeneous_files_and_retained_inputs_roundtrip_with_edits ... ok
+test present::tests::session_presentation_embed_hint_strips_windows_verbatim_prefix ... ok
+test present_portal::tests::render_portal_host_includes_inline_mesh_b64 ... ok
+test present_3d::hmc_kind_tests::p64_card_reads_tensor_count ... ok
+test present_3d::integrity::tests::emf_counts_cells_without_directory_or_hash_trailer ... ok
+test mcp_full::interface_tests::input_admission_rejects_unconfigured_outside_traversal_and_unknown_keys_before_outputs ... ok
+test present_3d::hmc_kind_tests::emf_badge_is_not_e64_alias ... ok
+test production::tests::explicit_source_cap_and_rejected_edit_preserve_candidate ... ok
+test present_3d::integrity::tests::suffix_or_magic_alone_cannot_claim_verification ... ok
+test vibe_runtime::tests::all_providers_register_and_sdk_record_crosses_etalon_dispatch ... ok
+test mcp_full::tests::operations_and_catalogue_match_live_148_ontology_including_packing ... ok
+test production::tests::custom_producer_sdk_expression_and_replay_require_matching_semantics ... ok
+test project::tests::file_kind_classifies_hmc_siblings ... ok
+test web_server::tests::extra_static_headers_coep_on_js_wasm_and_html ... ok
+test production::tests::package_tampering_rejected_even_with_recomputed_container_hashes ... ok
+test vibe_runtime::tests::hypermedia_ontology_provider_verifies_five_field_parity_and_descriptors ... ok
+test vibe_runtime::tests::missing_provider_is_an_error_before_production ... ok
+test wasm_lite::tests::compose_rejects_empty_layers ... ok
+test wasm_lite::tests::compose_rejects_invalid_json ... ok
+test project::tests::annotation_requires_substance ... ok
+test web_server::tests::malformed_and_suffix_ranges_fail_closed_or_slice ... FAILED
+test wasm_lite::tests::hmc_bridge_empty_files_is_error ... ok
+test wasm_lite::tests::wasm_lite_js_exports_compose_and_opfs ... ok
+test web_server::tests::get_wasm_lite_js_is_200_javascript_with_coep ... FAILED
+test web_server::tests::get_qualia_shell_js_is_200_js_and_path_escape_is_404 ... FAILED
+test web_server::tests::get_qualia_index_is_200_html_with_coep ... FAILED
+test web_server::tests::invalid_range_on_produced_hmc_is_not_200 ... FAILED
+test wasm_lite::tests::compose_rejects_unknown_fields ... ok
+test web_server::tests::handle_connection_range_on_project_file_is_206_missing_is_200_blank_is_416 ... FAILED
+test web_server::tests::confine_qualia_rel_rejects_parent_and_encoded_dotdot ... ok
+test web_server::tests::root_and_project_stay_200 ... FAILED
+test web_server::tests::post_hmc_bridge_empty_files_is_error ... FAILED
+test web_server::tests::post_radiance_compose_invalid_json_is_ok_false ... FAILED
+test web_server::tests::mime_for_qualia_webp_is_image_webp_not_jpeg ... ok
+test web_server::tests::range_request_on_produced_hmc_and_bag_member_returns_206_slice ... FAILED
+test production::tests::rejection_and_cancellation_preserve_source_bindings_and_package ... ok
+test production::tests::rejected_cumulative_edit_never_replays_producer ... ok
+test production::tests::source_resource_and_package_budgets_are_enforced_before_promotion ... ok
+test production::tests::adaptive_source_budget_accepts_structured_large_source_and_replays_exactly ... ok
+test production::tests::retained_image_workspace_above_22_mib_fits_and_smaller_budget_refuses ... ok
+test mcp_full::interface_tests::admitted_input_export_matches_direct_production_and_has_durable_receipt ... ok
+test production::tests::small_source_keeps_more_than_22_mib_of_default_resource_headroom ... ok
+test mcp_full::tests::produce_present_refuses_writes_without_native_root ... ok
+test mcp_full::tests::produce_present_writes_through_native_output_root_create_only ... ok
+test mcp_full::interface_tests::production16_profile_is_explicit_bounded_and_invalid_profiles_refuse ... ok
+test mcp_full::interface_tests::source_path_and_inline_share_admission_and_exact_replay ... ok
+test mcp_full::interface_tests::declared_output_recipes_execute_and_contracts_cover_all_148_ids ... ok
+
+failures:
+
+---- mcp_full::interface_tests::full_operation_catalogue_fits_real_stdio_transport_and_smaller_budget_refuses_cleanly stdout ----
+
+thread 'mcp_full::interface_tests::full_operation_catalogue_fits_real_stdio_transport_and_smaller_budget_refuses_cleanly' (38320) panicked at src\mcp_full\tests.rs:155:5:
+{"error":{"code":-32002,"message":"Server not initialized"},"id":2,"jsonrpc":"2.0"}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- web_server::tests::malformed_and_suffix_ranges_fail_closed_or_slice stdout ----
+
+thread 'web_server::tests::malformed_and_suffix_ranges_fail_closed_or_slice' (15780) panicked at src\web_server.rs:928:51:
+called `Result::unwrap()` on an `Err` value: Os { code: 10013, kind: PermissionDenied, message: "An attempt was made to access a socket in a way forbidden by its access permissions." }
+
+---- web_server::tests::get_wasm_lite_js_is_200_javascript_with_coep stdout ----
+
+thread 'web_server::tests::get_wasm_lite_js_is_200_javascript_with_coep' (16712) panicked at src\web_server.rs:1153:51:
+called `Result::unwrap()` on an `Err` value: Os { code: 10013, kind: PermissionDenied, message: "An attempt was made to access a socket in a way forbidden by its access permissions." }
+
+---- web_server::tests::get_qualia_shell_js_is_200_js_and_path_escape_is_404 stdout ----
+
+thread 'web_server::tests::get_qualia_shell_js_is_200_js_and_path_escape_is_404' (49372) panicked at src\web_server.rs:1153:51:
+called `Result::unwrap()` on an `Err` value: Os { code: 10013, kind: PermissionDenied, message: "An attempt was made to access a socket in a way forbidden by its access permissions." }
+
+---- web_server::tests::get_qualia_index_is_200_html_with_coep stdout ----
+
+thread 'web_server::tests::get_qualia_index_is_200_html_with_coep' (49800) panicked at src\web_server.rs:1153:51:
+called `Result::unwrap()` on an `Err` value: Os { code: 10013, kind: PermissionDenied, message: "An attempt was made to access a socket in a way forbidden by its access permissions." }
+
+---- web_server::tests::invalid_range_on_produced_hmc_is_not_200 stdout ----
+
+thread 'web_server::tests::invalid_range_on_produced_hmc_is_not_200' (19196) panicked at src\web_server.rs:928:51:
+called `Result::unwrap()` on an `Err` value: Os { code: 10013, kind: PermissionDenied, message: "An attempt was made to access a socket in a way forbidden by its access permissions." }
+
+---- web_server::tests::handle_connection_range_on_project_file_is_206_missing_is_200_blank_is_416 stdout ----
+
+thread 'web_server::tests::handle_connection_range_on_project_file_is_206_missing_is_200_blank_is_416' (37980) panicked at src\web_server.rs:1099:51:
+called `Result::unwrap()` on an `Err` value: Os { code: 10013, kind: PermissionDenied, message: "An attempt was made to access a socket in a way forbidden by its access permissions." }
+
+---- web_server::tests::root_and_project_stay_200 stdout ----
+
+thread 'web_server::tests::root_and_project_stay_200' (32284) panicked at src\web_server.rs:1153:51:
+called `Result::unwrap()` on an `Err` value: Os { code: 10013, kind: PermissionDenied, message: "An attempt was made to access a socket in a way forbidden by its access permissions." }
+
+---- web_server::tests::post_hmc_bridge_empty_files_is_error stdout ----
+
+thread 'web_server::tests::post_hmc_bridge_empty_files_is_error' (46192) panicked at src\web_server.rs:1153:51:
+called `Result::unwrap()` on an `Err` value: Os { code: 10013, kind: PermissionDenied, message: "An attempt was made to access a socket in a way forbidden by its access permissions." }
+
+---- web_server::tests::post_radiance_compose_invalid_json_is_ok_false stdout ----
+
+thread 'web_server::tests::post_radiance_compose_invalid_json_is_ok_false' (46536) panicked at src\web_server.rs:1153:51:
+called `Result::unwrap()` on an `Err` value: Os { code: 10013, kind: PermissionDenied, message: "An attempt was made to access a socket in a way forbidden by its access permissions." }
+
+---- web_server::tests::range_request_on_produced_hmc_and_bag_member_returns_206_slice stdout ----
+
+thread 'web_server::tests::range_request_on_produced_hmc_and_bag_member_returns_206_slice' (22128) panicked at src\web_server.rs:928:51:
+called `Result::unwrap()` on an `Err` value: Os { code: 10013, kind: PermissionDenied, message: "An attempt was made to access a socket in a way forbidden by its access permissions." }
+
+
+failures:
+    mcp_full::interface_tests::full_operation_catalogue_fits_real_stdio_transport_and_smaller_budget_refuses_cleanly
+    web_server::tests::get_qualia_index_is_200_html_with_coep
+    web_server::tests::get_qualia_shell_js_is_200_js_and_path_escape_is_404
+    web_server::tests::get_wasm_lite_js_is_200_javascript_with_coep
+    web_server::tests::handle_connection_range_on_project_file_is_206_missing_is_200_blank_is_416
+    web_server::tests::invalid_range_on_produced_hmc_is_not_200
+    web_server::tests::malformed_and_suffix_ranges_fail_closed_or_slice
+    web_server::tests::post_hmc_bridge_empty_files_is_error
+    web_server::tests::post_radiance_compose_invalid_json_is_ok_false
+    web_server::tests::range_request_on_produced_hmc_and_bag_member_returns_206_slice
+    web_server::tests::root_and_project_stay_200
+
+test result: FAILED. 51 passed; 11 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.93s
+
+error: test failed, to rerun pass `-p synth --lib`
+     Running unittests src\main.rs (target-gap-review\debug\deps\synth-c2a5738b7afcdcc2.exe)
+
+running 1 test
+test asset_cli::quality_profile_tests::help_and_parser_expose_the_shared_bounded_quality_profiles ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\asset_operations.rs (target-gap-review\debug\deps\asset_operations-8133f5b69e571242.exe)
+
+running 17 tests
+test waves_0_to_3::retained_png_is_decoded_transformed_packaged_and_replayed ... ok
+test waves_0_to_3::wave2_radiance_color_masks_luts_photo_develop_and_psd_roundtrip ... ok
+test waves_4_to_7::wave5_discourse_pdf_docx_pptx_and_chart_svg_pack ... ok
+test waves_0_to_3::failed_effects_roll_back_artifacts_and_preserve_prior_candidate ... ok
+test waves_8_to_10::wave8_surface_slim_mikktspace_bsdf_and_radiance_kuwahara_cryptomatte_sdfgi_light_tree ... ok
+test waves_0_to_3::categorical_morphisms_render_vector_compose_rgba_synthesize_surface_and_emit_gallery ... ok
+test waves_8_to_10::wave9_kinetics_motor_fti_xpbd_direct_space_funnel_orca_and_vox0_dda_metamer_geodesy ... ok
+test waves_8_to_10::wave10_glyph_bidi_msdf_diegetic_layout_audio_bus_dag_fiduciary_rid_and_deterministic_movie ... ok
+test waves_8_to_10::subdivide_bevel_compile_two_produces_match_sha256 ... ok
+test waves_8_to_10::mixed_compiled_members_two_produces_match_sha256_and_kinds ... ok
+test waves_4_to_7::wave4_kinetics_ik_lottie_acoustics_biquad_mix_aac_and_chronicle_mp4_roundtrip ... ok
+test waves_4_to_7::wave3_manifold_pbr_10d_electromagnetics_emf_and_geodesy_m64_pack ... FAILED
+test waves_8_to_10::wave7_locus_fillet_rmf_and_manifold_radial_euler_bevel_sdf_fspm_botany ... ok
+test waves_0_to_3::wave1_locus_glyph_and_layout_morphisms_produce_webizen_studio_design_pack ... ok
+test waves_12_and_13::wave13_categorical_domain_crates_end_to_end ... ok
+test waves_0_to_3::shared_libraries_produce_native_assets_edit_and_replay_exactly ... ok
+test waves_12_and_13::wave12_living_world_botanical_vertebrate_anatomy_fauna_rig_ontology_pin_continuum_and_frustum ... ok
+
+failures:
+
+---- waves_4_to_7::wave3_manifold_pbr_10d_electromagnetics_emf_and_geodesy_m64_pack stdout ----
+
+thread 'waves_4_to_7::wave3_manifold_pbr_10d_electromagnetics_emf_and_geodesy_m64_pack' (25148) panicked at tests\asset_operations_suites\waves_4_to_7.rs:134:37:
+called `Result::unwrap()` on an `Err` value: "Revision 0 retained: {\"valid\":false,\"error_code\":\"E701\",\"civics_code\":\"E701\",\"span\":[0,0],\"message\":\"legacy union produced an open/nonmanifold surface; conforming fallback: conforming boolean failed: PairAt { faces: [49, 66], triangles: [[Point3 { x: -6.938893903907228e-17, y: 1.3877787807814457e-17, z: 1.0 }, Point3 { x: 1.3858193159103394, y: 0.5740251541137695, z: 1.0 }, Point3 { x: 1.0606601238250732, y: 1.0606601238250732, z: 1.0 }], [Point3 { x: 1.0, y: 1.0, z: 0.0 }, Point3 { x: -1.0, y: 1.0, z: 0.0 }, Point3 { x: 0.0, y: 0.0, z: 2.0 }]], reason: RegistryCollision { node: 41, existing_plain: false, rounded: Point3 { x: 0.5, y: 0.5, z: 1.0 }, old_lengths: [2, 2, 2, 3], new_lengths: [2, 2, 2, 2], old_components: [[2.9254593976058735e-17, 0.8610376961716213, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [2.9254593976058735e-17, 0.8610376961716213, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [5.850918795211747e-17, 1.7220753923432426, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [-5.2513114510398183e-17, 1.1102230246251565e-16, 1.7220753923432426, 0.0, 0.0, 0.0, 0.0, 0.0]], new_components: [[-2.144929091535652e-16, 2.1213202476501465, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [-2.7755575615628914e-17, 2.1213202476501465, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [-5.551115123125783e-17, 4.242640495300293, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [-5.551115123125783e-17, 4.242640495300293, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]] } }\",\"suggested_fix\":null,\"evidential\":null,\"shacl_violations\":[]}"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    waves_4_to_7::wave3_manifold_pbr_10d_electromagnetics_emf_and_geodesy_m64_pack
+
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.93s
+
+error: test failed, to rerun pass `-p synth --test asset_operations`
+     Running tests\authenticated_host.rs (target-gap-review\debug\deps\authenticated_host-1870526a90607c8b.exe)
+
+running 1 test
+test general_host_enforces_admission_edit_context_audit_reopen_and_revocation ... FAILED
+
+failures:
+
+---- general_host_enforces_admission_edit_context_audit_reopen_and_revocation stdout ----
+
+thread 'general_host_enforces_admission_edit_context_audit_reopen_and_revocation' (38560) panicked at tests\authenticated_host.rs:319:83:
+called `Result::unwrap()` on an `Err` value: Os { code: 10013, kind: PermissionDenied, message: "An attempt was made to access a socket in a way forbidden by its access permissions." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    general_host_enforces_admission_edit_context_audit_reopen_and_revocation
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.72s
+
+error: test failed, to rerun pass `-p synth --test authenticated_host`
+     Running tests\general_production.rs (target-gap-review\debug\deps\general_production-7f0dd8efa2c8a74c.exe)
+
+running 2 tests
+test unrelated_file_formats_share_the_same_pipeline ... ok
+test unrelated_producer_generates_edits_packages_and_reopens_through_public_api ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+error: 3 targets failed:
+    `-p synth --lib`
+    `-p synth --test asset_operations`
+    `-p synth --test authenticated_host`

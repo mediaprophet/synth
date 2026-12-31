@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Petaurus breviceps (Sugar glider)",
+  "slug": "petaurus-breviceps",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Jun MATSUI \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/299698391",
+  "creator": "Jun MATSUI",
+  "origin_uri": "https://www.inaturalist.org/observations/299698391",
+  "sha256": "78bac0011ac5ed3982b25f4d84157963ac88d40e5eb7e38dd317982ee0168ff2",
+  "files": [
+    {
+      "filename": "petaurus-breviceps-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Jun MATSUI \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/299698391",
+      "creator": "Jun MATSUI",
+      "origin_uri": "https://www.inaturalist.org/observations/299698391",
+      "sha256": "78bac0011ac5ed3982b25f4d84157963ac88d40e5eb7e38dd317982ee0168ff2",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 229637
+    }
+  ]
+}

@@ -22,13 +22,16 @@ let srv = capability.invoke("audit.server.start_static", {
         recipes: "recipes",
         publication: "publication/generated",
         migration: "migration",
-        schemas: "schemas"
+        schemas: "schemas",
+        intenteco: "../eco-intent",
+        poiesis: "../poiesis",
+        humancentrichealth: "../HumanCentricHealth"
     }
 });
 
 let _head = capability.invoke("audit.http.request", {
     method: "HEAD",
-    url: f"{srv.base_url}/assets.webizen.au/intenteco/cotter-bend-river/dist/cotter-bend-river.hmc",
+    url: f"{srv.base_url}/intenteco/cotter-bend-river/dist/cotter-bend-river.hmc",
     expected_status: 200
 });
 let _r206 = capability.invoke("audit.http.request", {

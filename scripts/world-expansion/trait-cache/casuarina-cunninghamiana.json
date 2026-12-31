@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "casuarina-cunninghamiana",
+  "scientific_name": "Casuarina cunninghamiana",
+  "vernacular_en": "River oak",
+  "kingdom": "Plantae",
+  "packet": "TW-25",
+  "dimensions_si": {
+    "adult_height_m": 25.0,
+    "adult_height_m_range": [
+      15.0,
+      35.0
+    ],
+    "dbh_m": 0.7,
+    "primary_extent_m": 25.0
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Boland, D.J. et al. Forest Trees of Australia; Flora of Australia and EUCLID eucalypt accounts. Adult typical height.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Casuarina%20cunninghamiana",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Casuarina%20cunninghamiana"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Casuarina cunninghamiana",
+      "authorship": "Miq.",
+      "rank": "species",
+      "family": "Casuarinaceae",
+      "order": "Fagales",
+      "kingdom": "Plantae",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://id.biodiversity.org.au/node/apni/2904436",
+      "vernacular": "River She-oak"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Commonwealth Avenue Bridge Canberra",
+  "slug": "commonwealth-avenue-bridge-canberra",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Dietmar Rabich \u2014 Commonwealth Avenue Bridge, Canberra , Australian Capital Territory , Australia The Commonwealth Avenue Bridge connects Canberra\u2019s city center with Parliament House across Lake Burley Griffin. It was completed in 1963, even before the artificial lake was completely flooded, replacing an earlier, lower bridge. With the construction of the lake\u2014a central element of Walter Burley Griffin\u2019s city plan\u2014. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Canberra_(AU),_Commonwealth_Avenue_Bridge_--_2019_--_1811.jpg",
+  "creator": "Dietmar Rabich",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Canberra_(AU),_Commonwealth_Avenue_Bridge_--_2019_--_1811.jpg",
+  "sha256": "567b004d9dfa8aa4cd54a0c9ccc3b59bac5bfa5d1f7824ec803d1833b98a5842",
+  "files": [
+    {
+      "filename": "commonwealth-avenue-bridge-canberra-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Dietmar Rabich \u2014 Commonwealth Avenue Bridge, Canberra , Australian Capital Territory , Australia The Commonwealth Avenue Bridge connects Canberra\u2019s city center with Parliament House across Lake Burley Griffin. It was completed in 1963, even before the artificial lake was completely flooded, replacing an earlier, lower bridge. With the construction of the lake\u2014a central element of Walter Burley Griffin\u2019s city plan\u2014. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Canberra_(AU),_Commonwealth_Avenue_Bridge_--_2019_--_1811.jpg",
+      "creator": "Dietmar Rabich",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Canberra_(AU),_Commonwealth_Avenue_Bridge_--_2019_--_1811.jpg",
+      "sha256": "567b004d9dfa8aa4cd54a0c9ccc3b59bac5bfa5d1f7824ec803d1833b98a5842",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 343995
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+
+running 17 tests
+test waves_0_to_3::failed_effects_roll_back_artifacts_and_preserve_prior_candidate ... ok
+test waves_0_to_3::categorical_morphisms_render_vector_compose_rgba_synthesize_surface_and_emit_gallery ... ok
+test waves_0_to_3::retained_png_is_decoded_transformed_packaged_and_replayed ... ok
+test waves_0_to_3::wave1_locus_glyph_and_layout_morphisms_produce_webizen_studio_design_pack ... ok
+test waves_0_to_3::wave2_radiance_color_masks_luts_photo_develop_and_psd_roundtrip ... ok
+test waves_0_to_3::shared_libraries_produce_native_assets_edit_and_replay_exactly ... ok
+test waves_12_and_13::wave12_living_world_botanical_vertebrate_anatomy_fauna_rig_ontology_pin_continuum_and_frustum ... ok
+test waves_4_to_7::wave3_manifold_pbr_10d_electromagnetics_emf_and_geodesy_m64_pack ... FAILED
+test waves_12_and_13::wave13_categorical_domain_crates_end_to_end ... ok
+test waves_4_to_7::wave5_discourse_pdf_docx_pptx_and_chart_svg_pack ... ok
+test waves_4_to_7::wave4_kinetics_ik_lottie_acoustics_biquad_mix_aac_and_chronicle_mp4_roundtrip ... ok
+test waves_8_to_10::mixed_compiled_members_two_produces_match_sha256_and_kinds ... ok
+test waves_8_to_10::subdivide_bevel_compile_two_produces_match_sha256 ... ok
+test waves_8_to_10::wave10_glyph_bidi_msdf_diegetic_layout_audio_bus_dag_fiduciary_rid_and_deterministic_movie ... ok
+test waves_8_to_10::wave8_surface_slim_mikktspace_bsdf_and_radiance_kuwahara_cryptomatte_sdfgi_light_tree ... ok
+test waves_8_to_10::wave7_locus_fillet_rmf_and_manifold_radial_euler_bevel_sdf_fspm_botany ... ok
+test waves_8_to_10::wave9_kinetics_motor_fti_xpbd_direct_space_funnel_orca_and_vox0_dda_metamer_geodesy ... ok
+
+failures:
+
+---- waves_4_to_7::wave3_manifold_pbr_10d_electromagnetics_emf_and_geodesy_m64_pack stdout ----
+
+thread 'waves_4_to_7::wave3_manifold_pbr_10d_electromagnetics_emf_and_geodesy_m64_pack' (23464) panicked at tests\asset_operations_suites\waves_4_to_7.rs:133:37:
+called `Result::unwrap()` on an `Err` value: "Revision 0 retained: {\"valid\":false,\"error_code\":\"E701\",\"civics_code\":\"E701\",\"span\":[0,0],\"message\":\"hypermedia.manifold.boolean_3d cannot preserve this mesh's surface attributes with its current geometry-only kernel. Keep the imported asset for compilation, or explicitly set attribute_policy=discard on a new geometry revision and rebind/bake its surface afterwards. The source handle is unchanged.\",\"suggested_fix\":null,\"evidential\":null,\"shacl_violations\":[]}"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    waves_4_to_7::wave3_manifold_pbr_10d_electromagnetics_emf_and_geodesy_m64_pack
+
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.34s
+

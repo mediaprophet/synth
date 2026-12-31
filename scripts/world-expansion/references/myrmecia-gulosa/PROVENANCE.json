@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Myrmecia gulosa (Red bull ant)",
+  "slug": "myrmecia-gulosa",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "Thomas Mesaglio \u2014 (c) Thomas Mesaglio, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/75412923",
+  "creator": "Thomas Mesaglio",
+  "origin_uri": "https://www.inaturalist.org/observations/75412923",
+  "sha256": "4b3d5d13a7b96d334b7fdb2063852105d028c21ee0192dd6f28c711dcaca006f",
+  "files": [
+    {
+      "filename": "myrmecia-gulosa-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "Thomas Mesaglio \u2014 (c) Thomas Mesaglio, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/75412923",
+      "creator": "Thomas Mesaglio",
+      "origin_uri": "https://www.inaturalist.org/observations/75412923",
+      "sha256": "4b3d5d13a7b96d334b7fdb2063852105d028c21ee0192dd6f28c711dcaca006f",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 139681
+    }
+  ]
+}

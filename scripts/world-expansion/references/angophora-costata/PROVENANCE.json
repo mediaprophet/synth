@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Angophora costata (Sydney red gum)",
+  "slug": "angophora-costata",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Jean-Paul Boerekamps \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/299819133",
+  "creator": "Jean-Paul Boerekamps",
+  "origin_uri": "https://www.inaturalist.org/observations/299819133",
+  "sha256": "ce60260f45a09844ed56600c62d7dea4cdade867e6d3b5cae9b160fce1a6f7ba",
+  "files": [
+    {
+      "filename": "angophora-costata-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Jean-Paul Boerekamps \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/299819133",
+      "creator": "Jean-Paul Boerekamps",
+      "origin_uri": "https://www.inaturalist.org/observations/299819133",
+      "sha256": "ce60260f45a09844ed56600c62d7dea4cdade867e6d3b5cae9b160fce1a6f7ba",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 411560
+    }
+  ]
+}

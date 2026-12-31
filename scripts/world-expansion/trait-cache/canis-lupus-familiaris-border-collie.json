@@ -1,0 +1,42 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "canis-lupus-familiaris-border-collie",
+  "scientific_name": "Canis lupus familiaris",
+  "vernacular_en": "Border Collie, short coat",
+  "kingdom": "Animalia",
+  "packet": "TW-01",
+  "dimensions_si": {
+    "adult_withers_m": 0.51,
+    "body_length_m": 0.58,
+    "adult_mass_kg": 19.0,
+    "shoulder_height_band_m": [
+      0.46,
+      0.56
+    ],
+    "primary_extent_m": 0.51
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "TW-01 first-party companion proportions (withers about 0.51 m, mass about 19 kg) inside the ANKC Border Collie height band.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Canis%20lupus%20familiaris",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Canis%20lupus%20familiaris"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Canis familiaris",
+      "authorship": "Linnaeus, 1758",
+      "rank": "species",
+      "family": "Canidae",
+      "order": "Carnivora",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/c2056f1b-fcde-45b9-904b-1cab280368d1",
+      "vernacular": "Dingo"
+    },
+    "concept_caution": "ALA/AFD folds the dog binomial onto Canis familiaris and may return the vernacular Dingo. That concept is not this companion. Rigging dimensions stay the TW-01 short-coated Border Collie figures (withers 0.51 m, mass 19 kg). The dingo taxon is canis-dingo."
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

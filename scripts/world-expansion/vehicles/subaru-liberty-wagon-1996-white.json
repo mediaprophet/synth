@@ -1,0 +1,67 @@
+{
+  "schema": "webizen.vehicle-descriptor/v1",
+  "slug": "subaru-liberty-wagon-1996-white",
+  "title": "Subaru Liberty wagon, 1996 BG, glacier white",
+  "maker": "Subaru",
+  "model": "Liberty wagon BG",
+  "generation": "second-generation BG touring wagon",
+  "model_year": 1996,
+  "paint": "glacier white with black lower rub strips",
+  "drivetrain": "AWD",
+  "drive_hand": "right-hand drive",
+  "dimensions_m": {
+    "length": 4.61,
+    "width": 1.7,
+    "height_m": 1.6,
+    "wheelbase": 2.63,
+    "track": 1.56,
+    "tyre_radius": 0.308
+  },
+  "mass_kg": 1420,
+  "ground_contact": "y=0.0",
+  "joint_count": 18,
+  "clips": [
+    "IdleParked",
+    "DriveCruiseWheelSpin",
+    "SteerAckermannSweep",
+    "SuspensionJounceRebound",
+    "TailgateCampOpenClose",
+    "DoorsOpenClose",
+    "FoldFlatCargoBay"
+  ],
+  "morphs": [
+    "TyreContactPatchSquash",
+    "SuspensionLoadSag"
+  ],
+  "triggers": [
+    "trigger_driver_enter_exit",
+    "trigger_buddy_board_seat_or_bay",
+    "trigger_open_tailgate_camp_setup",
+    "trigger_headlights_day_night",
+    "trigger_park_at_showground_bay"
+  ],
+  "sockets": [
+    "socket_driver_tim_v4",
+    "socket_passenger_buddy",
+    "socket_wagon_dog_bay",
+    "socket_roof_rack",
+    "socket_tow_hitch",
+    "poiesis:hasPlantingSocket",
+    "poiesis:hasStockingSocket"
+  ],
+  "extra_sockets": [
+    "socket_wagon_dog_bay",
+    "socket_roof_rack",
+    "socket_tow_hitch"
+  ],
+  "articulation": [
+    "four spinning wheels",
+    "fixed calipers",
+    "Ackermann knuckles",
+    "four hinged doors",
+    "rear tailgate",
+    "fold-flat cargo floor"
+  ],
+  "non_violent": true,
+  "repo": "C:/github/poiesis/subaru-liberty-wagon-1996-white"
+}

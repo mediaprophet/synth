@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Archimantis latistyla (Large brown mantis)",
+  "slug": "archimantis-latistyla",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "Thomas Mesaglio \u2014 (c) Thomas Mesaglio, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/103186884",
+  "creator": "Thomas Mesaglio",
+  "origin_uri": "https://www.inaturalist.org/observations/103186884",
+  "sha256": "6254afc821f2cb93a60de4b9c92a7422292929737e9110a1d471bf83968e4af7",
+  "files": [
+    {
+      "filename": "archimantis-latistyla-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "Thomas Mesaglio \u2014 (c) Thomas Mesaglio, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/103186884",
+      "creator": "Thomas Mesaglio",
+      "origin_uri": "https://www.inaturalist.org/observations/103186884",
+      "sha256": "6254afc821f2cb93a60de4b9c92a7422292929737e9110a1d471bf83968e4af7",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 140448
+    }
+  ]
+}

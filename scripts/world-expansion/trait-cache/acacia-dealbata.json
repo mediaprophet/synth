@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "acacia-dealbata",
+  "scientific_name": "Acacia dealbata",
+  "vernacular_en": "Silver wattle",
+  "kingdom": "Plantae",
+  "packet": "TW-25",
+  "dimensions_si": {
+    "adult_height_m": 12.0,
+    "adult_height_m_range": [
+      6.0,
+      30.0
+    ],
+    "dbh_m": 0.4,
+    "primary_extent_m": 12.0
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Boland, D.J. et al. Forest Trees of Australia; Flora of Australia and EUCLID eucalypt accounts. Adult typical height.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Acacia%20dealbata",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Acacia%20dealbata"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Acacia dealbata",
+      "authorship": "Link",
+      "rank": "species",
+      "family": "Fabaceae",
+      "order": "Fabales",
+      "kingdom": "Plantae",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://id.biodiversity.org.au/taxon/apni/51286863",
+      "vernacular": "Silver Wattle"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

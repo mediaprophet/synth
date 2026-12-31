@@ -121,6 +121,12 @@ pub const AUDIT_CAPABILITIES: &[(&str, &str)] = &[
     ("audit.visual.check_flash_safety", "Verify Harding < 3 Hz flash safety across PNG frames (OUT-05)"),
     ("audit.trace.export_har", "Export captured page telemetry as HAR 1.2 JSON"),
     ("audit.driver.list", "List available multi-runtime AuditDriver backends"),
+    ("audit.imaging.capture_pack", "Capture multi-angle/multi-AOV Diagnostic Imaging Package with parallel triage & light-box PNG"),
+    ("audit.imaging.triage_dir", "Run parallel automated visual triage & light-box sheet over a PNG directory"),
+    ("audit.portal.probe_pbr", "Verify QualiaPortal PBR/SSAO/HDR exports, loader usage, and WASM SHA-256"),
+    ("audit.conform.quality", "Audit VibeScript authoring quality for CAD/PBR/terrain/botany/EMF morphisms"),
+    ("audit.conform.benchmark_gate", "Evaluate the 3-piece Golden Visual Benchmark gate before batch scaling"),
+    ("audit.conform.dossier", "Validate a 193-row ecopunk-model-claims-v2 production dossier"),
 ];
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -1216,6 +1222,76 @@ impl AuditVibeHost {
             }
             "audit.driver.list" => {
                 serde_json::to_value(crate::driver::list_driver_catalog()).map_err(|e| e.to_string())
+            }
+            "audit.imaging.capture_pack" => {
+                let target = self.resolve_path(&req_str(args, "path")?)?;
+                let out_dir = self.resolve_path(&req_str(args, "out_dir")?)?;
+                let mut cfg = crate::imaging::DiagnosticImagingConfig::default();
+                if let Some(r) = opt_u64(args, "resolution") {
+                    cfg.resolution = r as u32;
+                }
+                if let Some(w) = opt_u64(args, "workers") {
+                    cfg.workers = w as usize;
+                }
+                if let Some(s) = opt_str(args, "emf_standpoint") {
+                    cfg.emf_standpoint = s;
+                }
+                if let Some(c) = opt_str(args, "emf_epistemic_class") {
+                    cfg.emf_epistemic_class = c;
+                }
+                let rec = crate::imaging::capture_10d_imaging_pack(&target, &out_dir, &cfg)
+                    .map_err(|e| e.to_string())?;
+                serde_json::to_value(rec).map_err(|e| e.to_string())
+            }
+            "audit.imaging.triage_dir" => {
+                let in_dir = self.resolve_path(&req_str(args, "path")?)?;
+                let out_dir = self.resolve_path(&req_str(args, "out_dir")?)?;
+                let mut cfg = crate::imaging::DiagnosticImagingConfig::default();
+                if let Some(w) = opt_u64(args, "workers") {
+                    cfg.workers = w as usize;
+                }
+                let rec = crate::imaging::triage_png_directory(&in_dir, &out_dir, &cfg)
+                    .map_err(|e| e.to_string())?;
+                serde_json::to_value(rec).map_err(|e| e.to_string())
+            }
+            "audit.portal.probe_pbr" => {
+                let portal_js = self.resolve_path(&req_str(args, "portal_js")?)?;
+                let wasm_path = match opt_str(args, "wasm_path") {
+                    Some(w) => Some(self.resolve_path(&w)?),
+                    None => None,
+                };
+                let rec = crate::portal_probe::run_static_portal_probe(
+                    &portal_js,
+                    wasm_path.as_deref(),
+                    &[],
+                )
+                .map_err(|e| e.to_string())?;
+                serde_json::to_value(rec).map_err(|e| e.to_string())
+            }
+            "audit.conform.quality" => {
+                let p = self.resolve_path(&req_str(args, "path")?)?;
+                let src = std::fs::read_to_string(&p).map_err(|e| e.to_string())?;
+                let role_s = opt_str(args, "role").unwrap_or_else(|| "hero".into());
+                let role = crate::conformance::quality::AssetRole::from_name(&role_s)
+                    .map_err(|e| e.to_string())?;
+                let rep = crate::conformance::quality::audit_vibe_authoring_quality(
+                    &src,
+                    &p.display().to_string(),
+                    role,
+                );
+                serde_json::to_value(rep).map_err(|e| e.to_string())
+            }
+            "audit.conform.benchmark_gate" => {
+                let spec: crate::conformance::quality::BenchmarkGateSpec =
+                    serde_json::from_value(args.clone()).map_err(|e| e.to_string())?;
+                let rep = crate::conformance::quality::evaluate_benchmark_gate(&spec);
+                serde_json::to_value(rep).map_err(|e| e.to_string())
+            }
+            "audit.conform.dossier" => {
+                let p = self.resolve_path(&req_str(args, "path")?)?;
+                let rep = crate::conformance::dossier::inspect_dossier_file(&p)
+                    .map_err(|e| e.to_string())?;
+                serde_json::to_value(rep).map_err(|e| e.to_string())
             }
             "audit.preflight.hygiene" => {
                 let path = self.resolve_path(&req_str(args, "path")?)?;

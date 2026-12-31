@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Dasyurus maculatus (Spotted-tailed quoll)",
+  "slug": "dasyurus-maculatus",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "bunjaree_cottages \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/71596941",
+  "creator": "bunjaree_cottages",
+  "origin_uri": "https://www.inaturalist.org/observations/71596941",
+  "sha256": "50e14a2ac4962eeaedf164db7fe179d12dea533a340a8f7c58bab128675b4179",
+  "files": [
+    {
+      "filename": "dasyurus-maculatus-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "bunjaree_cottages \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/71596941",
+      "creator": "bunjaree_cottages",
+      "origin_uri": "https://www.inaturalist.org/observations/71596941",
+      "sha256": "50e14a2ac4962eeaedf164db7fe179d12dea533a340a8f7c58bab128675b4179",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 254824
+    }
+  ]
+}

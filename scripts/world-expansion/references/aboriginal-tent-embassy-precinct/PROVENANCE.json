@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Aboriginal Tent Embassy",
+  "slug": "aboriginal-tent-embassy-precinct",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Dhx1 \u2014 Aboriginal Tent Embassy, Canberra, Australia.. License CC0-1.0. Source https://commons.wikimedia.org/wiki/File:Aboriginal_Tent_Embassy,_Canberra_002.JPG",
+  "creator": "Dhx1",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Aboriginal_Tent_Embassy,_Canberra_002.JPG",
+  "sha256": "6682270c3c1bf83e383df142e563f3ef4157f56810d8d5d89d1f72f52dc953f5",
+  "files": [
+    {
+      "filename": "aboriginal-tent-embassy-precinct-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Dhx1 \u2014 Aboriginal Tent Embassy, Canberra, Australia.. License CC0-1.0. Source https://commons.wikimedia.org/wiki/File:Aboriginal_Tent_Embassy,_Canberra_002.JPG",
+      "creator": "Dhx1",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Aboriginal_Tent_Embassy,_Canberra_002.JPG",
+      "sha256": "6682270c3c1bf83e383df142e563f3ef4157f56810d8d5d89d1f72f52dc953f5",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 374461
+    }
+  ]
+}

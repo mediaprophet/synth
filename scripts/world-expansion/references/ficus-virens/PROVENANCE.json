@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Ficus virens (Curtain fig)",
+  "slug": "ficus-virens",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Sushant More \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/40632240",
+  "creator": "Sushant More",
+  "origin_uri": "https://www.inaturalist.org/observations/40632240",
+  "sha256": "81e6646dfde2833062bc118d1ec9dbe35e2d90d70118bfc9eb32fcc994e3318a",
+  "files": [
+    {
+      "filename": "ficus-virens-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Sushant More \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/40632240",
+      "creator": "Sushant More",
+      "origin_uri": "https://www.inaturalist.org/observations/40632240",
+      "sha256": "81e6646dfde2833062bc118d1ec9dbe35e2d90d70118bfc9eb32fcc994e3318a",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 522321
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Xylocopa aruana (Great carpenter bee)",
+  "slug": "xylocopa-aruana",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "John Robert McPherson \u2014 The fauna of Geebung, Queensland is mostly composed of urban adapted Australian animals with a few invasive exotics.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Great_Carpenter_Bee_Xylocopa_aruana_74_Sunbury_St_Geebung_L1040664.jpg",
+  "creator": "John Robert McPherson",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Great_Carpenter_Bee_Xylocopa_aruana_74_Sunbury_St_Geebung_L1040664.jpg",
+  "sha256": "0394343e5288d08b55b589b2e3cce4fe363fb26a354b2588f3deb692127b6b45",
+  "files": [
+    {
+      "filename": "xylocopa-aruana-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "John Robert McPherson \u2014 The fauna of Geebung, Queensland is mostly composed of urban adapted Australian animals with a few invasive exotics.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Great_Carpenter_Bee_Xylocopa_aruana_74_Sunbury_St_Geebung_L1040664.jpg",
+      "creator": "John Robert McPherson",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Great_Carpenter_Bee_Xylocopa_aruana_74_Sunbury_St_Geebung_L1040664.jpg",
+      "sha256": "0394343e5288d08b55b589b2e3cce4fe363fb26a354b2588f3deb692127b6b45",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 413553
+    }
+  ]
+}

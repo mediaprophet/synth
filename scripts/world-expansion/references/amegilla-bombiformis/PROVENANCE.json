@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Amegilla bombiformis (Teddy bear bee)",
+  "slug": "amegilla-bombiformis",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "Suzanne Muzic \u2014 (c) Suzanne Muzic, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/198873480",
+  "creator": "Suzanne Muzic",
+  "origin_uri": "https://www.inaturalist.org/observations/198873480",
+  "sha256": "4341081c2a918a32789b6146e3d6bc34e5578f2f1d74aa200641bd36e098bcd1",
+  "files": [
+    {
+      "filename": "amegilla-bombiformis-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "Suzanne Muzic \u2014 (c) Suzanne Muzic, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/198873480",
+      "creator": "Suzanne Muzic",
+      "origin_uri": "https://www.inaturalist.org/observations/198873480",
+      "sha256": "4341081c2a918a32789b6146e3d6bc34e5578f2f1d74aa200641bd36e098bcd1",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 312011
+    }
+  ]
+}

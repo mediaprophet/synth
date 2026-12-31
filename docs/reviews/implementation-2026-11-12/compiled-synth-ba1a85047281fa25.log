@@ -1,0 +1,82 @@
+
+running 53 tests
+test mcp_full::contracts::tests::default_preview_forwards_canonical_package_and_asset_key_without_shell ... ok
+test mcp_full::interface_tests::admitted_input_export_matches_direct_production_and_has_durable_receipt ... ok
+test mcp_full::interface_tests::input_admission_rejects_unconfigured_outside_traversal_and_unknown_keys_before_outputs ... ok
+test mcp_full::interface_tests::production16_profile_is_explicit_bounded_and_invalid_profiles_refuse ... ok
+test mcp_full::interface_tests::wrong_host_error_reaches_mcp_is_error_and_initialize_names_production_host ... ok
+test mcp_full::tests::operations_and_catalogue_match_live_148_ontology_including_packing ... ok
+test mcp_full::interface_tests::declared_output_recipes_execute_and_contracts_cover_all_148_ids ... ok
+test mcp_full::tests::produce_present_schema_caps_source_and_out_hmc_pattern ... ok
+test mcp_full::tests::produce_present_refuses_writes_without_native_root ... ok
+test present::tests::session_presentation_embed_hint_strips_windows_verbatim_prefix ... ok
+test present::tests::ten_d_card_html_contains_inline_mesh_b64 ... ok
+test present_3d::hmc_kind_tests::e64_is_matter_not_emf ... FAILED
+test present_3d::hmc_kind_tests::emf_badge_is_not_e64_alias ... FAILED
+test present_3d::hmc_kind_tests::m64_card_accepts_lowercase_magic ... FAILED
+test present_3d::hmc_kind_tests::p64_card_reads_tensor_count ... ok
+test present_3d::integrity::tests::emf_counts_cells_without_directory_or_hash_trailer ... ok
+test present_3d::integrity::tests::suffix_or_magic_alone_cannot_claim_verification ... ok
+test present_portal::tests::portal_boot_js_loads_inline_b64_without_fetch ... ok
+test present_portal::tests::related_png_matches_stem_and_view_names ... ok
+test present_portal::tests::render_portal_host_includes_inline_mesh_b64 ... ok
+test present_portal::tests::sibling_ext_replaces_trailing_10d_only ... ok
+test production::files::tests::selected_encoded_asset_retains_verified_shared_texture_once_and_rejects_tampering ... ok
+test production::tests::custom_producer_sdk_expression_and_replay_require_matching_semantics ... ok
+test production::tests::heterogeneous_files_and_retained_inputs_roundtrip_with_edits ... ok
+test production::tests::original_files_v1_package_writer_keeps_reserved_looking_images_under_outputs ... ok
+test production::tests::original_files_v1_packages_reopen_with_original_semantics ... ok
+test production::tests::package_tampering_rejected_even_with_recomputed_container_hashes ... ok
+test production::tests::rejection_and_cancellation_preserve_source_bindings_and_package ... ok
+test production::tests::source_resource_and_package_budgets_are_enforced_before_promotion ... ok
+test project::tests::annotation_requires_substance ... ok
+test project::tests::file_kind_classifies_hmc_siblings ... ok
+test vibe_runtime::tests::all_providers_register_and_sdk_record_crosses_etalon_dispatch ... ok
+test vibe_runtime::tests::hypermedia_ontology_provider_verifies_five_field_parity_and_descriptors ... ok
+test vibe_runtime::tests::missing_provider_is_an_error_before_production ... ok
+test wasm_lite::tests::compose_rejects_empty_layers ... ok
+test wasm_lite::tests::compose_rejects_invalid_json ... ok
+test wasm_lite::tests::compose_rejects_unknown_fields ... ok
+test wasm_lite::tests::hmc_bridge_empty_files_is_error ... ok
+test wasm_lite::tests::wasm_lite_js_exports_compose_and_opfs ... ok
+test web_server::tests::confine_qualia_rel_rejects_parent_and_encoded_dotdot ... ok
+test web_server::tests::extra_static_headers_coep_on_js_wasm_and_html ... ok
+test web_server::tests::get_qualia_index_is_200_html_with_coep ... ok
+test web_server::tests::get_qualia_shell_js_is_200_js_and_path_escape_is_404 ... ok
+test web_server::tests::get_wasm_lite_js_is_200_javascript_with_coep ... ok
+test web_server::tests::handle_connection_range_on_project_file_is_206_missing_is_200_blank_is_416 ... ok
+test web_server::tests::invalid_range_on_produced_hmc_is_not_200 ... ok
+test web_server::tests::malformed_and_suffix_ranges_fail_closed_or_slice ... ok
+test web_server::tests::mime_for_qualia_webp_is_image_webp_not_jpeg ... ok
+test web_server::tests::post_hmc_bridge_empty_files_is_error ... ok
+test web_server::tests::post_radiance_compose_invalid_json_is_ok_false ... ok
+test web_server::tests::range_request_on_produced_hmc_and_bag_member_returns_206_slice ... ok
+test mcp_full::tests::produce_present_writes_through_native_output_root_create_only ... ok
+test web_server::tests::root_and_project_stay_200 ... ok
+
+failures:
+
+---- present_3d::hmc_kind_tests::e64_is_matter_not_emf stdout ----
+
+thread 'present_3d::hmc_kind_tests::e64_is_matter_not_emf' (18304) panicked at src\present_3d.rs:1251:9:
+assertion failed: html.contains("e64\\0")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- present_3d::hmc_kind_tests::emf_badge_is_not_e64_alias stdout ----
+
+thread 'present_3d::hmc_kind_tests::emf_badge_is_not_e64_alias' (26416) panicked at src\present_3d.rs:1261:9:
+assertion failed: html.contains("Q42EMF64")
+
+---- present_3d::hmc_kind_tests::m64_card_accepts_lowercase_magic stdout ----
+
+thread 'present_3d::hmc_kind_tests::m64_card_accepts_lowercase_magic' (38804) panicked at src\present_3d.rs:1241:9:
+assertion failed: html.contains("m64\\0")
+
+
+failures:
+    present_3d::hmc_kind_tests::e64_is_matter_not_emf
+    present_3d::hmc_kind_tests::emf_badge_is_not_e64_alias
+    present_3d::hmc_kind_tests::m64_card_accepts_lowercase_magic
+
+test result: FAILED. 50 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 72.38s
+

@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Nasutitermes triodiae (Cathedral termite)",
+  "slug": "nasutitermes-triodiae",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "David Rankin \u2014 (c) David Rankin, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/85027542",
+  "creator": "David Rankin",
+  "origin_uri": "https://www.inaturalist.org/observations/85027542",
+  "sha256": "1dfd477e5ae80b4be15a4ce53c0ca2ce8501ed7b4d315a4052fe64f32d0e0281",
+  "files": [
+    {
+      "filename": "nasutitermes-triodiae-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "David Rankin \u2014 (c) David Rankin, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/85027542",
+      "creator": "David Rankin",
+      "origin_uri": "https://www.inaturalist.org/observations/85027542",
+      "sha256": "1dfd477e5ae80b4be15a4ce53c0ca2ce8501ed7b4d315a4052fe64f32d0e0281",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 561408
+    }
+  ]
+}

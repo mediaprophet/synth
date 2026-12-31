@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "omphalotus-nidiformis",
+  "scientific_name": "Omphalotus nidiformis",
+  "vernacular_en": "Ghost fungus",
+  "kingdom": "Fungi",
+  "packet": "TW-27",
+  "dimensions_si": {
+    "cap_diameter_m": 0.15,
+    "cap_diameter_m_range": [
+      0.08,
+      0.25
+    ],
+    "bioluminescence_nm": 530,
+    "primary_extent_m": 0.15
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Fuhrer, B. A Field Guide to Australian Fungi. Typical fruiting-body size.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Omphalotus%20nidiformis",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Omphalotus%20nidiformis"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Omphalotus nidiformis",
+      "authorship": "(Berk.) O.K.Mill.",
+      "rank": "species",
+      "family": "Marasmiaceae",
+      "order": "Agaricales",
+      "kingdom": "Fungi",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://id.biodiversity.org.au/name/fungi/60024478",
+      "vernacular": null
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

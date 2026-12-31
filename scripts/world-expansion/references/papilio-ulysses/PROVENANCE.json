@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Papilio ulysses",
+  "slug": "papilio-ulysses",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "Daniel Montesinos \u2014 Ulysses Butterfly ( Papilio ulysses ). License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:Papilio_ulysses_302355414.jpg",
+  "creator": "Daniel Montesinos",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Papilio_ulysses_302355414.jpg",
+  "sha256": "4b04c2c22df7f4e699baab5b980031704673f4c6bbb6979fbf448a1f0f1343bb",
+  "files": [
+    {
+      "filename": "papilio-ulysses-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "Daniel Montesinos \u2014 Ulysses Butterfly ( Papilio ulysses ). License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:Papilio_ulysses_302355414.jpg",
+      "creator": "Daniel Montesinos",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Papilio_ulysses_302355414.jpg",
+      "sha256": "4b04c2c22df7f4e699baab5b980031704673f4c6bbb6979fbf448a1f0f1343bb",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 513187
+    }
+  ]
+}

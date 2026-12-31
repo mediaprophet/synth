@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Old Parliament House Canberra",
+  "slug": "canberra-old-parliament-house",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Dietmar Rabich \u2014 Aboriginal Embassy at the Old Parliament House , Canberra , Australian Capital Territory , Australia. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Canberra_(AU),_Aboriginal_Embassy_at_Old_Parliament_House_--_2019_--_1789.jpg",
+  "creator": "Dietmar Rabich",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Canberra_(AU),_Aboriginal_Embassy_at_Old_Parliament_House_--_2019_--_1789.jpg",
+  "sha256": "2eb9f5c6d48206762158a2ad8fa53b5e55a9817c38642210466a53de6d7f3b0d",
+  "files": [
+    {
+      "filename": "canberra-old-parliament-house-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Dietmar Rabich \u2014 Aboriginal Embassy at the Old Parliament House , Canberra , Australian Capital Territory , Australia. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Canberra_(AU),_Aboriginal_Embassy_at_Old_Parliament_House_--_2019_--_1789.jpg",
+      "creator": "Dietmar Rabich",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Canberra_(AU),_Aboriginal_Embassy_at_Old_Parliament_House_--_2019_--_1789.jpg",
+      "sha256": "2eb9f5c6d48206762158a2ad8fa53b5e55a9817c38642210466a53de6d7f3b0d",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 470859
+    }
+  ]
+}

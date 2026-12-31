@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Grallina cyanoleuca (Magpie-lark)",
+  "slug": "grallina-cyanoleuca",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Barb \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/144406832",
+  "creator": "Barb",
+  "origin_uri": "https://www.inaturalist.org/observations/144406832",
+  "sha256": "8d8713af72c7b954073ab5d30a026d0b62d7542f24312cc182892f4881adafc5",
+  "files": [
+    {
+      "filename": "grallina-cyanoleuca-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Barb \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/144406832",
+      "creator": "Barb",
+      "origin_uri": "https://www.inaturalist.org/observations/144406832",
+      "sha256": "8d8713af72c7b954073ab5d30a026d0b62d7542f24312cc182892f4881adafc5",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 950992
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Melbourne Connect",
+  "slug": "unimelb-melbourne-connect",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Nv1887 \u2014 University of Melbourne staff demonstrate for fair pay and job security at Wommin-Djerring in the Melbourne Connect complex, disrupting the University Central Committee meeting occuring at level 7 above. The meeting location was moved at the last minute, but protesters were allerted to the change via text from staff inside the building.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:FzHwqkyaAAEkPI7.jpg",
+  "creator": "Nv1887",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:FzHwqkyaAAEkPI7.jpg",
+  "sha256": "d235601baa256f9e4f884267ada08ede527577618e4d74442831eefa77ddda13",
+  "files": [
+    {
+      "filename": "unimelb-melbourne-connect-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Nv1887 \u2014 University of Melbourne staff demonstrate for fair pay and job security at Wommin-Djerring in the Melbourne Connect complex, disrupting the University Central Committee meeting occuring at level 7 above. The meeting location was moved at the last minute, but protesters were allerted to the change via text from staff inside the building.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:FzHwqkyaAAEkPI7.jpg",
+      "creator": "Nv1887",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:FzHwqkyaAAEkPI7.jpg",
+      "sha256": "d235601baa256f9e4f884267ada08ede527577618e4d74442831eefa77ddda13",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 464162
+    }
+  ]
+}

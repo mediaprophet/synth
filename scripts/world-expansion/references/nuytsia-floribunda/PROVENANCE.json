@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Nuytsia floribunda (Western Australian Christmas tree)",
+  "slug": "nuytsia-floribunda",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "Caleb Catto \u2014 (c) Caleb Catto, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/309327314",
+  "creator": "Caleb Catto",
+  "origin_uri": "https://www.inaturalist.org/observations/309327314",
+  "sha256": "c53128588cacee57f5b7e82473da9bacf73fa6e4cda19baf519744ec8a879e8e",
+  "files": [
+    {
+      "filename": "nuytsia-floribunda-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "Caleb Catto \u2014 (c) Caleb Catto, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/309327314",
+      "creator": "Caleb Catto",
+      "origin_uri": "https://www.inaturalist.org/observations/309327314",
+      "sha256": "c53128588cacee57f5b7e82473da9bacf73fa6e4cda19baf519744ec8a879e8e",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 1087209
+    }
+  ]
+}

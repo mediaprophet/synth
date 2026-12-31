@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Danaus plexippus (Monarch butterfly)",
+  "slug": "danaus-plexippus",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Dave West \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/101410048",
+  "creator": "Dave West",
+  "origin_uri": "https://www.inaturalist.org/observations/101410048",
+  "sha256": "054b027efe580cda8b11752ddff12bad68d778969cd45e03ac9b4b4e0f437aab",
+  "files": [
+    {
+      "filename": "danaus-plexippus-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Dave West \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/101410048",
+      "creator": "Dave West",
+      "origin_uri": "https://www.inaturalist.org/observations/101410048",
+      "sha256": "054b027efe580cda8b11752ddff12bad68d778969cd45e03ac9b4b4e0f437aab",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 753730
+    }
+  ]
+}

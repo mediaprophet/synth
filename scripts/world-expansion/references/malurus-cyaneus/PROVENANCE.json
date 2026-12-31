@@ -1,0 +1,14 @@
+{
+  "slug": "malurus-cyaneus",
+  "files": [
+    {
+      "filename": "malurus-cyaneus-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "creator": "Wikimedia Commons Canberra (CC BY 3.0)",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Malurus_cyaneus_-Canberra,_Australia_-male-8_(3).jpg",
+      "attribution_notice": "Superb Fairy-wren (Malurus cyaneus) breeding male photographed in Canberra, Australia. Original license CC-BY-3.0 (Wikimedia Commons).",
+      "sha256": "5adb7dc71bf56e635c5ff74f5c3b7520d6702d82ba1391222cc756988a1533f6",
+      "bytes": 312948
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Lophosaurus boydii (Boyd's forest dragon)",
+  "slug": "lophosaurus-boydii",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "arthur296 \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/267986549",
+  "creator": "arthur296",
+  "origin_uri": "https://www.inaturalist.org/observations/267986549",
+  "sha256": "da717d55bfb2a83ba6d36bb2446da2d271c95baa9d706a1752fdd3ebbff8233f",
+  "files": [
+    {
+      "filename": "lophosaurus-boydii-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "arthur296 \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/267986549",
+      "creator": "arthur296",
+      "origin_uri": "https://www.inaturalist.org/observations/267986549",
+      "sha256": "da717d55bfb2a83ba6d36bb2446da2d271c95baa9d706a1752fdd3ebbff8233f",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 285946
+    }
+  ]
+}

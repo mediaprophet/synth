@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Eucalyptus pauciflora (Snow gum)",
+  "slug": "eucalyptus-pauciflora",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Zolt\u00e1n Stekkelpak \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/208060910",
+  "creator": "Zolt\u00e1n Stekkelpak",
+  "origin_uri": "https://www.inaturalist.org/observations/208060910",
+  "sha256": "ef0cfa51c8f00a0a68b8aa0b7bbeb30f67f512d2c44958f6e1dab6e60480eb8d",
+  "files": [
+    {
+      "filename": "eucalyptus-pauciflora-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Zolt\u00e1n Stekkelpak \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/208060910",
+      "creator": "Zolt\u00e1n Stekkelpak",
+      "origin_uri": "https://www.inaturalist.org/observations/208060910",
+      "sha256": "ef0cfa51c8f00a0a68b8aa0b7bbeb30f67f512d2c44958f6e1dab6e60480eb8d",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 530099
+    }
+  ]
+}

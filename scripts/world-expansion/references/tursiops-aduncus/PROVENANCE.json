@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Tursiops aduncus (Indo-Pacific bottlenose dolphin)",
+  "slug": "tursiops-aduncus",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Richard Fuller \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/201404381",
+  "creator": "Richard Fuller",
+  "origin_uri": "https://www.inaturalist.org/observations/201404381",
+  "sha256": "7d15585a876fa1522e196ab0e994319fcfd0bf26e8294c2966221adfe5e735d1",
+  "files": [
+    {
+      "filename": "tursiops-aduncus-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Richard Fuller \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/201404381",
+      "creator": "Richard Fuller",
+      "origin_uri": "https://www.inaturalist.org/observations/201404381",
+      "sha256": "7d15585a876fa1522e196ab0e994319fcfd0bf26e8294c2966221adfe5e735d1",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 603830
+    }
+  ]
+}

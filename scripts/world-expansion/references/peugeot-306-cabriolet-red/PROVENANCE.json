@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Peugeot 306 Cabriolet",
+  "slug": "peugeot-306-cabriolet-red",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Tokumeigakarinoaoshima \u2014 \u30d7\u30b8\u30e7\u30fc\u30fb306\u30ab\u30d6\u30ea\u30aa\u30ec\u3092\u30d5\u30ed\u30f3\u30c8\u304b\u3089\u64ae\u5f71\u3002. License CC0-1.0. Source https://commons.wikimedia.org/wiki/File:The_frontview_of_Peugeot_306_Cabriolet.JPG",
+  "creator": "Tokumeigakarinoaoshima",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:The_frontview_of_Peugeot_306_Cabriolet.JPG",
+  "sha256": "7a900129df4f2b28788c7c5152e2ed47fa4e8c7b5a54d77108aee559f190a009",
+  "files": [
+    {
+      "filename": "peugeot-306-cabriolet-red-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Tokumeigakarinoaoshima \u2014 \u30d7\u30b8\u30e7\u30fc\u30fb306\u30ab\u30d6\u30ea\u30aa\u30ec\u3092\u30d5\u30ed\u30f3\u30c8\u304b\u3089\u64ae\u5f71\u3002. License CC0-1.0. Source https://commons.wikimedia.org/wiki/File:The_frontview_of_Peugeot_306_Cabriolet.JPG",
+      "creator": "Tokumeigakarinoaoshima",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:The_frontview_of_Peugeot_306_Cabriolet.JPG",
+      "sha256": "7a900129df4f2b28788c7c5152e2ed47fa4e8c7b5a54d77108aee559f190a009",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 310845
+    }
+  ]
+}

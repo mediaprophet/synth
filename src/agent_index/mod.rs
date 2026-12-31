@@ -67,8 +67,20 @@ pub fn morphism_matches(m: &AgenticMorphismSpec, tokens: &[String]) -> bool {
     if tokens.is_empty() {
         return true;
     }
-    let hay = morphism_haystack(m);
+    let hay = cached_morphism_haystack(m);
     tokens.iter().all(|t| hay.contains(t.as_str()))
+}
+
+fn cached_morphism_haystack(m: &AgenticMorphismSpec) -> &'static str {
+    static HAYSTACKS: std::sync::OnceLock<std::collections::HashMap<&'static str, String>> =
+        std::sync::OnceLock::new();
+    let map = HAYSTACKS.get_or_init(|| {
+        MORPHISMS
+            .iter()
+            .map(|spec| (spec.id, morphism_haystack(spec)))
+            .collect()
+    });
+    map.get(m.id).map(String::as_str).unwrap_or(m.id)
 }
 
 pub fn parse_tokens(q: &str) -> Vec<String> {

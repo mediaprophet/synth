@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Telstra Tower Black Mountain",
+  "slug": "telstra-tower-black-mountain",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Thennicke \u2014 The Canberra National Arboretum (bottom left), with Telstra Tower, Canberra ACT Australia. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Canberra_National_Arboretum_with_Telstra_Tower,_Canberra_ACT.JPG",
+  "creator": "Thennicke",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Canberra_National_Arboretum_with_Telstra_Tower,_Canberra_ACT.JPG",
+  "sha256": "c68b8a87f1a4dc5847bb311ffc3ed82afa5c2d7a77d99f9f70a23f98e5599802",
+  "files": [
+    {
+      "filename": "telstra-tower-black-mountain-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Thennicke \u2014 The Canberra National Arboretum (bottom left), with Telstra Tower, Canberra ACT Australia. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Canberra_National_Arboretum_with_Telstra_Tower,_Canberra_ACT.JPG",
+      "creator": "Thennicke",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Canberra_National_Arboretum_with_Telstra_Tower,_Canberra_ACT.JPG",
+      "sha256": "c68b8a87f1a4dc5847bb311ffc3ed82afa5c2d7a77d99f9f70a23f98e5599802",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 281757
+    }
+  ]
+}

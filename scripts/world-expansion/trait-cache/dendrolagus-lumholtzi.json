@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "dendrolagus-lumholtzi",
+  "scientific_name": "Dendrolagus lumholtzi",
+  "vernacular_en": "Lumholtz's tree-kangaroo",
+  "kingdom": "Animalia",
+  "packet": "TW-23",
+  "dimensions_si": {
+    "head_body_length_m": 0.55,
+    "tail_length_m": 0.7,
+    "adult_mass_kg": 7.5,
+    "primary_extent_m": 0.55
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Menkhorst, P. and Knight, F. Field Guide to Mammals of Australia. Adult typical length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Dendrolagus%20lumholtzi",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Dendrolagus%20lumholtzi"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Dendrolagus lumholtzi",
+      "authorship": "Collett, 1884",
+      "rank": "species",
+      "family": "Macropodidae",
+      "order": "Diprotodontia",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/b99a5735-4e26-4e12-ac9b-d435b3a5f85e",
+      "vernacular": "Lumholtz's Tree-kangaroo"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

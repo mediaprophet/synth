@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "eubalaena-australis",
+  "scientific_name": "Eubalaena australis",
+  "vernacular_en": "Southern right whale",
+  "kingdom": "Animalia",
+  "packet": "TW-23",
+  "dimensions_si": {
+    "adult_body_length_m": 15.0,
+    "adult_body_length_m_range": [
+      14.0,
+      18.0
+    ],
+    "adult_mass_kg": 50000.0,
+    "primary_extent_m": 15.0
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Menkhorst, P. and Knight, F. Field Guide to Mammals of Australia; Bannister, Kemper and Warneke cetacean accounts. Adult typical length and mass, not a record individual.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Eubalaena%20australis",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Eubalaena%20australis"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Eubalaena australis",
+      "authorship": "(Desmoulins, 1822)",
+      "rank": "species",
+      "family": "Balaenidae",
+      "order": "Artiodactyla",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/0c5bfca8-f73a-4c8e-be98-fa8c8556d06d",
+      "vernacular": "Southern Right Whale"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

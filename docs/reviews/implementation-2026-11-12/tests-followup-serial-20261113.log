@@ -1,0 +1,1264 @@
+warning: Cargo.toml: file `C:\github\synth\src\main.rs` found to be present in multiple build targets:
+  * `bin` target `synth`
+  * `bin` target `synth-atlas`
+warning: `synth` (manifest) generated 1 warning
+warning: this lint expectation is unfulfilled
+  --> C:\github\etalon\etalon-core\src\lock\ranked.rs:83:34
+   |
+83 |     #[cfg_attr(not(miri), expect(unused))] // but `Drop` has important side effects
+   |                                  ^^^^^^
+   |
+   = note: `#[warn(unfulfilled_lint_expectations)]` on by default
+
+warning: this lint expectation is unfulfilled
+   --> C:\github\etalon\etalon-core\src\lock\ranked.rs:293:34
+    |
+293 |     #[cfg_attr(not(miri), expect(unused))] // but `Drop` has important side effects
+    |                                  ^^^^^^
+
+warning: `etalon-core` (lib) generated 2 warnings
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> C:\github\etalon\crates\etalon-wasm\src\worker_steward.rs:109:14
+    |
+109 |             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |id| {
+    |              ^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+    |
+109 -             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |id| {
+109 +             .try_update(Ordering::Relaxed, Ordering::Relaxed, |id| {
+    |
+
+warning: `etalon-wasm` (lib) generated 1 warning (run `cargo fix --lib -p etalon-wasm` to apply 1 suggestion)
+warning: unused import: `excavation::*`
+  --> C:\github\etalon\crates\etalon-sim\src\environment\mod.rs:14:9
+   |
+14 | pub use excavation::*;
+   |         ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `etalon-sim` (lib) generated 1 warning (run `cargo fix --lib -p etalon-sim` to apply 1 suggestion)
+warning: unused import: `ParamSpec`
+  --> C:\github\qualiaDB\crates\vibe\src\extension_registry\eval_router.rs:26:86
+   |
+26 |     q_hash_str, BorrowedSliceView, CallerOutputSlice, ExecutionMode, FuncDescriptor, ParamSpec,
+   |                                                                                      ^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `vibe` (lib) generated 1 warning (run `cargo fix --lib -p vibe` to apply 1 suggestion)
+warning: unused import: `WorkspacePageAttempt`
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\sparse_workspace\mod.rs:13:44
+   |
+13 | pub(crate) use types::{SparseWorkspaceKey, WorkspacePageAttempt};
+   |                                            ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `derive_segment`
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\object_stream\mod.rs:18:26
+   |
+18 | pub(crate) use segment::{derive_segment, open_leaf_raw, seal_leaf_raw};
+   |                          ^^^^^^^^^^^^^^
+
+warning: unused import: `open::UnwrappedMetadata`
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\specialized_libs\cryptographic_library\key_management\managed_object\mod.rs:9:16
+  |
+9 | pub(crate) use open::UnwrappedMetadata;
+  |                ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\inference\inference_bench\prepared_domino.rs:51:14
+   |
+51 |             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |n| n.checked_add(1))
+   |              ^^^^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+   |
+51 -             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |n| n.checked_add(1))
+51 +             .try_update(Ordering::AcqRel, Ordering::Acquire, |n| n.checked_add(1))
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\inference\compute_universe_epoch.rs:36:10
+   |
+36 |         .fetch_update(Ordering::AcqRel, Ordering::Acquire, |value| {
+   |          ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+36 -         .fetch_update(Ordering::AcqRel, Ordering::Acquire, |value| {
+36 +         .try_update(Ordering::AcqRel, Ordering::Acquire, |value| {
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\inference\qwen\retained.rs:74:37
+   |
+74 |         let generation = GENERATION.fetch_update(Ordering::AcqRel, Ordering::Acquire,
+   |                                     ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+74 -         let generation = GENERATION.fetch_update(Ordering::AcqRel, Ordering::Acquire,
+74 +         let generation = GENERATION.try_update(Ordering::AcqRel, Ordering::Acquire,
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\sensing\local_custody\quota\recovery.rs:10:10
+   |
+10 |         .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+   |          ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+10 -         .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+10 +         .try_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\owner.rs:63:14
+   |
+63 |             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+   |              ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+63 -             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+63 +             .try_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+   |
+
+warning: variable does not need to be mutable
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\storage\native\recovery.rs:77:29
+   |
+77 |                         let mut material = UnacceptedMaterial { proof, payload };
+   |                             ----^^^^^^^^
+   |                             |
+   |                             help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `open_leaf_raw` is never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\object_stream\segment.rs:147:15
+    |
+147 | pub(crate) fn open_leaf_raw(
+    |               ^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `key` is never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\object_stream\wrap.rs:130:4
+    |
+130 | fn key(kem: &[u8; 32], dh: &[u8; 32], aad: &[u8], out: &mut [u8; 32]) -> Result<(), Error> {
+    |    ^^^
+
+warning: function `seal_master_raw` is never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\object_stream\wrap.rs:142:15
+    |
+142 | pub(crate) fn seal_master_raw(
+    |               ^^^^^^^^^^^^^^^
+
+warning: function `open_master_raw` is never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\object_stream\wrap.rs:162:15
+    |
+162 | pub(crate) fn open_master_raw(
+    |               ^^^^^^^^^^^^^^^
+
+warning: struct `UnwrappedMetadata` is never constructed
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\specialized_libs\cryptographic_library\key_management\managed_object\open.rs:10:19
+   |
+10 | pub(crate) struct UnwrappedMetadata<'a> {
+   |                   ^^^^^^^^^^^^^^^^^
+
+warning: method `decrypt_next` is never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\specialized_libs\cryptographic_library\key_management\managed_object\open.rs:20:19
+   |
+17 | impl UnwrappedMetadata<'_> {
+   | -------------------------- method in this implementation
+...
+20 |     pub(crate) fn decrypt_next(&mut self, buffer: &mut [u8], tag: &[u8; 16]) -> Result<(), E> {
+   |                   ^^^^^^^^^^^^
+
+warning: field `wraps` is never read
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\specialized_libs\cryptographic_library\key_management\managed_object\publication.rs:42:5
+   |
+33 | pub struct ManagedObjectPublication<'a> {
+   |            ------------------------ field in this struct
+...
+42 |     wraps: u8,
+   |     ^^^^^
+
+warning: methods `metadata_master_row` and `wrap_for` are never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\specialized_libs\cryptographic_library\key_management\managed_object\publication.rs:243:19
+    |
+ 88 | impl<'a> ManagedObjectPublication<'a> {
+    | ------------------------------------- methods in this implementation
+...
+243 |     pub(crate) fn metadata_master_row(&self, ordinal: usize, out: &mut [u8; 32]) -> Result<(), E> {
+    |                   ^^^^^^^^^^^^^^^^^^^
+...
+255 |     pub(crate) fn wrap_for(
+    |                   ^^^^^^^^
+
+warning: field `clock` is never read
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\specialized_libs\cryptographic_library\key_management\managed_object\recipient.rs:35:16
+   |
+31 | pub struct ManagedRecipientUnwrap<'a> {
+   |            ---------------------- field in this struct
+...
+35 |     pub(super) clock: &'a dyn Fn() -> u64,
+   |                ^^^^^
+
+warning: method `unwrap` is never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\specialized_libs\cryptographic_library\key_management\managed_object\recipient.rs:95:19
+   |
+54 | impl<'a> ManagedRecipientUnwrap<'a> {
+   | ----------------------------------- method in this implementation
+...
+95 |     pub(crate) fn unwrap(self, wrap: Wrap<'_>) -> Result<super::open::UnwrappedMetadata<'a>, E> {
+   |                   ^^^^^^
+
+warning: `qualia-core-db` (lib) generated 19 warnings (run `cargo fix --lib -p qualia-core-db` to apply 9 suggestions)
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\video-prores-codec\src\decode.rs:201:9
+    |
+201 |     let mut run_band = |(row, band): (usize, &mut Band), scratch: &mut Scratch| -> Result<()> {
+    |         ----^^^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `video-prores-codec` (lib) generated 1 warning (run `cargo fix --lib -p video-prores-codec` to apply 1 suggestion)
+warning: unused import: `Xfrm`
+ --> C:\github\hypermedia-production\crates\layout-presentation-deck\src\model\master.rs:4:77
+  |
+4 | use super::types::{ColorScheme, LayoutId, MasterId, ShapeId, Size, SlideId, Xfrm};
+  |                                                                             ^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `Placeholder`, `ShapeContent`, and `TextBody`
+ --> C:\github\hypermedia-production\crates\layout-presentation-deck\src\model\resolve.rs:6:20
+  |
+6 | use super::shape::{Placeholder, Shape, ShapeContent, TextBody};
+  |                    ^^^^^^^^^^^         ^^^^^^^^^^^^  ^^^^^^^^
+
+warning: unused import: `Rgba`
+ --> C:\github\hypermedia-production\crates\layout-presentation-deck\src\model\resolve.rs:7:53
+  |
+7 | use super::types::{ColorScheme, Fill, Line, PhType, Rgba, Xfrm};
+  |                                                     ^^^^
+
+warning: unused import: `Rgba`
+ --> C:\github\hypermedia-production\crates\layout-presentation-deck\src\model\shape.rs:4:56
+  |
+4 | use super::types::{ColorRef, Fill, Line, PhType, Rect, Rgba, ShapeId, ShapeKind, Xfrm};
+  |                                                        ^^^^
+
+warning: unused import: `TransitionKind`
+ --> C:\github\hypermedia-production\crates\layout-presentation-deck\src\morph\transition.rs:4:34
+  |
+4 | use crate::model::shape::{Shape, TransitionKind};
+  |                                  ^^^^^^^^^^^^^^
+
+warning: unused import: `Animation`
+ --> C:\github\hypermedia-production\crates\layout-presentation-deck\src\timeline\timeline.rs:3:41
+  |
+3 | use super::anim::{AnimClass, AnimStart, Animation, EffectTiming, Sequence};
+  |                                         ^^^^^^^^^
+
+warning: value assigned to `last_end_time` is never read
+  --> C:\github\hypermedia-production\crates\layout-presentation-deck\src\timeline\timeline.rs:40:21
+   |
+40 |                     last_end_time = 0.0;
+   |                     ^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+58 |             last_end_time = end_time;
+   |             ------------------------ `last_end_time` is overwritten here before the previous value is read
+   |
+   = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: `layout-presentation-deck` (lib) generated 7 warnings (run `cargo fix --lib -p layout-presentation-deck` to apply 6 suggestions)
+warning: unused import: `crate::icc::curve::Curve`
+ --> C:\github\hypermedia-production\crates\color-transforms\src\icc\synth.rs:7:5
+  |
+7 | use crate::icc::curve::Curve;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `crate::icc::math::Mat3`
+ --> C:\github\hypermedia-production\crates\color-transforms\src\icc\write.rs:4:5
+  |
+4 | use crate::icc::math::Mat3;
+  |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `ColorSpace` and `ProfileClass`
+ --> C:\github\hypermedia-production\crates\color-transforms\src\icc\write.rs:5:27
+  |
+5 | use crate::icc::profile::{ColorSpace, Pcs, Profile, ProfileClass};
+  |                           ^^^^^^^^^^                ^^^^^^^^^^^^
+
+warning: unused variable: `i`
+   --> C:\github\hypermedia-production\crates\color-transforms\src\palette\grd.rs:128:10
+    |
+128 |     for (i, grad) in gradients.iter().enumerate() {
+    |          ^ help: if this is intentional, prefix it with an underscore: `_i`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `u16` is never used
+   --> C:\github\hypermedia-production\crates\color-transforms\src\icc\profile.rs:311:8
+    |
+304 | impl<'a> Reader<'a> {
+    | ------------------- method in this implementation
+...
+311 |     fn u16(&self, off: usize) -> Result<u16, CmsError> {
+    |        ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `color-transforms` (lib) generated 5 warnings (run `cargo fix --lib -p color-transforms` to apply 4 suggestions)
+warning: unused import: `Array`
+ --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\calc\recalc.rs:8:26
+  |
+8 | use crate::core::value::{Array, CellError, Value};
+  |                          ^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Sheet`
+  --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\calc\recalc.rs:10:26
+   |
+10 | use crate::calc::model::{Sheet, Workbook};
+   |                          ^^^^^
+
+warning: unused import: `MONTHS`
+ --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\core\parse.rs:3:37
+  |
+3 | use crate::core::date::{DateSystem, MONTHS, serial_from_ymd, time_fraction};
+  |                                     ^^^^^^
+
+warning: unused imports: `MAX_COLS` and `MAX_ROWS`
+ --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\formula\ast.rs:6:34
+  |
+6 | use crate::core::addr::{CellRef, MAX_COLS, MAX_ROWS, RangeRef};
+  |                                  ^^^^^^^^  ^^^^^^^^
+
+warning: unused import: `crate::core::value::CellError`
+ --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\formula\parser.rs:7:5
+  |
+7 | use crate::core::value::CellError;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::fmt::Write`
+ --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\formula\printer.rs:3:5
+  |
+3 | use std::fmt::Write;
+  |     ^^^^^^^^^^^^^^^
+
+warning: unnecessary parentheses around method argument
+   --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\functions\financial.rs:371:59
+    |
+371 |     Ok(Value::Number(int_part + frac_part * 10.0_f64.powf((f.log10().ceil())) / f))
+    |                                                           ^                ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+371 -     Ok(Value::Number(int_part + frac_part * 10.0_f64.powf((f.log10().ceil())) / f))
+371 +     Ok(Value::Number(int_part + frac_part * 10.0_f64.powf(f.log10().ceil()) / f))
+    |
+
+warning: unnecessary parentheses around method argument
+   --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\functions\financial.rs:381:63
+    |
+381 |     Ok(Value::Number(int_part + frac_part * f / 10.0_f64.powf((f.log10().ceil()))))
+    |                                                               ^                ^
+    |
+help: remove these parentheses
+    |
+381 -     Ok(Value::Number(int_part + frac_part * f / 10.0_f64.powf((f.log10().ceil()))))
+381 +     Ok(Value::Number(int_part + frac_part * f / 10.0_f64.powf(f.log10().ceil())))
+    |
+
+warning: unused import: `as_array`
+ --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\functions\text.rs:4:33
+  |
+4 | use crate::functions::util::{R, as_array, num, opt_num};
+  |                                 ^^^^^^^^
+
+warning: unused import: `std::sync::Arc`
+ --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\numfmt\mod.rs:8:5
+  |
+8 | use std::sync::Arc;
+  |     ^^^^^^^^^^^^^^
+
+warning: unused variable: `i`
+   --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\functions\dynamic.rs:107:14
+    |
+107 |         for (i, r) in rows.iter().enumerate() {
+    |              ^ help: if this is intentional, prefix it with an underscore: `_i`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\functions\stat.rs:157:9
+    |
+157 |     let mut x = xx;
+    |         ----^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\chronicle-tabular-engine\src\numfmt\parse.rs:115:13
+    |
+115 |         let mut exp = false;
+    |             ----^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: `chronicle-tabular-engine` (lib) generated 13 warnings (run `cargo fix --lib -p chronicle-tabular-engine` to apply 13 suggestions)
+warning: unused variable: `deg`
+   --> C:\github\hypermedia-production\crates\layout-paged-typesetter\src\equation\layout.rs:163:26
+    |
+163 |             MNode::Rad { deg, e, .. } => {
+    |                          ^^^ help: try ignoring the field: `deg: _`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `sub`
+   --> C:\github\hypermedia-production\crates\layout-paged-typesetter\src\equation\layout.rs:221:32
+    |
+221 |             MNode::Nary { chr, sub, sup, e, .. } => {
+    |                                ^^^ help: try ignoring the field: `sub: _`
+
+warning: unused variable: `sup`
+   --> C:\github\hypermedia-production\crates\layout-paged-typesetter\src\equation\layout.rs:221:37
+    |
+221 |             MNode::Nary { chr, sub, sup, e, .. } => {
+    |                                     ^^^ help: try ignoring the field: `sup: _`
+
+warning: unused variable: `figures`
+  --> C:\github\hypermedia-production\crates\layout-paged-typesetter\src\pagination\flow.rs:76:47
+   |
+76 |     pub fn paginate(&self, paras: &[ParaDoc], figures: &[Rect]) -> Vec<Page> {
+   |                                               ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_figures`
+
+warning: `layout-paged-typesetter` (lib) generated 4 warnings (run `cargo fix --lib -p layout-paged-typesetter` to apply 4 suggestions)
+warning: variable `distance_travelled` is assigned to, but never used
+   --> C:\github\hypermedia-production\crates\raster-layer-mask-adapter\src\brush.rs:194:9
+    |
+194 |     let mut distance_travelled = 0.0;
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider using `_distance_travelled` instead
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `distance_travelled` is never read
+   --> C:\github\hypermedia-production\crates\raster-layer-mask-adapter\src\brush.rs:245:9
+    |
+245 |         distance_travelled += seg_len;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: `raster-layer-mask-adapter` (lib) generated 2 warnings
+warning: unused import: `FlowListInfo`
+ --> C:\github\hypermedia-production\crates\chronicle-office-codecs\src\document\html.rs:4:66
+  |
+4 |     FlowBlock, FlowCell, FlowDoc, FlowFmt, FlowInline, FlowKind, FlowListInfo, FlowPara, FlowRow,
+  |                                                                  ^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `FlowCell`, `FlowFmt`, `FlowListInfo`, `FlowRow`, and `FlowTable`
+ --> C:\github\hypermedia-production\crates\chronicle-office-codecs\src\document\latex.rs:4:16
+  |
+4 |     FlowBlock, FlowCell, FlowDoc, FlowFmt, FlowInline, FlowKind, FlowListInfo, FlowPara, FlowRow,
+  |                ^^^^^^^^           ^^^^^^^                        ^^^^^^^^^^^^            ^^^^^^^
+5 |     FlowTable,
+  |     ^^^^^^^^^
+
+warning: unused imports: `FlowRow` and `FlowTable`
+ --> C:\github\hypermedia-production\crates\chronicle-office-codecs\src\document\rtf.rs:4:66
+  |
+4 |     FlowBlock, FlowDoc, FlowFmt, FlowInline, FlowKind, FlowPara, FlowRow, FlowTable,
+  |                                                                  ^^^^^^^  ^^^^^^^^^
+
+warning: unused imports: `XEl` and `XNode`
+ --> C:\github\hypermedia-production\crates\chronicle-office-codecs\src\presentation\pptx.rs:3:46
+  |
+3 | use crate::xml::dom::{escape_xml, parse_xml, XEl, XNode};
+  |                                              ^^^  ^^^^^
+
+warning: unused imports: `XEl` and `XNode`
+ --> C:\github\hypermedia-production\crates\chronicle-office-codecs\src\spreadsheet\xlsx.rs:3:46
+  |
+3 | use crate::xml::dom::{escape_xml, parse_xml, XEl, XNode};
+  |                                              ^^^  ^^^^^
+
+warning: unused imports: `CellRef` and `parse_a1_prefix`
+ --> C:\github\hypermedia-production\crates\chronicle-office-codecs\src\spreadsheet\xlsx.rs:5:76
+  |
+5 | use chronicle_tabular_engine::core::addr::{col_to_letters, letters_to_col, parse_a1_prefix, CellRef};
+  |                                                                            ^^^^^^^^^^^^^^^  ^^^^^^^
+
+warning: unused import: `XEl`
+ --> C:\github\hypermedia-production\crates\chronicle-office-codecs\src\wordprocessing\docx.rs:6:46
+  |
+6 | use crate::xml::dom::{escape_xml, parse_xml, XEl, XNode};
+  |                                              ^^^
+
+warning: unused variable: `url`
+   --> C:\github\hypermedia-production\crates\chronicle-office-codecs\src\document\markdown.rs:404:29
+    |
+404 |                 if let Some(url) = &fmt.link {
+    |                             ^^^ help: if this is intentional, prefix it with an underscore: `_url`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `chronicle-office-codecs` (lib) generated 8 warnings (run `cargo fix --lib -p chronicle-office-codecs` to apply 8 suggestions)
+warning: unused import: `scale_rgba`
+ --> C:\github\hypermedia-production\crates\video-h264-preview\src\movie.rs:8:46
+  |
+8 | use crate::convert::{Matrix, planar_to_rgba, scale_rgba};
+  |                                              ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `video-h264-preview` (lib) generated 1 warning (run `cargo fix --lib -p video-h264-preview` to apply 1 suggestion)
+warning: unused import: `Vec2`
+ --> C:\github\hypermedia-production\crates\vector-surface-brush\src\art.rs:5:51
+  |
+5 | use kurbo::{Affine, BezPath, PathEl, Point, Rect, Vec2};
+  |                                                   ^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Track`
+ --> C:\github\hypermedia-production\crates\vector-surface-brush\src\art.rs:9:20
+  |
+9 | use crate::track::{Track, tracks};
+  |                    ^^^^^
+
+warning: unused imports: `AnchorKind`, `Anchor`, and `PathData`
+ --> C:\github\hypermedia-production\crates\vector-surface-brush\src\calligraphic.rs:5:29
+  |
+5 | use vector_locus_geometry::{Anchor, AnchorKind, PathData, SubPath};
+  |                             ^^^^^^  ^^^^^^^^^^  ^^^^^^^^
+
+warning: unused imports: `Point` and `Vec2`
+ --> C:\github\hypermedia-production\crates\vector-surface-brush\src\pattern.rs:3:30
+  |
+3 | use kurbo::{Affine, BezPath, Point, Rect, Vec2};
+  |                              ^^^^^        ^^^^
+
+warning: unused imports: `Track` and `normal`
+ --> C:\github\hypermedia-production\crates\vector-surface-brush\src\pattern.rs:7:20
+  |
+7 | use crate::track::{Track, normal, tracks};
+  |                    ^^^^^  ^^^^^^
+
+warning: unused imports: `Point` and `Vec2`
+ --> C:\github\hypermedia-production\crates\vector-surface-brush\src\scatter.rs:3:30
+  |
+3 | use kurbo::{Affine, BezPath, Point, Rect, Vec2};
+  |                              ^^^^^        ^^^^
+
+warning: unused import: `Track`
+ --> C:\github\hypermedia-production\crates\vector-surface-brush\src\scatter.rs:8:25
+  |
+8 | use crate::track::{Rng, Track, normal, seed_of, tracks};
+  |                         ^^^^^
+
+warning: unused import: `Vec2`
+  --> C:\github\hypermedia-production\crates\vector-surface-brush\src\lib.rs:12:29
+   |
+12 | use kurbo::{BezPath, Point, Vec2};
+   |                             ^^^^
+
+warning: variable does not need to be mutable
+  --> C:\github\hypermedia-production\crates\vector-surface-brush\src\art.rs:63:9
+   |
+63 |     let mut sp = SubPath::polyline(
+   |         ----^^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `art_h`
+  --> C:\github\hypermedia-production\crates\vector-surface-brush\src\art.rs:81:21
+   |
+81 |         let (art_w, art_h) = (b.width().max(1.0), b.height().max(1.0));
+   |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_art_h`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `vector-surface-brush` (lib) generated 10 warnings (run `cargo fix --lib -p vector-surface-brush` to apply 10 suggestions)
+warning: unused imports: `BezPath`, `CubicBez`, `ParamCurve`, and `PathEl`
+ --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\boolean.rs:8:13
+  |
+8 | use kurbo::{BezPath, CubicBez, ParamCurve, PathEl, Point, Rect, Shape as _, Vec2};
+  |             ^^^^^^^  ^^^^^^^^  ^^^^^^^^^^  ^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `end_tangent`, `is_straight`, and `start_tangent`
+  --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\boolean.rs:11:27
+   |
+11 | use crate::pathops::fit::{end_tangent, fit_cubics, is_straight, sample, start_tangent};
+   |                           ^^^^^^^^^^^              ^^^^^^^^^^^          ^^^^^^^^^^^^^
+
+warning: unnecessary parentheses around assigned value
+   --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\boolean.rs:436:22
+    |
+436 |             let v0 = (curr - prev);
+    |                      ^           ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+436 -             let v0 = (curr - prev);
+436 +             let v0 = curr - prev;
+    |
+
+warning: unnecessary parentheses around assigned value
+   --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\boolean.rs:437:22
+    |
+437 |             let v1 = (next - curr);
+    |                      ^           ^
+    |
+help: remove these parentheses
+    |
+437 -             let v1 = (next - curr);
+437 +             let v1 = next - curr;
+    |
+
+warning: unused import: `fit_single_from`
+ --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\edit.rs:9:64
+  |
+9 | use crate::pathops::fit::{end_tangent, fit_cubics, fit_single, fit_single_from, is_straight, sample, start_tangent};
+  |                                                                ^^^^^^^^^^^^^^^
+
+warning: unused imports: `FillRule` and `SubPath`
+ --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\offset.rs:6:29
+  |
+6 | use vector_locus_geometry::{FillRule, PathData, SubPath};
+  |                             ^^^^^^^^            ^^^^^^^
+
+warning: unused imports: `DEFAULT_PRECISION` and `rings_to_path`
+  --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\offset.rs:10:40
+   |
+10 | use crate::pathops::boolean::{boolean, rings_to_path, BoolOp, DEFAULT_PRECISION};
+   |                                        ^^^^^^^^^^^^^          ^^^^^^^^^^^^^^^^^
+
+warning: unused import: `flatten_subpath`
+ --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\pathfinder.rs:7:40
+  |
+7 | use crate::pathops::boolean::{boolean, flatten_subpath, BoolOp};
+  |                                        ^^^^^^^^^^^^^^^
+
+warning: unused import: `Rect`
+ --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\planar.rs:5:20
+  |
+5 | use kurbo::{Point, Rect};
+  |                    ^^^^
+
+warning: unused import: `SubPath`
+ --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\planar.rs:6:39
+  |
+6 | use vector_locus_geometry::{PathData, SubPath};
+  |                                       ^^^^^^^
+
+warning: unused imports: `flatten_subpath` and `polygon_area`
+ --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\planar.rs:8:40
+  |
+8 | use crate::pathops::boolean::{boolean, flatten_subpath, polygon_area, BoolOp};
+  |                                        ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^
+
+warning: unused import: `Rect`
+ --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\three_d\bevel.rs:5:20
+  |
+5 | use kurbo::{Point, Rect};
+  |                    ^^^^
+
+warning: unused import: `SubPath`
+ --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\three_d\bevel.rs:6:39
+  |
+6 | use vector_locus_geometry::{PathData, SubPath};
+  |                                       ^^^^^^^
+
+warning: unused import: `SubPath`
+ --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\three_d\revolve.rs:6:39
+  |
+6 | use vector_locus_geometry::{PathData, SubPath};
+  |                                       ^^^^^^^
+
+warning: unused import: `Shape`
+ --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\boolean.rs:8:65
+  |
+8 | use kurbo::{BezPath, CubicBez, ParamCurve, PathEl, Point, Rect, Shape as _, Vec2};
+  |                                                                 ^^^^^
+
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\pathfinder.rs:164:13
+    |
+164 |         let mut curr = s.path.clone();
+    |             ----^^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+  --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\planar.rs:39:13
+   |
+39 |         let mut curr = p.clone();
+   |             ----^^^^
+   |             |
+   |             help: remove this `mut`
+
+warning: field `alpha` is never read
+   --> C:\github\hypermedia-production\crates\vector-locus-pathops\src\pathops\boolean.rs:167:9
+    |
+162 |     struct Vertex {
+    |            ------ field in this struct
+...
+167 |         alpha: f64,
+    |         ^^^^^
+    |
+    = note: `Vertex` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `vector-locus-pathops` (lib) generated 18 warnings (run `cargo fix --lib -p vector-locus-pathops` to apply 16 suggestions)
+warning: unused import: `Vec2`
+ --> C:\github\hypermedia-production\crates\vector-glyph-shaping\src\layout.rs:5:26
+  |
+5 | use kurbo::{Point, Rect, Vec2};
+  |                          ^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `std::collections::HashMap`
+ --> C:\github\hypermedia-production\crates\vector-glyph-shaping\src\subset.rs:5:5
+  |
+5 | use std::collections::HashMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `cand_idx`
+   --> C:\github\hypermedia-production\crates\vector-glyph-shaping\src\composer.rs:123:10
+    |
+123 |     for (cand_idx, brk) in breaks.iter().enumerate() {
+    |          ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_cand_idx`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `avail_h`
+  --> C:\github\hypermedia-production\crates\vector-glyph-shaping\src\layout.rs:72:9
+   |
+72 |     let avail_h = (bounds.height() - top_inset - bottom_inset).max(0.0);
+   |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_avail_h`
+
+warning: `vector-glyph-shaping` (lib) generated 4 warnings (run `cargo fix --lib -p vector-glyph-shaping` to apply 4 suggestions)
+warning: unused imports: `FRAC_PI_2` and `PI`
+ --> C:\github\hypermedia-production\crates\acoustics-daw-session\src\dsp\pan.rs:4:24
+  |
+4 | use std::f32::consts::{FRAC_PI_2, FRAC_PI_4, PI};
+  |                        ^^^^^^^^^             ^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `acoustics-daw-session` (lib) generated 1 warning (run `cargo fix --lib -p acoustics-daw-session` to apply 1 suggestion)
+warning: unused import: `SampleTime`
+ --> C:\github\hypermedia-production\crates\kinetics-block-simulation\src\model.rs:3:27
+  |
+3 | use crate::block::{Block, SampleTime};
+  |                           ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `HashSet`
+ --> C:\github\hypermedia-production\crates\kinetics-block-simulation\src\model.rs:6:33
+  |
+6 | use std::collections::{HashMap, HashSet};
+  |                                 ^^^^^^^
+
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\kinetics-block-simulation\src\sim.rs:178:13
+    |
+178 |         let mut rejected = 0u64;
+    |             ----^^^^^^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\kinetics-block-simulation\src\sim.rs:188:13
+    |
+188 |         let mut h = self.config.dt;
+    |             ----^
+    |             |
+    |             help: remove this `mut`
+
+warning: `kinetics-block-simulation` (lib) generated 4 warnings (run `cargo fix --lib -p kinetics-block-simulation` to apply 4 suggestions)
+warning: unused import: `shape_quad4`
+ --> C:\github\hypermedia-production\crates\kinetics-continuum-multiphysics\src\fem\structural.rs:6:60
+  |
+6 | use crate::fem::shape::{gauss_quad_2x2, shape_deriv_quad4, shape_quad4};
+  |                                                            ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `kinetics-continuum-multiphysics` (lib) generated 1 warning (run `cargo fix --lib -p kinetics-continuum-multiphysics` to apply 1 suggestion)
+warning: unused imports: `PI` and `TAU`
+  --> C:\github\hypermedia-production\crates\manifold-bim-csg\src\parametric.rs:10:24
+   |
+10 | use std::f64::consts::{PI, TAU};
+   |                        ^^  ^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `p_y`
+   --> C:\github\hypermedia-production\crates\manifold-bim-csg\src\ifc.rs:171:9
+    |
+171 |     let p_y = writer.write_entity("IFCDIRECTION", "((0., 1.))");
+    |         ^^^ help: if this is intentional, prefix it with an underscore: `_p_y`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `manifold-bim-csg` (lib) generated 2 warnings (run `cargo fix --lib -p manifold-bim-csg` to apply 2 suggestions)
+warning: unused import: `json`
+  --> C:\github\hypermedia-production\crates\discourse-academic-tex\src\review\snippets.rs:15:18
+   |
+15 | use serde_json::{json, Value};
+   |                  ^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `discourse-academic-tex` (lib) generated 1 warning (run `cargo fix --lib -p discourse-academic-tex` to apply 1 suggestion)
+warning: constant `AUDIO_MODELS_REQUIRING_AUDIO_REF` is never used
+  --> C:\github\hypermedia-production\crates\multimodal-synthesis-schema\src\catalog.rs:20:7
+   |
+20 | const AUDIO_MODELS_REQUIRING_AUDIO_REF: [&str; 2] = ["suno_remix", "suno_sample"];
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `multimodal-synthesis-schema` (lib) generated 1 warning
+warning: unused import: `CaptionCue`
+ --> C:\github\hypermedia-production\crates\chronicle-timeline-interchange\src\captions\align.rs:5:23
+  |
+5 | use crate::captions::{CaptionCue, CaptionDocument};
+  |                       ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Tick`
+ --> C:\github\hypermedia-production\crates\chronicle-timeline-interchange\src\interchange\edl.rs:8:30
+  |
+8 | use crate::time::{FrameRate, Tick, format_timecode, parse_timecode};
+  |                              ^^^^
+
+warning: variable `drop_frame` is assigned to, but never used
+  --> C:\github\hypermedia-production\crates\chronicle-timeline-interchange\src\interchange\edl.rs:21:9
+   |
+21 |     let mut drop_frame = false;
+   |         ^^^^^^^^^^^^^^
+   |
+   = note: consider using `_drop_frame` instead
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `drop_frame` is never read
+  --> C:\github\hypermedia-production\crates\chronicle-timeline-interchange\src\interchange\edl.rs:36:17
+   |
+36 |                 drop_frame = true;
+   |                 ^^^^^^^^^^^^^^^^^
+   |
+   = help: maybe it is overwritten before being read?
+   = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\chronicle-timeline-interchange\src\xml.rs:171:13
+    |
+171 |         let mut tokens = tokenize(xml)?;
+    |             ----^^^^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `chronicle-timeline-interchange` (lib) generated 5 warnings (run `cargo fix --lib -p chronicle-timeline-interchange` to apply 3 suggestions)
+warning: unused import: `LottieTransform`
+ --> C:\github\hypermedia-production\crates\kinetics-motion-compositor\src\lottie\eval.rs:5:77
+  |
+5 | use crate::lottie::schema::{LottieLayer, LottiePropMulti, LottiePropScalar, LottieTransform};
+  |                                                                             ^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\kinetics-motion-compositor\src\track\klt.rs:157:9
+    |
+157 |     let mut cur_x = start_x;
+    |         ----^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\kinetics-motion-compositor\src\track\klt.rs:158:9
+    |
+158 |     let mut cur_y = start_y;
+    |         ----^^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\kinetics-motion-compositor\src\track\klt.rs:165:13
+    |
+165 |         let mut p_x = cur_x * scale;
+    |             ----^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\kinetics-motion-compositor\src\track\klt.rs:166:13
+    |
+166 |         let mut p_y = cur_y * scale;
+    |             ----^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: `kinetics-motion-compositor` (lib) generated 5 warnings (run `cargo fix --lib -p kinetics-motion-compositor` to apply 5 suggestions)
+warning: unnecessary parentheses around assigned value
+   --> C:\github\hypermedia-production\crates\radiance-camera-raw\src\develop.rs:204:22
+    |
+204 |     let temp_ratio = (temp_ref / settings.wb.temp.clamp(2000.0, 50000.0) as f32);
+    |                      ^                                                         ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+204 -     let temp_ratio = (temp_ref / settings.wb.temp.clamp(2000.0, 50000.0) as f32);
+204 +     let temp_ratio = temp_ref / settings.wb.temp.clamp(2000.0, 50000.0) as f32;
+    |
+
+warning: `radiance-camera-raw` (lib) generated 1 warning (run `cargo fix --lib -p radiance-camera-raw` to apply 1 suggestion)
+warning: unused import: `crate::grid::GridDivision`
+ --> C:\github\hypermedia-production\crates\audio-timebase\src\transport.rs:3:5
+  |
+3 | use crate::grid::GridDivision;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `audio-timebase` (lib) generated 1 warning (run `cargo fix --lib -p audio-timebase` to apply 1 suggestion)
+warning: unused variable: `thickness`
+  --> C:\github\hypermedia-production\crates\terrain-erosion-solvers\src\fractal_terrace.rs:64:9
+   |
+64 |     let thickness = 0.5 + (hash - 0.5) * config.thickness_randomness;
+   |         ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_thickness`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `terrain-erosion-solvers` (lib) generated 1 warning (run `cargo fix --lib -p terrain-erosion-solvers` to apply 1 suggestion)
+warning: variable does not need to be mutable
+   --> C:\github\hypermedia-production\crates\layout-box-autolayout\src\flex.rs:216:10
+    |
+216 |     let (mut cross_start_offset, effective_cross_gap) = if n_lines > 1 {
+    |          ----^^^^^^^^^^^^^^^^^^
+    |          |
+    |          help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `layout-box-autolayout` (lib) generated 1 warning (run `cargo fix --lib -p layout-box-autolayout` to apply 1 suggestion)
+warning: unused imports: `Grid` and `Waveform`
+ --> C:\github\hypermedia-production\crates\radiance-color-grading\src\scopes\summary.rs:6:21
+  |
+6 | use crate::scopes::{Grid, Signal, Vectorscope, Waveform, angle_deg};
+  |                     ^^^^                       ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `ColorInfo` and `Transfer`
+ --> C:\github\hypermedia-production\crates\radiance-color-grading\src\spaces.rs:9:21
+  |
+9 | use crate::matrix::{ColorInfo, Primaries, Transfer};
+  |                     ^^^^^^^^^             ^^^^^^^^
+
+warning: unused imports: `from_linear` and `to_linear`
+  --> C:\github\hypermedia-production\crates\radiance-color-grading\src\transform.rs:9:27
+   |
+ 9 |     REFERENCE_WHITE_NITS, from_linear, hlg_inverse_oetf, hlg_oetf, linear_to_srgb, pq_eotf,
+   |                           ^^^^^^^^^^^
+10 |     pq_inverse_eotf, srgb_to_linear, to_linear,
+   |                                      ^^^^^^^^^
+
+warning: unused import: `Gamut`
+  --> C:\github\hypermedia-production\crates\radiance-color-grading\src\transform.rs:13:24
+   |
+13 |     ColorSpace, Curve, Gamut, WorkingSpace, apply3, gamut_matrix, to_f32,
+   |                        ^^^^^
+
+warning: `radiance-color-grading` (lib) generated 4 warnings (run `cargo fix --lib -p radiance-color-grading` to apply 4 suggestions)
+warning: unused import: `Category`
+ --> C:\github\hypermedia-production\crates\discourse-pdf-compliance\src\a11y\checker.rs:7:20
+  |
+7 | use super::rules::{Category, Rule};
+  |                    ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `discourse-pdf-compliance` (lib) generated 1 warning (run `cargo fix --lib -p discourse-pdf-compliance` to apply 1 suggestion)
+warning: unused import: `std::collections::HashMap`
+ --> C:\github\hypermedia-production\crates\geodesy-spatial-analysis\src\cartography.rs:8:5
+  |
+8 | use std::collections::HashMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `std::f64::consts::PI`
+ --> C:\github\hypermedia-production\crates\geodesy-spatial-analysis\src\cartography.rs:9:5
+  |
+9 | use std::f64::consts::PI;
+  |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `FRAC_PI_2`
+ --> C:\github\hypermedia-production\crates\geodesy-spatial-analysis\src\geodesy.rs:8:24
+  |
+8 | use std::f64::consts::{FRAC_PI_2, PI};
+  |                        ^^^^^^^^^
+
+warning: unused import: `std::f64::consts::PI`
+ --> C:\github\hypermedia-production\crates\geodesy-spatial-analysis\src\morphometry.rs:8:5
+  |
+8 | use std::f64::consts::PI;
+  |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `HashMap`
+ --> C:\github\hypermedia-production\crates\geodesy-spatial-analysis\src\network_topology.rs:7:36
+  |
+7 | use std::collections::{BinaryHeap, HashMap};
+  |                                    ^^^^^^^
+
+warning: value assigned to `sin_sigma` is never read
+   --> C:\github\hypermedia-production\crates\geodesy-spatial-analysis\src\geodesy.rs:191:25
+    |
+191 |       let mut sin_sigma = 0.0;
+    |                           ^^^ this value is reassigned later and never used
+...
+199 | /         sin_sigma = ((cos_u2 * sin_lambda).powi(2)
+200 | |             + (cos_u1 * sin_u2 - sin_u1 * cos_u2 * cos_lambda).powi(2))
+201 | |         .sqrt();
+    | |_______________- `sin_sigma` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `cos_sigma` is never read
+   --> C:\github\hypermedia-production\crates\geodesy-spatial-analysis\src\geodesy.rs:192:25
+    |
+192 |     let mut cos_sigma = 0.0;
+    |                         ^^^ this value is reassigned later and never used
+...
+208 |         cos_sigma = sin_u1 * sin_u2 + cos_u1 * cos_u2 * cos_lambda;
+    |         ---------------------------------------------------------- `cos_sigma` is overwritten here before the previous value is read
+
+warning: value assigned to `sigma` is never read
+   --> C:\github\hypermedia-production\crates\geodesy-spatial-analysis\src\geodesy.rs:193:21
+    |
+193 |     let mut sigma = 0.0;
+    |                     ^^^ this value is reassigned later and never used
+...
+209 |         sigma = sin_sigma.atan2(cos_sigma);
+    |         ---------------------------------- `sigma` is overwritten here before the previous value is read
+
+warning: value assigned to `cos_sq_alpha` is never read
+   --> C:\github\hypermedia-production\crates\geodesy-spatial-analysis\src\geodesy.rs:194:28
+    |
+194 |     let mut cos_sq_alpha = 0.0;
+    |                            ^^^ this value is reassigned later and never used
+...
+211 |         cos_sq_alpha = 1.0 - sin_alpha * sin_alpha;
+    |         ------------------------------------------ `cos_sq_alpha` is overwritten here before the previous value is read
+
+warning: value assigned to `cos_2sigma_m` is never read
+   --> C:\github\hypermedia-production\crates\geodesy-spatial-analysis\src\geodesy.rs:195:28
+    |
+195 |       let mut cos_2sigma_m = 0.0;
+    |                              ^^^ this value is reassigned later and never used
+...
+213 | /         cos_2sigma_m = if cos_sq_alpha.abs() > 1e-12 {
+214 | |             cos_sigma - 2.0 * sin_u1 * sin_u2 / cos_sq_alpha
+215 | |         } else {
+216 | |             0.0
+217 | |         };
+    | |_________- `cos_2sigma_m` is overwritten here before the previous value is read
+
+warning: unused variable: `centre`
+   --> C:\github\hypermedia-production\crates\geodesy-spatial-analysis\src\geodesy.rs:525:9
+    |
+525 |     let centre = project(c)?;
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_centre`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `geodesy-spatial-analysis` (lib) generated 11 warnings (run `cargo fix --lib -p geodesy-spatial-analysis` to apply 6 suggestions)
+warning: unnecessary parentheses around assigned value
+  --> C:\github\hypermedia-production\crates\electromagnetics-rf-sensing\src\beamforming.rs:88:25
+   |
+88 |         let a_norm_sq = (m as f32); // Each element has magnitude 1
+   |                         ^        ^
+   |
+   = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+   |
+88 -         let a_norm_sq = (m as f32); // Each element has magnitude 1
+88 +         let a_norm_sq = m as f32; // Each element has magnitude 1
+   |
+
+warning: `electromagnetics-rf-sensing` (lib) generated 1 warning (run `cargo fix --lib -p electromagnetics-rf-sensing` to apply 1 suggestion)
+warning: unused imports: `Cur` and `Rational`
+ --> C:\github\hypermedia-production\crates\chronicle-broadcast-containers\src\mxf\demux.rs:3:23
+  |
+3 | use crate::mxf::klv::{Cur, KeyClass, Rational, Ul, ber_length, classify};
+  |                       ^^^            ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `SeekFrom`
+ --> C:\github\hypermedia-production\crates\chronicle-broadcast-containers\src\mxf\writer.rs:3:21
+  |
+3 | use std::io::{Seek, SeekFrom, Write};
+  |                     ^^^^^^^^
+
+warning: unused import: `Ul`
+ --> C:\github\hypermedia-production\crates\chronicle-broadcast-containers\src\mxf\writer.rs:4:33
+  |
+4 | use crate::mxf::klv::{Rational, Ul, write_ber4};
+  |                                 ^^
+
+warning: unused variable: `needed_af_len`
+  --> C:\github\hypermedia-production\crates\chronicle-broadcast-containers\src\mpegts\ts.rs:98:9
+   |
+98 |     let needed_af_len = if has_pcr { 7 } else { 0 };
+   |         ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_needed_af_len`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `rip_pos`
+   --> C:\github\hypermedia-production\crates\chronicle-broadcast-containers\src\mxf\writer.rs:248:13
+    |
+248 |         let rip_pos = self.w.stream_position().map_err(|e| e.to_string())? + footer.len() as u64;
+    |             ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_rip_pos`
+
+warning: fields `material_package_uid` and `source_package_uid` are never read
+  --> C:\github\hypermedia-production\crates\chronicle-broadcast-containers\src\mxf\writer.rs:78:5
+   |
+69 | pub struct MxfWriter<W: Write + Seek> {
+   |            --------- fields in this struct
+...
+78 |     material_package_uid: Umid,
+   |     ^^^^^^^^^^^^^^^^^^^^
+79 |     source_package_uid: Umid,
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `chronicle-broadcast-containers` (lib) generated 6 warnings (run `cargo fix --lib -p chronicle-broadcast-containers` to apply 5 suggestions)
+warning: unused variable: `k_size`
+   --> C:\github\hypermedia-production\crates\raster-spatial-operators\src\convolve.rs:184:9
+    |
+184 |     let k_size = kernel.len();
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_k_size`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `leaf_count` is never read
+  --> C:\github\hypermedia-production\crates\raster-spatial-operators\src\octree.rs:68:5
+   |
+66 | pub struct OctreeQuantizer {
+   |            --------------- field in this struct
+67 |     root: OctreeNode,
+68 |     leaf_count: usize,
+   |     ^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `raster-spatial-operators` (lib) generated 2 warnings (run `cargo fix --lib -p raster-spatial-operators` to apply 1 suggestion)
+warning: unused import: `DocumentNode`
+ --> C:\github\hypermedia-production\crates\layout-nodegraph-compiler\src\compiler\flatten.rs:7:19
+  |
+7 | use super::node::{DocumentNode, NodeId, NodeImplementation, NodeInput, NodeNetwork};
+  |                   ^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `layout-nodegraph-compiler` (lib) generated 1 warning (run `cargo fix --lib -p layout-nodegraph-compiler` to apply 1 suggestion)
+warning: unused import: `eig_symmetric`
+ --> C:\github\hypermedia-production\crates\discourse-scientific-matlang\src\interpreter\eval.rs:5:27
+  |
+5 | use crate::matrix::{chol, eig_symmetric, lu, qr, svd, Matrix};
+  |                           ^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `discourse-scientific-matlang` (lib) generated 1 warning (run `cargo fix --lib -p discourse-scientific-matlang` to apply 1 suggestion)
+warning: unused import: `Shape`
+ --> C:\github\hypermedia-production\crates\asset-production-vibe\src\layout_ops\label_outline.rs:3:36
+  |
+3 | use kurbo::{Affine, BezPath, Rect, Shape};
+  |                                    ^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `asset-production-vibe` (lib) generated 1 warning (run `cargo fix --lib -p asset-production-vibe` to apply 1 suggestion)
+warning: unused import: `std::collections::BTreeMap`
+ --> src\production\atlas.rs:9:5
+  |
+9 | use std::collections::BTreeMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `Mutex` and `OnceLock`
+  --> src\production\atlas.rs:10:17
+   |
+10 | use std::sync::{Mutex, OnceLock};
+   |                 ^^^^^  ^^^^^^^^
+
+warning: function `arg_string` is never used
+  --> src\production\atlas.rs:30:4
+   |
+30 | fn arg_string<'a>(args: &'a Value, key: &str) -> Result<&'a str, String> {
+   |    ^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `optional_string` is never used
+  --> src\production\atlas.rs:41:4
+   |
+41 | fn optional_string<'a>(args: &'a Value, key: &str) -> Option<&'a str> {
+   |    ^^^^^^^^^^^^^^^
+
+warning: `synth` (lib) generated 4 warnings (run `cargo fix --lib -p synth` to apply 2 suggestions)
+   Compiling synth v0.1.0 (C:\github\synth)
+error: linking with `link.exe` failed: exit code: 1104
+  |
+  = note: "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe" "/NOLOGO" "C:/github/synth/target-gap-review\\debug\\deps\\rustcKfPxVT\\symbols.o" "<2 object files omitted>" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-msvc\\lib/{libtest-*,libgetopts-*,librustc_std_workspace_std-*}.rlib" "C:\\github\\synth\\target-gap-review\\debug\\deps/{libwebizen_render-a025bdf27f73342e,libimage-23a1203e20fa201b,libbyteorder_lite-89878ee39fe30b5e,libmoxcms-249e95d74d45928a,libpxfm-95d3a8ee9dd0540b,libsynth-a6759e0954ce3cb4,libasset_production_vibe-b6aeec51b8fa7ade,libttf_parser-6cdd6ce75085e04e,libanyrender_vello_cpu-5bdf33348aadead8,libdebug_timer-e8e0b677083f7173,libvello_cpu-4ed2034ec1d5f3dd,libglifo-393719551eb71410,libvello_common-83abeb8f3b36b3d4,libguillotiere-77aeb4c6ca8018fd,libeuclid-1e51de1c4748d54c,libfearless_simd-8edd07ed9b4721fc,libtimeline_editing-154566e9757e57ee,libvideo_h264_preview-3d8b9b34f22c7dd1,libvideo_h264_codec-d8684abe1e435380,libpng-9e04b05d8e242bf9,libparley-0e4139c562a8c751,libparley_engine-7badba930c2267d3,libharfrust-6bd561919396895a,libskrifa-ba2ff9dd118bca6e,libparley_emoji-8eb4d86e7600dd36,libparley_data-c40fe87cc778eae4,libicu_segmenter-c8b1f6326e3d7eb9,libicu_locale_fallback-16e07075e0bdf5d6,libicu_locale_fallback_data-acdff3b50f7a0f59,libicu_segmenter_data-d6eb15aaaa816654,libfontique-9d7bffd1da41d991,libread_fonts-42e5d776e932fbd7,libfont_types-161f6a2fdc26a7c8,libparlance-d74d3e53ccbf48f3,libanyrender-f3e3491225686a81,libpeniko-8cb2023086c4f655,liblinebender_resource_handle-9ba3e1631d230585,libcolor-f83450e220956ee5,libterrain_brushes-6b596bf0f2753528,libelectromagnetics_rf_sensing-74a102da79de2802,libmultimodal_synthesis_schema-722922bdbc9833aa,libdiscourse_scientific_matlang-a4b6b94b965f4e7a,libdiscourse_academic_tex-b61822566e7a99c5,libgeodesy_spatial_analysis-772cbaa7505e6d71,libaudio_timebase-11401e70ea9dda1a,libkinetics_schedule_cpm-b7527f48a2350c93,libacoustics_daw_session-030d4ba59d526bf1,libkinetics_motion_compositor-c28d5cfb1a941984,libkinetics_block_simulation-10e94653166122de,libkinetics_garment_draping-fb17fe8b8a36c1f4,libkinetics_continuum_multiphysics-d0f7178fd58f7c34,liblayout_nodegraph_compiler-0098a3676af18ec5,liblayout_paged_typesetter-adce1f8037b23893,liblayout_box_autolayout-2c7a6c824ff81536,libvector_glyph_shaping-ca66d1e23ead7628,libvector_radiance_trace-2f7648088e8fea76,libraster_spatial_operators-a333f413f9cc1d7c,libraster_blend_operators-013a9e457afa3bb1,libradiance_color_grading-f1635be2ec8d92f7,libradiance_camera_raw-0ce5efae0fce40ad,libcolor_transforms-aea57f0dc91aedcd,libvector_surface_brush-f6165219c1236017,libraster_layer_mask_adapter-4d663aa6a28efb86,libraster_selection_morphology-0ba0241f9acb792b,libsurface_pbr_studio-9a80c64f3449c03e,libsurface_layered_codecs-51fd64019028bbde,libterrain_erosion_solvers-703b6b29e0066f92,libmanifold_bim_csg-a8ccc3f3fc5c65fa,libprofile_authoring-6826a0f161968fbe,liblocus_geospatial_codecs-138b0357a7813766,libvector_locus_pathops-0c5796d7d5c46fb8,liblocus_parametric_solver-383f06646871add1,libdrafting_geometry-087459789b8cce61,libvector_locus_geometry-9d0c098968e61305,libkurbo-852fc19a6b02c217,libpolycool-85905b5a8a09c4d1,libdiscourse_pdf_compliance-01e597a35dc86f64,libchronicle_office_codecs-454abdfa8a391830,libchronicle_tabular_engine-a33f83ac2dc67373,liblayout_presentation_deck-e499c3223c5a9991,libvideo_prores_codec-1c9c08193e2c70f9,libchronicle_timeline_interchange-a67cbf11a6e05c90,libchronicle_fiduciary_ledger-01b81ac7f6564b3d,libchronicle_broadcast_containers-7bc1f440e532fef9,libmedia_isobmff-3babfef17a17deb6,libaudio_aac_codec-30a30b7ce52cca7c,libbitstream_codec-0abef0c2f2e91b83,libqualia_mcp-104bb5f4846ebfd8,libqualia_vision-a233551cd84638be,libqualia_sim-39f0c22869c39f6e,libqualia_geospatial-7513572cd4987c3c,libqualia_core_db,libjpeg_decoder-73d12181a3be96c7,libpng-545f8caa7abecdd2,libbitflags-e5d9330067e3cbb8,libfdeflate-1bda939ba620ce19,libmikktspace-cf0d8a711b0a6fd4,libglam-b0818c58d15916e6,libkeyring-ccb02d2e45ff9d9c,libwindows_native_keyring_store-9a98604d26657f20,libregex-e87212e163b5f48a,libregex_automata-89afe0916ced8c33,libaho_corasick-10fa38dad3856596,libregex_syntax-b592f25907543ccd,liblz4_flex-81471b8d19fc5133,libtwox_hash-c759e1d69d767018,libfast_qr-a18d2cf9c11b50fd,liburlencoding-4d0cbc5cd4623941,libreqwest-c1872225fb2f1ab0,librustls_platform_verifier-bb57ae4f352abfd5,libhyper_rustls-fafb3fde5585f0ba,libtower_http-c609fcf9fb671bf7,liburl-145108f999dfd482,libidna-61ceccbef6debc2a,libidna_adapter-f8e6799c179d8818,libicu_properties-29d850387913d2bc,libicu_properties_data-35cbcbfedf25be3a,libicu_normalizer-cb50b86e48491f97,libicu_normalizer_data-f4ac9ed8f7d6c76e,libicu_collections-6830342fb9da6773,libutf8_iter-0bd66943385f0756,libutf_types-e3558e173a88ba70,libpotential_utf-6260aab199b0de6b,libicu_provider-bbcb4f382d17eab6,libicu_locale_core-b0a12e7ebda6441d,libtinystr-0e6504f9011ba12d,liblitemap-e5deb5162ef51e93,libwriteable-2546b2ff0de9b5b9,libzerovec-1cb1116598dab74d,libzerotrie-1ed84a5086364fae,libyoke-4c82a4d48c803e9c,libstable_deref_trait-63a91250153f4e21,libzerofrom-0204b8dd8e5f42ac,libhex-4c41991b58aebe06,librand_distr-ab2a1ce23af61047,librand-11bd1e1864c515ee,libdashmap-f7508587644af1ec,libhashbrown-9151ce95ddaab60c,libtokio_rustls-735df13fd3892669,librustls-010d379e5721d756,libwebpki-be1fc0dc04f34e85,libh2-ee623d8c59c8df10,libfnv-ff7cd9f3239b90a2,libfhe-ec2f956695f9d769,libfhe_math-4e27e47df3fae5e6,libpulp-6f719597d339db8f,libprost-23cd3a1856b8a9d8,libfhe_traits-97b8edcbce34fc25,libethnum-d5581780d159ad20,libndarray-96b03ae2d1da9495,libmatrixmultiply-bb1767961e5dae8a,libnum_complex-c8eabc3bf71cc81b,librawpointer-378619f0ee07324a,libfhe_util-4c03a812b2ec8b37,libnum_bigint_dig-0b5cdec879c25d16,libnum_iter-8761195d531f45fc,libdoc_comment-21265eccf2d71777,libfips205-117bd81796eb90b7,libmp4-a56f4a2ab23ba594,libnum_rational-22e2802e655227ca,libthiserror-3f64f6fa731c4373,libfips203-3f5b6602723740c2,libsha3-f1ee777978a7cdaa,libsponge_cursor-722691be6c67c6bf,libkeccak-4e10b57b21c4e308,libserde_bytes-bb68a816beb54719,libark_groth16-bcc780e89a44fbc1,libark_crypto_primitives-7c5afbcbe2b7af41,libmerlin-71b1e766bb71a1a9,libbyteorder-2f068371a5693436,libark_snark-ca296138f3e3b7a3,libark_relations-54587de1498c9708,libfoldhash-323c8f9bf1a8e5ca,libark_bls12_381-b853283b96b89b05,libark_ec-110a08bd51d45e6d,libark_poly-94652a1802d1b2a0,libahash-34824a7884e9f476,libitertools-11535c80948fe92b,libark_ff-3870b08c7c3b214e,libark_serialize-f7f3c40c160d25ea,libnum_bigint-1cbd637a98c2c396,libnum_integer-0707cf35ecb2fc1f,libark_std-94de5026bf67c342,librand-b67a9e0cb0a90200,librand_chacha-96b655a45d4edfa5,libchacha20poly1305-233c52a7d65cbc76,libchacha20-3b878ab03ab03491,libpoly1305-02ea70d6eb3a9bfc,libcsv-35853754604789ea,libcsv_core-909fae19bb5f21ff,libchrono-65c8aa26393ef589,libetalon_sim-c7464f2e2a39fa4e,libvibe-97a17d9cd39d5ca5,libunicode_xid-17cb8571e2b969d3,libetalon_vibe-afb163db4ba57fc9,libetalon_sense_core-adc1c116c66568df,libvibescript_abi-0c9c4b71328776a7,libqualia_audio-04cb2855749aeb76,libetalon_render-f8cd29a41c3426db,libzstd-f2b6132493271633,libzstd_safe-9b19105bf1c48f38,libzstd_sys-4162067905b82e02,libflate2-c0e62200c45c8da5,libminiz_oxide-8e6378e7a02c3779,libsimd_adler32-39b93f265d901df1,libcrc32fast-c6753ded4191288d,libetalon_wasm-3b93d673c3d3bbd0,libx25519_dalek-12c0cf8a8b18a01c,libaes_gcm-c356885978a829e5,libctr-c67c158b4f2d49fb,libghash-a42db5848b9083bb,libpolyval-0a1314a3f86af1a4,libuniversal_hash-0b9b0fb05b1c76cd,libaes-b23afb78b7f5c645,libcpubits-e2e79315c83a9cca,libcipher-d5b9655254bf51de,libaead-68e45d2d12f44e74,libinout-7fb2f9ba351f87a8,libhkdf-fab580c38e4e23c4,libhmac-85962a6b5e7bde3d,librcgen-5bb312e8167f9414,libyasna-9ccec9efc27f5378,libtime-598376c992dd3d74,libpowerfmt-ecf108c87da3d0e9,libnum_conv-f4eff90398c29d1c,libderanged-ba09b846eed2abd6,libtime_core-19de1c9f149c2cb0,librustls_pki_types-4aa0d5f55dbd0ff3,libpem-b524b3c04062bb43,libkeyring_core-a3006a38db04289b,libfips204-ea0c3cde9d6c91b7,libsha3-0a9ed388116812e2,libkeccak-689a7ec6e6679bd9,libserde_yaml-e6856f761773a252,libunsafe_libyaml-dc0f6b719aafd869,libetalon_tensor-55b1be14610b4dd9,libminicbor-e25839505d2931b4,libetalon_inference_lab-8282d6cec885bf15,librtrb-bbb07c398b38fe9e,libqualia_inference_kernel-e80842905910757f,libetalon_inference-8bd7059de2889b66,libetalon_model_io-0d7f5a6a1a740103,libsha2-8929c85551dfdf02,libetalon_model-36cd2ae572a64596,libetalon_inference_kernel-8f9756f21a4a53c8,libetalon_inference_contract-b11daa92321e8858,libed25519_dalek-dfadf5663265b2de,libcurve25519_dalek-ca93e286353ef4f0,libed25519-0845b90faf800b2f,libsignature-256c51ed7581fbad,libqualia_cooperative_core-036dcebb6695983f,libuuid-92437f31ed6fdcc7,libqualia_app_contract-de06021940e86fc9,libcore_affinity-5467304136a68483,libnum_cpus-5bbea59f65281740,libquick_xml-935d400907cc479a,libetalon_diagnostics-29cff9631db390ab,libciborium-1ce30edeeb011098,libciborium_ll-8461bdae5858fad3,libciborium_io-f27007248dfcbfca,libetalon_wgsl_forge-addb5c35427624b9,libpollster-1afa4d86df1371a4,libetalon_signal-d3b26926c6d84867,libblake3-674b00dfa6df11a9,libconstant_time_eq-3417b5478f9a750f,libarrayref-b489a8bbdef0dfaa,librayon-6b074e25f226824b,librayon_core-8ceedc9ce264f91d,libcrossbeam_deque-8d5f89da75fc8355,libcrossbeam_epoch-b6d8c5abe08805e1,libeither-164ee031847088d1,libetalon_agent-d4fa1fdc0c618d71,libetalon_resources-6df109a9a5ada7d0,libsha2-3332189c6d80def6,librio_xml-da393c5777c086cb,libquick_xml-ed01e3c2a8346112,librio_turtle-5500f9289163a18a,liboxiri-e7878322b5efbdb4,liboxilangtag-9216d3587a52e1ab,librio_api-7190936815009ab4,libsysinfo-161e9bab945fcc2f,libntapi-ee654bd15ba33bda,libwinapi-e10985353906f87e,liblibc-c51d8aff367e9e3d,libtempfile-4089c78a11f4376c,libgetrandom-1dba070385ec2a83,librand_core-7c137317e46713f2,libfastrand-6d04b2fc5aaa96b4,libetalon_nquin-74bda5f2f0891d42,libetalon-a20420f32eafc913,libetalon_core-1c5ce72dc5013afd,libetalon_hal-8c709684264f65d4,librenderdoc_sys-458f34e36d388704,libprofiling-b980a4d4bf58ee2b,libetalon_naga_bridge-6f3615e8141dc9a1,libglutin_wgl_sys-a472af2bf8c15288,libglow-b51eb56e53968b87,libgpu_allocator-78e26e52f94e6774,libpresser-eed5f6b4e81e26ab,libash-71652143357d5e20,liblibloading-21999e3592b7817a,libhashbrown-ac00d87df7cbb255,libordered_float-74b2cefcad3ac781,libnaga-e18ed569998aefe0,liblibm-4faaafc11db4b955,libunicode_ident-b552f4911901f573,libcodespan_reporting-24aa4e1afc2e6f35,libunicode_width-cbd20341c35169e2,libtermcolor-fc8ce5e461718ea2,libwinapi_util-4b9855c14704b582,libspirv-0084126a3c516513,libhalf-16e753588a9c69dd,libnum_traits-497383b934e32678,libarrayvec-257033c375d6a998,librange_alloc-150ea72b96d6111e,libbit_set-b0907bfa862bdbf3,libbit_vec-195fe39c7a11a47d,libwindows-20581f67bcc8d4d3,libwindows_numerics-47fd72c6c28ab5cd,libwindows_core-49c49418fc8d533d,libwindows_strings-74a64cb2d2571012,libwindows_result-d8b9db03f038c76b,libetalon_sync-ce21eff7203d1d76,libetalon_types-2e69b86294b7a091,libraw_window_handle-c7ddc1c2548fcb08,libstatic_assertions-889cc7733f5b14ed,libmacro_rules_attribute-bbc708e766f02d6e,libnaga_types-abc4461eaeb18349,libindexmap-d250cbd17d31c538,libequivalent-0c6e0a1f3a27ff19,librustc_hash-4db23dbb2e46bdbe,libhashbrown-433c280098aa55e3,libfoldhash-2230e8dc367dd213,liballocator_api2-a825f2961153214d,libbytemuck-95ef62c6c1c1f5e6,libmemmap2-814d797af057c4a9,libsha1-1381dae0afba7202,libcpufeatures-baf28a831826abdc,libdigest-86d2c744e1c5adba,libctutils-1ee558a5a02b0a63,libcmov-3e03e13f02d3d0b3,libconst_oid-e300bfa375a47dfa,libcrypto_common-e094b480d0b27736,libblock_buffer-1543c17ad9c6a9e6,libhybrid_array-84a4cd9d6cbddc11,libtower_http-a37be2f96cb01bd7,libhttp_range_header-13c300e773195e13,libmime_guess-3eed5b6182b2d5a9,libunicase-0e5e2a4ae6030e12,libbitflags-d14e8d6ec7c00e43,libtokio_stream-2a51fa1df212c1d3,libtokio_util-14147abbe26fa040,libboringtun-7838c3be70d1f11c,libhmac-b81a5782cd4a5e2d,libx25519_dalek-b23c966268d58250,libcurve25519_dalek-c4337a923c38bd96,libportable_atomic-6978318292373ec9,libring-b893cf63461aff8e,libuntrusted-af231122407e0228,libchacha20poly1305-b5c48e023afa3e99,libchacha20-c7345bb51919c9e4,libpoly1305-468e34b8d35a3322,libopaque_debug-78affe553d363bab,libuniversal_hash-552f71c165e9a66e,libcipher-e6c30fe5858eb06b,libinout-76eb2bf1b091f951,libblake2-52de8e2b03d086dc,libaead-8f3a04782eecec7e,libcrossbeam_channel-36fe01268f53ee97,libcrossbeam_utils-0c0326bc3f07604e,libaxum-6a9f914cc8d80465,libserde_json-f8103ca0700b6fb5,libzmij-380e1d03fa672253,libserde_path_to_error-538cbed48b4399f7,libserde_urlencoded-441d5d42cc1b7a8e,libryu-ee98a8914a59a266,libform_urlencoded-7bd2c13ed2dc5b10,libmatchit-08afca5286706638,libbase64-ce9221534c8e2940,libtokio_tungstenite-f62b6deaa65e260f,libtungstenite-ee6497c0e21f98e8,libdata_encoding-2ca58697d9d6e4d3,librand-ecaf8397b3c8b1cb,librand_chacha-2d8406e22dbb2d7e,libppv_lite86-7aaa068945f5e0d9,libzerocopy-ce91cf2ff0339b20,librand_core-62b78f063af7fe68,libgetrandom-c13b33fc7a5f97c4,libthiserror-9fa5abafa170d8a4,libsha1-54e3e5bf42503836,libcpufeatures-50b98f71c1cc4610,libdigest-879bfe3e2df661fc,libsubtle-b6fc198d7610a4b2,libblock_buffer-8899b80d7090af6b,libcrypto_common-56b6ba6f2d9392f6,libgeneric_array-e8b3c0942b137d99,libtypenum-6d934b013523b0e1,librand_core-8f66a856e42b3d2c,libgetrandom-bfd266872b0758c4,libhyper_util-1ba13047761eeb49,libbase64-8937e4a6b1f54d56,libpercent_encoding-ca9debeeaca00e35,libipnet-af7d3e71f9981d3d,libfutures_channel-bcaed93c87a59cb7,libhyper-2487f1a96bcecaee,libwant-bd06b4f520e5e228,libtry_lock-6528ed38ab387662,libhttparse-6bdd30c0d8d0328b,libhttpdate-ec197dd08634c903,libatomic_waker-0b1fab0f14be9fff,libaxum_core-aecf401d45ea2fc7,libmime-05978659fe90c9ba,libhttp_body_util-37d55389b330768f,libhttp_body-878999d7649efa5e,libhttp-8e410d08d1f86e89,libitoa-abdbc883a2659f9f,libtracing-e86c32a224af0477,liblog-e3aa5b65c55cb029,libtracing_core-090c71b9ace58373,libonce_cell-23874c7419b6b406,libtower-1a8b67d02f0cb18d,libsync_wrapper-d0d832de899ff2c6,libfutures_util-97a96f6ca35e4ec9,libmemchr-859668123b3ecbc3,libfutures_io-99a194a61319513f,libslab-8015afdd04fa2468,libfutures_sink-0ee38345efd83059,libfutures_task-7f5429849671db2e,libtower_layer-9080878405274486,libtower_service-96c62d6c6a5fad1b,libtokio-2a6689fff290f966,libsocket2-32195fc7826ecb09,libbytes-c915c5d8db7e6d04,libmio-afba7a2ac1c718b9,libwindows_sys-5ee58e70f540adeb,libparking_lot-9609206c1958da10,libparking_lot_core-74eca9fbee1a172e,libwindows_link-2687d0328caa6736,libcfg_if-89acc61bc6631ceb,libsmallvec-442d9dff0dd4b5f0,libserde-2c09b634455b64de,libserde_core-c98d41012459f295,liblock_api-fee9424e0cd3e3b9,libscopeguard-ebdc612c2c1cdf8b,libpin_project_lite-c2b1a2746f53a7e9,libzeroize-2b4d737820aa7fd1,libfutures_core-b0b5d5373606c6c2}.rlib" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-msvc\\lib/{libstd-*,libpanic_unwind-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libunwind-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "kernel32.lib" "kernel32.lib" "psapi.lib" "d3d12.lib" "dxgi.lib" "C:\\github\\qualiaDB\\crates\\qualia-core-db\\..\\..\\vendor\\directml\\bin\\x64-win\\DirectML.lib" "ntdll.lib" "kernel32.lib" "kernel32.lib" "ntdll.lib" "advapi32.lib" "cfgmgr32.lib" "credui.lib" "kernel32.lib" "secur32.lib" "user32.lib" "legacy_stdio_definitions.lib" "opengl32.lib" "bcrypt.lib" "advapi32.lib" "kernel32.lib" "kernel32.lib" "kernel32.lib" "ntdll.lib" "userenv.lib" "ws2_32.lib" "dbghelp.lib" "/defaultlib:msvcrt" "/NXCOMPAT" "/LIBPATH:C:/github/synth/target-gap-review\\debug\\build\\blake3-652244c5cea70318\\out" "/LIBPATH:C:/github/synth/target-gap-review\\debug\\build\\ring-214a65428588fe79\\out" "/LIBPATH:C:/github/synth/target-gap-review\\debug\\build\\zstd-sys-94968e7f98941137\\out" "/LIBPATH:C:\\github\\qualiaDB\\crates\\qualia-core-db\\..\\..\\vendor\\directml\\bin\\x64-win" "/OUT:C:/github/synth/target-gap-review\\debug\\deps\\synth-c2a5738b7afcdcc2.exe" "/OPT:REF,NOICF" "/DEBUG" "/PDBALTPATH:%_PDB%" "/NATVIS:<sysroot>\\lib\\rustlib\\etc\\intrinsic.natvis" "/NATVIS:<sysroot>\\lib\\rustlib\\etc\\liballoc.natvis" "/NATVIS:<sysroot>\\lib\\rustlib\\etc\\libcore.natvis" "/NATVIS:<sysroot>\\lib\\rustlib\\etc\\libstd.natvis" "/NATVIS:C:/github/synth/target-gap-review\\debug\\deps\\rustcKfPxVT\\synth-0.natvis" "/NATVIS:C:/github/synth/target-gap-review\\debug\\deps\\rustcKfPxVT\\synth-1.natvis" "/NATVIS:C:/github/synth/target-gap-review\\debug\\deps\\rustcKfPxVT\\synth-2.natvis"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: LINK : fatal error LNK1104: cannot open file 'C:\github\synth\target-gap-review\debug\deps\synth-c2a5738b7afcdcc2.exe'
+          
+
+error: could not compile `synth` (bin "synth" test) due to 1 previous error

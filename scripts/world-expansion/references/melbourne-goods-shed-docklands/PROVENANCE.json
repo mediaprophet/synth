@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Goods Shed Docklands",
+  "slug": "melbourne-goods-shed-docklands",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "HappyWaldo \u2014 No 2 Goods Shed, Docklands, Melbourne. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Docklands_Shed.jpg",
+  "creator": "HappyWaldo",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Docklands_Shed.jpg",
+  "sha256": "bf43377562c749d7047eeff63d0fe0ab24a2984a680d473fbf5e6c02f5c318f8",
+  "files": [
+    {
+      "filename": "melbourne-goods-shed-docklands-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "HappyWaldo \u2014 No 2 Goods Shed, Docklands, Melbourne. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Docklands_Shed.jpg",
+      "creator": "HappyWaldo",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Docklands_Shed.jpg",
+      "sha256": "bf43377562c749d7047eeff63d0fe0ab24a2984a680d473fbf5e6c02f5c318f8",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 297607
+    }
+  ]
+}

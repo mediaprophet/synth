@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Eucalyptus blakelyi (Blakely's red gum)",
+  "slug": "eucalyptus-blakelyi",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Claudia Schipp \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/75155308",
+  "creator": "Claudia Schipp",
+  "origin_uri": "https://www.inaturalist.org/observations/75155308",
+  "sha256": "2da7cecc0104e3aa55ff705afb93592b1474f2b2f02d15628e1bf0b72df1e385",
+  "files": [
+    {
+      "filename": "eucalyptus-blakelyi-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Claudia Schipp \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/75155308",
+      "creator": "Claudia Schipp",
+      "origin_uri": "https://www.inaturalist.org/observations/75155308",
+      "sha256": "2da7cecc0104e3aa55ff705afb93592b1474f2b2f02d15628e1bf0b72df1e385",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 814039
+    }
+  ]
+}

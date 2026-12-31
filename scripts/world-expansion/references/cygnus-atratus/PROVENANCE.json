@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Cygnus atratus",
+  "slug": "cygnus-atratus",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "ImagePerson \u2014 Black Swan Cygnus atratus at Mirage Hotel Las Vegas. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:Black_Swan_Cygnus_atratus_at_Mirage_Hotel_Las_Vegas_9299.jpg",
+  "creator": "ImagePerson",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Black_Swan_Cygnus_atratus_at_Mirage_Hotel_Las_Vegas_9299.jpg",
+  "sha256": "c60c9983ffbd5d7498fe26fd40f8d369457463ce34e827e70ecb0745d4aa4034",
+  "files": [
+    {
+      "filename": "cygnus-atratus-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "ImagePerson \u2014 Black Swan Cygnus atratus at Mirage Hotel Las Vegas. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:Black_Swan_Cygnus_atratus_at_Mirage_Hotel_Las_Vegas_9299.jpg",
+      "creator": "ImagePerson",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Black_Swan_Cygnus_atratus_at_Mirage_Hotel_Las_Vegas_9299.jpg",
+      "sha256": "c60c9983ffbd5d7498fe26fd40f8d369457463ce34e827e70ecb0745d4aa4034",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 242645
+    }
+  ]
+}

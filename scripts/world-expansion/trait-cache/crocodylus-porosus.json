@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "crocodylus-porosus",
+  "scientific_name": "Crocodylus porosus",
+  "vernacular_en": "Estuarine crocodile",
+  "kingdom": "Animalia",
+  "packet": "TW-24",
+  "dimensions_si": {
+    "adult_male_total_length_m": 4.3,
+    "total_length_m_range": [
+      3.0,
+      5.5
+    ],
+    "adult_mass_kg": 450.0,
+    "primary_extent_m": 4.3
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Cogger, H. Reptiles and Amphibians of Australia. Adult typical total length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Crocodylus%20porosus",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Crocodylus%20porosus"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Crocodylus porosus",
+      "authorship": "Schneider, 1801",
+      "rank": "species",
+      "family": "Crocodylidae",
+      "order": "Crocodylia",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/989a7126-df02-4f1f-a21f-feca59662947",
+      "vernacular": "Saltwater Crocodile"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Licuala ramsayi",
+  "slug": "licuala-ramsayi",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "Iraphne R. Childs \u2014 Licuala ramsayi (Queensland Fan Palm), Daintree National Park.. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:Licuala_ramsayi_(Australian_Fan_Palm),_Daintree_National_Park,_1989_QUT-506.jpg",
+  "creator": "Iraphne R. Childs",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Licuala_ramsayi_(Australian_Fan_Palm),_Daintree_National_Park,_1989_QUT-506.jpg",
+  "sha256": "939008c053e2e8ad3252ad35d2543279feea9c80e0ec3b92d9e993e279256c7c",
+  "files": [
+    {
+      "filename": "licuala-ramsayi-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "Iraphne R. Childs \u2014 Licuala ramsayi (Queensland Fan Palm), Daintree National Park.. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:Licuala_ramsayi_(Australian_Fan_Palm),_Daintree_National_Park,_1989_QUT-506.jpg",
+      "creator": "Iraphne R. Childs",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Licuala_ramsayi_(Australian_Fan_Palm),_Daintree_National_Park,_1989_QUT-506.jpg",
+      "sha256": "939008c053e2e8ad3252ad35d2543279feea9c80e0ec3b92d9e993e279256c7c",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 362668
+    }
+  ]
+}

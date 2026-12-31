@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Strepera graculina (Pied currawong)",
+  "slug": "strepera-graculina",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "John Cull \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/184958008",
+  "creator": "John Cull",
+  "origin_uri": "https://www.inaturalist.org/observations/184958008",
+  "sha256": "4569ff938640c3d635be1197e42f60247730180e13f87d70ce2de19ab72476ea",
+  "files": [
+    {
+      "filename": "strepera-graculina-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "John Cull \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/184958008",
+      "creator": "John Cull",
+      "origin_uri": "https://www.inaturalist.org/observations/184958008",
+      "sha256": "4569ff938640c3d635be1197e42f60247730180e13f87d70ce2de19ab72476ea",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 211483
+    }
+  ]
+}

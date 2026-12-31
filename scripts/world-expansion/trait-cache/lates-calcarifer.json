@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "lates-calcarifer",
+  "scientific_name": "Lates calcarifer",
+  "vernacular_en": "Barramundi",
+  "kingdom": "Animalia",
+  "packet": "TW-24",
+  "dimensions_si": {
+    "adult_total_length_m": 0.9,
+    "adult_total_length_m_range": [
+      0.6,
+      1.2
+    ],
+    "adult_mass_kg": 8.0,
+    "primary_extent_m": 0.9
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Allen, Midgley and Allen, Field Guide to the Freshwater Fishes of Australia; coastal accounts for barramundi. Adult typical length and mass, not a record specimen.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Lates%20calcarifer",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Lates%20calcarifer"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Lates calcarifer",
+      "authorship": "(Bloch, 1790)",
+      "rank": "species",
+      "family": "Latidae",
+      "order": "Perciformes",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/c0c829b2-834e-4cf9-b288-2cc2035573ff",
+      "vernacular": "Barramundi"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

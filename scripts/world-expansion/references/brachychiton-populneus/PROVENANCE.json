@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Brachychiton populneus (Kurrajong)",
+  "slug": "brachychiton-populneus",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "John Cowles \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/193817700",
+  "creator": "John Cowles",
+  "origin_uri": "https://www.inaturalist.org/observations/193817700",
+  "sha256": "7b9e02ca0e11b4b7ead4f3394fd8662b0901ea47d95c77d124da2470592cf475",
+  "files": [
+    {
+      "filename": "brachychiton-populneus-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "John Cowles \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/193817700",
+      "creator": "John Cowles",
+      "origin_uri": "https://www.inaturalist.org/observations/193817700",
+      "sha256": "7b9e02ca0e11b4b7ead4f3394fd8662b0901ea47d95c77d124da2470592cf475",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 766753
+    }
+  ]
+}

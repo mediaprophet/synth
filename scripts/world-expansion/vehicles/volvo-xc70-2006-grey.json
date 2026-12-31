@@ -1,0 +1,53 @@
+{
+  "schema": "webizen.vehicle-descriptor/v1",
+  "slug": "volvo-xc70-2006-grey",
+  "work_packet": "TW-03",
+  "era_year": 2006,
+  "make": "Volvo",
+  "model": "XC70",
+  "paint": "charcoal-slate-grey-metallic",
+  "market": "Australia",
+  "steering": "right_hand_drive",
+  "drivetrain": "AWD",
+  "body": "raised-cross-country-wagon",
+  "length_m": 4.733,
+  "width_m": 1.86,
+  "height_m": 1.58,
+  "wheelbase_m": 2.763,
+  "ground_clearance_m": 0.209,
+  "tire_radius_m": 0.358,
+  "curb_mass_kg": 1740.0,
+  "joint_count": 18,
+  "clips": [
+    "IdleParked",
+    "DriveCruiseWheelSpin",
+    "SteerAckermannSweep",
+    "SuspensionJounceRebound",
+    "TailgateCampOpenClose",
+    "DoorsOpenClose"
+  ],
+  "morphs": [
+    "TyreContactPatchSquash",
+    "SuspensionLoadSag"
+  ],
+  "triggers": [
+    "trigger_driver_enter_exit",
+    "trigger_buddy_board_wagon_bay",
+    "trigger_open_tailgate_camp_setup",
+    "trigger_headlights_day_night",
+    "trigger_hitch_trailer",
+    "trigger_park_at_showground_bay"
+  ],
+  "sockets": [
+    "socket_driver_tim_v4",
+    "socket_passenger_buddy",
+    "socket_wagon_dog_bay",
+    "socket_roof_rack",
+    "socket_tow_hitch",
+    "poiesis:hasStockingSocket",
+    "poiesis:hasPlantingSocket"
+  ],
+  "fiction": true,
+  "non_violent": true,
+  "dimension_note": "Published overall length, width, height, wheelbase and ride height approximated as articulated loft solids. Map origin is the public Lake Burley Griffin basin centroid, not a dwelling."
+}

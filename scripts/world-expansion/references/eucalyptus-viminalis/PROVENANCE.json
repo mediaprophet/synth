@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Eucalyptus viminalis (Manna gum)",
+  "slug": "eucalyptus-viminalis",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Dominic Walsh \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/232615947",
+  "creator": "Dominic Walsh",
+  "origin_uri": "https://www.inaturalist.org/observations/232615947",
+  "sha256": "0bb4354eb42e1205b54eec7ac597038d5aea2d5641e41bba2f6a4a836f379234",
+  "files": [
+    {
+      "filename": "eucalyptus-viminalis-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Dominic Walsh \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/232615947",
+      "creator": "Dominic Walsh",
+      "origin_uri": "https://www.inaturalist.org/observations/232615947",
+      "sha256": "0bb4354eb42e1205b54eec7ac597038d5aea2d5641e41bba2f6a4a836f379234",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 829435
+    }
+  ]
+}

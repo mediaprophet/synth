@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Agrotis infusa (Bogong moth)",
+  "slug": "agrotis-infusa",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Carey_Knox_Southern_Scales \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/193357645",
+  "creator": "Carey_Knox_Southern_Scales",
+  "origin_uri": "https://www.inaturalist.org/observations/193357645",
+  "sha256": "bff3820087cc84491df5a9b1ac4932d0c02f9586177082e7ffd70b5a7f43cb78",
+  "files": [
+    {
+      "filename": "agrotis-infusa-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Carey_Knox_Southern_Scales \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/193357645",
+      "creator": "Carey_Knox_Southern_Scales",
+      "origin_uri": "https://www.inaturalist.org/observations/193357645",
+      "sha256": "bff3820087cc84491df5a9b1ac4932d0c02f9586177082e7ffd70b5a7f43cb78",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 380544
+    }
+  ]
+}

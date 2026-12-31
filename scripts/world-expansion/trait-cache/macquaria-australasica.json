@@ -1,0 +1,36 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "macquaria-australasica",
+  "scientific_name": "Macquaria australasica",
+  "vernacular_en": "Macquarie perch",
+  "kingdom": "Animalia",
+  "packet": "TW-24",
+  "dimensions_si": {
+    "adult_total_length_m": 0.35,
+    "adult_mass_kg": 0.8,
+    "primary_extent_m": 0.35
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Allen, Midgley and Allen, Field Guide to the Freshwater Fishes of Australia; coastal accounts for barramundi. Adult typical length and mass, not a record specimen.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Macquaria%20australasica",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Macquaria%20australasica"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Macquaria australasica",
+      "authorship": "Cuvier, 1830",
+      "rank": "species",
+      "family": "Percichthyidae",
+      "order": "Perciformes",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/10b9c5a9-7c3f-4d71-940b-e0675adea0e3",
+      "vernacular": "Macquarie Perch"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

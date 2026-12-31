@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "araucaria-cunninghamii",
+  "scientific_name": "Araucaria cunninghamii",
+  "vernacular_en": "Hoop pine",
+  "kingdom": "Plantae",
+  "packet": "TW-26",
+  "dimensions_si": {
+    "adult_height_m": 40.0,
+    "adult_height_m_range": [
+      25.0,
+      50.0
+    ],
+    "dbh_m": 1.0,
+    "primary_extent_m": 40.0
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Boland, D.J. et al. Forest Trees of Australia; Flora of Australia and EUCLID eucalypt accounts. Adult typical height.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Araucaria%20cunninghamii",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Araucaria%20cunninghamii"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Araucaria cunninghamii",
+      "authorship": "Mudie",
+      "rank": "species",
+      "family": "Araucariaceae",
+      "order": "Pinales",
+      "kingdom": "Plantae",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://id.biodiversity.org.au/node/apni/2919129",
+      "vernacular": "Hoop Pine"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

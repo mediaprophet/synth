@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Kings Avenue Bridge Canberra",
+  "slug": "kings-avenue-bridge-canberra",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Ymblanter \u2014 Ramp down from Kings Avenue Bridge, Parkes, Canberra, Australian Capital Territory, Australia. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Canberra_Parkes_Ramp_down_from_Kings_Avenue_Bridge.jpg",
+  "creator": "Ymblanter",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Canberra_Parkes_Ramp_down_from_Kings_Avenue_Bridge.jpg",
+  "sha256": "9766cb1d983ed57def18f1b76c80e2cf645053d94eb2b6dafffd0b2248c58d0f",
+  "files": [
+    {
+      "filename": "kings-avenue-bridge-canberra-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Ymblanter \u2014 Ramp down from Kings Avenue Bridge, Parkes, Canberra, Australian Capital Territory, Australia. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Canberra_Parkes_Ramp_down_from_Kings_Avenue_Bridge.jpg",
+      "creator": "Ymblanter",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Canberra_Parkes_Ramp_down_from_Kings_Avenue_Bridge.jpg",
+      "sha256": "9766cb1d983ed57def18f1b76c80e2cf645053d94eb2b6dafffd0b2248c58d0f",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 497537
+    }
+  ]
+}

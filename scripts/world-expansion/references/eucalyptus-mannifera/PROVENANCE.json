@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Eucalyptus mannifera (Brittle gum)",
+  "slug": "eucalyptus-mannifera",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Dimitri Brosens \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/187579597",
+  "creator": "Dimitri Brosens",
+  "origin_uri": "https://www.inaturalist.org/observations/187579597",
+  "sha256": "83e71e6b6238a972558d01de22786254ffff4c38732b2dc995151d070fb95174",
+  "files": [
+    {
+      "filename": "eucalyptus-mannifera-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Dimitri Brosens \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/187579597",
+      "creator": "Dimitri Brosens",
+      "origin_uri": "https://www.inaturalist.org/observations/187579597",
+      "sha256": "83e71e6b6238a972558d01de22786254ffff4c38732b2dc995151d070fb95174",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 655055
+    }
+  ]
+}

@@ -1,0 +1,647 @@
+{
+  "schema": "webizen.timeline-world-refinement-packets/v1",
+  "revision": 1,
+  "date": "2026-12-08",
+  "default_locale": "en-AU",
+  "status": "turnkey Grok .rhai geometry, multi-material preview, open-licensed reference plate & Colab queue v3 refinement swarm (Waves 0-5, TR-00..TR-15 across all 266 standalone repositories, including webizen-epoch-corridor-navigator)",
+  "id_series": "TR",
+  "refinement_contract": "C:/github/synth/scripts/world-expansion/REFINEMENT-CONTRACT.md",
+  "base_design_contract": "C:/github/synth/scripts/world-expansion/DESIGN-CONTRACT.md",
+  "base_work_packets": "C:/github/synth/scripts/world-expansion/work-packets.json",
+  "exemplar_references": [
+    "C:/github/synth/scripts/biosphere-pipeline/upgrade_fauna_and_terrain.py",
+    "C:/github/synth/scripts/biosphere-pipeline/upgrade_woody_and_grafted_flora.py",
+    "C:/github/eco-intent/macropus-giganteus/source/macropus-giganteus.vibe",
+    "C:/github/eco-intent/dacelo-novaeguineae/source/dacelo-novaeguineae.vibe",
+    "C:/github/eco-intent/corymbia-aparrerinja/source/corymbia-aparrerinja.vibe"
+  ],
+  "synth_binaries": {
+    "cli": "C:/github/synth/target-prod/debug/synth.exe",
+    "mcp": "C:/github/synth/target-prod/debug/synth-mcp-04123.exe",
+    "version": "0.0.41.23",
+    "morphisms_count": 1186,
+    "categories_count": 84
+  },
+  "max_active_specialists": 3,
+  "integrator_slots": 1,
+  "shared_file_owner": "tr-integrator",
+  "integrator_exclusive_paths": [
+    "C:/github/synth/scripts/world-expansion/refinement-registry.json",
+    "C:/github/synth/scripts/world-expansion/refinement-verdicts.json"
+  ],
+  "global_forbidden_paths": [
+    "C:/github/webizen-website/**",
+    "C:/github/synth/src/**",
+    "C:/github/synth/Cargo.toml",
+    "C:/github/synth/Cargo.lock",
+    "C:/github/synth/target/**",
+    "C:/github/synth/target-studio/**",
+    "C:/github/hypermedia-production/**",
+    "C:/github/qualiaDB/**",
+    "C:/github/etalon/**",
+    "C:/github/Aether/**",
+    "C:/github/anatomy/**",
+    "C:/github/eco-intent/homo-sapiens/**"
+  ],
+  "execution_rules": [
+    "Read REFINEMENT-CONTRACT.md and inspect upgrade_fauna_and_terrain.py / upgrade_woody_and_grafted_flora.py before editing any generator.",
+    "Preserve 100% of the 6-layer hmc-asset-schema/v2 binary, ontology, Custodianship Charter, SKL2, MRP1, EONT, GTOP, .qac, .emf, .m64, actuation.vibe, and <24 MiB .hmc contracts so BOTH verify_expansion_repos.py AND verify_refinement_quality.py exit 0.",
+    "Eliminate all 4-point linear boxy slabs and truncated cylinder cans on vehicles, vertebrates, arthropods, trees, palms, wildflowers, and fungi: use 16..24-point tangent-framed elliptical/superellipse/scalloped cubic-spline lofts (hypermedia.manifold.loft interpolation='cubic', samples=2..3) with smooth anatomical collar overlap.",
+    "Eliminate monochrome clay previews: export assembly.container_10d as dist/<slug>.10d alongside dist/<slug>-pbr.10d, render previews/front-view-assumed.png, side-view-assumed.png, and three-quarter-view-assumed.png (2048x2048) via synth.exe preview from multi-material dist/<slug>.10d, and visually inspect the PNGs with read_file!",
+    "Zero scripts (.py/.ps1/.js/.ts/.rs/.toml) inside C:\\github\\eco-intent\\**; zero DOM-AX-1 violations; zero Timeline.json/ChIJ/HOME/INFERRED_* strings; zero prohibited S-word terms; zero git commits or pushes."
+  ],
+  "waves": [
+    {
+      "id": "Wave 0",
+      "wave_index": 0,
+      "title": "Anti-Boxiness/Multi-Chromatic Verifier & Open-Licensed Wikimedia/iNaturalist Reference Fetcher",
+      "parallel_packets": ["TR-00"],
+      "sequential_packets": []
+    },
+    {
+      "id": "Wave 1",
+      "wave_index": 1,
+      "title": "Sculpted Hero Fleet Rebuild: Buddy (Border Collie) & Four Personal Era Vehicles (5 Standalone Dirs)",
+      "parallel_packets": ["TR-01", "TR-02", "TR-03"],
+      "sequential_packets": []
+    },
+    {
+      "id": "Wave 2",
+      "wave_index": 2,
+      "title": "Sculpted Australian Birds Rebuild — Parrots, Songbirds, Eagle, Cassowary & Waterbirds (34 Eco-Intent Dirs)",
+      "parallel_packets": ["TR-04", "TR-05", "TR-06"],
+      "sequential_packets": []
+    },
+    {
+      "id": "Wave 3",
+      "wave_index": 3,
+      "title": "Sculpted Australian Mammals, Whales, Reptiles, Frogs & Fishes Rebuild (42 Eco-Intent Dirs)",
+      "parallel_packets": ["TR-07", "TR-08", "TR-09"],
+      "sequential_packets": []
+    },
+    {
+      "id": "Wave 4",
+      "wave_index": 4,
+      "title": "Sculpted Arthropods (32), Lush Multi-Order Trees/Palms/Mangroves (20) & Curved-Cap Fungi/Wildflowers (8)",
+      "parallel_packets": ["TR-10", "TR-11", "TR-12"],
+      "sequential_packets": []
+    },
+    {
+      "id": "Wave 5",
+      "wave_index": 5,
+      "title": "Architectural Multi-Material Preview Polish (110 Poiesis) & Corrected Colab Queue v2 (TRELLIS.2 / Hunyuan shape_and_pbr)",
+      "parallel_packets": ["TR-13", "TR-14"],
+      "sequential_packets": ["TR-15"]
+    }
+  ],
+  "packets": [
+    {
+      "id": "TR-00",
+      "wave": 0,
+      "title": "Geometric/Chromatic Quality Verifier & Open-Licensed Wikimedia/iNaturalist Reference Plate Stager",
+      "owned_paths": [
+        "C:/github/synth/scripts/world-expansion/verify_refinement_quality.py",
+        "C:/github/synth/scripts/world-expansion/fetch_wikimedia_cc_references.py",
+        "C:/github/synth/scripts/world-expansion/organic_loft_kit.py",
+        "C:/github/synth/scripts/world-expansion/references/**"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/refinement-registry.json"
+      ],
+      "scope": "Preserve C:\\github\\synth\\scripts\\world-expansion\\references\\buddy\\ untouched! Build: (1) organic_loft_kit.py providing reusable Python helpers modelled on upgrade_fauna_and_terrain.py & upgrade_woody_and_grafted_flora.py (tangent-framed 16..24-pt ellipse/superellipse/scalloped/carapace/corolla/pileus-gill rings, automotive cubic coachwork & wheel-arch section builders, multi-order botanical twiglet+3D-oriented foliar spray builders, and multi-material dist/<slug>.10d -> synth.exe preview runner); (2) verify_refinement_quality.py (--slugs / --wave / --all-waves / --self-test) checking triangle floors per cohort (Buddy >=18k, vehicles >=14k, vertebrates >=10k, trees/palms >=12k, wildflowers/fungi >=5.5k, arthropods >=4.5k), 0 4-vertex linear boxes in vehicle/fauna .vibe lofts, multi-chromatic PNG variance in three-quarter-view-assumed.png & turnaround.png (rejecting monochrome clay renders!), plus calling verify_expansion_repos.verify_repo so no binary/trigger/privacy contract regresses; (3) fetch_wikimedia_cc_references.py querying Wikimedia Commons / iNaturalist APIs (with User-Agent and 8s timeout) to download verified CC0 / CC-BY / CC-BY-SA / Public-Domain single-subject reference photos + PROVENANCE.json (spdx_license, attribution_notice, creator, origin_uri, sha256) into references/<slug>/ for the 4 era vehicles, hero landmarks, and priority Australian fauna/fungi.",
+      "acceptance": [
+        "python C:\\github\\synth\\scripts\\world-expansion\\verify_refinement_quality.py --self-test exits 0 (passes macropus-giganteus & dacelo-novaeguineae, and confirms negative test rejects a monochrome clay PNG and a <4,500-tri boxy mesh)",
+        "references/buddy/buddy-herding-crouch.jpg, buddy-golden-hour-smile.jpg, and PROVENANCE.json remain byte-identical, and references/<slug>/PROVENANCE.json exists with valid SPDX licenses for fetched Wikimedia/iNaturalist reference plates"
+      ]
+    },
+    {
+      "id": "TR-01",
+      "wave": 1,
+      "title": "Buddy (`canis-lupus-familiaris-border-collie`) — Sculpted High-Detail Zoological Rebuild",
+      "owned_paths": [
+        "C:/github/eco-intent/canis-lupus-familiaris-border-collie/**",
+        "C:/github/synth/scripts/world-expansion/gen_tr01_buddy_sculpt.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/refinement-registry.json"
+      ],
+      "scope": "Inspect references/buddy/buddy-herding-crouch.jpg and buddy-golden-hour-smile.jpg AND the current flawed previews/three-quarter-view-assumed.png via read_file. Rebuild Buddy's source/canis-lupus-familiaris-border-collie.vibe using organic_loft_kit.py to macropus-giganteus quality (>=18,000 tris, 20..24-pt cubic-spline cross-sections): (1) DELETE the two detached hanging white chest tubes and the stray floating black ribbon behind his neck; (2) sculpt a contiguous athletic Border Collie ribcage, deep brisket, tucked waist, pelvis, sloped neck, wedge cranium, stop, and tapered muzzle in Buddy's signature low-elbow herding crouch; (3) conform the white brisket bib, asymmetric left-neck white ruff, symmetrical white facial blaze, foreleg white socks, and white tail-tip brush as flush pelage layers hugging the underlying body contour within 1.5-2.5 mm (zero air gaps!); (4) root both wide-set semi-pricked ears firmly onto the temporal cranium with airplane-folded tips; (5) wrap the red collar + green tag cleanly around the cervical neck; (6) sculpt 4-toed cushioned paws grounded at y=0.0m; (7) preserve the 32-joint SKL2 rig, 6 MRP1 morphs, 8 clips, 5 EONT companion triggers, GTOP sockets, .qac cues, and actuation.vibe, and render multi-material 2048x2048 previews from dist/canis-lupus-familiaris-border-collie.10d.",
+      "acceptance": [
+        "previews/front-view-assumed.png, side-view-assumed.png, three-quarter-view-assumed.png, and turnaround.png inspected via read_file confirming smooth contiguous Border Collie anatomy, flush white blaze/ruff/brisket/socks/tail-tip, rooted semi-pricked ears, zero floating wires/tubes, and y=0 paw contact",
+        "verify_refinement_quality.py --slugs canis-lupus-familiaris-border-collie exits 0 (>=18,000 tris, 0 scripts in eco-intent)"
+      ]
+    },
+    {
+      "id": "TR-02",
+      "wave": 1,
+      "title": "Sculpted Coachwork Rebuild Batch A: Red Peugeot 306 Cabriolet & White 1996 Subaru Liberty BG Wagon",
+      "owned_paths": [
+        "C:/github/poiesis/peugeot-306-cabriolet-red/**",
+        "C:/github/poiesis/subaru-liberty-wagon-1996-white/**",
+        "C:/github/synth/scripts/world-expansion/gen_tr02_vehicles_a.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/refinement-registry.json"
+      ],
+      "scope": "Rebuild both vehicles using 16..24-pt superellipse/contoured cubic-spline automotive coachwork stations (>=14,000 tris each, ZERO 4-vertex linear boxes for body/fenders/doors/seats/steering wheel!): (1) peugeot-306-cabriolet-red: Pininfarina wedge profile, curved hood & nose with recessed grille + cat's-eye headlamp lenses + amber indicators, sculpted wheel-arch flares, open-top cockpit tub with contoured bolster bucket seats + headrests, circular toroidal steering wheel (16x10 ring) + dashboard binnacle + gearstick, raked curved glass windscreen + A-pillar frame, flush contoured hinged doors + sculpted wing mirrors, articulated 4-bow folding fabric soft-top + flush horseshoe tonneau cover, 5-spoke silver alloy rims inside rounded black rubber tyres (y=0.0m) + red brake calipers; (2) subaru-liberty-wagon-1996-white: 2nd-gen BG glacier-white wagon with signature stepped touring roof + raised roof rails, wrap-around tinted side/D-pillar/tailgate glass, matte-black lower bumper/door rub-strips, contoured 4 doors + opening rear tailgate + folded-seat dog bay, 5-spoke alloy rims + black tyres (y=0.0m). Export dist/<slug>.10d (multi-material) + dist/<slug>-pbr.10d (SKL2+EONT+HOLO+UV01+MAT4) and render multi-material 2048x2048 front/side/three-quarter PNG previews (NO monochrome red/white clay!).",
+      "acceptance": [
+        "front-view-assumed.png, side-view-assumed.png, three-quarter-view-assumed.png, and turnaround.png for both cars inspected via read_file confirming smooth Pininfarina 306 Cabriolet & stepped-roof BG Liberty Wagon coachwork and full multi-material colours (glass, tyres, alloy rims, lamps, interior, paint)",
+        "verify_refinement_quality.py --slugs peugeot-306-cabriolet-red,subaru-liberty-wagon-1996-white exits 0 (>=14,000 tris each)"
+      ]
+    },
+    {
+      "id": "TR-03",
+      "wave": 1,
+      "title": "Sculpted Coachwork Rebuild Batch B: Grey 2006 Volvo XC70 P2 & Silver 2009 Audi A4 B8 Avant",
+      "owned_paths": [
+        "C:/github/poiesis/volvo-xc70-2006-grey/**",
+        "C:/github/poiesis/audi-a4-avant-2009-silver/**",
+        "C:/github/synth/scripts/world-expansion/gen_tr03_vehicles_b.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/refinement-registry.json"
+      ],
+      "scope": "Rebuild both wagons using 16..24-pt contoured cubic-spline coachwork stations (>=14,000 tris each, ZERO 4-vertex linear coachwork/interior boxes!): (1) volvo-xc70-2006-grey: P2 Cross Country raised 209mm stance, sculpted Volvo shoulder shelf, matte dark-charcoal cladded bumpers/sills/flared wheel arches + silver front/rear skid plates, diagonal-slash grille, signature full-height D-pillar vertical red taillights, silver roof rails, steel dog cargo grille, toroidal steering wheel & bolstered cabin seats, 5-spoke XC alloy rims + black tyres (y=0.0m) + tow hitch; (2) audi-a4-avant-2009-silver: B8 metallic ice-silver Sportwagon, sculpted Audi single-frame trapezoidal grille + four-ring badge relief, swept LED DRL headlamp housings, sharp tornado shoulder line, raked D-pillar tailgate + roof spoiler, silver roof rails, 5-twin-spoke alloy rims + black tyres (y=0.0m) + dog bay & tow hitch. Export multi-material dist/<slug>.10d + dist/<slug>-pbr.10d and render multi-chromatic 2048x2048 front/side/three-quarter PNG previews.",
+      "acceptance": [
+        "3-view 2048x2048 PNG previews & turnarounds for both wagons inspected via read_file confirming smooth automotive bodywork and full multi-material colours",
+        "verify_refinement_quality.py --slugs volvo-xc70-2006-grey,audi-a4-avant-2009-silver exits 0 (>=14,000 tris each)"
+      ]
+    },
+    {
+      "id": "TR-04",
+      "wave": 2,
+      "title": "Sculpted Australian Birds Rebuild A — 11 Cockatoos, Rosellas & Lorikeets (`TW-19` Slugs)",
+      "owned_paths": [
+        "C:/github/eco-intent/callocephalon-fimbriatum/**",
+        "C:/github/eco-intent/platycercus-elegans/**",
+        "C:/github/eco-intent/platycercus-eximius/**",
+        "C:/github/eco-intent/cacatua-galerita/**",
+        "C:/github/eco-intent/eolophus-roseicapilla/**",
+        "C:/github/eco-intent/cacatua-leadbeateri/**",
+        "C:/github/eco-intent/trichoglossus-moluccanus/**",
+        "C:/github/eco-intent/alisterus-scapularis/**",
+        "C:/github/eco-intent/calyptorhynchus-banksii/**",
+        "C:/github/eco-intent/zanda-funerea/**",
+        "C:/github/eco-intent/melopsittacus-undulatus/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw19_psittaciformes.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/refinement-registry.json"
+      ],
+      "scope": "Upgrade gen_tw19_psittaciformes.py to the dacelo-novaeguineae standard and re-produce all 11 psittacine repositories (>=10,000 tris each): 18-pt cubic-spline teardrop avian torso tapering seamlessly into cervical neck, rounded cranium, and uropygium (ZERO truncated cylinder cans!); strongly decurved hooked upper maxilla + tucked lower mandible + cere; species-distinct erectile feather crests (filamentous forward-curling scarlet crest plumes on Gang-gang callocephalon-fimbriatum, tall recurved yellow crest on Sulphur-crested, banded pink-gold-white crest on Major Mitchell's, rounded pink crown on Galah, broad helmet crest on Black-Cockatoos); layered primary, secondary & covert wing feather blades; graduated overlapping tail rectrices (red/yellow subterminal panels on Black-Cockatoos, long graduated tails on Rosellas/Budgerigar); feathered tibiotarsus + zygodactyl 2-forward/2-back curved talons at y=0.0m; and multi-material 2048x2048 previews.",
+      "acceptance": [
+        "Turnaround & three-quarter PNGs inspected via read_file across Gang-gang, Sulphur-crested, Major Mitchell's, Crimson Rosella, Rainbow Lorikeet & Red-tailed Black-Cockatoo confirming smooth avian anatomy and diagnostic plumage",
+        "verify_refinement_quality.py --slugs callocephalon-fimbriatum,platycercus-elegans,platycercus-eximius,cacatua-galerita,eolophus-roseicapilla,cacatua-leadbeateri,trichoglossus-moluccanus,alisterus-scapularis,calyptorhynchus-banksii,zanda-funerea,melopsittacus-undulatus exits 0"
+      ]
+    },
+    {
+      "id": "TR-05",
+      "wave": 2,
+      "title": "Sculpted Australian Birds Rebuild B — 12 Songbirds, Wedge-tailed Eagle & Cassowary (`TW-20` Slugs)",
+      "owned_paths": [
+        "C:/github/eco-intent/gymnorhina-tibicen/**",
+        "C:/github/eco-intent/malurus-cyaneus/**",
+        "C:/github/eco-intent/menura-novaehollandiae/**",
+        "C:/github/eco-intent/strepera-graculina/**",
+        "C:/github/eco-intent/rhipidura-leucophrys/**",
+        "C:/github/eco-intent/grallina-cyanoleuca/**",
+        "C:/github/eco-intent/eopsaltria-australis/**",
+        "C:/github/eco-intent/podargus-strigoides/**",
+        "C:/github/eco-intent/aquila-audax/**",
+        "C:/github/eco-intent/casuarius-casuarius/**",
+        "C:/github/eco-intent/alectura-lathami/**",
+        "C:/github/eco-intent/ptilinopus-magnificus/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw20_passerines_raptors_ratites.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/refinement-registry.json"
+      ],
+      "scope": "Upgrade gen_tw20_passerines_raptors_ratites.py and re-produce all 12 bird repos (>=10,000 tris each, smooth 18-pt cubic teardrop bodies, ZERO cylinder cans!): Southern Cassowary (casuarius-casuarius: continuous drooping glossy-black hair-like plumage body, vivid cobalt/cyan sculpted neck skin, twin pendulous crimson wattles, laterally compressed tall brown keratinous casque helmet, stout 3-toed ratite legs + elongated inner dagger claw at y=0.0m); Wedge-tailed Eagle (aquila-audax: broad cambered wings with slotted fingered primaries, diamond/wedge-shaped graduated tail fan, feathered tarsus & hooked raptorial beak/talons); Superb Lyrebird (menura-novaehollandiae: 2 S-curved lyriform outer rectrices + 14 filamentous lacy display plumes); Tawny Frogmouth (cryptic bark-streaked plumed posture + wide bill & facial bristles); Magpie pied nape/back saddle; Superb Fairy-wren enameled-blue crown/mantle & cocked tail; Brush-turkey scarlet neck & yellow wattle; Wompoo Fruit-Dove purple breast & green wings. Render multi-material 2048x2048 previews.",
+      "acceptance": [
+        "Turnaround & three-quarter PNGs inspected via read_file confirming smooth non-cylindrical Cassowary, Eagle, Lyrebird, Frogmouth, Fairy-wren, and Magpie silhouettes",
+        "verify_refinement_quality.py passes all 12 TW-20 slugs (>=10,000 tris each)"
+      ]
+    },
+    {
+      "id": "TR-06",
+      "wave": 2,
+      "title": "Sculpted Australian Birds Rebuild C — 11 Swans, Pelicans, Waterbirds & Little Penguin (`TW-21` Slugs)",
+      "owned_paths": [
+        "C:/github/eco-intent/cygnus-atratus/**",
+        "C:/github/eco-intent/chenonetta-jubata/**",
+        "C:/github/eco-intent/anas-superciliosa/**",
+        "C:/github/eco-intent/vanellus-miles/**",
+        "C:/github/eco-intent/pelecanus-conspicillatus/**",
+        "C:/github/eco-intent/threskiornis-molucca/**",
+        "C:/github/eco-intent/antigone-rubicunda/**",
+        "C:/github/eco-intent/platalea-regia/**",
+        "C:/github/eco-intent/pandion-cristatus/**",
+        "C:/github/eco-intent/ceyx-azureus/**",
+        "C:/github/eco-intent/eudyptula-minor/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw21_waterbirds.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/refinement-registry.json"
+      ],
+      "scope": "Upgrade gen_tw21_waterbirds.py and re-produce all 11 waterbird repos (>=10,000 tris each, smooth 18-pt cubic lofts): Black Swan (graceful 18-station S-curved neck, ruffledtertial wing curls, crimson bill with white bar); Australian Pelican (42cm elongated pink bill + smooth elastic gular pouch, pied wing coverts); Royal Spoonbill (expanded flat spatulate spoon-tip bill + white head plumes); White Ibis (long slender decurved black bill, bare black head, lacy black tail plumes); Brolga (tall crane stature, scarlet occipital band, trumpeting posture); Masked Lapwing (vivid yellow facial wattles & carpal wing spurs); Osprey, Wood Duck, Pacific Black Duck, Azure Kingfisher (cobalt/orange torpedo body & dagger bill), and upright Little Penguin (slate-blue dorsal / white ventral countershading & hydrodynamic flippers). Render multi-material 2048x2048 previews.",
+      "acceptance": [
+        "Turnaround & three-quarter PNGs inspected via read_file confirming smooth Swan S-neck, Pelican pouch, Spoonbill & Ibis bills, Brolga crane proportions, and Little Penguin",
+        "verify_refinement_quality.py passes all 11 TW-21 slugs"
+      ]
+    },
+    {
+      "id": "TR-07",
+      "wave": 3,
+      "title": "Sculpted Australian Mammals Rebuild A — Echidna, Possums, Gliders, Quoll, Rakali & Flying-Foxes (`TW-22` Slugs)",
+      "owned_paths": [
+        "C:/github/eco-intent/tachyglossus-aculeatus/**",
+        "C:/github/eco-intent/trichosurus-vulpecula/**",
+        "C:/github/eco-intent/pseudocheirus-peregrinus/**",
+        "C:/github/eco-intent/petaurus-breviceps/**",
+        "C:/github/eco-intent/petauroides-volans/**",
+        "C:/github/eco-intent/dasyurus-maculatus/**",
+        "C:/github/eco-intent/antechinus-agilis/**",
+        "C:/github/eco-intent/perameles-nasuta/**",
+        "C:/github/eco-intent/hydromys-chrysogaster/**",
+        "C:/github/eco-intent/pteropus-poliocephalus/**",
+        "C:/github/eco-intent/pteropus-conspicillatus/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw22_marsupials_monotreme_chiroptera.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/refinement-registry.json"
+      ],
+      "scope": "Upgrade gen_tw22_marsupials_monotreme_chiroptera.py to macropus-giganteus sculpting quality (>=10,000 tris each, 18..22-pt cubic lofts): (1) Short-beaked Echidna (tachyglossus-aculeatus): DELETE the rectangular yellow brick and square foot blocks! Sculpt a low domed oval dark-brown furred torso seamlessly joining the rounded head and slender cylindrical keratinous snout, stout digging limbs with 5 spatulate claws at y=0.0m, and >=100 individual tapered cream-and-black-tipped keratinous spines (k=8 cones) fanned radially across the dorsal/lateral mantle; (2) Sugar & Greater Gliders: smooth arched body + curved wrist-to-ankle patagium membrane + bushy tail + large ears; (3) Brushtail & Ringtail Possums: smooth torso/limbs + spirally curled white-tipped (Ringtail) or bushy black (Brushtail) prehensile tail; (4) Spotted-tailed Quoll (rufous-brown coat + cream spot clusters), Antechinus, Long-nosed Bandicoot (tapered snout), Rakali (streamlined otter-like body, webbed hindfeet, white-tipped tail), and Grey-headed / Spectacled Flying-Foxes (fox-like head, golden collar / spectacle rings, scalloped chiropteran dactylopatagium wing membranes stretched across 5 elongated digits). Render multi-material 2048x2048 previews.",
+      "acceptance": [
+        "Turnaround & three-quarter PNGs inspected via read_file (especially tachyglossus-aculeatus Echidna confirming smooth domed spine mantle with zero rectangular bricks, Glider patagium, Possum prehensile tail, and Flying-fox wings)",
+        "verify_refinement_quality.py passes all 11 TW-22 slugs"
+      ]
+    },
+    {
+      "id": "TR-08",
+      "wave": 3,
+      "title": "Sculpted Australian Mammals Rebuild B — Macropods, Tree-Kangaroo, Quokka, Microbat & Whales/Dolphin (`TW-23` Slugs)",
+      "owned_paths": [
+        "C:/github/eco-intent/notamacropus-rufogriseus/**",
+        "C:/github/eco-intent/osphranter-rufus/**",
+        "C:/github/eco-intent/dendrolagus-lumholtzi/**",
+        "C:/github/eco-intent/thylogale-thetis/**",
+        "C:/github/eco-intent/setonix-brachyurus/**",
+        "C:/github/eco-intent/notamacropus-irma/**",
+        "C:/github/eco-intent/chalinolobus-gouldii/**",
+        "C:/github/eco-intent/canis-dingo/**",
+        "C:/github/eco-intent/eubalaena-australis/**",
+        "C:/github/eco-intent/megaptera-novaeangliae/**",
+        "C:/github/eco-intent/tursiops-aduncus/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw23_macropods_cetaceans.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/refinement-registry.json"
+      ],
+      "scope": "Adapt the exact 24-point cubic-spline anatomical template of C:\\github\\eco-intent\\macropus-giganteus\\source\\macropus-giganteus.vibe across all terrestrial macropods (Red-necked Wallaby, Red Kangaroo, Red-necked Pademelon, Quokka, Western Brush Wallaby — DELETE the white rectangular chest boxes and use flush contoured ventral cream pelage + integrated marsupium + muscular thighs + long syndactylous hind pes + tapered grounded tail!) and adapt arboreal stocky forelimbs + long pendulous tail for Lumholtz's Tree-kangaroo, lean lupine ginger-gold anatomy for Dingo (canis-dingo), chiropteran wings for Gould's Wattled Microbat, and 24-station hydrodynamic fusiform cubic lofts for Southern Right Whale (arched rostrum + pale callosity patches, V-notched broad flukes, no dorsal fin!), Humpback Whale (ventral throat pleats, 5m scalloped tuberculate pectoral fins, dorsal hump & flukes), and Indo-Pacific Bottlenose Dolphin (melon, rostrum, falcate dorsal fin & flukes). Render multi-material 2048x2048 previews.",
+      "acceptance": [
+        "Turnaround & three-quarter PNGs inspected via read_file confirming macropus-giganteus visual quality on Red Kangaroo/Wallaby/Quokka (zero chest boxes!), lupine Dingo, and smooth hydrodynamic Whales/Dolphin",
+        "verify_refinement_quality.py passes all 11 TW-23 slugs (>=10,000 tris each)"
+      ]
+    },
+    {
+      "id": "TR-09",
+      "wave": 3,
+      "title": "Sculpted Australian Reptiles, Frogs & Native Fishes Rebuild (`TW-24` 20 Slugs)",
+      "owned_paths": [
+        "C:/github/eco-intent/intellagama-lesueurii/**",
+        "C:/github/eco-intent/tiliqua-scincoides/**",
+        "C:/github/eco-intent/tiliqua-rugosa/**",
+        "C:/github/eco-intent/egernia-cunninghami/**",
+        "C:/github/eco-intent/lophosaurus-boydii/**",
+        "C:/github/eco-intent/chlamydosaurus-kingii/**",
+        "C:/github/eco-intent/morelia-spilota/**",
+        "C:/github/eco-intent/pseudechis-porphyriacus/**",
+        "C:/github/eco-intent/crocodylus-porosus/**",
+        "C:/github/eco-intent/chelonia-mydas/**",
+        "C:/github/eco-intent/chelodina-longicollis/**",
+        "C:/github/eco-intent/pseudophryne-corroboree/**",
+        "C:/github/eco-intent/ranoidea-caerulea/**",
+        "C:/github/eco-intent/limnodynastes-dumerilii/**",
+        "C:/github/eco-intent/litoria-peronii/**",
+        "C:/github/eco-intent/limnodynastes-peronii/**",
+        "C:/github/eco-intent/maccullochella-peelii/**",
+        "C:/github/eco-intent/macquaria-australasica/**",
+        "C:/github/eco-intent/lates-calcarifer/**",
+        "C:/github/eco-intent/neoceratodus-forsteri/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw24_herps_fishes.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/refinement-registry.json"
+      ],
+      "scope": "Upgrade gen_tw24_herps_fishes.py and re-produce all 20 herp & fish repos (>=10,000 tris each, smooth 18..24-pt cubic lofts): (1) Frilled-neck Lizard (chlamydosaurus-kingii): DELETE the flat rectangular red wall! Sculpt a circular pleated 20-rib scalloped umbrella neck-frill membrane (ochre/orange/crimson radial folds supported by hyoid cartilage ribs framing an open gaping mouth) + slender agamid limbs & whip tail; (2) Water Dragon & Boyd's Forest Dragon: serrated nuchal/dorsal spine crest, banded tail & 5-clawed sprawl limbs; (3) Blue-tongue (broad banded skink torso + cobalt-blue fleshy tongue) & Shingleback (stumpy pinecone-keeled dorsal scale rows & blunt tail); (4) Carpet Python & Red-bellied Black Snake: 32-station smooth 3D S-curve coils with distinct lancehead & glossy black dorsal / crimson ventral scales; (5) Estuarine Crocodile: broad osteoderm-armoured snout, double-crested scuted tail & muscular sprawl limbs; (6) Green Sea & Eastern Long-necked Turtles: smooth domed hexagonal-scuted carapace + plastron + hydrodynamic flippers / S-folded snake-neck; (7) 5 Frogs (vivid yellow-and-black longitudinal stripes on Southern Corroboree Frog, supratympanic fold & expanded toe-pads on Green Tree Frog, rounded Banjo Frog); (8) 4 Native Fishes (laterally compressed fusiform bodies, operculum, spinous + soft dorsal fins, pectoral/pelvic/anal/caudal rayed fins; leaf-like lobate paired fins on QLD Lungfish). Render multi-material 2048x2048 previews.",
+      "acceptance": [
+        "Turnaround & three-quarter PNGs inspected via read_file (especially chlamydosaurus-kingii confirming round pleated radial neck-frill instead of a rectangle, Corroboree Frog stripes, Sea Turtle carapace, Snake coils, and Murray Cod/Barramundi fins)",
+        "verify_refinement_quality.py passes all 20 TW-24 slugs"
+      ]
+    },
+    {
+      "id": "TR-10",
+      "wave": 4,
+      "title": "Sculpted Australian Arthropods Rebuild — 32 Insects, Bees, Beetles, Spiders & Crustaceans (`TW-16..18` Slugs)",
+      "owned_paths": [
+        "C:/github/eco-intent/agrotis-infusa/**",
+        "C:/github/eco-intent/papilio-ulysses/**",
+        "C:/github/eco-intent/ornithoptera-euphorion/**",
+        "C:/github/eco-intent/vanessa-kershawi/**",
+        "C:/github/eco-intent/opodiphthera-eucalypti/**",
+        "C:/github/eco-intent/endoxyla-cinereus/**",
+        "C:/github/eco-intent/danaus-plexippus/**",
+        "C:/github/eco-intent/papilio-aegeus/**",
+        "C:/github/eco-intent/cyclochila-australasiae/**",
+        "C:/github/eco-intent/psaltoda-plaga/**",
+        "C:/github/eco-intent/thopha-saccata/**",
+        "C:/github/eco-intent/amegilla-cingulata/**",
+        "C:/github/eco-intent/amegilla-bombiformis/**",
+        "C:/github/eco-intent/tetragonula-carbonaria/**",
+        "C:/github/eco-intent/xylocopa-aruana/**",
+        "C:/github/eco-intent/anoplognathus-pallidicollis/**",
+        "C:/github/eco-intent/lamprima-aurata/**",
+        "C:/github/eco-intent/eupoecila-australasiae/**",
+        "C:/github/eco-intent/myrmecia-gulosa/**",
+        "C:/github/eco-intent/myrmecia-pilosula/**",
+        "C:/github/eco-intent/oecophylla-smaragdina/**",
+        "C:/github/eco-intent/nasutitermes-triodiae/**",
+        "C:/github/eco-intent/diplacodes-bipunctata/**",
+        "C:/github/eco-intent/anax-papuensis/**",
+        "C:/github/eco-intent/austrolestes-annulosus/**",
+        "C:/github/eco-intent/archimantis-latistyla/**",
+        "C:/github/eco-intent/caedicia-simplex/**",
+        "C:/github/eco-intent/austracantha-minax/**",
+        "C:/github/eco-intent/trichonephila-edulis/**",
+        "C:/github/eco-intent/maratus-volans/**",
+        "C:/github/eco-intent/cherax-destructor/**",
+        "C:/github/eco-intent/scylla-serrata/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw16_lepidoptera_cicadas.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw17_bees_beetles_ants.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw18_odonata_arachnids_crustacea.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/refinement-registry.json"
+      ],
+      "scope": "Refine all 32 arthropod repositories (>=4,500 tris each) fixing the schematic wing membranes and tagmata joins noted in FLEET-EXPANSION-REPORT.md: smooth constricted head/compound-eyes/antennae -> sculpted thorax/pronotum -> petiole/waist -> segmented abdomen lofts; organically contoured Swallowtail/Ulysses/Birdwing/Moth/Cicada/Bee/Odonata wing outlines (curved costal margin, scalloped outer margin, swallowtail tails on papilio-ulysses & papilio-aegeus, hyaline veined wings on Cicadas & Dragonflies); convex scarab/stag elytra & antlered mandibles on lamprima-aurata; 6-spined star abdomen on austracantha-minax & rounded iridescent courtship fan flap on Peacock Spider maratus-volans; sculpted cephalothorax rostrum, robust cheliped pincers, 8 walking pereiopods, and 5-blade tail fan on Yabby cherax-destructor & Mud Crab scylla-serrata. Render multi-material 2048x2048 previews.",
+      "acceptance": [
+        "Turnaround & three-quarter PNGs inspected via read_file across Ulysses, Green Grocer Cicada, Blue-banded Bee, Golden Stag Beetle, Bull Ant, Peacock Spider, and Common Yabby",
+        "verify_refinement_quality.py passes all 32 TW-16..18 slugs (>=4,500 tris each)"
+      ]
+    },
+    {
+      "id": "TR-11",
+      "wave": 4,
+      "title": "Lush Multi-Order Botanical Canopies, Palms, Figs & Mangroves Rebuild (`TW-25..26` 20 Slugs)",
+      "owned_paths": [
+        "C:/github/eco-intent/eucalyptus-mannifera/**",
+        "C:/github/eco-intent/eucalyptus-rossii/**",
+        "C:/github/eco-intent/eucalyptus-pauciflora/**",
+        "C:/github/eco-intent/eucalyptus-blakelyi/**",
+        "C:/github/eco-intent/eucalyptus-viminalis/**",
+        "C:/github/eco-intent/corymbia-maculata/**",
+        "C:/github/eco-intent/angophora-costata/**",
+        "C:/github/eco-intent/eucalyptus-diversicolor/**",
+        "C:/github/eco-intent/casuarina-cunninghamiana/**",
+        "C:/github/eco-intent/acacia-dealbata/**",
+        "C:/github/eco-intent/brachychiton-populneus/**",
+        "C:/github/eco-intent/araucaria-cunninghamii/**",
+        "C:/github/eco-intent/nothofagus-moorei/**",
+        "C:/github/eco-intent/ficus-macrophylla/**",
+        "C:/github/eco-intent/ficus-virens/**",
+        "C:/github/eco-intent/melaleuca-quinquenervia/**",
+        "C:/github/eco-intent/licuala-ramsayi/**",
+        "C:/github/eco-intent/archontophoenix-cunninghamiana/**",
+        "C:/github/eco-intent/pandanus-tectorius/**",
+        "C:/github/eco-intent/rhizophora-stylosa/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw25_canopy_eucalypts.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw26_tropical_subtropical_flora.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/refinement-registry.json"
+      ],
+      "scope": "Upgrade gen_tw25_canopy_eucalypts.py and gen_tw26_tropical_subtropical_flora.py using C:\\github\\synth\\scripts\\biosphere-pipeline\\upgrade_woody_and_grafted_flora.py's multi-order terminal shoot -> twiglet -> petiole -> 3D-oriented leaf-blade architecture (>=12,000 tris, <24 MiB .hmc): replace sparse stick crowns with full, realistic Australian tree & palm crowns (>=240 oriented foliar sprays/blades across 3-4 branching orders): weeping falcate eucalypt canopy curtains on mannifera, rossii (preserving scribbly bark!), pauciflora (gnarled multi-stem alpine habit), blakelyi, viminalis, maculata, diversicolor, and sinuous salmon-pink angophora-costata; fine drooping cladode needle curtains on casuarina-cunninghamiana; golden blossom globes + bipinnate foliage on acacia-dealbata; tiered Araucaria whorls on Hoop Pine; broad spreading dome + plank buttresses on Moreton Bay Fig & descending aerial root curtain lattice on ficus-virens; 22+ wide circular pleated wheel-shaped palmate fan fronds radiating on curved petioles for Daintree Fan Palm licuala-ramsayi (NO tiny broom-top!); 16+ gracefully arching pinnate feather fronds + green crownshaft on Bangalow Palm; branching dichotomous limbs + spiral sword-leaf rosettes + stilt prop-roots on pandanus-tectorius; and arching intertidal stilt-root cage + glossy mangrove crown on rhizophora-stylosa. Render multi-material 2048x2048 previews.",
+      "acceptance": [
+        "Turnaround & three-quarter PNGs inspected via read_file confirming full lush canopies on Scribbly Gum, Angophora, Moreton Bay Fig, circular pleated Licuala fan fronds, arching Bangalow fronds, and Pandanus/Mangrove prop-roots",
+        "verify_refinement_quality.py passes all 20 TW-25..26 slugs (>=12,000 tris, <24 MiB .hmc)"
+      ]
+    },
+    {
+      "id": "TR-12",
+      "wave": 4,
+      "title": "Sculpted Wildflowers & Bioluminescent Curved-Cap Fungi Rebuild (`TW-27` 8 Slugs)",
+      "owned_paths": [
+        "C:/github/eco-intent/wahlenbergia-gloriosa/**",
+        "C:/github/eco-intent/telopea-speciosissima/**",
+        "C:/github/eco-intent/swainsona-formosa/**",
+        "C:/github/eco-intent/nuytsia-floribunda/**",
+        "C:/github/eco-intent/doryanthes-excelsa/**",
+        "C:/github/eco-intent/pterostylis-nutans/**",
+        "C:/github/eco-intent/omphalotus-nidiformis/**",
+        "C:/github/eco-intent/mycena-interrupta/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw27_wildflowers_fungi.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/refinement-registry.json"
+      ],
+      "scope": "Upgrade gen_tw27_wildflowers_fungi.py and re-produce all 8 repos (>=5,500 tris each): (1) Bioluminescent Ghost Fungus (omphalotus-nidiformis): DELETE the square tabletop caps! Sculpt an overlapping shelf/cluster of 5-7 organic fan-and-funnel-shaped (infundibuliform) wavy-margined cream-to-ochre pileus caps (24-pt radial cubic lofts) with >=28 closely spaced decurrent glowing pale-green bioluminescent gill lamellae radiating down eccentric curved stipes into an anastomosing mycelial network; (2) Pixie's Parasol (mycena-interrupta): delicate translucent cyan-blue hemispherical/campanulate domed caps with dark-blue central dimple, fine white-edged cyan gills, basal cyan disc & slender stipes; (3) Royal Bluebell (graceful stems, basal leaves & 5-petalled star-campanulate violet-blue corollas + pale style); (4) NSW Waratah (dense domed crimson head of curved tubular florets framed by pointed crimson involucral bracts & serrated dark-green leathery leaves); (5) Sturt's Desert Pea (prostrate grey-green pinnate runners + upright racemes of dramatic reflexed scarlet banner/keel blossoms with bulbous glossy-black central bosses); (6) WA Christmas Tree (woody tree habit covered in dense blazing golden-orange floral panicles + haustorial root rig); (7) Gymea Lily (1.5m basal rosette of 36+ arching sword leaves + 4m central scape crowned by a crimson floral torch); (8) Nodding Greenhood Orchid (basal leaf rosette + translucent green-and-white curved galeate hood & hinged labellum). Render multi-material 2048x2048 previews.",
+      "acceptance": [
+        "Turnaround & three-quarter PNGs inspected via read_file confirming organic wavy funnel Ghost Fungus caps + glowing green gills (zero square tabletops!), cyan domed Pixie's Parasols, Waratah, Sturt's Desert Pea, Royal Bluebell, and Greenhood Orchid",
+        "verify_refinement_quality.py passes all 8 TW-27 slugs (>=5,500 tris each)"
+      ]
+    },
+    {
+      "id": "TR-13",
+      "wave": 5,
+      "title": "Canberra & Interstate Landmarks Multi-Material 2048x2048 Preview & Architectural Dome/Shell Polish (47 Poiesis Dirs)",
+      "owned_paths": [
+        "C:/github/poiesis/canberra-parliament-house/**",
+        "C:/github/poiesis/canberra-old-parliament-house/**",
+        "C:/github/poiesis/aboriginal-tent-embassy-precinct/**",
+        "C:/github/poiesis/reconciliation-place-promenade-canberra/**",
+        "C:/github/poiesis/federation-mall-civics-stage-canberra/**",
+        "C:/github/poiesis/canberra-early-morning-centre/**",
+        "C:/github/poiesis/anu-hanna-neumann-hackathon-hub/**",
+        "C:/github/poiesis/anu-kambri-cultural-pavilion/**",
+        "C:/github/poiesis/unsw-canberra-reid-campus/**",
+        "C:/github/poiesis/unsw-adfa-innovation-auditorium/**",
+        "C:/github/poiesis/national-convention-centre-canberra/**",
+        "C:/github/poiesis/telstra-tower-black-mountain/**",
+        "C:/github/poiesis/canberra-metro-lrv-tram/**",
+        "C:/github/poiesis/canberra-metro-station-platform/**",
+        "C:/github/poiesis/commonwealth-avenue-bridge-canberra/**",
+        "C:/github/poiesis/kings-avenue-bridge-canberra/**",
+        "C:/github/poiesis/national-carillon-canberra/**",
+        "C:/github/poiesis/captain-cook-memorial-jet-canberra/**",
+        "C:/github/poiesis/canberra-garema-place-civic-pavilion/**",
+        "C:/github/poiesis/canberra-griffin-midrise-office-building/**",
+        "C:/github/poiesis/melbourne-convention-exhibition-centre/**",
+        "C:/github/poiesis/state-library-victoria/**",
+        "C:/github/poiesis/rmit-swanston-academic-building/**",
+        "C:/github/poiesis/parliament-house-victoria/**",
+        "C:/github/poiesis/melbourne-collins-street-heritage-building/**",
+        "C:/github/poiesis/unimelb-old-quadrangle/**",
+        "C:/github/poiesis/unimelb-melbourne-connect/**",
+        "C:/github/poiesis/melbourne-goods-shed-docklands/**",
+        "C:/github/poiesis/melbourne-southbank-pedestrian-bridge/**",
+        "C:/github/poiesis/icc-sydney-convention-centre/**",
+        "C:/github/poiesis/circular-quay-ferry-wharf/**",
+        "C:/github/poiesis/the-rocks-sandstone-heritage-terrace/**",
+        "C:/github/poiesis/sydney-central-clocktower-concourse/**",
+        "C:/github/poiesis/uts-broadway-innovation-podium/**",
+        "C:/github/poiesis/south-eveleigh-locomotive-workshop/**",
+        "C:/github/poiesis/usyd-main-quadrangle/**",
+        "C:/github/poiesis/unsw-sydney-scientia-pavilion/**",
+        "C:/github/poiesis/brisbane-convention-exhibition-centre/**",
+        "C:/github/poiesis/south-bank-grand-arbour-brisbane/**",
+        "C:/github/poiesis/qut-gardens-point-stem-hub/**",
+        "C:/github/poiesis/brisbane-tc-beirne-startup-precinct/**",
+        "C:/github/poiesis/griffith-gold-coast-knowledge-building/**",
+        "C:/github/poiesis/cairns-convention-centre/**",
+        "C:/github/poiesis/cairns-reef-fleet-terminal-wharf/**",
+        "C:/github/poiesis/jcu-cairns-tropical-research-hub/**",
+        "C:/github/poiesis/perth-convention-exhibition-centre/**",
+        "C:/github/poiesis/elizabeth-quay-footbridge-perth/**",
+        "C:/github/poiesis/webizen-epoch-corridor-navigator/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw04_parliamentary.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw05_canberra_campuses.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw06_canberra_cityscape.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw07_melbourne.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw08_sydney.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw09_interstate_venues.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/refinement-registry.json"
+      ],
+      "scope": "Upgrade all 47 Canberra & Interstate landmark repositories (Waves 2 & 3) so every repo exports multi-material assembly.container_10d as dist/<slug>.10d alongside dist/<slug>-pbr.10d and renders full multi-colour 2048x2048 native previews (front-view-assumed.png, side-view-assumed.png, three-quarter-view-assumed.png — ZERO monochrome clay renders!), while refining curved domes, arches, colonnades, fenestration mullions, and walk-in portals (APH curved boomerang walls & Forecourt mosaic, State Library smooth octagonal dome + lantern, Telstra Tower tapered concrete shaft & revolving drum galleries, Sydney Central clocktower cupola, Cairns pleated wave roof, South Bank curvilinear pink steel arbour ribbons, Elizabeth Quay inclined cable-stayed arches).",
+      "acceptance": [
+        "three-quarter-view-assumed.png inspected via read_file across APH, OPH, Tent Embassy, Telstra Tower, State Library Victoria, ICC Sydney, Cairns Convention Centre & Elizabeth Quay confirming full multi-material colours (zero grey/monochrome clay!)",
+        "verify_refinement_quality.py passes all 47 Wave 2 & 3 landmark slugs"
+      ]
+    },
+    {
+      "id": "TR-14",
+      "wave": 5,
+      "title": "Biome Terrains/Waters, 22 Highways & 41 Showgrounds/Precincts Multi-Material Preview Polish (77 Dirs)",
+      "owned_paths": [
+        "C:/github/eco-intent/canberra-basin-terrain/**",
+        "C:/github/eco-intent/lake-burley-griffin-water/**",
+        "C:/github/eco-intent/snowy-high-country-terrain/**",
+        "C:/github/eco-intent/alpine-boulder-river/**",
+        "C:/github/eco-intent/fnq-daintree-coral-terrain/**",
+        "C:/github/eco-intent/coral-sea-lagoon-estuary/**",
+        "C:/github/eco-intent/seq-noosa-wallum-terrain/**",
+        "C:/github/eco-intent/subtropical-tidal-estuary/**",
+        "C:/github/eco-intent/northern-rivers-caldera-terrain/**",
+        "C:/github/eco-intent/wilsons-brunswick-river/**",
+        "C:/github/eco-intent/sandstone-harbour-coast-terrain/**",
+        "C:/github/eco-intent/harbour-tasman-swell/**",
+        "C:/github/eco-intent/nullarbor-bunda-karri-terrain/**",
+        "C:/github/eco-intent/southern-ocean-cliff-surf/**",
+        "C:/github/poiesis/corridor-northbourne-commonwealth-axis/**",
+        "C:/github/poiesis/corridor-barton-highway-a25/**",
+        "C:/github/poiesis/corridor-federal-highway-m23/**",
+        "C:/github/poiesis/corridor-kings-highway-b52/**",
+        "C:/github/poiesis/corridor-monaro-highway-b23/**",
+        "C:/github/poiesis/corridor-snowy-mountains-highway-b72/**",
+        "C:/github/poiesis/corridor-hume-highway-m31/**",
+        "C:/github/poiesis/corridor-olympic-highway-a41/**",
+        "C:/github/poiesis/corridor-sturt-highway-a20/**",
+        "C:/github/poiesis/corridor-princes-highway-south-a1/**",
+        "C:/github/poiesis/corridor-maroondah-high-country-b300/**",
+        "C:/github/poiesis/corridor-great-ocean-road-b100/**",
+        "C:/github/poiesis/corridor-newell-highway-a39/**",
+        "C:/github/poiesis/corridor-gwydir-highway-b76/**",
+        "C:/github/poiesis/corridor-bruxner-highway-b60/**",
+        "C:/github/poiesis/corridor-new-england-highway-a15/**",
+        "C:/github/poiesis/corridor-pacific-highway-m1/**",
+        "C:/github/poiesis/corridor-sunshine-motorway-mary-valley/**",
+        "C:/github/poiesis/corridor-bruce-highway-north-a1/**",
+        "C:/github/poiesis/corridor-captain-cook-highway-fnq/**",
+        "C:/github/poiesis/corridor-eyre-highway-nullarbor-a1/**",
+        "C:/github/poiesis/corridor-sw-wa-karri-coast-highway/**",
+        "C:/github/poiesis/showground-heritage-grandstand/**",
+        "C:/github/poiesis/showground-poultry-craft-pavilion/**",
+        "C:/github/poiesis/showground-caretaker-gatehouse/**",
+        "C:/github/poiesis/caravan-park-boom-gate-office/**",
+        "C:/github/poiesis/dump-point-water-fill-station/**",
+        "C:/github/poiesis/highway-rest-area-shelter-bay/**",
+        "C:/github/poiesis/country-main-street-verandah-shopfront/**",
+        "C:/github/poiesis/country-bakery-general-store/**",
+        "C:/github/poiesis/regional-war-memorial-cenotaph/**",
+        "C:/github/poiesis/cfs-rfs-rural-fire-shed/**",
+        "C:/github/poiesis/ev-highway-service-roadhouse/**",
+        "C:/github/poiesis/port-douglas-sugar-wharf-pavilion/**",
+        "C:/github/poiesis/daintree-cable-ferry/**",
+        "C:/github/poiesis/nullarbor-roadhouse-waypoint/**",
+        "C:/github/poiesis/showground-epic-canberra/**",
+        "C:/github/poiesis/showground-queanbeyan/**",
+        "C:/github/poiesis/showground-bungendore/**",
+        "C:/github/poiesis/showground-braidwood/**",
+        "C:/github/poiesis/showground-captains-flat/**",
+        "C:/github/poiesis/showground-yass/**",
+        "C:/github/poiesis/showground-tumbarumba/**",
+        "C:/github/poiesis/showground-tumut/**",
+        "C:/github/poiesis/campground-talbingo-jounama/**",
+        "C:/github/poiesis/showground-albury/**",
+        "C:/github/poiesis/showground-mansfield/**",
+        "C:/github/poiesis/showground-moruya/**",
+        "C:/github/poiesis/showground-eden/**",
+        "C:/github/poiesis/showground-coffs-harbour/**",
+        "C:/github/poiesis/showground-bellingen/**",
+        "C:/github/poiesis/showground-karuah/**",
+        "C:/github/poiesis/showground-moree/**",
+        "C:/github/poiesis/showground-lismore/**",
+        "C:/github/poiesis/showground-casino/**",
+        "C:/github/poiesis/showground-mullumbimby/**",
+        "C:/github/poiesis/noosa-main-beach-boardwalk/**",
+        "C:/github/poiesis/pomona-majestic-rail-precinct/**",
+        "C:/github/poiesis/gympie-mary-valley-station-hall/**",
+        "C:/github/poiesis/gold-coast-southport-broadwater-pier/**",
+        "C:/github/poiesis/airlie-beach-lagoon-esplanade/**",
+        "C:/github/poiesis/port-douglas-rex-four-mile-lookout/**",
+        "C:/github/poiesis/mossman-gorge-visitor-gateway/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw10_biomes.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw11_corridors_south.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw12_corridors_continental.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw13_showground_town_kit.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw14_showgrounds_south.py",
+        "C:/github/synth/scripts/world-expansion/gen_tw15_showgrounds_north.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/refinement-registry.json"
+      ],
+      "scope": "Ensure all 77 Wave 4 & Wave 5 repositories (14 biome terrains/waters + 22 single-highway corridors + 41 showground buildings & precincts) export multi-material dist/<slug>.10d alongside dist/<slug>-pbr.10d and render multi-chromatic 2048x2048 front/side/three-quarter PNG previews (showing distinct bitumen, white/yellow lane lines, gravel shoulders, W-beam guardrails, green-gold route signs, rock-cut batters, corrugated galvanized roofs, timber verandahs, geological strata splats, and water surfaces — ZERO monochrome clay previews!). Also lower oversized highway rock-cut side walls where they occluded the carriageway in three-quarter views so batters slope naturally outward.",
+      "acceptance": [
+        "three-quarter-view-assumed.png inspected via read_file across Canberra Basin Terrain, Nullarbor Bunda Cliffs Terrain, Kings Highway B52, Eyre Highway Nullarbor A1, Heritage Grandstand, Daintree Cable Ferry & EPIC Canberra Showground confirming clear carriageway visibility and multi-material colours",
+        "verify_refinement_quality.py passes all 77 Wave 4 & 5 slugs (0 scripts in eco-intent)"
+      ]
+    },
+    {
+      "id": "TR-15",
+      "wave": 5,
+      "title": "Turnkey `colab-enrichment-queue.json` v2 (Zero Clay Prompts, Full Fauna/Vehicle Shape+Rig Pipeline) & 265-Repo Gate",
+      "owned_paths": [
+        "C:/github/synth/scripts/world-expansion/build_colab_and_plenum_queues.py",
+        "C:/github/synth/scripts/world-expansion/stage_colab_arguments.py",
+        "C:/github/synth/scripts/world-expansion/colab-enrichment-queue.json",
+        "C:/github/synth/scripts/world-expansion/colab-argument-staging-receipt.json",
+        "C:/github/synth/scripts/world-expansion/plenum-zone-staging.json",
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json",
+        "C:/github/synth/scripts/world-expansion/FLEET-EXPANSION-REPORT.md",
+        "C:/github/synth/scripts/world-expansion/bundles/**",
+        "C:/github/synth/scripts/world-expansion/mesh-exports/**"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/refinement-registry.json",
+        "C:/github/synth/scripts/world-expansion/refinement-verdicts.json"
+      ],
+      "scope": "Re-export all refined .obj meshes into mesh-exports/<slug>/<slug>.obj, re-bundle tw28-national-vault-made-world-sources.zip (342 .q42s) & tw28-national-vault-biosphere-sources.zip (453 .q42s), refresh expansion-registry.json & plenum-zone-staging.json with updated SHA-256 digests, byte sizes & triangle counts across all 265 repositories, and emit colab-enrichment-queue.json v2 (schema: 'webizen.colab-enrichment-queue/v2', launched: false): (1) Profile B: 2 High-RAM 83GB national .q42/.qar vault jobs; (2) Profile A Buddy: trellis2_multiview_to_3d (using Buddy's 2 real photos) + unirig_auto_skeleton (max_joints=32); (3) Profile A 4 Personal Vehicles: chained hunyuan3d_shape_and_pbr (mode='shape_and_pbr', texture_size=4096) -> partcrafter_decompose_3d (target_parts=14) -> unirig_auto_skeleton (max_joints=24) using verified Wikimedia CC vehicle photos in references/<slug>/ (or multi-material 2048x2048 studio plates tagged 'multimaterial_studio_plate'); (4) Profile A Wild Australian Fauna & Bioluminescent Fungi Cohort: trellis2_image_to_3d (resolution=1024, texture_size=4096, auto_convert_10d=true) + unirig_auto_skeleton (max_joints=32) for every species with an open-licensed Wikimedia/iNaturalist photo in references/<slug>/ (plus multi-material studio plate fallback); (5) Profile A Landmarks & Showgrounds: hunyuan3d_shape_and_pbr (4K) using Wikimedia CC photos or multi-chromatic studio plates — ZERO monochrome clay three-quarter-view prompts anywhere in the queue! Run BOTH verify_expansion_repos.py --all-waves AND verify_refinement_quality.py --all-waves (265/265 PASS) and update FLEET-EXPANSION-REPORT.md with complete honesty disclosures.",
+      "acceptance": [
+        "python C:\\github\\synth\\scripts\\world-expansion\\verify_expansion_repos.py --all-waves exits 0 (265/265 PASS)",
+        "python C:\\github\\synth\\scripts\\world-expansion\\verify_refinement_quality.py --all-waves exits 0 (265/265 PASS, triangle floors & multi-chromatic PNG gates satisfied)",
+        "colab-enrichment-queue.json validates as schema webizen.colab-enrichment-queue/v2 with launched=false, 0 missing image_path/mesh_path/source_path files, 0 monochrome clay reference images, and full fauna + vehicle + landmark coverage"
+      ]
+    }
+  ]
+}

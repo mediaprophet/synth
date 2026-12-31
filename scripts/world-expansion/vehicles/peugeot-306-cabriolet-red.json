@@ -1,0 +1,60 @@
+{
+  "schema": "webizen.vehicle-descriptor/v1",
+  "slug": "peugeot-306-cabriolet-red",
+  "title": "Peugeot 306 Cabriolet, metallic crimson, top down",
+  "maker": "Peugeot",
+  "coachbuilder": "Pininfarina",
+  "model": "306 Cabriolet",
+  "model_year": 1998,
+  "paint": "metallic crimson-red",
+  "drivetrain": "FWD",
+  "drive_hand": "right-hand drive",
+  "dimensions_m": {
+    "length": 4.17,
+    "width": 1.68,
+    "height_open_m": 1.22,
+    "wheelbase": 2.58,
+    "track": 1.52,
+    "tyre_radius": 0.289
+  },
+  "mass_kg": 1210,
+  "ground_contact": "y=0.0",
+  "joint_count": 22,
+  "clips": [
+    "IdleParkedTopDown",
+    "IdleParkedTopUp",
+    "SoftTopFoldUnfold",
+    "DriveCruiseWheelSpin",
+    "SteerAckermannSweep",
+    "SuspensionJounceRebound",
+    "DoorsAndBootOpenClose"
+  ],
+  "morphs": [
+    "TyreContactPatchSquash",
+    "SuspensionLoadSag"
+  ],
+  "triggers": [
+    "trigger_driver_enter_exit",
+    "trigger_buddy_board_seat_or_bay",
+    "trigger_toggle_cabriolet_roof",
+    "trigger_headlights_day_night",
+    "trigger_park_at_showground_bay"
+  ],
+  "sockets": [
+    "socket_driver_tim_v4",
+    "socket_passenger_buddy",
+    "poiesis:hasPlantingSocket",
+    "poiesis:hasStockingSocket"
+  ],
+  "articulation": [
+    "four spinning wheels",
+    "fixed calipers",
+    "Ackermann knuckles",
+    "hinged doors",
+    "boot lid",
+    "four-bar folding soft top",
+    "horseshoe tonneau"
+  ],
+  "non_violent": true,
+  "repo": "C:/github/poiesis/peugeot-306-cabriolet-red"
+}

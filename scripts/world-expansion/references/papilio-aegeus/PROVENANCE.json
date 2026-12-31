@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Papilio aegeus (Orchard swallowtail)",
+  "slug": "papilio-aegeus",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Claudia Schipp \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/154704586",
+  "creator": "Claudia Schipp",
+  "origin_uri": "https://www.inaturalist.org/observations/154704586",
+  "sha256": "5a30008eb2e15e87364ecfb6fd7abe0eaa31a9335f56a94bea77909721d36e57",
+  "files": [
+    {
+      "filename": "papilio-aegeus-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Claudia Schipp \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/154704586",
+      "creator": "Claudia Schipp",
+      "origin_uri": "https://www.inaturalist.org/observations/154704586",
+      "sha256": "5a30008eb2e15e87364ecfb6fd7abe0eaa31a9335f56a94bea77909721d36e57",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 716948
+    }
+  ]
+}

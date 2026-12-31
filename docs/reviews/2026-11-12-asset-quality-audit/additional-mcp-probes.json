@@ -1,0 +1,193 @@
+{
+  "requests": [
+    {
+      "jsonrpc": "2.0",
+      "id": "init",
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "quality-audit",
+          "version": "1"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "dotted_alias",
+      "method": "tools/call",
+      "params": {
+        "name": "synth.operations",
+        "arguments": {}
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "mesh_schema",
+      "method": "tools/call",
+      "params": {
+        "name": "computational_geometry",
+        "arguments": {
+          "op": "mesh_topology",
+          "vertex_count": 3,
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "provider_geometry",
+      "method": "tools/call",
+      "params": {
+        "name": "geometry_manifests",
+        "arguments": {
+          "op": "uv_atlas"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "output_unconfigured",
+      "method": "tools/call",
+      "params": {
+        "name": "synth_produce_present",
+        "arguments": {
+          "source": "requires [capability(\"capability.invoke\")]; let p=capability.invoke(\"hypermedia.locus.construct\",{shape:\"circle\",radius:1.0}); let s=capability.invoke(\"hypermedia.locus.project_svg\",{profile:p}); let asset={files:[{key:\"circle.svg\",resource:s}]};",
+          "out_hmc": "audit.hmc"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "atlas_binding",
+      "method": "tools/call",
+      "params": {
+        "name": "synth_produce_present",
+        "arguments": {
+          "source": "requires [capability(\"capability.invoke\")]; let p=capability.invoke(\"hypermedia.locus.construct\",{shape:\"rectangle\"}); let m=capability.invoke(\"hypermedia.manifold.extrude\",{profile:p,path:[[0.0,0.0,0.0],[0.0,0.0,1.0]],caps:true}); let u=capability.invoke(\"hypermedia.surface.unwrap_slim\",{mesh:m,mode:\"atlas\"}); let b=capability.invoke(\"hypermedia.manifold.compile_10d_pbr\",{mesh:m,source_10d:u.container_10d}); let asset={files:[{key:\"atlas.10d\",resource:b}]};"
+        }
+      }
+    }
+  ],
+  "responses": [
+    {
+      "id": "init",
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "protocolVersion": "2025-11-25",
+        "serverInfo": {
+          "name": "qualia-mcp-authoring",
+          "version": "0.0.41"
+        }
+      }
+    },
+    {
+      "error": {
+        "code": -32602,
+        "message": "Unknown tool"
+      },
+      "id": "dotted_alias",
+      "jsonrpc": "2.0"
+    },
+    {
+      "id": "mesh_schema",
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"header\":{\"boundary_loop_count\":1,\"component_count\":1,\"euler_characteristic\":1,\"face_count\":1,\"genus\":0,\"half_edge_count\":3,\"vertex_count\":3},\"op\":\"mesh_topology\",\"section_bytes\":128}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "header": {
+            "boundary_loop_count": 1,
+            "component_count": 1,
+            "euler_characteristic": 1,
+            "face_count": 1,
+            "genus": 0,
+            "half_edge_count": 3,
+            "vertex_count": 3
+          },
+          "op": "mesh_topology",
+          "section_bytes": 128
+        }
+      }
+    },
+    {
+      "id": "provider_geometry",
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"backend_count\":0,\"op\":\"uv_atlas\",\"runnable_backends\":[]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "backend_count": 0,
+          "op": "uv_atlas",
+          "runnable_backends": []
+        }
+      }
+    },
+    {
+      "id": "output_unconfigured",
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"error\":{\"code\":\"native_output_unconfigured\",\"message\":\"Native output destination not configured\"}}",
+            "type": "text"
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "error": {
+            "code": "native_output_unconfigured",
+            "message": "Native output destination not configured"
+          }
+        }
+      }
+    },
+    {
+      "id": "atlas_binding",
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"error\":{\"code\":\"production_failed\",\"message\":\"Revision 0 retained: {\\\"valid\\\":false,\\\"error_code\\\":\\\"E701\\\",\\\"civics_code\\\":\\\"E701\\\",\\\"span\\\":[0,0],\\\"message\\\":\\\"atlas unwrap failed (fail-closed 1:1 UV01): Invalid(\\\\\\\"chart lacks a simple boundary; mark seams to make disks\\\\\\\")\\\",\\\"suggested_fix\\\":null,\\\"evidential\\\":null,\\\"shacl_violations\\\":[]}\"}}",
+            "type": "text"
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "error": {
+            "code": "production_failed",
+            "message": "Revision 0 retained: {\"valid\":false,\"error_code\":\"E701\",\"civics_code\":\"E701\",\"span\":[0,0],\"message\":\"atlas unwrap failed (fail-closed 1:1 UV01): Invalid(\\\"chart lacks a simple boundary; mark seams to make disks\\\")\",\"suggested_fix\":null,\"evidential\":null,\"shacl_violations\":[]}"
+          }
+        }
+      }
+    }
+  ],
+  "stderr": "",
+  "returncode": 0
+}

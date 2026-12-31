@@ -1,0 +1,15 @@
+
+running 10 tests
+test frames::tests::finite_small_triangle_has_unit_normal_and_degenerate_fails ... ok
+test tests::malformed_profiles_are_rejected ... ok
+test tests::changed_profile_parameters_change_section_dimensions_and_area ... ok
+test tests::malformed_profiles_and_primitive_budgets_are_rejected ... ok
+test tests::open_channel_section_retains_wall_void_and_refuses_caller_budget ... ok
+test tests::invalid_assemblies_and_expanded_output_budget_fail_without_mutating_inputs ... ok
+test tests::concave_channel_caps_preserve_wall_void_and_volume ... ok
+test tests::parent_relative_parts_retain_semantics_material_ranges_and_flat_frames ... ok
+test tests::authored_normals_use_full_world_inverse_transpose_and_uvs_survive ... ok
+test tests::rounded_profile_edit_changes_real_geometry_and_rejects_stale_revision ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

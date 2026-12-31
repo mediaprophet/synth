@@ -33,23 +33,31 @@ let _cl_ws = capability.invoke("audit.browser.wait_selector", { page: pg.page, s
 let _rf_ws = capability.invoke("audit.browser.wait_attribute", { page: pg.page, selector: "canvas", attr: "data-rendered-frames", timeout_ms: 60000 });
 let _wt = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 2500 });
 
+let _o1 = capability.invoke("audit.browser.click", { page: pg.page, selector: "#native-tour-toggle" });
 let _c_dawn = capability.invoke("audit.browser.click", { page: pg.page, selector: "#native-time-dawn" });
+let _x1 = capability.invoke("audit.browser.click", { page: pg.page, selector: "#native-tour-toggle" });
 let _w1 = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 800 });
 let _s_dawn = capability.invoke("audit.browser.screenshot", { page: pg.page, id: "w3_dawn", path: "artifacts/overnight-review/wave-3/cp3-dawn.png" });
 let _sc_dawn = capability.invoke("audit.browser.assert_scene", { id: "w3_dawn" });
 
+let _o2 = capability.invoke("audit.browser.click", { page: pg.page, selector: "#native-tour-toggle" });
 let _c_mid = capability.invoke("audit.browser.click", { page: pg.page, selector: "#native-time-midday" });
+let _x2 = capability.invoke("audit.browser.click", { page: pg.page, selector: "#native-tour-toggle" });
 let _w2 = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 800 });
 let _s_mid = capability.invoke("audit.browser.screenshot", { page: pg.page, id: "w3_midday", path: "artifacts/overnight-review/wave-3/cp3-midday.png" });
 let _sc_mid = capability.invoke("audit.browser.assert_scene", { id: "w3_midday" });
 let _d_dm = capability.invoke("audit.browser.diff_screenshots", { before: "w3_dawn", after: "w3_midday", threshold: 6, min_diff: 0.01 });
 
+let _o3 = capability.invoke("audit.browser.click", { page: pg.page, selector: "#native-tour-toggle" });
 let _c_gold = capability.invoke("audit.browser.click", { page: pg.page, selector: "#native-time-golden-hour" });
+let _x3 = capability.invoke("audit.browser.click", { page: pg.page, selector: "#native-tour-toggle" });
 let _w3 = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 800 });
 let _s_gold = capability.invoke("audit.browser.screenshot", { page: pg.page, id: "w3_gold", path: "artifacts/overnight-review/wave-3/cp3-golden-hour.png" });
 let _d_mg = capability.invoke("audit.browser.diff_screenshots", { before: "w3_midday", after: "w3_gold", threshold: 6, min_diff: 0.01 });
 
+let _o4 = capability.invoke("audit.browser.click", { page: pg.page, selector: "#native-tour-toggle" });
 let _c_night = capability.invoke("audit.browser.click", { page: pg.page, selector: "#native-time-dusk" });
+let _x4 = capability.invoke("audit.browser.click", { page: pg.page, selector: "#native-tour-toggle" });
 let _w4 = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 800 });
 let _s_night = capability.invoke("audit.browser.screenshot", { page: pg.page, id: "w3_night", path: "artifacts/overnight-review/wave-3/cp3-night.png" });
 let _d_gn = capability.invoke("audit.browser.diff_screenshots", { before: "w3_gold", after: "w3_night", threshold: 6, min_diff: 0.01 });

@@ -10,8 +10,11 @@ impl StandaloneSynthMcp {
             return story_res;
         }
         #[cfg(not(target_arch = "wasm32"))]
-        if let Some(pipeline_res) = crate::pipeline_bridges::dispatch_pipeline_mcp(name, args.clone()) {
-            return pipeline_res;
+        if crate::pipeline_bridges::is_pipeline_mcp_tool(name) {
+            if let Some(pipeline_res) = crate::pipeline_bridges::dispatch_pipeline_mcp(name, args) {
+                return pipeline_res;
+            }
+            unreachable!("is_pipeline_mcp_tool matched an unhandled tool name: {name}");
         }
         match name {
             "synth_find" | "synth.find" => {
@@ -287,6 +290,78 @@ impl StandaloneSynthMcp {
             "synth_audit_drivers" | "synth.audit.drivers" => {
                 let drivers = synth_audit::list_driver_catalog();
                 Ok(json!({ "count": drivers.len(), "drivers": drivers }))
+            }
+            #[cfg(not(target_arch = "wasm32"))]
+            "synth_audit_image_pack" | "synth.audit.image_pack" => {
+                let target = args
+                    .get("target")
+                    .and_then(Value::as_str)
+                    .ok_or_else(|| ToolError::new("invalid_arguments", "target is required"))?;
+                let out = args
+                    .get("out")
+                    .and_then(Value::as_str)
+                    .ok_or_else(|| ToolError::new("invalid_arguments", "out is required"))?;
+                let cli = synth_audit::cli::Cli {
+                    cmd: synth_audit::cli::Cmd::ImagePack {
+                        target: self.resolve_audit_read_path(target)?,
+                        out: self.resolve_audit_write_path(out)?,
+                        res: args.get("res").and_then(Value::as_u64).unwrap_or(512) as u32,
+                        aovs: args
+                            .get("aovs")
+                            .and_then(Value::as_str)
+                            .unwrap_or("beauty,albedo,normal")
+                            .to_string(),
+                        slices: args.get("slices").and_then(Value::as_bool).unwrap_or(false),
+                        workers: args.get("workers").and_then(Value::as_u64).unwrap_or(4) as usize,
+                        standpoint: args
+                            .get("standpoint")
+                            .and_then(Value::as_str)
+                            .unwrap_or("HumanPhotopicD65")
+                            .to_string(),
+                        epistemic_class: args
+                            .get("epistemic_class")
+                            .and_then(Value::as_str)
+                            .unwrap_or("VIS_ONLY")
+                            .to_string(),
+                        json: true,
+                    },
+                };
+                synth_audit::cli::execute_cli(cli)
+                    .map(|(v, _)| v)
+                    .map_err(|e| ToolError::new("image_pack_failed", e.to_string()))
+            }
+            #[cfg(not(target_arch = "wasm32"))]
+            "synth_audit_probe_portal" | "synth.audit.probe_portal" => {
+                let portal_js = args
+                    .get("portal_js")
+                    .and_then(Value::as_str)
+                    .ok_or_else(|| ToolError::new("invalid_arguments", "portal_js is required"))?;
+                let wasm = match args.get("wasm").and_then(Value::as_str) {
+                    Some(w) => Some(self.resolve_audit_read_path(w)?),
+                    None => None,
+                };
+                let mut loaders = Vec::new();
+                if let Some(arr) = args.get("loaders").and_then(Value::as_array) {
+                    for p in arr.iter().filter_map(Value::as_str) {
+                        loaders.push(self.resolve_audit_read_path(p)?);
+                    }
+                }
+                let out = match args.get("out").and_then(Value::as_str) {
+                    Some(p) => Some(self.resolve_audit_write_path(p)?),
+                    None => None,
+                };
+                let cli = synth_audit::cli::Cli {
+                    cmd: synth_audit::cli::Cmd::ProbePortal {
+                        portal_js: self.resolve_audit_read_path(portal_js)?,
+                        wasm,
+                        loaders,
+                        out,
+                        json: true,
+                    },
+                };
+                synth_audit::cli::execute_cli(cli)
+                    .map(|(v, _)| v)
+                    .map_err(|e| ToolError::new("probe_portal_failed", e.to_string()))
             }
             #[cfg(not(target_arch = "wasm32"))]
             "synth_audit_browser_check" | "synth.audit.browser.check" => {

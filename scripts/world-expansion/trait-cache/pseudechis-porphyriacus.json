@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "pseudechis-porphyriacus",
+  "scientific_name": "Pseudechis porphyriacus",
+  "vernacular_en": "Red-bellied black snake",
+  "kingdom": "Animalia",
+  "packet": "TW-24",
+  "dimensions_si": {
+    "total_length_m": 1.5,
+    "total_length_m_range": [
+      1.2,
+      2.0
+    ],
+    "adult_mass_kg": 0.7,
+    "primary_extent_m": 1.5
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Cogger, H. Reptiles and Amphibians of Australia. Adult typical total length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Pseudechis%20porphyriacus",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Pseudechis%20porphyriacus"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Pseudechis porphyriacus",
+      "authorship": "(Shaw, 1794)",
+      "rank": "species",
+      "family": "Elapidae",
+      "order": "Squamata",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/1ce80e2d-9b3f-43d2-8e69-2183f862e4cc",
+      "vernacular": "Red-bellied Black Snake"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

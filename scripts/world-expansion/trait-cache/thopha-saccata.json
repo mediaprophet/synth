@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "thopha-saccata",
+  "scientific_name": "Thopha saccata",
+  "vernacular_en": "Double drummer cicada",
+  "kingdom": "Animalia",
+  "packet": "TW-16",
+  "dimensions_si": {
+    "wingspan_m": 0.13,
+    "body_length_m": 0.045,
+    "adult_mass_kg": 0.005,
+    "primary_extent_m": 0.13
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Zborowski, P. and Storey, R. A Field Guide to Insects in Australia; CSIRO and ABRS species accounts. Adult typical body length or wingspan for rigging.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Thopha%20saccata",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Thopha%20saccata"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Thopha saccata",
+      "authorship": "(Fabricius, 1803)",
+      "rank": "species",
+      "family": "Cicadidae",
+      "order": "Hemiptera",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/5d1a7714-7b85-444a-a191-ea639647edac",
+      "vernacular": "Double Drummer"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

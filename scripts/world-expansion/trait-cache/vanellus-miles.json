@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "vanellus-miles",
+  "scientific_name": "Vanellus miles",
+  "vernacular_en": "Masked lapwing",
+  "kingdom": "Animalia",
+  "packet": "TW-21",
+  "dimensions_si": {
+    "adult_body_length_m": 0.35,
+    "wingspan_m": 0.8,
+    "adult_mass_kg": 0.36,
+    "primary_extent_m": 0.35
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Pizzey, G. and Knight, F. The Field Guide to the Birds of Australia; Menkhorst, P. et al. The Australian Bird Guide. Adult typical length, wingspan, and mass. Concordant with AVONET morphometric class, not a raw AVONET row download.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Vanellus%20miles",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Vanellus%20miles"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Vanellus (Lobipluvia) miles",
+      "authorship": "(Boddaert, 1783)",
+      "rank": "species",
+      "family": "Charadriidae",
+      "order": "Charadriiformes",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/46306d30-cfa1-4528-906b-cae2e9c5c0e8",
+      "vernacular": "Masked Lapwing"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

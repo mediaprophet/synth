@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Melaleuca quinquenervia (Broad-leaved paperbark)",
+  "slug": "melaleuca-quinquenervia",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Jean-Paul Boerekamps \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/126784246",
+  "creator": "Jean-Paul Boerekamps",
+  "origin_uri": "https://www.inaturalist.org/observations/126784246",
+  "sha256": "569d10e892d8c952c1b058461176a1587015869a31c11150a362be4bf94630db",
+  "files": [
+    {
+      "filename": "melaleuca-quinquenervia-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Jean-Paul Boerekamps \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/126784246",
+      "creator": "Jean-Paul Boerekamps",
+      "origin_uri": "https://www.inaturalist.org/observations/126784246",
+      "sha256": "569d10e892d8c952c1b058461176a1587015869a31c11150a362be4bf94630db",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 190304
+    }
+  ]
+}

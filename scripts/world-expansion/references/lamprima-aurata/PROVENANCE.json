@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Lamprima aurata (Golden stag beetle)",
+  "slug": "lamprima-aurata",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Claudia Schipp \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/327342559",
+  "creator": "Claudia Schipp",
+  "origin_uri": "https://www.inaturalist.org/observations/327342559",
+  "sha256": "9772d16515fe028800a703e513cfd01d44cdf24b615a989ded4307de883306c9",
+  "files": [
+    {
+      "filename": "lamprima-aurata-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Claudia Schipp \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/327342559",
+      "creator": "Claudia Schipp",
+      "origin_uri": "https://www.inaturalist.org/observations/327342559",
+      "sha256": "9772d16515fe028800a703e513cfd01d44cdf24b615a989ded4307de883306c9",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 695116
+    }
+  ]
+}

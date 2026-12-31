@@ -24,6 +24,11 @@ Governing Spec: [`SYNTH-AUDIT-SOTA-IMPLEMENTATION-PLAN.md`](SYNTH-AUDIT-SOTA-IMP
 | `WP-4.1` | Phase 4 | QualiaDB-native `codebase/`, `spec` drift, multi-lang extractors | `DONE` | Restored `{codebase,hc,spec,spec-shapes}.ttl`, expanded `domains.ttl` (21 domains), `spec_graph.rs`, `extract/vibe_lang.rs` (`.vibe`/N3/TTL/ShEx/YAML-LD/TS/JS/GLSL), fixed `docs.rs` O(N²), `inventory.rs` binary skip & hash reuse, `exposure.rs` `exposure-gaps.ttl` & boilerplate fix, cleaned `compare.rs` |
 | `WP-5.1` | Phase 5 | Port 9 `ewm-v2/*.mjs` suites + `verify_corpus_hmc.py` to `.vibe` | `DONE` | 10 `.vibe` suites under `crates/synth-audit/suites/ewm-v2/`, all parse cleanly via `vibe::load_program` |
 | `WP-5.2` | Phase 5 | Domain suites for `wellfair`, `eco-intent`, `poiesis` | `DONE` | 3 `.vibe` suites under `crates/synth-audit/suites/domains/`, all parse cleanly via `vibe::load_program` |
+| `WP-6.1` | Phase 6 | Multi-threaded Diagnostic Imaging Package (`image-pack`, 8-view + multi-AOV + `.emf` standpoint/spectral tile + parallel triage + light-box PNG) | `DONE` | Single reused GPU device (`PortalGpu`/`VolumetricRenderer`) under `--features native-imaging`, `512×512` default (`--res 1024\|2048`), parallel CPU triage (`std::thread::scope`), pure-Rust 5×7 labeled `lightbox.png`, `VIS_ONLY` standpoint guard, `--workers N` batch mode (`SlicePlane` API exposed; GPU clip-plane slices deferred pending `NativeShot` support) |
+| `WP-6.2` | Phase 6 | 1-asset `QualiaPortal` PBR / SSAO / HDR technical capability probe (`probe-portal`) | `DONE` | `portal_probe.rs` + `suites/probes/portal_pbr_probe.vibe` (parses via `vibe::load_program`), real WASM SHA-256 + 7 PBR/SSAO/HDR/shadow/sky/water export checks + `load_assets_colored`-only warning + frame diff evaluator |
+| `WP-6.3` | Phase 6 | Anti-placeholder PBR, `hypermedia-production` morphism audit, `AREF`/`INST`, web/DFM budgets & 3-piece Golden Visual Benchmark gate | `DONE` | `conformance/quality.rs` + `ontology/shapes/asset-quality-shapes.shacl.ttl` + `--shapes quality` + Stage 3 Rules 9–12 |
+| `WP-6.4` | Phase 6 | 193-row production dossier (`ecopunk-model-claims-v2`) & `specs/asset-plans/00..06` conformance | `DONE` | `conformance/dossier.rs` + `ontology/shapes/dossier-conformance-shapes.shacl.ttl` + `--shapes dossier` + Stage 3 Rule 13; aligned `REQUIRED_ROW_PREFIXES` with real 193-row `claims.template.json` (`MOV`/`PHY`/`BHV`/`QA` alongside `ID`/`KN`/`SRC`/`GEO`/`MAT`/`RIG`/`PKG`) |
+| `WP-6.5` | Phase 6 | Full `.emf` (v3 / `Q42EMF64` v4 / Schema 134) & `.qac` wave-profile pipeline verification | `DONE` | `browser/preflight/emf.rs` + `hmc.rs` embedded `.emf` check + Stage 3 Rule 14; 4/4 candidate & 21/21 malformed `qualia-core-db` `emf_candidate-*.emf` fixtures pass/fail-closed + critical-schema admission + Schema 134 epistemic class & `VIS_ONLY` guard |
 
 ---
 
@@ -106,6 +111,29 @@ Target dir: `$env:CARGO_TARGET_DIR = 'C:\github\_swarm\target-synth-audit'` (zer
 - **Agent Instructions Updated to Replace Playwright:**
   - Updated `C:\github\synth\GEMINI.md`, `C:\github\synth\AGENTS.md`, and `C:\github\synth\.agents\skills\synth-studio\SKILL.md`.
   - Created `C:\github\webizen-website\AGENTS.md`.
+
+---
+
+## Phase 6 Verification & Live Install — 2026-12-30
+
+Target dir: `$env:CARGO_TARGET_DIR = 'C:\github\_swarm\target-synth-audit'` (zero writes to `target`, `target-studio`, `target-prod`).
+
+- **Test Matrix:**
+  - `cargo test -p synth-audit` (`ecosystem`) -> exit `0` (**152/152** unit + **3/3** E2E/integration, incl. 4/4 candidate & 21/21 malformed `emf_candidate-*.emf`, real 193-row `claims.template.json`, live headless Chromium E2E, zero JS eval, all 14 `.vibe` suites incl. `portal_pbr_probe.vibe`; **0 warnings in `synth-audit`**).
+  - `cargo test -p synth-audit --no-default-features --lib` -> exit `0` (**152/152** passed).
+  - `cargo test -p synth-audit --features native-imaging --lib` -> exit `0` (**151/151** passed).
+  - `cargo test --no-default-features --lib mcp_full::dispatch` -> exit `0` (**2/2** security confinement tests passed).
+  - `BRANDING_HITS=0`, `PROHIBITED_HITS=0` across `crates/synth-audit`.
+- **Release Builds & Atomic Live-Swap (existing `synth.exe` PIDs untouched):**
+  - `synth-audit.exe --features native-imaging`: `20,558,336` bytes (installed to `C:\Users\Hp\AppData\Local\Programs\Webizen AI Synth\` and `C:\github\synth\target-prod\release\`).
+  - `synth.exe` / `synth-mcp.exe` (`--features preview,native-ui`): `104,695,808` bytes (installed to both dirs).
+  - Verified on `PATH`: **`CAPABILITIES=101`**, **`DRIVERS=5`**, `synth_audit_image_pack`, `synth_audit_probe_portal`, and `synth_audit_conform` (`quality`/`dossier`) present in `synth mcp-tools`.
+- **Live Real-Asset Smoke Checks (all 5 completed in 24s total):**
+  - `preflight emf_candidate-two-entries.emf --json` -> **PASS (`exit 0`, `emf_v4_q42emf64`, `entry_count: 2`, `metadata_blocks: 4`, `modes: [260]`, BLAKE3 index digest verified)**.
+  - `preflight emf_candidate-header-crc.emf --json` -> **FAIL-CLOSED (`exit 1`, `emf_v4_structural_error:Crc`)**.
+  - `probe-portal` on `transport-cassettes/site/pkg/portal/qualia.js` + `qualia_bg.wasm` -> **PASS (`exit 0`, 7/7 PBR/SSAO/HDR/shadow/sky/water exports verified, `wasm_sha256: d210d62e7878d1df0431e3780518592922f25d4e9cb76324f090482b5ee3ccbe`)**.
+  - `conform ecopunk/.../claims.template.json --shapes dossier --json` -> **PASS (`exit 0`, 11 facts, 5 SHACL shapes, 0 violations)**.
+  - `image-pack transport-cassettes/assets/game/hosts/truck-cab-ev800.10d --res 512 --aovs beauty,albedo,normal --workers 4` -> generated 24 view/AOV PNGs + `lightbox.png` (`828,190` bytes) + JSON/YAML receipts, honestly flagging untextured placeholder defects (`low-entropy-or-monochrome` across 8/8 albedo + 7/8 normal views, `flat-untextured-albedo` on `bottom/beauty`; `exit 1`).
 
 ---
 

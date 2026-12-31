@@ -1,0 +1,1516 @@
+{
+  "schema": "webizen.reference-plate-fetch/v1",
+  "launched_colab": false,
+  "timeout_seconds": 20,
+  "user_agent": "WebizenWorldExpansion/0.0 (timeline-world reference-plate staging; local research)",
+  "buddy_untouched": true,
+  "species_on_disk": 136,
+  "species_expected": 136,
+  "landmarks_on_disk": 40,
+  "landmarks_expected": 47,
+  "vehicles_on_disk": 4,
+  "results": [
+    {
+      "slug": "peugeot-306-cabriolet-red",
+      "status": "kept",
+      "kind": "vehicle"
+    },
+    {
+      "slug": "subaru-liberty-wagon-1996-white",
+      "status": "kept",
+      "kind": "vehicle"
+    },
+    {
+      "slug": "volvo-xc70-2006-grey",
+      "status": "kept",
+      "kind": "vehicle"
+    },
+    {
+      "slug": "audi-a4-avant-2009-silver",
+      "status": "kept",
+      "kind": "vehicle"
+    },
+    {
+      "slug": "canberra-parliament-house",
+      "status": "kept",
+      "kind": "landmark"
+    },
+    {
+      "slug": "canberra-old-parliament-house",
+      "status": "kept",
+      "kind": "landmark"
+    },
+    {
+      "slug": "aboriginal-tent-embassy-precinct",
+      "status": "kept",
+      "kind": "landmark"
+    },
+    {
+      "slug": "reconciliation-place-promenade-canberra",
+      "status": "kept",
+      "kind": "landmark"
+    },
+    {
+      "slug": "federation-mall-civics-stage-canberra",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 442209,
+      "filename": "federation-mall-civics-stage-canberra-reference.jpg"
+    },
+    {
+      "slug": "canberra-early-morning-centre",
+      "status": "miss",
+      "kind": "landmark",
+      "errors": []
+    },
+    {
+      "slug": "anu-hanna-neumann-hackathon-hub",
+      "status": "miss",
+      "kind": "landmark",
+      "errors": []
+    },
+    {
+      "slug": "anu-kambri-cultural-pavilion",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-SA-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 139184,
+      "filename": "anu-kambri-cultural-pavilion-reference.jpg"
+    },
+    {
+      "slug": "unsw-canberra-reid-campus",
+      "status": "miss",
+      "kind": "landmark",
+      "errors": []
+    },
+    {
+      "slug": "unsw-adfa-innovation-auditorium",
+      "status": "miss",
+      "kind": "landmark",
+      "errors": []
+    },
+    {
+      "slug": "national-convention-centre-canberra",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-SA-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 335021,
+      "filename": "national-convention-centre-canberra-reference.jpg"
+    },
+    {
+      "slug": "telstra-tower-black-mountain",
+      "status": "kept",
+      "kind": "landmark"
+    },
+    {
+      "slug": "canberra-metro-lrv-tram",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-SA-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 266127,
+      "filename": "canberra-metro-lrv-tram-reference.jpg"
+    },
+    {
+      "slug": "canberra-metro-station-platform",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC0-1.0",
+      "source": "wikimedia-commons",
+      "bytes": 180580,
+      "filename": "canberra-metro-station-platform-reference.jpg"
+    },
+    {
+      "slug": "commonwealth-avenue-bridge-canberra",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-SA-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 343995,
+      "filename": "commonwealth-avenue-bridge-canberra-reference.jpg"
+    },
+    {
+      "slug": "kings-avenue-bridge-canberra",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-SA-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 497537,
+      "filename": "kings-avenue-bridge-canberra-reference.jpg"
+    },
+    {
+      "slug": "national-carillon-canberra",
+      "status": "kept",
+      "kind": "landmark"
+    },
+    {
+      "slug": "captain-cook-memorial-jet-canberra",
+      "status": "kept",
+      "kind": "landmark"
+    },
+    {
+      "slug": "canberra-garema-place-civic-pavilion",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-SA-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 370408,
+      "filename": "canberra-garema-place-civic-pavilion-reference.jpg"
+    },
+    {
+      "slug": "canberra-griffin-midrise-office-building",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 514274,
+      "filename": "canberra-griffin-midrise-office-building-reference.jpg"
+    },
+    {
+      "slug": "melbourne-convention-exhibition-centre",
+      "status": "kept",
+      "kind": "landmark"
+    },
+    {
+      "slug": "state-library-victoria",
+      "status": "kept",
+      "kind": "landmark"
+    },
+    {
+      "slug": "rmit-swanston-academic-building",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-SA-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 446064,
+      "filename": "rmit-swanston-academic-building-reference.jpg"
+    },
+    {
+      "slug": "parliament-house-victoria",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 342192,
+      "filename": "parliament-house-victoria-reference.jpg"
+    },
+    {
+      "slug": "melbourne-collins-street-heritage-building",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-SA-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 584551,
+      "filename": "melbourne-collins-street-heritage-building-reference.jpg"
+    },
+    {
+      "slug": "unimelb-old-quadrangle",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-SA-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 872120,
+      "filename": "unimelb-old-quadrangle-reference.jpg"
+    },
+    {
+      "slug": "unimelb-melbourne-connect",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-SA-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 464162,
+      "filename": "unimelb-melbourne-connect-reference.jpg"
+    },
+    {
+      "slug": "melbourne-goods-shed-docklands",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-SA-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 297607,
+      "filename": "melbourne-goods-shed-docklands-reference.jpg"
+    },
+    {
+      "slug": "melbourne-southbank-pedestrian-bridge",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 339495,
+      "filename": "melbourne-southbank-pedestrian-bridge-reference.jpg"
+    },
+    {
+      "slug": "icc-sydney-convention-centre",
+      "status": "kept",
+      "kind": "landmark"
+    },
+    {
+      "slug": "circular-quay-ferry-wharf",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 354291,
+      "filename": "circular-quay-ferry-wharf-reference.jpg"
+    },
+    {
+      "slug": "the-rocks-sandstone-heritage-terrace",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-SA-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 646662,
+      "filename": "the-rocks-sandstone-heritage-terrace-reference.jpg"
+    },
+    {
+      "slug": "sydney-central-clocktower-concourse",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-SA-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 293648,
+      "filename": "sydney-central-clocktower-concourse-reference.jpg"
+    },
+    {
+      "slug": "uts-broadway-innovation-podium",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-SA-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 644799,
+      "filename": "uts-broadway-innovation-podium-reference.jpg"
+    },
+    {
+      "slug": "south-eveleigh-locomotive-workshop",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-SA-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 326626,
+      "filename": "south-eveleigh-locomotive-workshop-reference.jpg"
+    },
+    {
+      "slug": "usyd-main-quadrangle",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-SA-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 514856,
+      "filename": "usyd-main-quadrangle-reference.jpg"
+    },
+    {
+      "slug": "unsw-sydney-scientia-pavilion",
+      "status": "miss",
+      "kind": "landmark",
+      "errors": []
+    },
+    {
+      "slug": "brisbane-convention-exhibition-centre",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC0-1.0",
+      "source": "wikimedia-commons",
+      "bytes": 240457,
+      "filename": "brisbane-convention-exhibition-centre-reference.jpg"
+    },
+    {
+      "slug": "south-bank-grand-arbour-brisbane",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC0-1.0",
+      "source": "wikimedia-commons",
+      "bytes": 973569,
+      "filename": "south-bank-grand-arbour-brisbane-reference.jpg"
+    },
+    {
+      "slug": "qut-gardens-point-stem-hub",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC0-1.0",
+      "source": "wikimedia-commons",
+      "bytes": 326624,
+      "filename": "qut-gardens-point-stem-hub-reference.jpg"
+    },
+    {
+      "slug": "brisbane-tc-beirne-startup-precinct",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-SA-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 483732,
+      "filename": "brisbane-tc-beirne-startup-precinct-reference.jpg"
+    },
+    {
+      "slug": "griffith-gold-coast-knowledge-building",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 283043,
+      "filename": "griffith-gold-coast-knowledge-building-reference.jpg"
+    },
+    {
+      "slug": "cairns-convention-centre",
+      "status": "kept",
+      "kind": "landmark"
+    },
+    {
+      "slug": "cairns-reef-fleet-terminal-wharf",
+      "status": "miss",
+      "kind": "landmark",
+      "errors": []
+    },
+    {
+      "slug": "jcu-cairns-tropical-research-hub",
+      "status": "miss",
+      "kind": "landmark",
+      "errors": []
+    },
+    {
+      "slug": "perth-convention-exhibition-centre",
+      "status": "fetched",
+      "kind": "landmark",
+      "spdx_license": "CC-BY-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 355065,
+      "filename": "perth-convention-exhibition-centre-reference.jpg"
+    },
+    {
+      "slug": "elizabeth-quay-footbridge-perth",
+      "status": "kept",
+      "kind": "landmark"
+    },
+    {
+      "slug": "agrotis-infusa",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "papilio-ulysses",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "ornithoptera-euphorion",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC-BY-4.0",
+      "source": "inaturalist",
+      "bytes": 217698,
+      "filename": "ornithoptera-euphorion-reference.jpg"
+    },
+    {
+      "slug": "vanessa-kershawi",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 561590,
+      "filename": "vanessa-kershawi-reference.jpg"
+    },
+    {
+      "slug": "opodiphthera-eucalypti",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC-BY-4.0",
+      "source": "inaturalist",
+      "bytes": 123228,
+      "filename": "opodiphthera-eucalypti-reference.jpg"
+    },
+    {
+      "slug": "endoxyla-cinereus",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 358856,
+      "filename": "endoxyla-cinereus-reference.jpg"
+    },
+    {
+      "slug": "danaus-plexippus",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 753730,
+      "filename": "danaus-plexippus-reference.jpg"
+    },
+    {
+      "slug": "papilio-aegeus",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 716948,
+      "filename": "papilio-aegeus-reference.jpg"
+    },
+    {
+      "slug": "cyclochila-australasiae",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 190356,
+      "filename": "cyclochila-australasiae-reference.jpg"
+    },
+    {
+      "slug": "psaltoda-plaga",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 696692,
+      "filename": "psaltoda-plaga-reference.jpg"
+    },
+    {
+      "slug": "thopha-saccata",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC-BY-4.0",
+      "source": "inaturalist",
+      "bytes": 455653,
+      "filename": "thopha-saccata-reference.jpg"
+    },
+    {
+      "slug": "amegilla-cingulata",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 316045,
+      "filename": "amegilla-cingulata-reference.jpg"
+    },
+    {
+      "slug": "amegilla-bombiformis",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC-BY-4.0",
+      "source": "inaturalist",
+      "bytes": 312011,
+      "filename": "amegilla-bombiformis-reference.jpg"
+    },
+    {
+      "slug": "tetragonula-carbonaria",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 246230,
+      "filename": "tetragonula-carbonaria-reference.jpg"
+    },
+    {
+      "slug": "xylocopa-aruana",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC-BY-SA-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 413553,
+      "filename": "xylocopa-aruana-reference.jpg"
+    },
+    {
+      "slug": "anoplognathus-pallidicollis",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC-BY-4.0",
+      "source": "inaturalist",
+      "bytes": 464039,
+      "filename": "anoplognathus-pallidicollis-reference.jpg"
+    },
+    {
+      "slug": "lamprima-aurata",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 695116,
+      "filename": "lamprima-aurata-reference.jpg"
+    },
+    {
+      "slug": "eupoecila-australasiae",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 741750,
+      "filename": "eupoecila-australasiae-reference.jpg"
+    },
+    {
+      "slug": "myrmecia-gulosa",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC-BY-4.0",
+      "source": "inaturalist",
+      "bytes": 139681,
+      "filename": "myrmecia-gulosa-reference.jpg"
+    },
+    {
+      "slug": "myrmecia-pilosula",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 510012,
+      "filename": "myrmecia-pilosula-reference.jpg"
+    },
+    {
+      "slug": "oecophylla-smaragdina",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 290019,
+      "filename": "oecophylla-smaragdina-reference.jpg"
+    },
+    {
+      "slug": "nasutitermes-triodiae",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC-BY-4.0",
+      "source": "inaturalist",
+      "bytes": 561408,
+      "filename": "nasutitermes-triodiae-reference.jpg"
+    },
+    {
+      "slug": "diplacodes-bipunctata",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 507323,
+      "filename": "diplacodes-bipunctata-reference.jpg"
+    },
+    {
+      "slug": "anax-papuensis",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 556381,
+      "filename": "anax-papuensis-reference.jpg"
+    },
+    {
+      "slug": "austrolestes-annulosus",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 641161,
+      "filename": "austrolestes-annulosus-reference.jpg"
+    },
+    {
+      "slug": "archimantis-latistyla",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC-BY-4.0",
+      "source": "inaturalist",
+      "bytes": 140448,
+      "filename": "archimantis-latistyla-reference.jpg"
+    },
+    {
+      "slug": "caedicia-simplex",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 503581,
+      "filename": "caedicia-simplex-reference.jpg"
+    },
+    {
+      "slug": "austracantha-minax",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 406436,
+      "filename": "austracantha-minax-reference.jpg"
+    },
+    {
+      "slug": "trichonephila-edulis",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 448907,
+      "filename": "trichonephila-edulis-reference.jpg"
+    },
+    {
+      "slug": "maratus-volans",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "cherax-destructor",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "scylla-serrata",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 232926,
+      "filename": "scylla-serrata-reference.jpg"
+    },
+    {
+      "slug": "callocephalon-fimbriatum",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 420800,
+      "filename": "callocephalon-fimbriatum-reference.jpg"
+    },
+    {
+      "slug": "platycercus-elegans",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 229184,
+      "filename": "platycercus-elegans-reference.jpg"
+    },
+    {
+      "slug": "platycercus-eximius",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 338157,
+      "filename": "platycercus-eximius-reference.jpg"
+    },
+    {
+      "slug": "cacatua-galerita",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 267978,
+      "filename": "cacatua-galerita-reference.jpg"
+    },
+    {
+      "slug": "eolophus-roseicapilla",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 274958,
+      "filename": "eolophus-roseicapilla-reference.jpg"
+    },
+    {
+      "slug": "cacatua-leadbeateri",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC-BY-4.0",
+      "source": "inaturalist",
+      "bytes": 133398,
+      "filename": "cacatua-leadbeateri-reference.jpg"
+    },
+    {
+      "slug": "trichoglossus-moluccanus",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 288002,
+      "filename": "trichoglossus-moluccanus-reference.jpg"
+    },
+    {
+      "slug": "alisterus-scapularis",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 121731,
+      "filename": "alisterus-scapularis-reference.jpg"
+    },
+    {
+      "slug": "calyptorhynchus-banksii",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 569224,
+      "filename": "calyptorhynchus-banksii-reference.jpg"
+    },
+    {
+      "slug": "zanda-funerea",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 345569,
+      "filename": "zanda-funerea-reference.jpg"
+    },
+    {
+      "slug": "melopsittacus-undulatus",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 394351,
+      "filename": "melopsittacus-undulatus-reference.jpg"
+    },
+    {
+      "slug": "gymnorhina-tibicen",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 397120,
+      "filename": "gymnorhina-tibicen-reference.jpg"
+    },
+    {
+      "slug": "malurus-cyaneus",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 609229,
+      "filename": "malurus-cyaneus-reference.jpg"
+    },
+    {
+      "slug": "menura-novaehollandiae",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "strepera-graculina",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 211483,
+      "filename": "strepera-graculina-reference.jpg"
+    },
+    {
+      "slug": "rhipidura-leucophrys",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 479901,
+      "filename": "rhipidura-leucophrys-reference.jpg"
+    },
+    {
+      "slug": "grallina-cyanoleuca",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 950992,
+      "filename": "grallina-cyanoleuca-reference.jpg"
+    },
+    {
+      "slug": "eopsaltria-australis",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 174469,
+      "filename": "eopsaltria-australis-reference.jpg"
+    },
+    {
+      "slug": "podargus-strigoides",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 360635,
+      "filename": "podargus-strigoides-reference.jpg"
+    },
+    {
+      "slug": "aquila-audax",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "casuarius-casuarius",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "alectura-lathami",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 692197,
+      "filename": "alectura-lathami-reference.jpg"
+    },
+    {
+      "slug": "ptilinopus-magnificus",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 178069,
+      "filename": "ptilinopus-magnificus-reference.jpg"
+    },
+    {
+      "slug": "cygnus-atratus",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "chenonetta-jubata",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 690136,
+      "filename": "chenonetta-jubata-reference.jpg"
+    },
+    {
+      "slug": "anas-superciliosa",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 154290,
+      "filename": "anas-superciliosa-reference.jpg"
+    },
+    {
+      "slug": "vanellus-miles",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 865444,
+      "filename": "vanellus-miles-reference.jpg"
+    },
+    {
+      "slug": "pelecanus-conspicillatus",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "threskiornis-molucca",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 597169,
+      "filename": "threskiornis-molucca-reference.jpg"
+    },
+    {
+      "slug": "antigone-rubicunda",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC-BY-4.0",
+      "source": "inaturalist",
+      "bytes": 277307,
+      "filename": "antigone-rubicunda-reference.jpg"
+    },
+    {
+      "slug": "platalea-regia",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 143943,
+      "filename": "platalea-regia-reference.jpg"
+    },
+    {
+      "slug": "pandion-cristatus",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 443515,
+      "filename": "pandion-cristatus-reference.jpg"
+    },
+    {
+      "slug": "ceyx-azureus",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 605569,
+      "filename": "ceyx-azureus-reference.jpg"
+    },
+    {
+      "slug": "eudyptula-minor",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 696250,
+      "filename": "eudyptula-minor-reference.jpg"
+    },
+    {
+      "slug": "tachyglossus-aculeatus",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "trichosurus-vulpecula",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 324314,
+      "filename": "trichosurus-vulpecula-reference.jpg"
+    },
+    {
+      "slug": "pseudocheirus-peregrinus",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 244923,
+      "filename": "pseudocheirus-peregrinus-reference.jpg"
+    },
+    {
+      "slug": "petaurus-breviceps",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 229637,
+      "filename": "petaurus-breviceps-reference.jpg"
+    },
+    {
+      "slug": "petauroides-volans",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC-BY-4.0",
+      "source": "inaturalist",
+      "bytes": 108224,
+      "filename": "petauroides-volans-reference.jpg"
+    },
+    {
+      "slug": "dasyurus-maculatus",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 254824,
+      "filename": "dasyurus-maculatus-reference.jpg"
+    },
+    {
+      "slug": "antechinus-agilis",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC-BY-4.0",
+      "source": "inaturalist",
+      "bytes": 254001,
+      "filename": "antechinus-agilis-reference.jpg"
+    },
+    {
+      "slug": "perameles-nasuta",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 81264,
+      "filename": "perameles-nasuta-reference.jpg"
+    },
+    {
+      "slug": "hydromys-chrysogaster",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 117487,
+      "filename": "hydromys-chrysogaster-reference.jpg"
+    },
+    {
+      "slug": "pteropus-poliocephalus",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 235708,
+      "filename": "pteropus-poliocephalus-reference.jpg"
+    },
+    {
+      "slug": "pteropus-conspicillatus",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 76578,
+      "filename": "pteropus-conspicillatus-reference.jpg"
+    },
+    {
+      "slug": "notamacropus-rufogriseus",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "osphranter-rufus",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "dendrolagus-lumholtzi",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 396447,
+      "filename": "dendrolagus-lumholtzi-reference.jpg"
+    },
+    {
+      "slug": "thylogale-thetis",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 851173,
+      "filename": "thylogale-thetis-reference.png"
+    },
+    {
+      "slug": "setonix-brachyurus",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "notamacropus-irma",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 579419,
+      "filename": "notamacropus-irma-reference.jpg"
+    },
+    {
+      "slug": "chalinolobus-gouldii",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 510125,
+      "filename": "chalinolobus-gouldii-reference.jpg"
+    },
+    {
+      "slug": "canis-dingo",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 359390,
+      "filename": "canis-dingo-reference.jpg"
+    },
+    {
+      "slug": "eubalaena-australis",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 673320,
+      "filename": "eubalaena-australis-reference.jpg"
+    },
+    {
+      "slug": "megaptera-novaeangliae",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 89468,
+      "filename": "megaptera-novaeangliae-reference.jpg"
+    },
+    {
+      "slug": "tursiops-aduncus",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 603830,
+      "filename": "tursiops-aduncus-reference.jpg"
+    },
+    {
+      "slug": "intellagama-lesueurii",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 846012,
+      "filename": "intellagama-lesueurii-reference.jpg"
+    },
+    {
+      "slug": "tiliqua-scincoides",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 264302,
+      "filename": "tiliqua-scincoides-reference.jpg"
+    },
+    {
+      "slug": "tiliqua-rugosa",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 795010,
+      "filename": "tiliqua-rugosa-reference.jpg"
+    },
+    {
+      "slug": "egernia-cunninghami",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 670690,
+      "filename": "egernia-cunninghami-reference.jpg"
+    },
+    {
+      "slug": "lophosaurus-boydii",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 285946,
+      "filename": "lophosaurus-boydii-reference.jpg"
+    },
+    {
+      "slug": "chlamydosaurus-kingii",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "morelia-spilota",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "pseudechis-porphyriacus",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 967003,
+      "filename": "pseudechis-porphyriacus-reference.jpg"
+    },
+    {
+      "slug": "crocodylus-porosus",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "chelonia-mydas",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "chelodina-longicollis",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 734114,
+      "filename": "chelodina-longicollis-reference.jpg"
+    },
+    {
+      "slug": "pseudophryne-corroboree",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "ranoidea-caerulea",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 431136,
+      "filename": "ranoidea-caerulea-reference.jpg"
+    },
+    {
+      "slug": "limnodynastes-dumerilii",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC-BY-4.0",
+      "source": "inaturalist",
+      "bytes": 549055,
+      "filename": "limnodynastes-dumerilii-reference.jpg"
+    },
+    {
+      "slug": "litoria-peronii",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 308668,
+      "filename": "litoria-peronii-reference.jpg"
+    },
+    {
+      "slug": "limnodynastes-peronii",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 27655,
+      "filename": "limnodynastes-peronii-reference.jpg"
+    },
+    {
+      "slug": "maccullochella-peelii",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 625472,
+      "filename": "maccullochella-peelii-reference.jpg"
+    },
+    {
+      "slug": "macquaria-australasica",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC-BY-SA-4.0",
+      "source": "wikimedia-commons",
+      "bytes": 230126,
+      "filename": "macquaria-australasica-reference.jpg"
+    },
+    {
+      "slug": "lates-calcarifer",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC-BY-4.0",
+      "source": "inaturalist",
+      "bytes": 221535,
+      "filename": "lates-calcarifer-reference.jpg"
+    },
+    {
+      "slug": "neoceratodus-forsteri",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC-BY-4.0",
+      "source": "inaturalist",
+      "bytes": 260511,
+      "filename": "neoceratodus-forsteri-reference.jpg"
+    },
+    {
+      "slug": "eucalyptus-mannifera",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 655055,
+      "filename": "eucalyptus-mannifera-reference.jpg"
+    },
+    {
+      "slug": "eucalyptus-rossii",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 616218,
+      "filename": "eucalyptus-rossii-reference.jpg"
+    },
+    {
+      "slug": "eucalyptus-pauciflora",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 530099,
+      "filename": "eucalyptus-pauciflora-reference.jpg"
+    },
+    {
+      "slug": "eucalyptus-blakelyi",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 814039,
+      "filename": "eucalyptus-blakelyi-reference.jpg"
+    },
+    {
+      "slug": "eucalyptus-viminalis",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 829435,
+      "filename": "eucalyptus-viminalis-reference.jpg"
+    },
+    {
+      "slug": "corymbia-maculata",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC-BY-4.0",
+      "source": "inaturalist",
+      "bytes": 564286,
+      "filename": "corymbia-maculata-reference.jpg"
+    },
+    {
+      "slug": "angophora-costata",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 411560,
+      "filename": "angophora-costata-reference.jpg"
+    },
+    {
+      "slug": "eucalyptus-diversicolor",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC-BY-4.0",
+      "source": "inaturalist",
+      "bytes": 453948,
+      "filename": "eucalyptus-diversicolor-reference.jpg"
+    },
+    {
+      "slug": "casuarina-cunninghamiana",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 292242,
+      "filename": "casuarina-cunninghamiana-reference.jpg"
+    },
+    {
+      "slug": "acacia-dealbata",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC-BY-4.0",
+      "source": "inaturalist",
+      "bytes": 859705,
+      "filename": "acacia-dealbata-reference.jpg"
+    },
+    {
+      "slug": "brachychiton-populneus",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 766753,
+      "filename": "brachychiton-populneus-reference.jpg"
+    },
+    {
+      "slug": "araucaria-cunninghamii",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 357910,
+      "filename": "araucaria-cunninghamii-reference.jpg"
+    },
+    {
+      "slug": "nothofagus-moorei",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 296972,
+      "filename": "nothofagus-moorei-reference.jpg"
+    },
+    {
+      "slug": "ficus-macrophylla",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 197361,
+      "filename": "ficus-macrophylla-reference.jpg"
+    },
+    {
+      "slug": "ficus-virens",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 522321,
+      "filename": "ficus-virens-reference.jpg"
+    },
+    {
+      "slug": "melaleuca-quinquenervia",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 190304,
+      "filename": "melaleuca-quinquenervia-reference.jpg"
+    },
+    {
+      "slug": "licuala-ramsayi",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "archontophoenix-cunninghamiana",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 1049014,
+      "filename": "archontophoenix-cunninghamiana-reference.jpg"
+    },
+    {
+      "slug": "pandanus-tectorius",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 1338524,
+      "filename": "pandanus-tectorius-reference.jpg"
+    },
+    {
+      "slug": "rhizophora-stylosa",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 332007,
+      "filename": "rhizophora-stylosa-reference.jpg"
+    },
+    {
+      "slug": "wahlenbergia-gloriosa",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "telopea-speciosissima",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "swainsona-formosa",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "nuytsia-floribunda",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC-BY-4.0",
+      "source": "inaturalist",
+      "bytes": 1087209,
+      "filename": "nuytsia-floribunda-reference.jpg"
+    },
+    {
+      "slug": "doryanthes-excelsa",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 560335,
+      "filename": "doryanthes-excelsa-reference.jpg"
+    },
+    {
+      "slug": "pterostylis-nutans",
+      "status": "fetched",
+      "kind": "taxon",
+      "spdx_license": "CC0-1.0",
+      "source": "inaturalist",
+      "bytes": 459611,
+      "filename": "pterostylis-nutans-reference.jpg"
+    },
+    {
+      "slug": "omphalotus-nidiformis",
+      "status": "kept",
+      "kind": "taxon"
+    },
+    {
+      "slug": "mycena-interrupta",
+      "status": "kept",
+      "kind": "taxon"
+    }
+  ]
+}

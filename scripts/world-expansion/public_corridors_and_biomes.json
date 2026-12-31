@@ -1,0 +1,339 @@
+{
+  "schema": "webizen.public-corridors-and-biomes/v1",
+  "revision": 2,
+  "packet": "TW-00",
+  "note": "Public route names, public institutions, and biome pairings only. No residential coordinates, no proprietary place identifiers, and no personal location export.",
+  "historical_epoch_clock": {
+    "id": "HistoricalEpochClock",
+    "valid_from_year": 2013,
+    "valid_to_year": 2026,
+    "tick": "calendar_year",
+    "description": "World-expansion clock for public roads, public campuses, showgrounds, and civic buildings already in public use across 2013-2026. It does not encode a private address book.",
+    "public_anchors": [
+      {
+        "id": "anchor-parliament-house-canberra",
+        "kind": "public_institution",
+        "name": "Australian Parliament House, Canberra",
+        "reading": "civic",
+        "requirement": "REQ-CIVICS-001",
+        "valid_from_year": 2013,
+        "valid_to_year": 2026
+      },
+      {
+        "id": "anchor-old-parliament-house",
+        "kind": "public_institution",
+        "name": "Old Parliament House / Museum of Australian Democracy",
+        "reading": "civic",
+        "requirement": "REQ-CIVICS-001",
+        "valid_from_year": 2013,
+        "valid_to_year": 2026
+      },
+      {
+        "id": "anchor-reconciliation-place",
+        "kind": "public_promenade",
+        "name": "Reconciliation Place, Parliamentary Zone",
+        "reading": "civics",
+        "requirement": "REQ-CIVICS-001",
+        "valid_from_year": 2013,
+        "valid_to_year": 2026
+      },
+      {
+        "id": "anchor-national-convention-centre",
+        "kind": "public_convention_centre",
+        "name": "National Convention Centre Canberra",
+        "valid_from_year": 2013,
+        "valid_to_year": 2026
+      },
+      {
+        "id": "anchor-lake-burley-griffin",
+        "kind": "public_water",
+        "name": "Lake Burley Griffin",
+        "biome_id": "canberra-basin-temperate-woodland",
+        "valid_from_year": 2013,
+        "valid_to_year": 2026
+      },
+      {
+        "id": "anchor-daintree-ferry",
+        "kind": "public_crossing",
+        "name": "Daintree cable ferry, public river crossing",
+        "biome_id": "fnq-daintree-wet-tropics",
+        "valid_from_year": 2013,
+        "valid_to_year": 2026
+      },
+      {
+        "id": "anchor-showground-trusts",
+        "kind": "public_showground_class",
+        "name": "Regional showground trusts and public ovals",
+        "reading": "civics",
+        "requirement": "REQ-CIVICS-001",
+        "valid_from_year": 2013,
+        "valid_to_year": 2026
+      }
+    ]
+  },
+  "biomes": [
+    {
+      "id": "canberra-basin-temperate-woodland",
+      "name": "Canberra basin temperate grassy woodland",
+      "terrain_slug": "canberra-basin-terrain",
+      "water_slug": "lake-burley-griffin-water",
+      "domain": "biosphere",
+      "public_character": "Tablelands woodland and a public lake basin. Natural terrain and water stay in eco-intent; roads that cross them stay in poiesis.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026}
+    },
+    {
+      "id": "snowy-high-country-alpine",
+      "name": "Snowy Mountains high country",
+      "terrain_slug": "snowy-high-country-terrain",
+      "water_slug": "alpine-boulder-river",
+      "domain": "biosphere",
+      "public_character": "Alpine woodland, boulder river, and seasonal snow. Public highway crossings are separate corridor models.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026}
+    },
+    {
+      "id": "fnq-daintree-wet-tropics",
+      "name": "Far North Queensland Daintree and coral coast",
+      "terrain_slug": "fnq-daintree-coral-terrain",
+      "water_slug": "coral-sea-lagoon-estuary",
+      "domain": "biosphere",
+      "public_character": "Wet-tropics rainforest, reef-flat, and lagoon estuary. The public ferry and lookout are manufactured models, not baked into the terrain.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026}
+    },
+    {
+      "id": "seq-noosa-wallum",
+      "name": "South East Queensland Noosa wallum",
+      "terrain_slug": "seq-noosa-wallum-terrain",
+      "water_slug": "subtropical-tidal-estuary",
+      "domain": "biosphere",
+      "public_character": "Wallum heath, sand, and a subtropical tidal estuary beside public beach and motorway corridors.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026}
+    },
+    {
+      "id": "northern-rivers-caldera",
+      "name": "Northern Rivers volcanic caldera",
+      "terrain_slug": "northern-rivers-caldera-terrain",
+      "water_slug": "wilsons-brunswick-river",
+      "domain": "biosphere",
+      "public_character": "Subtropical caldera forest and the Wilsons and Brunswick river system. Town showgrounds are separate poiesis models.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026}
+    },
+    {
+      "id": "sydney-sandstone-harbour-coast",
+      "name": "Sydney sandstone harbour coast",
+      "terrain_slug": "sandstone-harbour-coast-terrain",
+      "water_slug": "harbour-tasman-swell",
+      "domain": "biosphere",
+      "public_character": "Hawkesbury sandstone shore and Tasman swell. Wharves and public buildings are manufactured models with planting sockets, not baked flora.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026}
+    },
+    {
+      "id": "nullarbor-bunda-karri-coast",
+      "name": "Nullarbor, Bunda Cliffs, and Karri coast",
+      "terrain_slug": "nullarbor-bunda-karri-terrain",
+      "water_slug": "southern-ocean-cliff-surf",
+      "domain": "biosphere",
+      "public_character": "Arid plain, limestone cliff, and tall karri forest, paired with Southern Ocean cliff surf. Each highway that crosses them is its own poiesis corridor.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026}
+    }
+  ],
+  "highways": [
+    {
+      "slug": "corridor-northbourne-commonwealth-axis",
+      "route_name": "Northbourne Avenue and Commonwealth Avenue axis",
+      "route_number": "urban-axis",
+      "biome_id": "canberra-basin-temperate-woodland",
+      "carriageway": "urban_public_avenue",
+      "public_character": "Canberra's public parliamentary approach. No private address is stored.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026, "note": "Public avenue and light-rail median era."}
+    },
+    {
+      "slug": "corridor-barton-highway-a25",
+      "route_name": "Barton Highway",
+      "route_number": "A25",
+      "biome_id": "canberra-basin-temperate-woodland",
+      "carriageway": "rural_public_highway",
+      "public_character": "Public highway between the Federal Highway corridor and Yass.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026, "note": "Duplication works discussed publicly through this epoch; the model is the public carriageway."}
+    },
+    {
+      "slug": "corridor-federal-highway-m23",
+      "route_name": "Federal Highway",
+      "route_number": "M23",
+      "biome_id": "canberra-basin-temperate-woodland",
+      "carriageway": "divided_public_highway",
+      "public_character": "Public motorway past the Lake George escarpment.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026, "note": "Divided motorway already in public use."}
+    },
+    {
+      "slug": "corridor-kings-highway-b52",
+      "route_name": "Kings Highway",
+      "route_number": "B52",
+      "biome_id": "canberra-basin-temperate-woodland",
+      "carriageway": "escarpment_public_highway",
+      "public_character": "Public highway over the Clyde Mountain escarpment toward the coast.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026, "note": "Public guardrail and curve improvements."}
+    },
+    {
+      "slug": "corridor-monaro-highway-b23",
+      "route_name": "Monaro Highway",
+      "route_number": "B23",
+      "biome_id": "snowy-high-country-alpine",
+      "carriageway": "tablelands_public_highway",
+      "public_character": "Public highway south from Canberra across the Monaro.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026, "note": "Public duplication on the northern approach."}
+    },
+    {
+      "slug": "corridor-snowy-mountains-highway-b72",
+      "route_name": "Snowy Mountains Highway",
+      "route_number": "B72",
+      "biome_id": "snowy-high-country-alpine",
+      "carriageway": "alpine_public_highway",
+      "public_character": "Public high-country highway, including the Talbingo grade.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026, "note": "Seasonal public highway; snow is a terrain mask, not a private site."}
+    },
+    {
+      "slug": "corridor-hume-highway-m31",
+      "route_name": "Hume Highway",
+      "route_number": "M31",
+      "biome_id": "canberra-basin-temperate-woodland",
+      "carriageway": "divided_public_motorway",
+      "public_character": "Public intercapital motorway.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026, "note": "Fully duplicated public motorway through this epoch."}
+    },
+    {
+      "slug": "corridor-olympic-highway-a41",
+      "route_name": "Olympic Highway",
+      "route_number": "A41",
+      "biome_id": "canberra-basin-temperate-woodland",
+      "carriageway": "inland_public_highway",
+      "public_character": "Public inland highway through the south-west slopes.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026, "note": "Public two-lane highway with overtaking lanes."}
+    },
+    {
+      "slug": "corridor-sturt-highway-a20",
+      "route_name": "Sturt Highway",
+      "route_number": "A20",
+      "biome_id": "canberra-basin-temperate-woodland",
+      "carriageway": "riverina_public_highway",
+      "public_character": "Public highway across the Riverina.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026, "note": "Public highway, floodway gauges as road furniture."}
+    },
+    {
+      "slug": "corridor-princes-highway-south-a1",
+      "route_name": "Princes Highway (south)",
+      "route_number": "A1",
+      "biome_id": "sydney-sandstone-harbour-coast",
+      "carriageway": "coastal_public_highway",
+      "public_character": "Public south-coast highway.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026, "note": "Public duplication and bypass works along the coast."}
+    },
+    {
+      "slug": "corridor-maroondah-high-country-b300",
+      "route_name": "Maroondah Highway",
+      "route_number": "B300",
+      "biome_id": "snowy-high-country-alpine",
+      "carriageway": "high_country_public_highway",
+      "public_character": "Public highway into the Victorian high country.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026, "note": "Public tourist and freight highway."}
+    },
+    {
+      "slug": "corridor-great-ocean-road-b100",
+      "route_name": "Great Ocean Road",
+      "route_number": "B100",
+      "biome_id": "nullarbor-bunda-karri-coast",
+      "carriageway": "cliff_public_tourist_road",
+      "public_character": "Public coastal road cut into the cliff.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026, "note": "Public scenic road with cliff retaining walls."}
+    },
+    {
+      "slug": "corridor-newell-highway-a39",
+      "route_name": "Newell Highway",
+      "route_number": "A39",
+      "biome_id": "canberra-basin-temperate-woodland",
+      "carriageway": "inland_public_highway",
+      "public_character": "Public inland highway across red-soil plains.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026, "note": "Public floodways and overtaking lanes."}
+    },
+    {
+      "slug": "corridor-gwydir-highway-b76",
+      "route_name": "Gwydir Highway",
+      "route_number": "B76",
+      "biome_id": "northern-rivers-caldera",
+      "carriageway": "escarpment_public_highway",
+      "public_character": "Public highway across the Gibraltar Range.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026, "note": "Public rock-cut grade."}
+    },
+    {
+      "slug": "corridor-bruxner-highway-b60",
+      "route_name": "Bruxner Highway",
+      "route_number": "B60",
+      "biome_id": "northern-rivers-caldera",
+      "carriageway": "ridge_public_highway",
+      "public_character": "Public Northern Rivers ridge-and-valley highway.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026, "note": "Public highway between the tablelands and the coast."}
+    },
+    {
+      "slug": "corridor-new-england-highway-a15",
+      "route_name": "New England Highway",
+      "route_number": "A15",
+      "biome_id": "northern-rivers-caldera",
+      "carriageway": "tablelands_public_highway",
+      "public_character": "Public tablelands crest highway.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026, "note": "Public highway with town bypasses."}
+    },
+    {
+      "slug": "corridor-pacific-highway-m1",
+      "route_name": "Pacific Highway",
+      "route_number": "M1",
+      "biome_id": "sydney-sandstone-harbour-coast",
+      "carriageway": "divided_coastal_motorway",
+      "public_character": "Public divided coastal motorway.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026, "note": "Public duplication and viaduct program through this epoch."}
+    },
+    {
+      "slug": "corridor-sunshine-motorway-mary-valley",
+      "route_name": "Sunshine Motorway and Mary Valley road",
+      "route_number": "M1-link",
+      "biome_id": "seq-noosa-wallum",
+      "carriageway": "hinterland_public_road",
+      "public_character": "Public motorway and scenic hinterland road.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026, "note": "Public motorway beside wallum and hinterland."}
+    },
+    {
+      "slug": "corridor-bruce-highway-north-a1",
+      "route_name": "Bruce Highway (north)",
+      "route_number": "A1",
+      "biome_id": "seq-noosa-wallum",
+      "carriageway": "tropical_public_highway",
+      "public_character": "Public tropical highway across cane plains and creek bridges.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026, "note": "Public widening and flood-bridge program."}
+    },
+    {
+      "slug": "corridor-captain-cook-highway-fnq",
+      "route_name": "Captain Cook Highway",
+      "route_number": "state-fnq",
+      "biome_id": "fnq-daintree-wet-tropics",
+      "carriageway": "coastal_cliff_public_highway",
+      "public_character": "Public FNQ highway between Cairns and Mossman, including the Rex Lookout bay.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026, "note": "Public cliff road and lookout."}
+    },
+    {
+      "slug": "corridor-eyre-highway-nullarbor-a1",
+      "route_name": "Eyre Highway",
+      "route_number": "A1",
+      "biome_id": "nullarbor-bunda-karri-coast",
+      "carriageway": "nullarbor_public_highway",
+      "public_character": "Public highway across the Nullarbor, including the 90 Mile Straight and Bunda Cliffs turnout.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026, "note": "Public sealed highway and cliff lookouts."}
+    },
+    {
+      "slug": "corridor-sw-wa-karri-coast-highway",
+      "route_name": "South-west Western Australia Karri coast highway",
+      "route_number": "state-wa",
+      "biome_id": "nullarbor-bunda-karri-coast",
+      "carriageway": "forest_public_highway",
+      "public_character": "Public highway through karri forest toward the south-west coast.",
+      "historical_epoch": {"valid_from_year": 2013, "valid_to_year": 2026, "note": "Public forest avenue. Trees are eco-intent sockets, not baked meshes."}
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Mycena interrupta",
+  "slug": "mycena-interrupta",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "Haydenrjones \u2014 The fruiting body of Mycena interrupta. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:Mycena_interrupta_NZ.jpg",
+  "creator": "Haydenrjones",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Mycena_interrupta_NZ.jpg",
+  "sha256": "46f114ac194ae46d4e38b2d6d07e26aa4b589112c31e08187b854d6c1f150613",
+  "files": [
+    {
+      "filename": "mycena-interrupta-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "Haydenrjones \u2014 The fruiting body of Mycena interrupta. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:Mycena_interrupta_NZ.jpg",
+      "creator": "Haydenrjones",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Mycena_interrupta_NZ.jpg",
+      "sha256": "46f114ac194ae46d4e38b2d6d07e26aa4b589112c31e08187b854d6c1f150613",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 112779
+    }
+  ]
+}

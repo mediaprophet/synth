@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "chlamydosaurus-kingii",
+  "scientific_name": "Chlamydosaurus kingii",
+  "vernacular_en": "Frilled-neck lizard",
+  "kingdom": "Animalia",
+  "packet": "TW-24",
+  "dimensions_si": {
+    "total_length_m": 0.75,
+    "snout_vent_m": 0.25,
+    "adult_mass_kg": 0.5,
+    "primary_extent_m": 0.75
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Cogger, H. Reptiles and Amphibians of Australia. Adult typical total length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Chlamydosaurus%20kingii",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Chlamydosaurus%20kingii"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Chlamydosaurus kingii",
+      "authorship": "Gray, 1825",
+      "rank": "species",
+      "family": "Agamidae",
+      "order": "Squamata",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/cf4d1031-ef95-4169-ab25-906222929864",
+      "vernacular": "Frilled Lizard"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

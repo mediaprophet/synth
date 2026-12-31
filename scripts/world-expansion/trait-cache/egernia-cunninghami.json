@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "egernia-cunninghami",
+  "scientific_name": "Egernia cunninghami",
+  "vernacular_en": "Cunningham's skink",
+  "kingdom": "Animalia",
+  "packet": "TW-24",
+  "dimensions_si": {
+    "total_length_m": 0.35,
+    "snout_vent_m": 0.2,
+    "adult_mass_kg": 0.25,
+    "primary_extent_m": 0.35
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Cogger, H. Reptiles and Amphibians of Australia. Adult typical total length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Egernia%20cunninghami",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Egernia%20cunninghami"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Egernia cunninghami",
+      "authorship": "(Gray, 1832)",
+      "rank": "species",
+      "family": "Scincidae",
+      "order": "Squamata",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/68e5b4ce-706c-4b0d-bcbb-a992e2d03642",
+      "vernacular": "Cunningham's Skink"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

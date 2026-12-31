@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "lophosaurus-boydii",
+  "scientific_name": "Lophosaurus boydii",
+  "vernacular_en": "Boyd's forest dragon",
+  "kingdom": "Animalia",
+  "packet": "TW-24",
+  "dimensions_si": {
+    "total_length_m": 0.45,
+    "snout_vent_m": 0.15,
+    "adult_mass_kg": 0.15,
+    "primary_extent_m": 0.45
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Cogger, H. Reptiles and Amphibians of Australia. Adult typical total length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Lophosaurus%20boydii",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Lophosaurus%20boydii"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Lophosaurus boydii",
+      "authorship": "(Macleay, 1884)",
+      "rank": "species",
+      "family": "Agamidae",
+      "order": "Squamata",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/50a9414d-8ea1-4a02-af1a-bbef4d09b098",
+      "vernacular": "Boyd's Forest Dragon"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

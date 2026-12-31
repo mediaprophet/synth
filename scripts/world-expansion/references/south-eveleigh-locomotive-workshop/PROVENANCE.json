@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Eveleigh Locomotive Workshop",
+  "slug": "south-eveleigh-locomotive-workshop",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "South Eveleigh \u2014 South Eveleigh Locomotive Workshops. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:South_Eveleigh_Locomotive_Workshops.jpg",
+  "creator": "South Eveleigh",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:South_Eveleigh_Locomotive_Workshops.jpg",
+  "sha256": "e9f412217cfe1769eb79978cbde78cb74642401f4111fe28f0a37b466a96d270",
+  "files": [
+    {
+      "filename": "south-eveleigh-locomotive-workshop-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "South Eveleigh \u2014 South Eveleigh Locomotive Workshops. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:South_Eveleigh_Locomotive_Workshops.jpg",
+      "creator": "South Eveleigh",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:South_Eveleigh_Locomotive_Workshops.jpg",
+      "sha256": "e9f412217cfe1769eb79978cbde78cb74642401f4111fe28f0a37b466a96d270",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 326626
+    }
+  ]
+}

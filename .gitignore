@@ -10,7 +10,7 @@
 *.exe
 *.dll
 .env
-/production/webizen-swarm/
+/production/
 **/.synth/secrets.json
 **/.synth/secrets.*.json
 **/.synth/*.key
@@ -20,3 +20,6 @@
 **/.synth/gpu-config.json
 **/.synth/operator-events.jsonl
 **/.synth/inbox/
+
+# Large local bundle archives (>50 MiB) — keep out of git history
+/scripts/world-expansion/bundles/*.zip

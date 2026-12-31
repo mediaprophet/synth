@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Austrolestes annulosus (Blue ringtail damselfly)",
+  "slug": "austrolestes-annulosus",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Cowirrie \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/39233129",
+  "creator": "Cowirrie",
+  "origin_uri": "https://www.inaturalist.org/observations/39233129",
+  "sha256": "9e3cbaaebff5cfc411171af6ed81f72954ca055694ac5e592508f97fa2e25f1a",
+  "files": [
+    {
+      "filename": "austrolestes-annulosus-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Cowirrie \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/39233129",
+      "creator": "Cowirrie",
+      "origin_uri": "https://www.inaturalist.org/observations/39233129",
+      "sha256": "9e3cbaaebff5cfc411171af6ed81f72954ca055694ac5e592508f97fa2e25f1a",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 641161
+    }
+  ]
+}

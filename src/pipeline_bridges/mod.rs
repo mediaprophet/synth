@@ -422,6 +422,28 @@ fn map_tool_error(tool: &str, msg: String) -> ToolError {
     ToolError::new(code, msg)
 }
 
+pub fn is_pipeline_mcp_tool(name: &str) -> bool {
+    matches!(
+        name,
+        "synth_qprod"
+            | "synth.qprod"
+            | "synth_cook_dag"
+            | "synth.cook.dag"
+            | "synth_upgrade_assets"
+            | "synth.upgrade.assets"
+            | "synth_build_cotter_watercourse"
+            | "synth.build.cotter.watercourse"
+            | "synth_burst_offload"
+            | "synth.burst.offload"
+            | "synth_h6_master_export"
+            | "synth.h6.master.export"
+            | "synth_hero_materials"
+            | "synth.hero.materials"
+            | "synth_auto_realism"
+            | "synth.auto.realism"
+    )
+}
+
 pub fn dispatch_pipeline_mcp(name: &str, args: Value) -> Option<Result<Value, ToolError>> {
     let normalized = name.replace('.', "_");
     let (tool_key, res) = match normalized.as_str() {

@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Southbank footbridge Melbourne",
+  "slug": "melbourne-southbank-pedestrian-bridge",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "Karel Stipek Austria \u2014 Footbridge in Melbourne on the Southbank of Yarra River in Victoria in Australia. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:151024_B_2147.CR2.jpg",
+  "creator": "Karel Stipek Austria",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:151024_B_2147.CR2.jpg",
+  "sha256": "0eed4b828760fb7ef42f878aa6d49969b323210939925fe71a1b0158f6b45222",
+  "files": [
+    {
+      "filename": "melbourne-southbank-pedestrian-bridge-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "Karel Stipek Austria \u2014 Footbridge in Melbourne on the Southbank of Yarra River in Victoria in Australia. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:151024_B_2147.CR2.jpg",
+      "creator": "Karel Stipek Austria",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:151024_B_2147.CR2.jpg",
+      "sha256": "0eed4b828760fb7ef42f878aa6d49969b323210939925fe71a1b0158f6b45222",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 339495
+    }
+  ]
+}

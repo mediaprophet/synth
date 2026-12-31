@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Thopha saccata (Double drummer cicada)",
+  "slug": "thopha-saccata",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "Scott W. Gavins \u2014 (c) Scott W. Gavins, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/256575303",
+  "creator": "Scott W. Gavins",
+  "origin_uri": "https://www.inaturalist.org/observations/256575303",
+  "sha256": "21b408abd5d504a78fa5e293a7a1fd127c9cac4d44f9ba3f29ef419f02d85b2a",
+  "files": [
+    {
+      "filename": "thopha-saccata-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "Scott W. Gavins \u2014 (c) Scott W. Gavins, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/256575303",
+      "creator": "Scott W. Gavins",
+      "origin_uri": "https://www.inaturalist.org/observations/256575303",
+      "sha256": "21b408abd5d504a78fa5e293a7a1fd127c9cac4d44f9ba3f29ef419f02d85b2a",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 455653
+    }
+  ]
+}

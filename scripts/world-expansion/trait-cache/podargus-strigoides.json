@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "podargus-strigoides",
+  "scientific_name": "Podargus strigoides",
+  "vernacular_en": "Tawny frogmouth",
+  "kingdom": "Animalia",
+  "packet": "TW-20",
+  "dimensions_si": {
+    "adult_body_length_m": 0.42,
+    "wingspan_m": 0.75,
+    "adult_mass_kg": 0.35,
+    "primary_extent_m": 0.42
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Pizzey, G. and Knight, F. The Field Guide to the Birds of Australia; Menkhorst, P. et al. The Australian Bird Guide. Adult typical length, wingspan, and mass. Concordant with AVONET morphometric class, not a raw AVONET row download.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Podargus%20strigoides",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Podargus%20strigoides"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Podargus strigoides",
+      "authorship": "(Latham, 1801)",
+      "rank": "species",
+      "family": "Podargidae",
+      "order": "Caprimulgiformes",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/8bec5cc6-ac31-4d23-9df3-856034968af9",
+      "vernacular": "Tawny Frogmouth"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

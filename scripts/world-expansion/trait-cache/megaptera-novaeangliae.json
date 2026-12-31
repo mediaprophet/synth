@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "megaptera-novaeangliae",
+  "scientific_name": "Megaptera novaeangliae",
+  "vernacular_en": "Humpback whale",
+  "kingdom": "Animalia",
+  "packet": "TW-23",
+  "dimensions_si": {
+    "adult_body_length_m": 14.5,
+    "adult_body_length_m_range": [
+      12.0,
+      16.0
+    ],
+    "adult_mass_kg": 30000.0,
+    "primary_extent_m": 14.5
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Menkhorst, P. and Knight, F. Field Guide to Mammals of Australia; Bannister, Kemper and Warneke cetacean accounts. Adult typical length and mass, not a record individual.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Megaptera%20novaeangliae",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Megaptera%20novaeangliae"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Megaptera novaeangliae",
+      "authorship": "(Borowski, 1781)",
+      "rank": "species",
+      "family": "Balaenopteridae",
+      "order": "Artiodactyla",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/5295f399-684a-47b9-95b8-ebc35119e338",
+      "vernacular": "Humpback Whale"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

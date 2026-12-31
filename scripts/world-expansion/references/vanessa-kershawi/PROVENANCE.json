@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Vanessa kershawi (Australian painted lady)",
+  "slug": "vanessa-kershawi",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Joshua S. Martin \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/215237917",
+  "creator": "Joshua S. Martin",
+  "origin_uri": "https://www.inaturalist.org/observations/215237917",
+  "sha256": "05c9efd5a8148cdede43ccd8edf5817a053d1d6a4addf02d04531c001e26946f",
+  "files": [
+    {
+      "filename": "vanessa-kershawi-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Joshua S. Martin \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/215237917",
+      "creator": "Joshua S. Martin",
+      "origin_uri": "https://www.inaturalist.org/observations/215237917",
+      "sha256": "05c9efd5a8148cdede43ccd8edf5817a053d1d6a4addf02d04531c001e26946f",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 561590
+    }
+  ]
+}

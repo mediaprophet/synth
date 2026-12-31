@@ -1,0 +1,869 @@
+{
+  "schema": "webizen.colab-argument-staging-receipt/v1",
+  "launched": false,
+  "packet": "TP-07",
+  "queue_schema": "webizen.colab-enrichment-queue/v3",
+  "mesh_written": 93,
+  "mesh_failed": 0,
+  "bundles": [
+    {
+      "queue_id": "tw28-national-vault-made-world",
+      "status": "kept",
+      "members": 346,
+      "bytes": 60232633,
+      "sha256": "d5ca815efd1fbf6f04755b8edad6f7af854dc46f8908e8752fe01966b493b87c"
+    },
+    {
+      "status": "written",
+      "members": 453,
+      "bytes": 104349155,
+      "sha256": "c8afca7c445ee70724bd77f5d8d094d21dd37b4596a5609dc659262e4869f320",
+      "queue_id": "tw28-national-vault-biosphere"
+    }
+  ],
+  "path_check": {
+    "checked": 602,
+    "missing": 0,
+    "missing_paths": []
+  },
+  "mesh_failures": [],
+  "meshes": [
+    {
+      "slug": "peugeot-306-cabriolet-red",
+      "status": "written",
+      "vertices": 9544,
+      "triangles": 18784,
+      "bytes": 598363,
+      "sha256": "9751f0c7b196625fa2102ee369a29886de84e3c1d1d94c89071fd92fa538ec5d",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\peugeot-306-cabriolet-red\\peugeot-306-cabriolet-red.obj"
+    },
+    {
+      "slug": "subaru-liberty-wagon-1996-white",
+      "status": "written",
+      "vertices": 9416,
+      "triangles": 18476,
+      "bytes": 589070,
+      "sha256": "f7bf38cf964c7928efb9073ce4d401bf0321e011e175906f24daa81968d39391",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\subaru-liberty-wagon-1996-white\\subaru-liberty-wagon-1996-white.obj"
+    },
+    {
+      "slug": "volvo-xc70-2006-grey",
+      "status": "written",
+      "vertices": 8166,
+      "triangles": 16000,
+      "bytes": 509992,
+      "sha256": "2d501a45e0d11e75bad748771c6548df010b5b3d89b02f09640a7dfd40fef9aa",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\volvo-xc70-2006-grey\\volvo-xc70-2006-grey.obj"
+    },
+    {
+      "slug": "audi-a4-avant-2009-silver",
+      "status": "written",
+      "vertices": 8210,
+      "triangles": 16000,
+      "bytes": 511296,
+      "sha256": "152d4c6c178fe8e184e0c30aca8eeb93bf0b0a42f8d37046de0080f5ae02117d",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\audi-a4-avant-2009-silver\\audi-a4-avant-2009-silver.obj"
+    },
+    {
+      "slug": "canberra-parliament-house",
+      "status": "written",
+      "vertices": 4448,
+      "triangles": 8400,
+      "bytes": 281618,
+      "sha256": "0b3f0d2dac350d2d18c8e7406d970d7831677abb9adeea1f224ceae0f2018302",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\canberra-parliament-house\\canberra-parliament-house.obj"
+    },
+    {
+      "slug": "canberra-old-parliament-house",
+      "status": "written",
+      "vertices": 4428,
+      "triangles": 8400,
+      "bytes": 277964,
+      "sha256": "264f34ad081464ca41337b0b4d02d261aa3c45b1f8aa6c8dc8906c0a5de8d907",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\canberra-old-parliament-house\\canberra-old-parliament-house.obj"
+    },
+    {
+      "slug": "aboriginal-tent-embassy-precinct",
+      "status": "written",
+      "vertices": 4346,
+      "triangles": 8400,
+      "bytes": 278224,
+      "sha256": "a5b9583cd27326f9524fbcd4801707c2c16bc9796d131f2afd86acdd1d6fb568",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\aboriginal-tent-embassy-precinct\\aboriginal-tent-embassy-precinct.obj"
+    },
+    {
+      "slug": "reconciliation-place-promenade-canberra",
+      "status": "written",
+      "vertices": 4288,
+      "triangles": 8400,
+      "bytes": 273888,
+      "sha256": "3b750304717f10aa61709d6789e117e861c8f8702a258423799ebea9a57a9f1d",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\reconciliation-place-promenade-canberra\\reconciliation-place-promenade-canberra.obj"
+    },
+    {
+      "slug": "federation-mall-civics-stage-canberra",
+      "status": "written",
+      "vertices": 3694,
+      "triangles": 7248,
+      "bytes": 236426,
+      "sha256": "a5c1d6de29dd66fdfdd5c87fd5f152fdaec9bbaab5f4264d7923bf4d2bb23817",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\federation-mall-civics-stage-canberra\\federation-mall-civics-stage-canberra.obj"
+    },
+    {
+      "slug": "canberra-early-morning-centre",
+      "status": "written",
+      "vertices": 4364,
+      "triangles": 8400,
+      "bytes": 278542,
+      "sha256": "64dc4b35dba1704b7c0da9fe46e7337ca03610a98a0459f4e749b25dbcc1e4ba",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\canberra-early-morning-centre\\canberra-early-morning-centre.obj"
+    },
+    {
+      "slug": "anu-hanna-neumann-hackathon-hub",
+      "status": "written",
+      "vertices": 4338,
+      "triangles": 8400,
+      "bytes": 276997,
+      "sha256": "f0cafa102d0e86cd99f61559e27f4522124723a568316fa862aa010c0c4a7471",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\anu-hanna-neumann-hackathon-hub\\anu-hanna-neumann-hackathon-hub.obj"
+    },
+    {
+      "slug": "anu-kambri-cultural-pavilion",
+      "status": "written",
+      "vertices": 4372,
+      "triangles": 8400,
+      "bytes": 279146,
+      "sha256": "7aeadfde0367fd35e1221a27b060e26a759f04733084c0e5944bd2d3c6815a85",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\anu-kambri-cultural-pavilion\\anu-kambri-cultural-pavilion.obj"
+    },
+    {
+      "slug": "unsw-canberra-reid-campus",
+      "status": "written",
+      "vertices": 4338,
+      "triangles": 8400,
+      "bytes": 276628,
+      "sha256": "4ffc851d9a41aa5632d62244e2e3e77fd241c58a24ac875a16b0ae240e1e11d1",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\unsw-canberra-reid-campus\\unsw-canberra-reid-campus.obj"
+    },
+    {
+      "slug": "unsw-adfa-innovation-auditorium",
+      "status": "written",
+      "vertices": 4340,
+      "triangles": 8400,
+      "bytes": 277033,
+      "sha256": "434fc53afecfb7e97572b129384a8e57e6f9cf40a5c145bc0703e08a5d346406",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\unsw-adfa-innovation-auditorium\\unsw-adfa-innovation-auditorium.obj"
+    },
+    {
+      "slug": "national-convention-centre-canberra",
+      "status": "written",
+      "vertices": 4326,
+      "triangles": 8400,
+      "bytes": 277523,
+      "sha256": "6a1e01cf61da4df31f8f6f87cc2c65fa4a589634edd37de734bef16fd2e12aa3",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\national-convention-centre-canberra\\national-convention-centre-canberra.obj"
+    },
+    {
+      "slug": "telstra-tower-black-mountain",
+      "status": "written",
+      "vertices": 2426,
+      "triangles": 4768,
+      "bytes": 152789,
+      "sha256": "f7b104d5dc5f1a66d03bc3faeb3b8a08cddcd0ec8018813d3703bdb584fad2f3",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\telstra-tower-black-mountain\\telstra-tower-black-mountain.obj"
+    },
+    {
+      "slug": "canberra-metro-station-platform",
+      "status": "written",
+      "vertices": 4334,
+      "triangles": 8400,
+      "bytes": 278381,
+      "sha256": "5732351b0c89e8a7956e19b370d5af11a08435c805978affbda31f78a1d06deb",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\canberra-metro-station-platform\\canberra-metro-station-platform.obj"
+    },
+    {
+      "slug": "commonwealth-avenue-bridge-canberra",
+      "status": "written",
+      "vertices": 4286,
+      "triangles": 8400,
+      "bytes": 272795,
+      "sha256": "30a9e0e5db9b5a8629db6d60e24840820cbee19d557690b912e71e9efdb735f9",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\commonwealth-avenue-bridge-canberra\\commonwealth-avenue-bridge-canberra.obj"
+    },
+    {
+      "slug": "kings-avenue-bridge-canberra",
+      "status": "written",
+      "vertices": 2812,
+      "triangles": 5520,
+      "bytes": 178993,
+      "sha256": "623abaff1e800e0dafc15b17b2c9c8b7d712dc5bb924cfc828d448e851c5239f",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\kings-avenue-bridge-canberra\\kings-avenue-bridge-canberra.obj"
+    },
+    {
+      "slug": "national-carillon-canberra",
+      "status": "written",
+      "vertices": 2714,
+      "triangles": 5328,
+      "bytes": 170990,
+      "sha256": "efd86d99b77c8c64028cb4dde2e19aa1e7e837ac3a8f0412f38daa692f74139a",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\national-carillon-canberra\\national-carillon-canberra.obj"
+    },
+    {
+      "slug": "captain-cook-memorial-jet-canberra",
+      "status": "written",
+      "vertices": 4300,
+      "triangles": 8400,
+      "bytes": 276999,
+      "sha256": "00b9bc62f83e67b6fd713c3453146fd2b6ce62cf885847d3de7b434164de13a1",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\captain-cook-memorial-jet-canberra\\captain-cook-memorial-jet-canberra.obj"
+    },
+    {
+      "slug": "canberra-garema-place-civic-pavilion",
+      "status": "written",
+      "vertices": 4388,
+      "triangles": 8400,
+      "bytes": 278525,
+      "sha256": "6a826afc929e2670af174e4274441dbca1e37055dd693dc730f144ae6b9a9318",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\canberra-garema-place-civic-pavilion\\canberra-garema-place-civic-pavilion.obj"
+    },
+    {
+      "slug": "canberra-griffin-midrise-office-building",
+      "status": "written",
+      "vertices": 4358,
+      "triangles": 8400,
+      "bytes": 277557,
+      "sha256": "dfd1158b6fe3b2ea38564ef8df0ed3da4478816838f3e9219904c741cda96045",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\canberra-griffin-midrise-office-building\\canberra-griffin-midrise-office-building.obj"
+    },
+    {
+      "slug": "webizen-epoch-corridor-navigator",
+      "status": "written",
+      "vertices": 8750,
+      "triangles": 17408,
+      "bytes": 550130,
+      "sha256": "e1cf21fda1ead2fbd52e8ed083c5ebe5be9848357fa3c85c6f7d71a4522e0bc9",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\webizen-epoch-corridor-navigator\\webizen-epoch-corridor-navigator.obj"
+    },
+    {
+      "slug": "melbourne-convention-exhibition-centre",
+      "status": "written",
+      "vertices": 3106,
+      "triangles": 6096,
+      "bytes": 198576,
+      "sha256": "e2187567c66967284fd769e1fffcd0a62b039b062f949fed50c194efa09370d4",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\melbourne-convention-exhibition-centre\\melbourne-convention-exhibition-centre.obj"
+    },
+    {
+      "slug": "state-library-victoria",
+      "status": "written",
+      "vertices": 4286,
+      "triangles": 8400,
+      "bytes": 274862,
+      "sha256": "9f4a15918f7c97a9596063d1a88c36e554df40837a36c899ba28747d8c6fd37b",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\state-library-victoria\\state-library-victoria.obj"
+    },
+    {
+      "slug": "rmit-swanston-academic-building",
+      "status": "written",
+      "vertices": 4456,
+      "triangles": 8400,
+      "bytes": 282640,
+      "sha256": "47a1ea2326b86c45958b5ad34891f4f361bee4a1a42f80610a87a545fa3802fa",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\rmit-swanston-academic-building\\rmit-swanston-academic-building.obj"
+    },
+    {
+      "slug": "parliament-house-victoria",
+      "status": "written",
+      "vertices": 4370,
+      "triangles": 8400,
+      "bytes": 278673,
+      "sha256": "a0331985ac2c804c4dcbc3a730d238c2cb8683d2b28ab7826bc899d86a7aec85",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\parliament-house-victoria\\parliament-house-victoria.obj"
+    },
+    {
+      "slug": "melbourne-collins-street-heritage-building",
+      "status": "written",
+      "vertices": 4430,
+      "triangles": 8400,
+      "bytes": 281634,
+      "sha256": "5c484b8eca53f8f901602827966f7f6dcd3df2a8caeff14c40b6909399401d9e",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\melbourne-collins-street-heritage-building\\melbourne-collins-street-heritage-building.obj"
+    },
+    {
+      "slug": "unimelb-old-quadrangle",
+      "status": "written",
+      "vertices": 4428,
+      "triangles": 8400,
+      "bytes": 281649,
+      "sha256": "8d102e741f6901d9d1d993a28f399e6363516a60173855098dd796de9aed0ade",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\unimelb-old-quadrangle\\unimelb-old-quadrangle.obj"
+    },
+    {
+      "slug": "unimelb-melbourne-connect",
+      "status": "written",
+      "vertices": 4466,
+      "triangles": 8400,
+      "bytes": 282971,
+      "sha256": "8feb74fe733bd71859f47d39a6e5c449121ba8a04e9ee695e69995a34a0997f2",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\unimelb-melbourne-connect\\unimelb-melbourne-connect.obj"
+    },
+    {
+      "slug": "melbourne-goods-shed-docklands",
+      "status": "written",
+      "vertices": 4286,
+      "triangles": 8400,
+      "bytes": 274974,
+      "sha256": "d8dbcc2f84e83c47c6583159d82c8a71117061eac42bf2e941cb65d8843c5703",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\melbourne-goods-shed-docklands\\melbourne-goods-shed-docklands.obj"
+    },
+    {
+      "slug": "melbourne-southbank-pedestrian-bridge",
+      "status": "written",
+      "vertices": 4408,
+      "triangles": 8400,
+      "bytes": 279761,
+      "sha256": "46b72c37a2ba370b8727f214d71354ef6401f417575765a4f82daaa4c8ec20a8",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\melbourne-southbank-pedestrian-bridge\\melbourne-southbank-pedestrian-bridge.obj"
+    },
+    {
+      "slug": "icc-sydney-convention-centre",
+      "status": "written",
+      "vertices": 4360,
+      "triangles": 8400,
+      "bytes": 278586,
+      "sha256": "9e5d146688f12578cffa63240d5bfe835064c2b01d8c40615702f3c2dc5899b2",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\icc-sydney-convention-centre\\icc-sydney-convention-centre.obj"
+    },
+    {
+      "slug": "circular-quay-ferry-wharf",
+      "status": "written",
+      "vertices": 4436,
+      "triangles": 8400,
+      "bytes": 279876,
+      "sha256": "69f134e3ee987ae30bc20e79ad4957842b5e110f06f0aeaf5e95eb7dfb3e02fe",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\circular-quay-ferry-wharf\\circular-quay-ferry-wharf.obj"
+    },
+    {
+      "slug": "the-rocks-sandstone-heritage-terrace",
+      "status": "written",
+      "vertices": 4484,
+      "triangles": 8400,
+      "bytes": 283837,
+      "sha256": "41993ecb170451cf78fca0d444e0a04e42acda003d45b973d74534e270592707",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\the-rocks-sandstone-heritage-terrace\\the-rocks-sandstone-heritage-terrace.obj"
+    },
+    {
+      "slug": "sydney-central-clocktower-concourse",
+      "status": "written",
+      "vertices": 4396,
+      "triangles": 8400,
+      "bytes": 278727,
+      "sha256": "2c1e138a9712ee80d78b008f7f3481bef99d65f98798d95d2230669a6cd524cd",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\sydney-central-clocktower-concourse\\sydney-central-clocktower-concourse.obj"
+    },
+    {
+      "slug": "uts-broadway-innovation-podium",
+      "status": "written",
+      "vertices": 4424,
+      "triangles": 8400,
+      "bytes": 281245,
+      "sha256": "37a6b8cbf8782400de9781cb5d36af4915b8f5770a9ae564e273a286b81a8002",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\uts-broadway-innovation-podium\\uts-broadway-innovation-podium.obj"
+    },
+    {
+      "slug": "south-eveleigh-locomotive-workshop",
+      "status": "written",
+      "vertices": 4306,
+      "triangles": 8400,
+      "bytes": 274729,
+      "sha256": "836f5b85c71f44a0d3c8e02acffc59b99e6b9ff5a77c9e133ae15f49f5fa93da",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\south-eveleigh-locomotive-workshop\\south-eveleigh-locomotive-workshop.obj"
+    },
+    {
+      "slug": "usyd-main-quadrangle",
+      "status": "written",
+      "vertices": 4374,
+      "triangles": 8400,
+      "bytes": 278791,
+      "sha256": "cc75876b6cff8b7e8747f967e5c4a604fd755cae4695983a8368f39e9eaeeda0",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\usyd-main-quadrangle\\usyd-main-quadrangle.obj"
+    },
+    {
+      "slug": "unsw-sydney-scientia-pavilion",
+      "status": "written",
+      "vertices": 4428,
+      "triangles": 8400,
+      "bytes": 281624,
+      "sha256": "e3b25ac34fdc3b227f2185ee1cba510d47d6bf6327db744964175d4126faac10",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\unsw-sydney-scientia-pavilion\\unsw-sydney-scientia-pavilion.obj"
+    },
+    {
+      "slug": "brisbane-convention-exhibition-centre",
+      "status": "written",
+      "vertices": 4366,
+      "triangles": 8400,
+      "bytes": 279291,
+      "sha256": "698eafacb6709d629d6dd357d6aa22309f9e5280c8e11bcd1c2f1eefa251fd17",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\brisbane-convention-exhibition-centre\\brisbane-convention-exhibition-centre.obj"
+    },
+    {
+      "slug": "south-bank-grand-arbour-brisbane",
+      "status": "written",
+      "vertices": 4292,
+      "triangles": 8400,
+      "bytes": 276336,
+      "sha256": "710bfc353dd0fd9a8096bda0e37b9ad7ebec57379087e5d139e34b0bce47ed8b",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\south-bank-grand-arbour-brisbane\\south-bank-grand-arbour-brisbane.obj"
+    },
+    {
+      "slug": "qut-gardens-point-stem-hub",
+      "status": "written",
+      "vertices": 4442,
+      "triangles": 8400,
+      "bytes": 281926,
+      "sha256": "c79974aba94612384a91fc44eed9b2a11c9a6e4fb3e24c708c48c46bf252c125",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\qut-gardens-point-stem-hub\\qut-gardens-point-stem-hub.obj"
+    },
+    {
+      "slug": "brisbane-tc-beirne-startup-precinct",
+      "status": "written",
+      "vertices": 4412,
+      "triangles": 8400,
+      "bytes": 279802,
+      "sha256": "be0b65d12005b04c2581853239a4ca774c73bbc7654afd31d6bd09442b989515",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\brisbane-tc-beirne-startup-precinct\\brisbane-tc-beirne-startup-precinct.obj"
+    },
+    {
+      "slug": "griffith-gold-coast-knowledge-building",
+      "status": "written",
+      "vertices": 4328,
+      "triangles": 8400,
+      "bytes": 277322,
+      "sha256": "3d234e6774c599c0e3c51aee7c5f2d981b26bc237a785899e1b0c8e1f06f1758",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\griffith-gold-coast-knowledge-building\\griffith-gold-coast-knowledge-building.obj"
+    },
+    {
+      "slug": "cairns-convention-centre",
+      "status": "written",
+      "vertices": 4324,
+      "triangles": 8400,
+      "bytes": 276974,
+      "sha256": "b00770a605204a171c7a09ce4e34352b3b4839d70bf85877590434b708db9b59",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\cairns-convention-centre\\cairns-convention-centre.obj"
+    },
+    {
+      "slug": "cairns-reef-fleet-terminal-wharf",
+      "status": "written",
+      "vertices": 3498,
+      "triangles": 6864,
+      "bytes": 223303,
+      "sha256": "a75118777728bde5f7272c0ac8bb498b9d9626118cf7b12cfe67be16297700fb",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\cairns-reef-fleet-terminal-wharf\\cairns-reef-fleet-terminal-wharf.obj"
+    },
+    {
+      "slug": "jcu-cairns-tropical-research-hub",
+      "status": "written",
+      "vertices": 3204,
+      "triangles": 6288,
+      "bytes": 204009,
+      "sha256": "e98e03ac7849a9c576bdf2d16a584e3ca91033cfa05ec96faedce768ed873f50",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\jcu-cairns-tropical-research-hub\\jcu-cairns-tropical-research-hub.obj"
+    },
+    {
+      "slug": "perth-convention-exhibition-centre",
+      "status": "written",
+      "vertices": 4310,
+      "triangles": 8400,
+      "bytes": 276938,
+      "sha256": "1ed86137cbd94e29776eeac8297abc8ad57254bac01be663aa06059989d6a848",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\perth-convention-exhibition-centre\\perth-convention-exhibition-centre.obj"
+    },
+    {
+      "slug": "elizabeth-quay-footbridge-perth",
+      "status": "written",
+      "vertices": 4358,
+      "triangles": 8400,
+      "bytes": 279656,
+      "sha256": "f501b8e8c69f1de5d41bad4611a62a9f074fdd60cda6563d77f6e9d4a721eb59",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\elizabeth-quay-footbridge-perth\\elizabeth-quay-footbridge-perth.obj"
+    },
+    {
+      "slug": "showground-heritage-grandstand",
+      "status": "written",
+      "vertices": 1476,
+      "triangles": 2880,
+      "bytes": 88004,
+      "sha256": "1ab7262390422eaa2368c5152d8d965e759c272e97ba6b17b3e288c2edf19be4",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\showground-heritage-grandstand\\showground-heritage-grandstand.obj"
+    },
+    {
+      "slug": "showground-poultry-craft-pavilion",
+      "status": "written",
+      "vertices": 1296,
+      "triangles": 2528,
+      "bytes": 75602,
+      "sha256": "9a7b1d991723d3e5c7619bcd4f2bbbcdda664e420fb1c12c1907c4c8e8e844df",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\showground-poultry-craft-pavilion\\showground-poultry-craft-pavilion.obj"
+    },
+    {
+      "slug": "showground-caretaker-gatehouse",
+      "status": "written",
+      "vertices": 1232,
+      "triangles": 2400,
+      "bytes": 71192,
+      "sha256": "419a700246db38b23e1662ad11f79cbf04cf3da3084e7d59d53664301a8b4e34",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\showground-caretaker-gatehouse\\showground-caretaker-gatehouse.obj"
+    },
+    {
+      "slug": "caravan-park-boom-gate-office",
+      "status": "written",
+      "vertices": 1100,
+      "triangles": 2144,
+      "bytes": 62766,
+      "sha256": "214e16d1f080a5e029a828ee8d1b5b1d13f4e483d90036249042a8ea8f4aadd6",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\caravan-park-boom-gate-office\\caravan-park-boom-gate-office.obj"
+    },
+    {
+      "slug": "dump-point-water-fill-station",
+      "status": "written",
+      "vertices": 1150,
+      "triangles": 2240,
+      "bytes": 65755,
+      "sha256": "b0edcdffd5c9939fab76c8a71af39ccbf5617608e18305230a981d0ca039f215",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\dump-point-water-fill-station\\dump-point-water-fill-station.obj"
+    },
+    {
+      "slug": "highway-rest-area-shelter-bay",
+      "status": "written",
+      "vertices": 1544,
+      "triangles": 3008,
+      "bytes": 91047,
+      "sha256": "66607b7337d344e89f2062858e90e2b630eeb92c73fa252baa51adff21c88a80",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\highway-rest-area-shelter-bay\\highway-rest-area-shelter-bay.obj"
+    },
+    {
+      "slug": "country-main-street-verandah-shopfront",
+      "status": "written",
+      "vertices": 1346,
+      "triangles": 2624,
+      "bytes": 78181,
+      "sha256": "67e5eb6412dd9ee723fdab75a094783586df5b5ca796a1496f1781428dcb064a",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\country-main-street-verandah-shopfront\\country-main-street-verandah-shopfront.obj"
+    },
+    {
+      "slug": "country-bakery-general-store",
+      "status": "written",
+      "vertices": 1248,
+      "triangles": 2432,
+      "bytes": 72106,
+      "sha256": "302f761b4c4cf0abcb44de95f8a77db3b9bd69f7d3b45f1714c326b80259270a",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\country-bakery-general-store\\country-bakery-general-store.obj"
+    },
+    {
+      "slug": "regional-war-memorial-cenotaph",
+      "status": "written",
+      "vertices": 1462,
+      "triangles": 2848,
+      "bytes": 85593,
+      "sha256": "4ee5e3768a6a275600813623cb497cdf30a981b304cde4e5f9f719bd6cf0922d",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\regional-war-memorial-cenotaph\\regional-war-memorial-cenotaph.obj"
+    },
+    {
+      "slug": "cfs-rfs-rural-fire-shed",
+      "status": "written",
+      "vertices": 1148,
+      "triangles": 2240,
+      "bytes": 65938,
+      "sha256": "91de52d1c96a665da64c3906cde68075b8f4b96098b38eb7ea9306be497a3a2d",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\cfs-rfs-rural-fire-shed\\cfs-rfs-rural-fire-shed.obj"
+    },
+    {
+      "slug": "ev-highway-service-roadhouse",
+      "status": "written",
+      "vertices": 1560,
+      "triangles": 3040,
+      "bytes": 92502,
+      "sha256": "ce1985c62a1893a270451f6231c3b3527357c2baefba81ace00d98df8d88aac4",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\ev-highway-service-roadhouse\\ev-highway-service-roadhouse.obj"
+    },
+    {
+      "slug": "port-douglas-sugar-wharf-pavilion",
+      "status": "written",
+      "vertices": 1412,
+      "triangles": 2752,
+      "bytes": 82761,
+      "sha256": "ad65d8ac216968f215473873176aac05e20f3dd7d63003bde4202c16836190a1",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\port-douglas-sugar-wharf-pavilion\\port-douglas-sugar-wharf-pavilion.obj"
+    },
+    {
+      "slug": "daintree-cable-ferry",
+      "status": "written",
+      "vertices": 1296,
+      "triangles": 2528,
+      "bytes": 75623,
+      "sha256": "39b2e80a083dfd9d0ffc83d128fd75b81dabcc91c4d9bca9d95a633a833779fb",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\daintree-cable-ferry\\daintree-cable-ferry.obj"
+    },
+    {
+      "slug": "nullarbor-roadhouse-waypoint",
+      "status": "written",
+      "vertices": 1494,
+      "triangles": 2912,
+      "bytes": 88312,
+      "sha256": "c1cbe1881b337ce8b0f39e1ae33dee1fe3248de3d7ddda041346c031c5827cae",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\nullarbor-roadhouse-waypoint\\nullarbor-roadhouse-waypoint.obj"
+    },
+    {
+      "slug": "showground-epic-canberra",
+      "status": "written",
+      "vertices": 4362,
+      "triangles": 8400,
+      "bytes": 281234,
+      "sha256": "b6e620e3a3a6e9e54fecfc2b91b26647c3d59afefc547850729e23274a63f8bd",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\showground-epic-canberra\\showground-epic-canberra.obj"
+    },
+    {
+      "slug": "showground-queanbeyan",
+      "status": "written",
+      "vertices": 4372,
+      "triangles": 8400,
+      "bytes": 278419,
+      "sha256": "a896d7c7f3448800c847f69c458c874ab2e22009e1a8f96e69d739d15795504f",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\showground-queanbeyan\\showground-queanbeyan.obj"
+    },
+    {
+      "slug": "showground-bungendore",
+      "status": "written",
+      "vertices": 1930,
+      "triangles": 3792,
+      "bytes": 120668,
+      "sha256": "4791c258b793571aa0d528af9a08206e7e48a85ebea6cddd07eee5ef1f016a4b",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\showground-bungendore\\showground-bungendore.obj"
+    },
+    {
+      "slug": "showground-braidwood",
+      "status": "written",
+      "vertices": 4378,
+      "triangles": 8400,
+      "bytes": 279546,
+      "sha256": "6b13b205fe29c84d29b3c7693bf7b516f62d69855cdd6e58cf09b9d7aad0b456",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\showground-braidwood\\showground-braidwood.obj"
+    },
+    {
+      "slug": "showground-captains-flat",
+      "status": "written",
+      "vertices": 4360,
+      "triangles": 8400,
+      "bytes": 280783,
+      "sha256": "be2903e442f7b4d45a1c32ef49e90fa5ab0d46baa60c959cf7671314cbff4cf2",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\showground-captains-flat\\showground-captains-flat.obj"
+    },
+    {
+      "slug": "showground-yass",
+      "status": "written",
+      "vertices": 4394,
+      "triangles": 8400,
+      "bytes": 278119,
+      "sha256": "5d9e13363fbf34bbb0e02f4e9f682faa437dc839ddb682e46497b06d49e32c6a",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\showground-yass\\showground-yass.obj"
+    },
+    {
+      "slug": "showground-tumbarumba",
+      "status": "written",
+      "vertices": 2616,
+      "triangles": 5136,
+      "bytes": 166121,
+      "sha256": "ce7c6b01c0ac93e890bcbd70668be105df20f0cb39534a347de4529dd4cd8c66",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\showground-tumbarumba\\showground-tumbarumba.obj"
+    },
+    {
+      "slug": "showground-tumut",
+      "status": "written",
+      "vertices": 4380,
+      "triangles": 8400,
+      "bytes": 279233,
+      "sha256": "fe8a2c4ccf6ac52e93c7cd463e02396d38cee63ecb967c46cf97b1a0c73fd5f5",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\showground-tumut\\showground-tumut.obj"
+    },
+    {
+      "slug": "campground-talbingo-jounama",
+      "status": "written",
+      "vertices": 2028,
+      "triangles": 3984,
+      "bytes": 126715,
+      "sha256": "fef7354a147d2fc684d2ce0550c95a635e872767f91bcfd67aa6236ad146f47e",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\campground-talbingo-jounama\\campground-talbingo-jounama.obj"
+    },
+    {
+      "slug": "showground-albury",
+      "status": "written",
+      "vertices": 4406,
+      "triangles": 8400,
+      "bytes": 281419,
+      "sha256": "2ec05489edd345008651d9ed74f845908affadc60a8d9d253191df0a73422a7a",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\showground-albury\\showground-albury.obj"
+    },
+    {
+      "slug": "showground-mansfield",
+      "status": "written",
+      "vertices": 3302,
+      "triangles": 6480,
+      "bytes": 212404,
+      "sha256": "cbbdf22defae6ed7bca2ccf32001120a39391339afd01bd6f40b366b770e7cd4",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\showground-mansfield\\showground-mansfield.obj"
+    },
+    {
+      "slug": "showground-moruya",
+      "status": "written",
+      "vertices": 4368,
+      "triangles": 8400,
+      "bytes": 278326,
+      "sha256": "e53b592829d83f44c8ff090f8009559bd9cfe884a6c860ce63d3020688fdd543",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\showground-moruya\\showground-moruya.obj"
+    },
+    {
+      "slug": "showground-eden",
+      "status": "written",
+      "vertices": 3596,
+      "triangles": 7056,
+      "bytes": 233243,
+      "sha256": "95c1017ae6085387ea1175d8b6248a61679232f791ba20d0cc797e3040f6e174",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\showground-eden\\showground-eden.obj"
+    },
+    {
+      "slug": "showground-coffs-harbour",
+      "status": "written",
+      "vertices": 1636,
+      "triangles": 3216,
+      "bytes": 102489,
+      "sha256": "5803f5c23f45d8d8bb08d4b2cd0ea9980bd0b8cf2c925825749cef0890bfee0c",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\showground-coffs-harbour\\showground-coffs-harbour.obj"
+    },
+    {
+      "slug": "showground-bellingen",
+      "status": "written",
+      "vertices": 4392,
+      "triangles": 8400,
+      "bytes": 279375,
+      "sha256": "ea2120aef943dfa5abcfe67761d11f731028643707cf4706af756685ef52e571",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\showground-bellingen\\showground-bellingen.obj"
+    },
+    {
+      "slug": "showground-karuah",
+      "status": "written",
+      "vertices": 4370,
+      "triangles": 8400,
+      "bytes": 278898,
+      "sha256": "182e22c2e25c039f074ab5482b7bb6098641a4391c1de68784778ec226a0548a",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\showground-karuah\\showground-karuah.obj"
+    },
+    {
+      "slug": "showground-moree",
+      "status": "written",
+      "vertices": 3694,
+      "triangles": 7248,
+      "bytes": 237350,
+      "sha256": "60d58967ca26ca9dd919ec1d086202f7db4a54e057fe37e4cd32263d155d161c",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\showground-moree\\showground-moree.obj"
+    },
+    {
+      "slug": "showground-lismore",
+      "status": "written",
+      "vertices": 4434,
+      "triangles": 8400,
+      "bytes": 281751,
+      "sha256": "d5b6272704d0eaf0ff88abfb6ec77d3c70f7ba5b5471bfad0e2be68ac3b51662",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\showground-lismore\\showground-lismore.obj"
+    },
+    {
+      "slug": "showground-casino",
+      "status": "written",
+      "vertices": 2910,
+      "triangles": 5712,
+      "bytes": 187032,
+      "sha256": "c650fc85a66fc432bca2315ecf19a0d249c3f0aae7a6479c037875832728cc41",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\showground-casino\\showground-casino.obj"
+    },
+    {
+      "slug": "showground-mullumbimby",
+      "status": "written",
+      "vertices": 4316,
+      "triangles": 8400,
+      "bytes": 276156,
+      "sha256": "5ffcec5ded18b7984e801d0d1ce697d371e90cfd422591a6df610dcf22cd8b5a",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\showground-mullumbimby\\showground-mullumbimby.obj"
+    },
+    {
+      "slug": "noosa-main-beach-boardwalk",
+      "status": "written",
+      "vertices": 1146,
+      "triangles": 2256,
+      "bytes": 68891,
+      "sha256": "c3ac256bda6685aa8fc055bbfadb00910b330130856cc8a5e569b329b860d431",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\noosa-main-beach-boardwalk\\noosa-main-beach-boardwalk.obj"
+    },
+    {
+      "slug": "pomona-majestic-rail-precinct",
+      "status": "written",
+      "vertices": 1636,
+      "triangles": 3216,
+      "bytes": 101240,
+      "sha256": "628a9f37aff8cb980b25fe94ad2d59af5474f0d4c950f6936d3881ce06dab232",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\pomona-majestic-rail-precinct\\pomona-majestic-rail-precinct.obj"
+    },
+    {
+      "slug": "gympie-mary-valley-station-hall",
+      "status": "written",
+      "vertices": 4384,
+      "triangles": 8400,
+      "bytes": 278813,
+      "sha256": "bf7639a0ec583bd77b195ceadee8140ff8b9c7b0e2006280a5ed2c2b57941692",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\gympie-mary-valley-station-hall\\gympie-mary-valley-station-hall.obj"
+    },
+    {
+      "slug": "gold-coast-southport-broadwater-pier",
+      "status": "written",
+      "vertices": 4486,
+      "triangles": 8400,
+      "bytes": 283678,
+      "sha256": "b3cc17060b86b6533118b2a0ff324dfe7d6021f65472ecd4ab19bce4f1dc536a",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\gold-coast-southport-broadwater-pier\\gold-coast-southport-broadwater-pier.obj"
+    },
+    {
+      "slug": "airlie-beach-lagoon-esplanade",
+      "status": "written",
+      "vertices": 4314,
+      "triangles": 8400,
+      "bytes": 276994,
+      "sha256": "9e131a3b83b6d4979b4f7ef7df26fa4d6da242f58fb1df265620f9aa2348424a",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\airlie-beach-lagoon-esplanade\\airlie-beach-lagoon-esplanade.obj"
+    },
+    {
+      "slug": "port-douglas-rex-four-mile-lookout",
+      "status": "written",
+      "vertices": 4308,
+      "triangles": 8400,
+      "bytes": 274954,
+      "sha256": "f50d3dfaee02cb510f188eee64ad3f7e84a05d2f49e9970dccc5c128b3db8cd6",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\port-douglas-rex-four-mile-lookout\\port-douglas-rex-four-mile-lookout.obj"
+    },
+    {
+      "slug": "mossman-gorge-visitor-gateway",
+      "status": "written",
+      "vertices": 950,
+      "triangles": 1872,
+      "bytes": 55850,
+      "sha256": "0ea10a583c61f701fd8b8384846dd2d6aca957d2eb338d395c361cf4cf92cce7",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\mossman-gorge-visitor-gateway\\mossman-gorge-visitor-gateway.obj"
+    },
+    {
+      "slug": "canberra-metro-lrv-tram",
+      "status": "written",
+      "vertices": 3500,
+      "triangles": 6000,
+      "bytes": 202740,
+      "sha256": "7b6cac59a0500a1642c395394b635296975fa5734cd0fe0781a325a2286e414c",
+      "obj": "C:\\github\\synth\\scripts\\world-expansion\\mesh-exports\\canberra-metro-lrv-tram\\canberra-metro-lrv-tram.obj"
+    }
+  ]
+}

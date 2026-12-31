@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Rhipidura leucophrys (Willie wagtail)",
+  "slug": "rhipidura-leucophrys",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Bud Lensing \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/131919225",
+  "creator": "Bud Lensing",
+  "origin_uri": "https://www.inaturalist.org/observations/131919225",
+  "sha256": "dc61c177d8d827093fb46429e91526c859dc1a3426cf489c5168435e42e10cea",
+  "files": [
+    {
+      "filename": "rhipidura-leucophrys-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Bud Lensing \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/131919225",
+      "creator": "Bud Lensing",
+      "origin_uri": "https://www.inaturalist.org/observations/131919225",
+      "sha256": "dc61c177d8d827093fb46429e91526c859dc1a3426cf489c5168435e42e10cea",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 479901
+    }
+  ]
+}

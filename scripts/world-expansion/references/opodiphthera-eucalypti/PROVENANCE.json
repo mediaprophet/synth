@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Opodiphthera eucalypti (Emperor gum moth)",
+  "slug": "opodiphthera-eucalypti",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "William Harland \u2014 (c) William Harland, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/268659935",
+  "creator": "William Harland",
+  "origin_uri": "https://www.inaturalist.org/observations/268659935",
+  "sha256": "55f91dc34b03fcbdab7f8f8b6e2442f5fb2765134cc03b9475c1c4a9782cf439",
+  "files": [
+    {
+      "filename": "opodiphthera-eucalypti-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "William Harland \u2014 (c) William Harland, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/268659935",
+      "creator": "William Harland",
+      "origin_uri": "https://www.inaturalist.org/observations/268659935",
+      "sha256": "55f91dc34b03fcbdab7f8f8b6e2442f5fb2765134cc03b9475c1c4a9782cf439",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 123228
+    }
+  ]
+}

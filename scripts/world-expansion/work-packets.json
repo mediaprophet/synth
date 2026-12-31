@@ -1,0 +1,902 @@
+{
+  "schema": "webizen.timeline-world-expansion-packets/v2",
+  "revision": 2,
+  "date": "2026-12-07",
+  "default_locale": "en-AU",
+  "status": "turnkey Grok .rhai swarm corpus (Waves 0-9, TW-00..TW-28) -> 266 new standalone 1-model-per-directory 6-layer hmc-asset-schema/v2 repositories (115 poiesis + 151 eco-intent, including webizen-epoch-corridor-navigator) + Colab Ultra enrichment queue",
+  "id_series": "TW",
+  "id_collision_policy": "TW-00..TW-28 must not reuse A00-A27, N01-N09, EWM-00+, LW-00+, or OW-00+",
+  "design_contract": "C:/github/synth/scripts/world-expansion/DESIGN-CONTRACT.md",
+  "placement_policy": {
+    "one_model_per_directory": true,
+    "poiesis_root": "C:/github/poiesis/<model-slug>/",
+    "eco_intent_root": "C:/github/eco-intent/<model-slug>/",
+    "prohibit_multi_model_kits_or_blocks": true,
+    "prohibit_leaving_deliverables_in_scratch_runs": true
+  },
+  "synth_binaries": {
+    "cli": "C:/github/synth/target-prod/debug/synth.exe",
+    "mcp": "C:/github/synth/target-prod/debug/synth-mcp-04123.exe",
+    "version": "0.0.41.23",
+    "morphisms_count": 1186,
+    "categories_count": 84
+  },
+  "mandatory_animation_and_trigger_morphisms": [
+    "qualia.procedural.sweep_assembly_profile",
+    "hypermedia.uv.unwrap_slim",
+    "hypermedia.tangent.compute_mikktspace",
+    "hypermedia.texture.synthesize_maps",
+    "hypermedia.texture.pack_pbr_set",
+    "hypermedia.material.compile_bsdf_graph",
+    "hypermedia.export.compile_10d_pbr",
+    "qualia.anim.compile_skl2_rig",
+    "qualia.anim.bind_skin_and_morphs",
+    "qualia.anim.interpolate_keyframes",
+    "qualia.anim.evaluate_nla_channelbag",
+    "qualia.anim.evaluate_absm_blendspace",
+    "qualia.ik.solve_two_bone_ik",
+    "qualia.ik.solve_multibody_dca_ik",
+    "qualia.physics.step_island_xpbd",
+    "qualia.kinetics.interpolate_motor_fti",
+    "qualia.kinetics.step_cartoon_kinetics",
+    "qualia.manifold.compile_ssm1_and_eont_affordances",
+    "qualia.species.evaluate_ethogram_and_entity_affordance",
+    "qualia.manifold.harbour_gtop_geometry_graphs",
+    "qualia.render.build_cluster_dag_and_impostor",
+    "qualia.render.bake_raytraced_emf_impostor_10d",
+    "hypermedia.audio.synthesize_tone",
+    "hypermedia.audio.encode_aac",
+    "qualia.botany.synthesize_prospect_leaf_emf",
+    "hypermedia.spectral.compile_emf",
+    "hypermedia.matter.compile_m64",
+    "qualia.manifold.decompile_merge_and_legislate_cof"
+  ],
+  "max_active_specialists": 3,
+  "integrator_slots": 1,
+  "shared_file_owner": "tw-integrator",
+  "integrator_exclusive_paths": [
+    "C:/github/synth/scripts/world-expansion/expansion-registry.json",
+    "C:/github/synth/scripts/world-expansion/wave-verdicts.json"
+  ],
+  "global_forbidden_paths": [
+    "C:/github/webizen-website/**",
+    "C:/github/synth/src/**",
+    "C:/github/synth/Cargo.toml",
+    "C:/github/synth/Cargo.lock",
+    "C:/github/synth/target/**",
+    "C:/github/synth/target-studio/**",
+    "C:/github/hypermedia-production/**",
+    "C:/github/qualiaDB/**",
+    "C:/github/etalon/**",
+    "C:/github/Aether/**",
+    "C:/github/anatomy/**",
+    "C:/github/eco-intent/homo-sapiens/**"
+  ],
+  "execution_rules": [
+    "STRICT 1-MODEL-PER-DIRECTORY PLACEMENT: Every individual building, bridge, vehicle, highway corridor, showground, species, terrain, or water body MUST be installed directly into its own standalone directory under C:\\github\\poiesis\\<slug>\\ (manufactured) or C:\\github\\eco-intent\\<slug>\\ (living organism or natural terrain/water). Never bundle multiple institutions/buildings into one folder, and never leave final deliverables only inside C:\\github\\synth\\target-prod\\runs\\.",
+    "Edit ONLY your packet's owned_paths. Never touch global_forbidden_paths or any of the 131 pre-existing poiesis/eco-intent repositories.",
+    "Use C:\\github\\synth\\target-prod\\debug\\synth.exe and MCP synth__synth_* (0.0.41.23, 1,186 morphisms). Never rebuild target or target-studio; never kill world_server (port 8800/4173) or Studio synth.exe.",
+    "Enforce DOM-AX-1 strictly: C:\\github\\poiesis\\<slug>\\ holds pure manufactured structures/vehicles/roads ONLY (using AREF poiesis:hasPlantingSocket / poiesis:hasStockingSocket for flora/fauna); C:\\github\\eco-intent\\<slug>\\ holds living organisms and natural biome terrains/waters ONLY.",
+    "Zero scripts (.py/.ps1/.js/.ts/.rs/.toml) inside C:\\github\\eco-intent\\**; reusable scripts live only in your packet's owned_paths under C:\\github\\synth\\scripts\\world-expansion\\.",
+    "Underlying articulated topology & animation/trigger gate (DESIGN-CONTRACT.md §2-§4): build separate articulated sub-parts via sweep_assembly_profile (>=3 edge-loop rings across vertebrate joints; distinct wheel/caliper/door/soft-top sub-meshes for cars; compose_enterable_interior_exterior_portals + hinged door/boom-gate leaves for buildings/showgrounds; subterranean root SKL2 + 3D-rotated AREF/INST foliar sprays for woody flora; basal contact y=0.0m).",
+    "Every 3D repository must seal hmc-asset-schema/v2: plenum-manifest.json + manifest.q42.yaml (L0..L6_QuantumPhysics, export_ai_tools: true) + ontology/*.n3 & shapes.shacl.ttl + source/<slug>.vibe & source/actuation.vibe (on_spawn, on_tick, on_trigger, on_macro, summarize_observation -> VBC1) + dist/<slug>.hmc (< 24 MiB) + dist/<slug>-pbr.10d (HOLO 0x0306, MSTR 0x0304, CBLD 0x0305, UV01, MAT4, SKL2 SectionType=16, EONT SectionType=17 triggers/affordances) + dist/lods/lod0.10d (sealing MRP1 0x0201 morph targets) + lod1..lod2.10d + IMPO impostor + *-gtop.q42 (GTOP 0x0300 sockets/portals) + *.qac + *.emf + *.m64.",
+    "Publish-First Advisory Policy: dossier/claims.json records enforcement_mode='advisory' and human_review_status='unreviewed_publish_as_is' (never fabricate a natural-person promoted_by_did).",
+    "Mandatory visual review: render previews/front-view-assumed.png, side-view-assumed.png, three-quarter-view-assumed.png, and turnaround.png via synth.exe preview, and inspect them with read_file before setting pass=true.",
+    "Privacy & Human-Rights Invariant: Zero Timeline.json copies, zero Google placeId strings (ChIJ...), zero HOME/INFERRED_HOME/INFERRED_WORK/residential coordinates, and zero occurrences of prohibited S-word autonomy/supremacy terms (use human rights, human dignity, human agency, custodianship, selfhood, Permissive Commons).",
+    "Do not run git commit, git push, or gh repo create."
+  ],
+  "waves": [
+    {
+      "id": "Wave 0",
+      "wave_index": 0,
+      "title": "Expansion Verifier (Binary SKL2/MRP1/EONT/GTOP/VBC1 + 1-Model-Per-Dir Gate), Trait Cache & Corridor Catalog",
+      "parallel_packets": ["TW-00"],
+      "sequential_packets": []
+    },
+    {
+      "id": "Wave 1",
+      "wave_index": 1,
+      "title": "Personal Hero Fleet: Buddy (Short-Haired Border Collie) & Four Articulated Era Vehicles (5 Standalone Dirs)",
+      "parallel_packets": ["TW-01", "TW-02", "TW-03"],
+      "sequential_packets": []
+    },
+    {
+      "id": "Wave 2",
+      "wave_index": 2,
+      "title": "Canberra Civic, Civics, Hackathon & Griffin Cityscape Landmarks (20 Standalone 1-Model-Per-Dir Poiesis Repos)",
+      "parallel_packets": ["TW-04", "TW-05", "TW-06"],
+      "sequential_packets": []
+    },
+    {
+      "id": "Wave 3",
+      "wave_index": 3,
+      "title": "Interstate Conference, University & Convention Landmarks (27 Standalone 1-Model-Per-Dir Poiesis Repos)",
+      "parallel_packets": ["TW-07", "TW-08", "TW-09"],
+      "sequential_packets": []
+    },
+    {
+      "id": "Wave 4",
+      "wave_index": 4,
+      "title": "7 Natural Biome Terrains & 7 Waters (14 Eco-Intent Dirs) + 22 Single-Highway Corridors (22 Poiesis Dirs)",
+      "parallel_packets": ["TW-10", "TW-11", "TW-12"],
+      "sequential_packets": []
+    },
+    {
+      "id": "Wave 5",
+      "wave_index": 5,
+      "title": "Showground/Town Building Archetypes (14) + Individual Regional Showgrounds & Precincts (27 Poiesis Dirs)",
+      "parallel_packets": ["TW-13", "TW-14", "TW-15"],
+      "sequential_packets": []
+    },
+    {
+      "id": "Wave 6",
+      "wave_index": 6,
+      "title": "Australian Insects, Pollinators, Spiders & Crustaceans (32 Standalone Eco-Intent Species Dirs)",
+      "parallel_packets": ["TW-16", "TW-17", "TW-18"],
+      "sequential_packets": []
+    },
+    {
+      "id": "Wave 7",
+      "wave_index": 7,
+      "title": "Australian Birds Across All 7 Biomes (34 Standalone Eco-Intent Species Dirs)",
+      "parallel_packets": ["TW-19", "TW-20", "TW-21"],
+      "sequential_packets": []
+    },
+    {
+      "id": "Wave 8",
+      "wave_index": 8,
+      "title": "Australian Mammals, Whales, Reptiles, Frogs & Native Fish (42 Standalone Eco-Intent Species Dirs)",
+      "parallel_packets": ["TW-22", "TW-23", "TW-24"],
+      "sequential_packets": []
+    },
+    {
+      "id": "Wave 9",
+      "wave_index": 9,
+      "title": "Bioregional Trees, Palms, Mangroves, Wildflowers & Bioluminescent Fungi (28 Eco-Intent Dirs) + Colab Queue",
+      "parallel_packets": ["TW-25", "TW-26", "TW-27"],
+      "sequential_packets": ["TW-28"]
+    }
+  ],
+  "packets": [
+    {
+      "id": "TW-00",
+      "wave": 0,
+      "title": "Expansion Binary/Animation/Trigger Verifier, Empirical Trait Fetcher & Public Corridor/Biome Catalog",
+      "owned_paths": [
+        "C:/github/synth/scripts/world-expansion/verify_expansion_repos.py",
+        "C:/github/synth/scripts/world-expansion/fetch_cohort_traits.py",
+        "C:/github/synth/scripts/world-expansion/hmc_v2_scaffold.py",
+        "C:/github/synth/scripts/world-expansion/public_corridors_and_biomes.json",
+        "C:/github/synth/scripts/world-expansion/trait-cache/**"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Build: (1) verify_expansion_repos.py (--slugs / --wave / --all-waves / --self-test) verifying strict 1-model-per-directory placement in C:\\github\\poiesis\\<slug>\\ or C:\\github\\eco-intent\\<slug>\\, binary .10d/.hmc headers (HOLO 0x0306, MSTR 0x0304, CBLD 0x0305, UV01, MAT4, SKL2 SectionType=16 joint rig, EONT SectionType=17 eont_affordance_count > 0 triggers, lod0.10d MRP1 0x0201 morph targets where applicable, lod1..lod2.10d, *-gtop.q42 GTOP sockets, .qac/.emf/.m64 presence, source/actuation.vibe defining on_spawn/on_tick/on_trigger/on_macro/summarize_observation, and <24 MiB .hmc cap), plenum-manifest.json 6-layer schema, DOM-AX-1 purity, 0 scripts in eco-intent, 0 prohibited S-words, and 0 Timeline.json/ChIJ/INFERRED_* leaks; (2) fetch_cohort_traits.py caching empirical ALA/AFD/APNI/AusTraits/AVONET dimensions for all 137 new taxa into trait-cache/<slug>.json (with published Australian handbook offline fallback tables); (3) hmc_v2_scaffold.py helper generating plenum-manifest.json, 4-profile Custodianship Charter N3, and actuation.vibe templates; (4) public_corridors_and_biomes.json defining the 7 biomes, 22 individual public highways, and HistoricalEpochClock (2013-2026) public anchors.",
+      "acceptance": [
+        "python C:\\github\\synth\\scripts\\world-expansion\\verify_expansion_repos.py --self-test exits 0 against read-only exemplars macropus-giganteus and community-civic-hall",
+        "trait-cache/ populated with empirical SI dimensions for all 137 target taxa",
+        "public_corridors_and_biomes.json passes UTF-8 JSON validation with 0 ChIJ, INFERRED_HOME, INFERRED_WORK, or Timeline.json occurrences"
+      ]
+    },
+    {
+      "id": "TW-01",
+      "wave": 1,
+      "title": "Buddy — Short-Haired Border Collie Companion Twin (canis-lupus-familiaris-border-collie)",
+      "owned_paths": [
+        "C:/github/eco-intent/canis-lupus-familiaris-border-collie/**"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Inspect both staged first-party reference photos in C:\\github\\synth\\scripts\\world-expansion\\references\\buddy\\ (buddy-herding-crouch.jpg and buddy-golden-hour-smile.jpg) with read_file. Install the standalone pure-asset repository directly in C:\\github\\eco-intent\\canis-lupus-familiaris-border-collie\\: 5-layer anatomical SDF topology with >=3 deformation edge-loops per limb/neck/tail bend, athletic smooth-coated proportions (~0.51m withers, ~19kg, y=0 paw contact), exact UV01+MAT4 pelage matching Buddy's symmetrical white blaze, glossy black cheek masks, warm amber-brown eyes, wide semi-pricked airplane-tipped ears, sleek short black saddle, white chest/left-neck ruff with red-and-green collar, white foreleg socks, and white-tipped black tail. Seal 32-joint compile_skl2_rig (spine, jaw/tongue, 2-bone ear springs, 5-joint tail, 4x 4-bone legs with solve_two_bone_ik paws + step_island_xpbd ear/collar compliance), bind_skin_and_morphs MRP1 targets (HappySmilePant, HerdingEyeLock, EarAlertForward, EarRelaxAirplane, sniff_nostril_flare, breath_ribcage_expand), 8 NLA/ABSM clips (BuddyHerdingCrouch, BuddyGoldenHourSmile, AttentiveTrailTrot, JoyfulCanter, CabrioletShotgunRide, WagonTailgatePerch, CampChairRest, FriendlyHeadTiltGreet), compile_ssm1_and_eont_affordances triggers (trigger_companion_follow, trigger_board_vehicle_socket, trigger_camp_settle, trigger_herding_eye_crouch, trigger_greet_visitor), GTOP sockets (socket_collar_tag, socket_vehicle_seat_anchor, socket_eye_gaze_origin), friendly .qac pant/chuff/bark cues, and source/actuation.vibe. Copy reference photos + PROVENANCE.json into references/.",
+      "acceptance": [
+        "previews/front-view-assumed.png, side-view-assumed.png, three-quarter-view-assumed.png, and turnaround.png inspected via read_file confirming Buddy's markings, semi-pricked ears, red-green collar, herding crouch silhouette, and y=0 paw contact",
+        "verify_expansion_repos.py --slugs canis-lupus-familiaris-border-collie exits 0 (SKL2, MRP1, EONT, GTOP, .qac, actuation.vibe, <24 MiB, 0 scripts in eco-intent)"
+      ]
+    },
+    {
+      "id": "TW-02",
+      "wave": 1,
+      "title": "Personal Era Vehicles Batch A: Red Peugeot 306 Cabriolet & White 1996 Subaru Liberty Wagon (2 Standalone Dirs)",
+      "owned_paths": [
+        "C:/github/poiesis/peugeot-306-cabriolet-red/**",
+        "C:/github/poiesis/subaru-liberty-wagon-1996-white/**",
+        "C:/github/synth/scripts/world-expansion/vehicles/peugeot-306-cabriolet-red.json",
+        "C:/github/synth/scripts/world-expansion/vehicles/subaru-liberty-wagon-1996-white.json"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install each vehicle in its own standalone directory under C:\\github\\poiesis\\<slug>\\ using sweep_assembly_profile separate articulated sub-parts (coachwork shell, 4 separate wheel/tyre hubs + non-rotating brake calipers, steering knuckles, steering wheel, hinged doors, boot/tailgate, cabin seats, transparent glass): (1) peugeot-306-cabriolet-red (Pininfarina 2-door cabriolet in metallic crimson-red clearcoat MAT4 PBR, FWD, 22-joint compile_skl2_rig including 4-bar articulated folding fabric soft-top + horseshoe tonneau cover lid, clips IdleParkedTopDown, IdleParkedTopUp, SoftTopFoldUnfold, DriveCruiseWheelSpin, SteerAckermannSweep, SuspensionJounceRebound, DoorsAndBootOpenClose); (2) subaru-liberty-wagon-1996-white (2nd-gen BG glacier-white AWD wagon with black lower rub-strips, stepped touring roof + rails, 18-joint SKL2 rig with opening rear tailgate & fold-flat cargo bay). Both seal MRP1 TyreContactPatchSquash + SuspensionLoadSag, EONT triggers (trigger_driver_enter_exit, trigger_buddy_board_seat_or_bay, trigger_toggle_cabriolet_roof / trigger_open_tailgate_camp_setup, trigger_headlights_day_night, trigger_park_at_showground_bay), GTOP sockets (socket_driver_tim_v4, socket_passenger_buddy, socket_wagon_dog_bay, socket_roof_rack / socket_tow_hitch), .qac engine/door/soft-top cues, actuation.vibe, and webizen.vehicle-descriptor/v1 JSONs.",
+      "acceptance": [
+        "3-view PNG previews for both standalone poiesis repos inspected via read_file confirming distinct coachwork, separate wheel/cabin sub-parts grounded at y=0, crimson open-top 306 cabriolet, and white BG stepped-roof Liberty wagon",
+        "verify_expansion_repos.py --slugs peugeot-306-cabriolet-red,subaru-liberty-wagon-1996-white exits 0"
+      ]
+    },
+    {
+      "id": "TW-03",
+      "wave": 1,
+      "title": "Personal Era Vehicles Batch B: Grey 2006 Volvo XC70 & Silver 2009 Audi A4 Avant (2 Standalone Dirs)",
+      "owned_paths": [
+        "C:/github/poiesis/volvo-xc70-2006-grey/**",
+        "C:/github/poiesis/audi-a4-avant-2009-silver/**",
+        "C:/github/synth/scripts/world-expansion/vehicles/volvo-xc70-2006-grey.json",
+        "C:/github/synth/scripts/world-expansion/vehicles/audi-a4-avant-2009-silver.json"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install each vehicle in its own standalone directory under C:\\github\\poiesis\\<slug>\\ with sweep_assembly_profile articulated sub-parts (body, 4 wheel hubs + fixed calipers, Ackermann knuckles, steering wheel, 4 doors, rear tailgate, dog cargo bay, tow hitch): (1) volvo-xc70-2006-grey (P2 Cross Country raised 209mm AWD wagon in charcoal/slate grey metallic with matte dark wheel-arch/bumper cladding, upright vertical taillights, roof rails, steel dog guard); (2) audi-a4-avant-2009-silver (B8 metallic ice-silver Sportwagon, single-frame grille, LED DRL headlamps, raked D-pillar tailgate). Both seal 18-joint compile_skl2_rig, MRP1 TyreContactPatchSquash + SuspensionLoadSag, 6 NLA clips (IdleParked, DriveCruiseWheelSpin, SteerAckermannSweep, SuspensionJounceRebound, TailgateCampOpenClose, DoorsOpenClose), EONT triggers (trigger_driver_enter_exit, trigger_buddy_board_wagon_bay, trigger_open_tailgate_camp_setup, trigger_headlights_day_night, trigger_hitch_trailer, trigger_park_at_showground_bay), GTOP sockets (socket_driver_tim_v4, socket_passenger_buddy, socket_wagon_dog_bay, socket_roof_rack, socket_tow_hitch), .qac engine/tailgate cues, actuation.vibe, and webizen.vehicle-descriptor/v1 JSONs.",
+      "acceptance": [
+        "3-view PNG previews for both wagons inspected via read_file confirming distinct cladded XC70 vs sleek B8 A4 Avant silhouettes, separate wheels grounded at y=0, and clearcoat MAT4 PBR",
+        "verify_expansion_repos.py --slugs volvo-xc70-2006-grey,audi-a4-avant-2009-silver exits 0"
+      ]
+    },
+    {
+      "id": "TW-04",
+      "wave": 2,
+      "title": "Canberra Parliamentary & Civics Spine (5 Standalone 1-Model-Per-Dir Poiesis Landmarks)",
+      "owned_paths": [
+        "C:/github/poiesis/canberra-parliament-house/**",
+        "C:/github/poiesis/canberra-old-parliament-house/**",
+        "C:/github/poiesis/aboriginal-tent-embassy-precinct/**",
+        "C:/github/poiesis/reconciliation-place-promenade-canberra/**",
+        "C:/github/poiesis/federation-mall-civics-stage-canberra/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw04_parliamentary.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 5 standalone 1-model-per-directory steward-ready poiesis repositories preserving REQ-CIVICS-001 (people-led civics vs government civic) and DOM-AX-1 (AREF poiesis:hasPlantingSocket instead of baked plants): (1) canberra-parliament-house (curved earth-sheltered ramps, 81m 4-leg stainless flagmast with SKL2 wind-billowing flag clip, Great Verandah colonnade, mosaic Forecourt, walk-in foyer portal via compose_enterable_interior_exterior_portals + hinged entry doors); (2) canberra-old-parliament-house (1927 Stripped Classical white facade, King George Terrace steps, walk-in vestibule & hinged heritage doors); (3) aboriginal-tent-embassy-precinct (dignified, culturally respectful representation of the historic 1972 Embassy precinct, sacred fire hearth ember .emf/.qac cue, gathering shelters & human-rights/self-determination educational noticeboards governed by First Nations Custodianship Charter profile); (4) reconciliation-place-promenade-canberra (central cross-axis promenade & sculptural sliver plinths with Story Capsule sockets); (5) federation-mall-civics-stage-canberra (ceremonial lawns promenade pavilion, people-led civics assembly stage & PA podium). Seal SKL2 door/flag/awning rigs, MRP1 NightWindowWarmGlow morphs, EONT triggers (trigger_portal_enter_foyer, trigger_story_capsule_anchor, trigger_dusk_architectural_lighting, trigger_steward_charter_inspect), GTOP sockets, .qac ambience, IMPO impostors, and actuation.vibe.",
+      "acceptance": [
+        "All 5 standalone poiesis directories render recognizable architectural turnarounds inspected via read_file",
+        "verify_expansion_repos.py passes all 5 repos (1-model-per-dir, SKL2, MRP1, EONT, GTOP, Custodianship Charter, 0 DOM-AX-1 violations)"
+      ]
+    },
+    {
+      "id": "TW-05",
+      "wave": 2,
+      "title": "Canberra Community Support & University Hackathon Buildings (5 Standalone 1-Model-Per-Dir Poiesis Repos)",
+      "owned_paths": [
+        "C:/github/poiesis/canberra-early-morning-centre/**",
+        "C:/github/poiesis/anu-hanna-neumann-hackathon-hub/**",
+        "C:/github/poiesis/anu-kambri-cultural-pavilion/**",
+        "C:/github/poiesis/unsw-canberra-reid-campus/**",
+        "C:/github/poiesis/unsw-adfa-innovation-auditorium/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw05_canberra_campuses.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 5 standalone 1-building-per-directory steward-ready poiesis repositories with walk-in ground-floor foyers/halls (compose_enterable_interior_exterior_portals), separate SKL2 hinged/sliding entry doors, MRP1 NightWindowWarmGlow, EONT triggers (trigger_portal_enter_foyer, trigger_hackathon_demo_mode, trigger_story_capsule_anchor, trigger_dusk_architectural_lighting, trigger_steward_charter_inspect), GTOP sockets (socket_entry_threshold, socket_story_plaque, socket_bicycle_or_vehicle_bay, poiesis:hasPlantingSocket), .qac foyer/courtyard cues, and actuation.vibe: (1) canberra-early-morning-centre (69 Northbourne Ave streetfront awning, walk-in morning breakfast/hospitality hall, secure locker bay & dignified support noticeboards); (2) anu-hanna-neumann-hackathon-hub (ANU CSIT / Hanna Neumann modern glass-and-steel Solid hackathon seminar atrium); (3) anu-kambri-cultural-pavilion (ANU Kambri timber-canopy amphitheatre hall & creek footbridge); (4) unsw-canberra-reid-campus (37 Constitution Ave Reid innovation lecture pavilion); (5) unsw-adfa-innovation-auditorium (Campbell research auditorium & courtyard).",
+      "acceptance": [
+        "3-view PNG previews for all 5 standalone building repos inspected via read_file confirming distinct architecture and walk-in portal openings",
+        "verify_expansion_repos.py passes all 5 repos (<24 MiB each, 1-building-per-dir, Custodianship Charter ready for EMC, ANU, and UNSW)"
+      ]
+    },
+    {
+      "id": "TW-06",
+      "wave": 2,
+      "title": "Canberra Griffin Cityscape, Bridges, Monuments & Light Rail (10 Standalone 1-Model-Per-Dir Poiesis Repos)",
+      "owned_paths": [
+        "C:/github/poiesis/national-convention-centre-canberra/**",
+        "C:/github/poiesis/telstra-tower-black-mountain/**",
+        "C:/github/poiesis/canberra-metro-lrv-tram/**",
+        "C:/github/poiesis/canberra-metro-station-platform/**",
+        "C:/github/poiesis/commonwealth-avenue-bridge-canberra/**",
+        "C:/github/poiesis/kings-avenue-bridge-canberra/**",
+        "C:/github/poiesis/national-carillon-canberra/**",
+        "C:/github/poiesis/captain-cook-memorial-jet-canberra/**",
+        "C:/github/poiesis/canberra-garema-place-civic-pavilion/**",
+        "C:/github/poiesis/canberra-griffin-midrise-office-building/**",
+        "C:/github/poiesis/webizen-epoch-corridor-navigator/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw06_canberra_cityscape.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 10 standalone 1-model-per-directory poiesis repositories forming Canberra's impressive skyline, bridges, and transit (zero bundled multi-landmark kits!): (1) national-convention-centre-canberra (Constitution Ave convention complex with walk-in foyer & sliding SKL2 doors); (2) telstra-tower-black-mountain (195m Brutalist spire, observation drums & SKL2 rotating beacon/dish clip); (3) canberra-metro-lrv-tram (red 5-module articulated LRV tram with SKL2 bogies, pantograph & sliding passenger doors + .qac chime, HistoricalEpochClock validFrom 2019-04); (4) canberra-metro-station-platform (Northbourne Ave island light-rail shelter & Opal/MyWay validator plinths, validFrom 2019-04); (5) commonwealth-avenue-bridge-canberra (310m twin post-tensioned box-girder lake bridge with granite pylons & lighting); (6) kings-avenue-bridge-canberra (270m twin taut-span lake bridge completing the Parliamentary Triangle); (7) national-carillon-canberra (50m white triangular 3-shaft bell tower with SKL2 bronze bell clappers + harmonic .qac carillon chime & trigger_carillon_chime); (8) captain-cook-memorial-jet-canberra (lake intake/nozzle plinth with SKL2/MRP1 147m vertical water-plume actuation & trigger_water_jet_plume); (9) canberra-garema-place-civic-pavilion (Civic pedestrian plaza colonnade & outdoor dining awning); (10) canberra-griffin-midrise-office-building (reusable Griffin-code limestone/glass mid-rise building via solve_solar_setback_envelope_and_form_code with walk-in lobby). Seal SKL2, MRP1, EONT triggers, GTOP sockets, IMPO impostors, and actuation.vibe on every repo.",
+      "acceptance": [
+        "3-view PNG previews inspected via read_file for all 10 standalone Canberra models",
+        "verify_expansion_repos.py passes all 10 repos cleanly with 1-model-per-directory isolation"
+      ]
+    },
+    {
+      "id": "TW-07",
+      "wave": 3,
+      "title": "Melbourne Conference, Standards & University Landmarks (9 Standalone 1-Model-Per-Dir Poiesis Repos)",
+      "owned_paths": [
+        "C:/github/poiesis/melbourne-convention-exhibition-centre/**",
+        "C:/github/poiesis/state-library-victoria/**",
+        "C:/github/poiesis/rmit-swanston-academic-building/**",
+        "C:/github/poiesis/parliament-house-victoria/**",
+        "C:/github/poiesis/melbourne-collins-street-heritage-building/**",
+        "C:/github/poiesis/unimelb-old-quadrangle/**",
+        "C:/github/poiesis/unimelb-melbourne-connect/**",
+        "C:/github/poiesis/melbourne-goods-shed-docklands/**",
+        "C:/github/poiesis/melbourne-southbank-pedestrian-bridge/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw07_melbourne.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 9 standalone 1-building/bridge-per-directory steward-ready Melbourne repositories (zero multi-institution blocks!): (1) melbourne-convention-exhibition-centre (Jeff's Shed / South Wharf yellow-steel angled blade canopy & walk-in plenary concourse); (2) state-library-victoria (1856 Classical Corinthian portico, octagonal La Trobe Reading Room dome & walk-in foyer); (3) rmit-swanston-academic-building (contemporary faceted polychrome sun-shade academic tower & walk-in portal); (4) parliament-house-victoria (Spring St monumental Roman Doric colonnade, ceremonial steps & vestibule); (5) melbourne-collins-street-heritage-building (Victorian bluestone/sandstone & cast-iron verandah commercial chamber); (6) unimelb-old-quadrangle (Parkville Tudor-Gothic sandstone cloister & archway); (7) unimelb-melbourne-connect (Carlton oculus brick-and-timber-diagrid innovation atrium); (8) melbourne-goods-shed-docklands (heritage brick railway vault & digital innovation hall); (9) melbourne-southbank-pedestrian-bridge (tubular steel-arch Yarra River footbridge). Each seals SKL2 doors/lighting rigs, MRP1 NightWindowWarmGlow, EONT triggers (trigger_portal_enter_foyer, trigger_story_capsule_anchor, trigger_dusk_architectural_lighting, trigger_steward_charter_inspect), GTOP sockets, .qac ambience, IMPO impostor, Custodianship Charter, and actuation.vibe.",
+      "acceptance": [
+        "3-view PNG previews inspected via read_file for all 9 standalone Melbourne landmark repos",
+        "verify_expansion_repos.py passes all 9 repos cleanly (1-model-per-dir, 0 DOM-AX-1 violations)"
+      ]
+    },
+    {
+      "id": "TW-08",
+      "wave": 3,
+      "title": "Sydney Conference, Harbour, Tech Central & University Landmarks (8 Standalone 1-Model-Per-Dir Poiesis Repos)",
+      "owned_paths": [
+        "C:/github/poiesis/icc-sydney-convention-centre/**",
+        "C:/github/poiesis/circular-quay-ferry-wharf/**",
+        "C:/github/poiesis/the-rocks-sandstone-heritage-terrace/**",
+        "C:/github/poiesis/sydney-central-clocktower-concourse/**",
+        "C:/github/poiesis/uts-broadway-innovation-podium/**",
+        "C:/github/poiesis/south-eveleigh-locomotive-workshop/**",
+        "C:/github/poiesis/usyd-main-quadrangle/**",
+        "C:/github/poiesis/unsw-sydney-scientia-pavilion/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw08_sydney.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 8 standalone 1-building/wharf-per-directory steward-ready Sydney repositories: (1) icc-sydney-convention-centre (Darling Harbour crystalline faceted glass theatre & walk-in exhibition atrium, validFrom 2016-12); (2) circular-quay-ferry-wharf (harbour ferry terminal pavilion with SKL2 articulated boarding gangway ramp + .qac harbour bell); (3) the-rocks-sandstone-heritage-terrace (1880s Hawkesbury-sandstone arched warehouse & walk-in gallery); (4) sydney-central-clocktower-concourse (1906 sandstone terminal clocktower with SKL2 rotating clock hands & arched grand concourse portal); (5) uts-broadway-innovation-podium (contemporary glass-screened Broadway innovation lecture atrium); (6) south-eveleigh-locomotive-workshop (1887 heritage red-brick multi-bay industrial innovation workshop with SKL2 gantry crane & roller doors); (7) usyd-main-quadrangle (Camperdown Gothic Revival sandstone clocktower facade & cloister portal); (8) unsw-sydney-scientia-pavilion (Kensington ceremonial timber-and-glass louvred Scientia hall). Seal SKL2, MRP1 NightWindowWarmGlow, EONT triggers, GTOP sockets, IMPO impostors, Custodianship Charter, and actuation.vibe.",
+      "acceptance": [
+        "3-view PNG previews inspected via read_file for all 8 standalone Sydney landmark repos",
+        "verify_expansion_repos.py passes all 8 repos cleanly"
+      ]
+    },
+    {
+      "id": "TW-09",
+      "wave": 3,
+      "title": "Brisbane, Gold Coast, Cairns & Perth Conference & Campus Landmarks (10 Standalone 1-Model-Per-Dir Poiesis Repos)",
+      "owned_paths": [
+        "C:/github/poiesis/brisbane-convention-exhibition-centre/**",
+        "C:/github/poiesis/south-bank-grand-arbour-brisbane/**",
+        "C:/github/poiesis/qut-gardens-point-stem-hub/**",
+        "C:/github/poiesis/brisbane-tc-beirne-startup-precinct/**",
+        "C:/github/poiesis/griffith-gold-coast-knowledge-building/**",
+        "C:/github/poiesis/cairns-convention-centre/**",
+        "C:/github/poiesis/cairns-reef-fleet-terminal-wharf/**",
+        "C:/github/poiesis/jcu-cairns-tropical-research-hub/**",
+        "C:/github/poiesis/perth-convention-exhibition-centre/**",
+        "C:/github/poiesis/elizabeth-quay-footbridge-perth/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw09_interstate_venues.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 10 standalone 1-building/structure-per-directory steward-ready interstate repositories: (1) brisbane-convention-exhibition-centre (Grey St hyperbolic-roof convention pavilion & walk-in plaza foyer); (2) south-bank-grand-arbour-brisbane (curvilinear hot-pink/galvanized-steel ribbon arbour columns with AREF poiesis:hasPlantingSocket climber sockets); (3) qut-gardens-point-stem-hub (Science & Engineering solar-fin atrium); (4) brisbane-tc-beirne-startup-precinct (Fortitude Valley heritage brick-and-terracotta innovation building); (5) griffith-gold-coast-knowledge-building (subtropical brise-soleil research pavilion); (6) cairns-convention-centre (pleated tropical timber-and-steel curved roof convention hall); (7) cairns-reef-fleet-terminal-wharf (Trinity Inlet tropical passenger terminal & SKL2 tidal boarding pontoon); (8) jcu-cairns-tropical-research-hub (Smithfield circular shaded colonnade & rainforest courtyard AREF sockets); (9) perth-convention-exhibition-centre (Mounts Bay Road winged steel-roof convention hall); (10) elizabeth-quay-footbridge-perth (Swan River twin-inclined-arch cable-stayed suspension footbridge). Seal SKL2, MRP1, EONT triggers, GTOP sockets, IMPO impostors, Custodianship Charter, and actuation.vibe.",
+      "acceptance": [
+        "3-view PNG previews inspected via read_file for all 10 standalone Brisbane/GC/Cairns/Perth repos",
+        "verify_expansion_repos.py passes all 10 repos cleanly"
+      ]
+    },
+    {
+      "id": "TW-10",
+      "wave": 4,
+      "title": "Seven Australian Natural Biome Terrains & Seven Matched Water Bodies (14 Standalone Eco-Intent Dirs)",
+      "owned_paths": [
+        "C:/github/eco-intent/canberra-basin-terrain/**",
+        "C:/github/eco-intent/lake-burley-griffin-water/**",
+        "C:/github/eco-intent/snowy-high-country-terrain/**",
+        "C:/github/eco-intent/alpine-boulder-river/**",
+        "C:/github/eco-intent/fnq-daintree-coral-terrain/**",
+        "C:/github/eco-intent/coral-sea-lagoon-estuary/**",
+        "C:/github/eco-intent/seq-noosa-wallum-terrain/**",
+        "C:/github/eco-intent/subtropical-tidal-estuary/**",
+        "C:/github/eco-intent/northern-rivers-caldera-terrain/**",
+        "C:/github/eco-intent/wilsons-brunswick-river/**",
+        "C:/github/eco-intent/sandstone-harbour-coast-terrain/**",
+        "C:/github/eco-intent/harbour-tasman-swell/**",
+        "C:/github/eco-intent/nullarbor-bunda-karri-terrain/**",
+        "C:/github/eco-intent/southern-ocean-cliff-surf/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw10_biomes.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 14 standalone 1-terrain-or-1-waterbody-per-directory pure-asset eco-intent repositories (zero scripts inside eco-intent!) covering all 7 biomes. Each terrain uses hypermedia.geodesy.sculpt_terrain + compile_m64 + build_spherical_clipmap_lod_rings with watertight (2^n+1)^2 elevation grids, >=1.5m edge skirts, geological regolith/rock MAT4 PBR splats, 6-layer SLGA soil-to-bedrock .m64 strata columns for sloped-terrain tree root IK, MRP1 seasonal moisture/snowline morphs, EONT triggers (trigger_root_strata_anchor, trigger_biome_weather_shift), GTOP planting/riparian cell graphs, and actuation.vibe. Each water body seals Gerstner/SWE wavefield SKL2/MRP1 swell morphs, EONT triggers (trigger_tidal_or_flow_swell, trigger_watercraft_or_wade_entry), .qac surf/stream acoustics, and .m64 bathymetry.",
+      "acceptance": [
+        "Turnaround/relief PNG previews inspected via read_file confirming distinct geological colour/relief and water surfaces across all 14 standalone eco-intent repos",
+        "verify_expansion_repos.py passes all 14 repos with 0 scripts inside eco-intent"
+      ]
+    },
+    {
+      "id": "TW-11",
+      "wave": 4,
+      "title": "Southern, Tablelands, Snowy & Victorian Single-Highway Corridors (12 Standalone 1-Highway-Per-Dir Poiesis Repos)",
+      "owned_paths": [
+        "C:/github/poiesis/corridor-northbourne-commonwealth-axis/**",
+        "C:/github/poiesis/corridor-barton-highway-a25/**",
+        "C:/github/poiesis/corridor-federal-highway-m23/**",
+        "C:/github/poiesis/corridor-kings-highway-b52/**",
+        "C:/github/poiesis/corridor-monaro-highway-b23/**",
+        "C:/github/poiesis/corridor-snowy-mountains-highway-b72/**",
+        "C:/github/poiesis/corridor-hume-highway-m31/**",
+        "C:/github/poiesis/corridor-olympic-highway-a41/**",
+        "C:/github/poiesis/corridor-sturt-highway-a20/**",
+        "C:/github/poiesis/corridor-princes-highway-south-a1/**",
+        "C:/github/poiesis/corridor-maroondah-high-country-b300/**",
+        "C:/github/poiesis/corridor-great-ocean-road-b100/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw11_corridors_south.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 12 standalone 1-highway-per-directory poiesis corridor packages (zero combined multi-highway slugs!) using qualia.openworld.carve_spline_roads_rivers_bridges_tunnels + hypermedia.locus.transcode_geospatial_vector + harbour_gtop_geometry_graphs semantic 1/2-cells (carriageway_lane, gravel_shoulder, drainage_swale, cut_fill_batter, bridge_deck, rest_turnout_bay). Each corridor features authentic Australian line markings, retroreflective white/red guideposts, W-beam guardrails on escarpments (Clyde Mtn B52, Talbingo B72, Lake George M23, Great Ocean Rd B100 cliff wall), green-and-gold route signage, SKL2 solar wildlife-advisory beacon / flood-gauge / VMS sign rig, MRP1 WetBitumenRainSheen morph, EONT triggers (trigger_corridor_waypoint_enter, trigger_rest_bay_pullover, trigger_wildlife_dusk_advisory, trigger_epoch_roadworks_or_upgrade), AREF roadside flora sockets, and actuation.vibe.",
+      "acceptance": [
+        "3-view PNG previews inspected via read_file for all 12 standalone highway repos showing distinct carriageway cross-sections, batters/bridges, and road furniture",
+        "verify_expansion_repos.py passes all 12 corridor repos cleanly"
+      ]
+    },
+    {
+      "id": "TW-12",
+      "wave": 4,
+      "title": "Northern, Inland & Trans-Continental Single-Highway Corridors (10 Standalone 1-Highway-Per-Dir Poiesis Repos)",
+      "owned_paths": [
+        "C:/github/poiesis/corridor-newell-highway-a39/**",
+        "C:/github/poiesis/corridor-gwydir-highway-b76/**",
+        "C:/github/poiesis/corridor-bruxner-highway-b60/**",
+        "C:/github/poiesis/corridor-new-england-highway-a15/**",
+        "C:/github/poiesis/corridor-pacific-highway-m1/**",
+        "C:/github/poiesis/corridor-sunshine-motorway-mary-valley/**",
+        "C:/github/poiesis/corridor-bruce-highway-north-a1/**",
+        "C:/github/poiesis/corridor-captain-cook-highway-fnq/**",
+        "C:/github/poiesis/corridor-eyre-highway-nullarbor-a1/**",
+        "C:/github/poiesis/corridor-sw-wa-karri-coast-highway/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw12_corridors_continental.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 10 standalone 1-highway-per-directory poiesis corridor packages using carve_spline_roads_rivers_bridges_tunnels + GTOP semantic corridor cells: Newell A39 red-soil plain camber + floodway depth gauges; Gwydir B76 Gibraltar Range granite rock-cut escarpment; Bruxner B60 Northern Rivers ridge-and-valley highway; New England A15 tablelands crest corridor; Pacific M1 divided coastal viaduct; Sunshine Motorway / Mary Valley scenic hinterland road; Bruce Hwy A1 tropical cane-plains & creek bridge; Captain Cook Hwy FNQ palm-and-boulder Coral Sea cliff road with Rex Lookout bay; Eyre Hwy A1 Nullarbor 90 Mile Straight + Bunda Cliffs turnout & kangaroo/camel/wombat advisory sign; SW WA Karri-forest avenue carriageway. Each seals SKL2 beacon/flood-gauge rig, MRP1 WetBitumenRainSheen, EONT corridor triggers, GTOP lane/turnout sockets, AREF flora sockets, and actuation.vibe.",
+      "acceptance": [
+        "3-view PNG previews inspected via read_file for all 10 standalone highway repos",
+        "verify_expansion_repos.py passes all 10 corridor repos cleanly"
+      ]
+    },
+    {
+      "id": "TW-13",
+      "wave": 5,
+      "title": "Australian Showground, Caravan Park & Country Town Building Archetypes (14 Standalone 1-Building-Per-Dir Poiesis Repos)",
+      "owned_paths": [
+        "C:/github/poiesis/showground-heritage-grandstand/**",
+        "C:/github/poiesis/showground-poultry-craft-pavilion/**",
+        "C:/github/poiesis/showground-caretaker-gatehouse/**",
+        "C:/github/poiesis/caravan-park-boom-gate-office/**",
+        "C:/github/poiesis/dump-point-water-fill-station/**",
+        "C:/github/poiesis/highway-rest-area-shelter-bay/**",
+        "C:/github/poiesis/country-main-street-verandah-shopfront/**",
+        "C:/github/poiesis/country-bakery-general-store/**",
+        "C:/github/poiesis/regional-war-memorial-cenotaph/**",
+        "C:/github/poiesis/cfs-rfs-rural-fire-shed/**",
+        "C:/github/poiesis/ev-highway-service-roadhouse/**",
+        "C:/github/poiesis/port-douglas-sugar-wharf-pavilion/**",
+        "C:/github/poiesis/daintree-cable-ferry/**",
+        "C:/github/poiesis/nullarbor-roadhouse-waypoint/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw13_showground_town_kit.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 14 standalone 1-structure-per-directory Australian regional architecture & touring infrastructure repositories (corrugated galvanized iron roofs, timber post verandahs, compose_enterable_interior_exterior_portals walk-in halls/shops, sweep_assembly_profile separate SKL2 articulated boom-gates / RFS roller doors / Daintree ferry loading ramps + cable sheaves / pavilion doors, MRP1 NightVerandahWarmGlow, EONT triggers trigger_boom_gate_check_in, trigger_portal_enter_pavilion, trigger_water_or_ev_hookup, trigger_ferry_river_crossing, GTOP vehicle & utility sockets, .qac rural gate/ferry/shop bell cues, selfhood.n3/agency.n3 bindings, and actuation.vibe).",
+      "acceptance": [
+        "3-view PNG previews inspected via read_file for all 14 standalone building/ferry archetypes",
+        "verify_expansion_repos.py passes all 14 repos cleanly"
+      ]
+    },
+    {
+      "id": "TW-14",
+      "wave": 5,
+      "title": "Southern, Tablelands, Snowy & Victorian Individual Showground Precincts (13 Standalone 1-Site-Per-Dir Poiesis Repos)",
+      "owned_paths": [
+        "C:/github/poiesis/showground-epic-canberra/**",
+        "C:/github/poiesis/showground-queanbeyan/**",
+        "C:/github/poiesis/showground-bungendore/**",
+        "C:/github/poiesis/showground-braidwood/**",
+        "C:/github/poiesis/showground-captains-flat/**",
+        "C:/github/poiesis/showground-yass/**",
+        "C:/github/poiesis/showground-tumbarumba/**",
+        "C:/github/poiesis/showground-tumut/**",
+        "C:/github/poiesis/campground-talbingo-jounama/**",
+        "C:/github/poiesis/showground-albury/**",
+        "C:/github/poiesis/showground-mansfield/**",
+        "C:/github/poiesis/showground-moruya/**",
+        "C:/github/poiesis/showground-eden/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw14_showgrounds_south.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 13 standalone 1-showground/campground-per-directory repositories (each individual town's showground or campground in its own repo so local Showground Trusts can steward them independently!) using Two-Tier .10d Constituency (AREF / IOVR / INST) + subdivide_cadastral_parcels_and_street_blocks. Each seals its town-specific entry archway/signage, show ring fence & articulated SKL2 entry gate, AREF references to TW-13 pavilions/grandstands and existing poiesis/community-* AERMP civics pads ($15/night Branch A vs Branch B sockets), AREF poiesis:hasPlantingSocket tree sockets, EONT triggers (trigger_showground_gate_check_in, trigger_camp_bay_power_water_hookup, trigger_buddy_offleash_oval_play, trigger_story_capsule_anchor), GTOP vehicle/companion bays, .qac rural gate/oval cues, and actuation.vibe.",
+      "acceptance": [
+        "3-view PNG previews inspected via read_file for all 13 standalone showground/campground repos",
+        "verify_expansion_repos.py passes all 13 repos (<8 MiB each via AREF/INST two-tier references, 0 DOM-AX-1 violations)"
+      ]
+    },
+    {
+      "id": "TW-15",
+      "wave": 5,
+      "title": "Northern NSW Showgrounds & SEQ/FNQ Public Waterfront Precincts (14 Standalone 1-Site-Per-Dir Poiesis Repos)",
+      "owned_paths": [
+        "C:/github/poiesis/showground-coffs-harbour/**",
+        "C:/github/poiesis/showground-bellingen/**",
+        "C:/github/poiesis/showground-karuah/**",
+        "C:/github/poiesis/showground-moree/**",
+        "C:/github/poiesis/showground-lismore/**",
+        "C:/github/poiesis/showground-casino/**",
+        "C:/github/poiesis/showground-mullumbimby/**",
+        "C:/github/poiesis/noosa-main-beach-boardwalk/**",
+        "C:/github/poiesis/pomona-majestic-rail-precinct/**",
+        "C:/github/poiesis/gympie-mary-valley-station-hall/**",
+        "C:/github/poiesis/gold-coast-southport-broadwater-pier/**",
+        "C:/github/poiesis/airlie-beach-lagoon-esplanade/**",
+        "C:/github/poiesis/port-douglas-rex-four-mile-lookout/**",
+        "C:/github/poiesis/mossman-gorge-visitor-gateway/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw15_showgrounds_north.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 14 standalone 1-site-per-directory poiesis repositories (zero combined multi-town slugs!): 7 individual Northern NSW showgrounds (Coffs Harbour, Bellingen octagonal heritage pavilion ring, Karuah riverfront camp oval, Moree plains showground, Lismore elevated flood-resilient timber showground, Casino, Mullumbimby) and 7 top-time-spent SEQ/FNQ public town/waterfront landmarks (Noosa Main Beach timber boardwalk & surf shelter, Pomona heritage rail/theatre verandah hall, Gympie Mary Valley heritage timber station pavilion, Gold Coast Southport Broadwater viewing pier, Airlie Beach lagoon boardwalk pavilion, Port Douglas Flagstaff/Four Mile coastal lookout terrace, Mossman Gorge timber visitor shelter). Each seals SKL2 articulated gates/doors, MRP1 NightWarmGlow, EONT check-in/portal/lookout/story triggers, GTOP vehicle & companion sockets, AREF planting sockets, Custodianship Charter, and actuation.vibe.",
+      "acceptance": [
+        "3-view PNG previews inspected via read_file for all 14 standalone northern showgrounds and public precincts",
+        "verify_expansion_repos.py passes all 14 repos (<8 MiB each, 0 DOM-AX-1 violations, 0 private residential coordinates)"
+      ]
+    },
+    {
+      "id": "TW-16",
+      "wave": 6,
+      "title": "Australian Insects Batch A — Moths, Butterflies & Acoustic Cicadas (11 Standalone Eco-Intent Species Dirs)",
+      "owned_paths": [
+        "C:/github/eco-intent/agrotis-infusa/**",
+        "C:/github/eco-intent/papilio-ulysses/**",
+        "C:/github/eco-intent/ornithoptera-euphorion/**",
+        "C:/github/eco-intent/vanessa-kershawi/**",
+        "C:/github/eco-intent/opodiphthera-eucalypti/**",
+        "C:/github/eco-intent/endoxyla-cinereus/**",
+        "C:/github/eco-intent/danaus-plexippus/**",
+        "C:/github/eco-intent/papilio-aegeus/**",
+        "C:/github/eco-intent/cyclochila-australasiae/**",
+        "C:/github/eco-intent/psaltoda-plaga/**",
+        "C:/github/eco-intent/thopha-saccata/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw16_lepidoptera_cicadas.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 11 standalone 1-species-per-directory pure-asset eco-intent insect repos using trait-cache empirical dimensions, separate sweep_assembly_profile head/antennae/thorax/abdomen/6-leg coxa-tarsus segments & 4 hinged wings, compile_skl2_rig (22-26 joints), step_arthropod_gait_and_cuticle_emf (multilayer thin-film iridescence on Ulysses papilio-ulysses & Cairns Birdwing!), MRP1 AbdomenRespirationPulse + ProboscisUncurl + TymbalBuckle, NLA clips (RestFoldedWings, TripodWalkGait, FlutterTakeoffAndHover, FlowerNectarFeed / CicadaSummerChorusCall), EONT triggers (trigger_flower_nectar_visit, trigger_dusk_summer_chorus, trigger_bogong_aestivation_cluster on agrotis-infusa, trigger_approach_flutter_yield), .qac wing/cicada tymbal chorus cues, TwinFamilyManifest (Egg/Larva-Nymph/Pupa/Adult), and actuation.vibe.",
+      "acceptance": [
+        "3-view PNG previews inspected via read_file verifying distinct wing venation/shapes, 6-leg/antenna morphology, y=0 tarsal contact, and vivid species palettes",
+        "verify_expansion_repos.py passes all 11 repos with 0 scripts inside eco-intent"
+      ]
+    },
+    {
+      "id": "TW-17",
+      "wave": 6,
+      "title": "Australian Insects Batch B — Native Bees, Iridescent Beetles, Ants & Termites (11 Standalone Eco-Intent Species Dirs)",
+      "owned_paths": [
+        "C:/github/eco-intent/amegilla-cingulata/**",
+        "C:/github/eco-intent/amegilla-bombiformis/**",
+        "C:/github/eco-intent/tetragonula-carbonaria/**",
+        "C:/github/eco-intent/xylocopa-aruana/**",
+        "C:/github/eco-intent/anoplognathus-pallidicollis/**",
+        "C:/github/eco-intent/lamprima-aurata/**",
+        "C:/github/eco-intent/eupoecila-australasiae/**",
+        "C:/github/eco-intent/myrmecia-gulosa/**",
+        "C:/github/eco-intent/myrmecia-pilosula/**",
+        "C:/github/eco-intent/oecophylla-smaragdina/**",
+        "C:/github/eco-intent/nasutitermes-triodiae/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw17_bees_beetles_ants.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 11 standalone 1-species-per-directory pure-asset eco-intent repos with articulated hexapod legs, antennae, mandibles, and hinged elytra + membranous hindwings (beetles) or hymenopteran wings (bees): Blue-banded Bee (amegilla-cingulata buzz-pollination SKL2 clip + .qac sonication!), Teddy Bear Bee, Sugarbag Stingless Bee (tetragonula-carbonaria), Great Carpenter Bee, Christmas Beetle & Golden Stag Beetle (metallic cuticle .emf + ElytraLiftFlightTakeoff clip), Fiddler Beetle, Red Bull Ant, Jack Jumper Ant, FNQ Green Tree Weaver Ant, and Cathedral Termite. Seal SKL2, MRP1 AbdomenRespirationPulse + MandibleGape, EONT triggers (trigger_buzz_pollination, trigger_myrmecochory_seed_carry, trigger_eucalypt_canopy_alighting, trigger_nonviolent_alert_retreat), .qac buzz/stridulation cues, and actuation.vibe.",
+      "acceptance": [
+        "3-view PNG previews inspected via read_file verifying bee metasomal bands/pile, scarab/stag elytra & mandibles, and ant petiole anatomy grounded at y=0",
+        "verify_expansion_repos.py passes all 11 repos cleanly"
+      ]
+    },
+    {
+      "id": "TW-18",
+      "wave": 6,
+      "title": "Australian Arthropods Batch C — Dragonflies, Mantids, Spiders & Native Crustaceans (10 Standalone Eco-Intent Species Dirs)",
+      "owned_paths": [
+        "C:/github/eco-intent/diplacodes-bipunctata/**",
+        "C:/github/eco-intent/anax-papuensis/**",
+        "C:/github/eco-intent/austrolestes-annulosus/**",
+        "C:/github/eco-intent/archimantis-latistyla/**",
+        "C:/github/eco-intent/caedicia-simplex/**",
+        "C:/github/eco-intent/austracantha-minax/**",
+        "C:/github/eco-intent/trichonephila-edulis/**",
+        "C:/github/eco-intent/maratus-volans/**",
+        "C:/github/eco-intent/cherax-destructor/**",
+        "C:/github/eco-intent/scylla-serrata/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw18_odonata_arachnids_crustacea.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 10 standalone 1-species-per-directory pure-asset eco-intent repos with true class limb topologies via sweep_assembly_profile + step_arthropod_gait_and_cuticle_emf: 4-wing independent phase SKL2 hover rigs on Wandering Percher, Australian Emperor Dragonfly & Blue Ringtail Damselfly; raptorial foreleg SKL2 on Large Brown Mantis; stridulating tegmina on Garden Katydid; 8-leg + pedipalp + spinneret SKL2 rigs on Jewel Spider, Golden Orb-Weaver & Peacock Spider (maratus-volans PeacockOpisthosomaFanDance clip + iridescent .emf!); 10-limb decapod + articulated chelipeds + tail-fan uropod SKL2 rigs on Common Yabby (cherax-destructor) and Mud Crab (scylla-serrata). Seal MRP1, EONT triggers (trigger_pond_patrol_hover, trigger_peacock_courtship_fan, trigger_burrow_or_creek_retreat), .qac cues, and actuation.vibe.",
+      "acceptance": [
+        "3-view PNG previews inspected via read_file confirming exact limb counts (6 vs 8 vs 10 + chelae), 4-wing Odonata posture, Peacock Spider fan, and Yabby/Mud Crab carapaces",
+        "verify_expansion_repos.py passes all 10 repos cleanly"
+      ]
+    },
+    {
+      "id": "TW-19",
+      "wave": 7,
+      "title": "Australian Birds Batch A — Cockatoos, Rosellas & Lorikeets (11 Standalone Eco-Intent Species Dirs)",
+      "owned_paths": [
+        "C:/github/eco-intent/callocephalon-fimbriatum/**",
+        "C:/github/eco-intent/platycercus-elegans/**",
+        "C:/github/eco-intent/platycercus-eximius/**",
+        "C:/github/eco-intent/cacatua-galerita/**",
+        "C:/github/eco-intent/eolophus-roseicapilla/**",
+        "C:/github/eco-intent/cacatua-leadbeateri/**",
+        "C:/github/eco-intent/trichoglossus-moluccanus/**",
+        "C:/github/eco-intent/alisterus-scapularis/**",
+        "C:/github/eco-intent/calyptorhynchus-banksii/**",
+        "C:/github/eco-intent/zanda-funerea/**",
+        "C:/github/eco-intent/melopsittacus-undulatus/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw19_psittaciformes.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 11 standalone 1-species-per-directory pure-asset parrot & cockatoo repos modelled on dacelo-novaeguineae: AVONET dimensions, feather BSDF, 26-30 joint compile_skl2_rig (articulated crest chain, curved maxilla/mandible jaw, humerus-ulna-carpus-primaries folding wing joints, tail fan, zygodactyl perching toes with solve_two_bone_ik), MRP1 ThroatSyrinxCallInflate + CrestRaiseSpread + PlumageFluffRuffle, 7 NLA clips (PerchIdleLook, GroundForageHop, CrestRaiseCall, TakeoffWingbeat, SoarGlideTurn, BranchAlightFoldWings, PreenFeathers), EONT triggers (trigger_eucalypt_branch_perch, trigger_flock_call_chorus, trigger_seed_or_blossom_forage, trigger_takeoff_on_approach), GTOP perch/beak sockets, species-distinct .qac contact/screech/chatter calls, sexual dimorphism TwinFamilyManifest (e.g. Gang-gang callocephalon-fimbriatum!), and actuation.vibe.",
+      "acceptance": [
+        "3-view PNG previews inspected via read_file verifying curved psittacine bills, distinct crests, folded/spread wing geometry, y=0 claw contact, and diagnostic plumage",
+        "verify_expansion_repos.py passes all 11 repos cleanly"
+      ]
+    },
+    {
+      "id": "TW-20",
+      "wave": 7,
+      "title": "Australian Birds Batch B — Songbirds, Wedge-tailed Eagle & Cassowary (12 Standalone Eco-Intent Species Dirs)",
+      "owned_paths": [
+        "C:/github/eco-intent/gymnorhina-tibicen/**",
+        "C:/github/eco-intent/malurus-cyaneus/**",
+        "C:/github/eco-intent/menura-novaehollandiae/**",
+        "C:/github/eco-intent/strepera-graculina/**",
+        "C:/github/eco-intent/rhipidura-leucophrys/**",
+        "C:/github/eco-intent/grallina-cyanoleuca/**",
+        "C:/github/eco-intent/eopsaltria-australis/**",
+        "C:/github/eco-intent/podargus-strigoides/**",
+        "C:/github/eco-intent/aquila-audax/**",
+        "C:/github/eco-intent/casuarius-casuarius/**",
+        "C:/github/eco-intent/alectura-lathami/**",
+        "C:/github/eco-intent/ptilinopus-magnificus/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw20_passerines_raptors_ratites.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 12 standalone 1-species-per-directory pure-asset bird repos scaled to AVONET metrics (~0.14m Superb Fairy-wren vs 2.1m-wingspan Wedge-tailed Eagle vs 1.6m Southern Cassowary with casque & wattles!): 26-30 joint compile_skl2_rig (including Lyrebird menura-novaehollandiae 16-rectrix lyre-tail courtship fan rig, Tawny Frogmouth podargus-strigoides cryptically stiffened branch-camouflage posture, Eagle thermal soaring primary slots, Cassowary bipedal cursorial stride, Willie Wagtail horizontal tail-wag clip), MRP1 syrinx/fluff/blink morphs, EONT triggers (trigger_dawn_magpie_carol, trigger_lyrebird_display_mound, trigger_thermal_soar_spiral, trigger_rainforest_frugivory, trigger_branch_camouflage_freeze), .qac carol/mimicry/boom calls, and actuation.vibe.",
+      "acceptance": [
+        "3-view PNG previews inspected via read_file confirming true relative morphology across Cassowary, Eagle, Lyrebird, Frogmouth, Fairy-wren, and Magpie",
+        "verify_expansion_repos.py passes all 12 repos cleanly"
+      ]
+    },
+    {
+      "id": "TW-21",
+      "wave": 7,
+      "title": "Australian Birds Batch C — Lake, River & Coastal Waterbirds (11 Standalone Eco-Intent Species Dirs)",
+      "owned_paths": [
+        "C:/github/eco-intent/cygnus-atratus/**",
+        "C:/github/eco-intent/chenonetta-jubata/**",
+        "C:/github/eco-intent/anas-superciliosa/**",
+        "C:/github/eco-intent/vanellus-miles/**",
+        "C:/github/eco-intent/pelecanus-conspicillatus/**",
+        "C:/github/eco-intent/threskiornis-molucca/**",
+        "C:/github/eco-intent/antigone-rubicunda/**",
+        "C:/github/eco-intent/platalea-regia/**",
+        "C:/github/eco-intent/pandion-cristatus/**",
+        "C:/github/eco-intent/ceyx-azureus/**",
+        "C:/github/eco-intent/eudyptula-minor/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw21_waterbirds.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 11 standalone 1-species-per-directory pure-asset wetland, lake, showground-lawn, and coastal bird repos with multi-joint cervical S-neck SKL2 rigs, webbed/wading foot IK, MRP1 morphs (Pelican GularPouchExpand, syrinx inflate, plumage shake), amphibious NLA clips (WaterSurfaceSwimPaddle, ShallowWadeSweepForage, LawnGrazeWaddle, WaterRunTakeoff, FlightGlide, JettyOrBankPerch, BrolgaTrumpetDance / PenguinFlipperSwimAndWaddle), EONT triggers (trigger_lake_surface_glide, trigger_showground_oval_forage, trigger_jetty_perch, trigger_kingfisher_creek_dive), .qac calls, buoyancy physics_matter, and actuation.vibe.",
+      "acceptance": [
+        "3-view PNG previews inspected via read_file confirming distinct Swan S-neck, Pelican gular bill, Spoonbill spatulate bill, Ibis decurved bill, Brolga crane legs, and Little Penguin flipper stance",
+        "verify_expansion_repos.py passes all 11 repos cleanly"
+      ]
+    },
+    {
+      "id": "TW-22",
+      "wave": 8,
+      "title": "Australian Mammals Batch A — Echidna, Possums, Gliders, Quoll, Rakali & Flying-Foxes (11 Standalone Eco-Intent Species Dirs)",
+      "owned_paths": [
+        "C:/github/eco-intent/tachyglossus-aculeatus/**",
+        "C:/github/eco-intent/trichosurus-vulpecula/**",
+        "C:/github/eco-intent/pseudocheirus-peregrinus/**",
+        "C:/github/eco-intent/petaurus-breviceps/**",
+        "C:/github/eco-intent/petauroides-volans/**",
+        "C:/github/eco-intent/dasyurus-maculatus/**",
+        "C:/github/eco-intent/antechinus-agilis/**",
+        "C:/github/eco-intent/perameles-nasuta/**",
+        "C:/github/eco-intent/hydromys-chrysogaster/**",
+        "C:/github/eco-intent/pteropus-poliocephalus/**",
+        "C:/github/eco-intent/pteropus-conspicillatus/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw22_marsupials_monotreme_chiroptera.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 11 standalone 1-species-per-directory pure-asset mammal repos enforcing the 5-layer anatomical contract (>=3 edge loops per joint, cavity SDFs, radial d in [0,1], UV entheses) + COMBINE dimensions: Short-beaked Echidna (tachyglossus-aculeatus, keratinous spine array + EchidnaDefensiveCurlAndDig SKL2/MRP1 clip — Phase B Plenum zero-rebuild proof species!), Brushtail & Ringtail Possums (prehensile tail SKL2), Sugar & Greater Gliders (patagium glide membrane joints & PatagiumTreeLaunchGlide clip!), Spotted-tailed Quoll, Agile Antechinus, Long-nosed Bandicoot, Rakali Water-rat (RiverSwimDive clip), and Grey-headed & Spectacled Flying-foxes (InvertedBranchRoostWrap & DuskFlyoutWingbeat clips). Seal SKL2, MRP1 breath/sniff/ear/pouch morphs, EONT nocturnal/forage/curl/glide triggers, .qac vocalizations, and actuation.vibe.",
+      "acceptance": [
+        "3-view PNG previews inspected via read_file confirming distinct Echidna spines/beak, Glider patagium, Possum prehensile tail, Rakali paddle-feet/tail, and Flying-fox wings",
+        "verify_expansion_repos.py passes all 11 repos cleanly"
+      ]
+    },
+    {
+      "id": "TW-23",
+      "wave": 8,
+      "title": "Australian Mammals Batch B — Macropods, Tree-Kangaroo, Quokka, Microbat & Whales/Dolphin (11 Standalone Eco-Intent Species Dirs)",
+      "owned_paths": [
+        "C:/github/eco-intent/notamacropus-rufogriseus/**",
+        "C:/github/eco-intent/osphranter-rufus/**",
+        "C:/github/eco-intent/dendrolagus-lumholtzi/**",
+        "C:/github/eco-intent/thylogale-thetis/**",
+        "C:/github/eco-intent/setonix-brachyurus/**",
+        "C:/github/eco-intent/notamacropus-irma/**",
+        "C:/github/eco-intent/chalinolobus-gouldii/**",
+        "C:/github/eco-intent/canis-dingo/**",
+        "C:/github/eco-intent/eubalaena-australis/**",
+        "C:/github/eco-intent/megaptera-novaeangliae/**",
+        "C:/github/eco-intent/tursiops-aduncus/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw23_macropods_cetaceans.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 11 standalone 1-species-per-directory pure-asset mammal repos: 28-joint pentapedal/saltatorial SKL2 rig (PentapedalGrazeCrawl, SaltatorialHopCruise, AlertBipedalEarsScan, ShadeRestLying) for Red-necked Wallaby, Red Kangaroo, Pademelon, Quokka & Western Brush Wallaby; arboreal branch-climbing rig for FNQ Lumholtz's Tree-kangaroo; chiropteran flight + ultrasonic .qac on Gould's Wattled Microbat; quadruped lupine trot/howl rig on Dingo; and multi-vertebra axial fluke + pectoral flipper SKL2 rigs (FlukeCruiseSwim, SurfaceBlowholeBreathe, BreachAndTailSlap + MRP1 BlowholeOpenSpray) on Southern Right Whale (Bunda Cliffs!), Humpback Whale, and Bottlenose Dolphin. Seal EONT grazing/roadside-yield/whale-lookout-breach triggers, .qac whale song/contact cues, and actuation.vibe.",
+      "acceptance": [
+        "3-view PNG previews inspected via read_file confirming macropod/quokka/tree-kangaroo proportions, Dingo lupine build, and Whale/Dolphin hydrofoils",
+        "verify_expansion_repos.py passes all 11 repos cleanly"
+      ]
+    },
+    {
+      "id": "TW-24",
+      "wave": 8,
+      "title": "Australian Reptiles, Amphibians & Native Fishes (20 Standalone Eco-Intent Species Dirs)",
+      "owned_paths": [
+        "C:/github/eco-intent/intellagama-lesueurii/**",
+        "C:/github/eco-intent/tiliqua-scincoides/**",
+        "C:/github/eco-intent/tiliqua-rugosa/**",
+        "C:/github/eco-intent/egernia-cunninghami/**",
+        "C:/github/eco-intent/lophosaurus-boydii/**",
+        "C:/github/eco-intent/chlamydosaurus-kingii/**",
+        "C:/github/eco-intent/morelia-spilota/**",
+        "C:/github/eco-intent/pseudechis-porphyriacus/**",
+        "C:/github/eco-intent/crocodylus-porosus/**",
+        "C:/github/eco-intent/chelonia-mydas/**",
+        "C:/github/eco-intent/chelodina-longicollis/**",
+        "C:/github/eco-intent/pseudophryne-corroboree/**",
+        "C:/github/eco-intent/ranoidea-caerulea/**",
+        "C:/github/eco-intent/limnodynastes-dumerilii/**",
+        "C:/github/eco-intent/litoria-peronii/**",
+        "C:/github/eco-intent/limnodynastes-peronii/**",
+        "C:/github/eco-intent/maccullochella-peelii/**",
+        "C:/github/eco-intent/macquaria-australasica/**",
+        "C:/github/eco-intent/lates-calcarifer/**",
+        "C:/github/eco-intent/neoceratodus-forsteri/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw24_herps_fishes.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 20 standalone 1-species-per-directory pure-asset herpetofauna & native fish repos (strictly non-violent safe-distance yield triggers on snakes & estuarine croc!): sprawl-gait SKL2 rigs on Water Dragon (head-bob clip), Blue-tongue & Shingleback (MRP1 CobaltBlueTongueDisplay!), Cunningham's Skink, Boyd's Forest Dragon, and Frilled-neck Lizard (articulated hyoid-rib neck frill SKL2 FrillExpandDisplay + BipedalRun!); 24-vertebra lateral-undulation SKL2 rigs on Carpet Python & Red-bellied Black Snake; basking/swim SKL2 on Estuarine Crocodile, Green Sea Turtle & Long-necked Turtle; saltatorial + MRP1 VocalSacInflateCall rigs & .qac calls (Pobblebonk 'bonk!', Peron's 'emerald laugh', Corroboree call) on 5 frogs; and carangiform/subcarangiform axial-fin SKL2 swim + MRP1 OperculumGillPulse rigs on Murray Cod, Macquarie Perch, Barramundi & QLD Lungfish. Seal EONT triggers and actuation.vibe.",
+      "acceptance": [
+        "3-view PNG previews inspected via read_file across all 20 lizards, snakes, turtles, croc, frogs, and fishes",
+        "verify_expansion_repos.py passes all 20 repos cleanly"
+      ]
+    },
+    {
+      "id": "TW-25",
+      "wave": 9,
+      "title": "Bioregional Flora Batch A — Signature Eucalypts, Angophora, Karri, She-Oak & Silver Wattle (10 Standalone Eco-Intent Dirs)",
+      "owned_paths": [
+        "C:/github/eco-intent/eucalyptus-mannifera/**",
+        "C:/github/eco-intent/eucalyptus-rossii/**",
+        "C:/github/eco-intent/eucalyptus-pauciflora/**",
+        "C:/github/eco-intent/eucalyptus-blakelyi/**",
+        "C:/github/eco-intent/eucalyptus-viminalis/**",
+        "C:/github/eco-intent/corymbia-maculata/**",
+        "C:/github/eco-intent/angophora-costata/**",
+        "C:/github/eco-intent/eucalyptus-diversicolor/**",
+        "C:/github/eco-intent/casuarina-cunninghamiana/**",
+        "C:/github/eco-intent/acacia-dealbata/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw25_canopy_eucalypts.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 10 standalone 1-species-per-directory pure-asset woody tree repos using AusTraits empirical dimensions, weld_multibranch_sdf_collar_junction, step_fspm_vascular_and_leaf (3D leaf pitch/roll/azimuth + AREF/INST terminal foliar sprays, <24 MiB!), synthesize_prospect_leaf_emf, hierarchical wind-sway trunk/scaffold/tip + sloped-terrain subterranean root compile_skl2_rig (solve_multibody_dca_ik), MRP1 morphs (SeasonalFlushBlossom, DroughtLeafTurgorCurl, EpicormicPostFireResprout), NLA clips (CalmBreezeFoliarSway, GustyStormCanopyBend, RootSlopeStrataSettle), EONT triggers (trigger_wind_field_gust, trigger_seasonal_phenology_bloom, trigger_pollinator_or_bird_perch, trigger_bushfire_epicormic_recovery), GTOP perch/blossom/root sockets, .qac wind-in-leaves rustle, and actuation.vibe.",
+      "acceptance": [
+        "3-view PNG previews inspected via read_file confirming distinct bark textures (powdery mannifera, scribbly rossii, twisted pink angophora, towering karri), oriented foliar sprays, and subterranean root rigs",
+        "verify_expansion_repos.py passes all 10 repos (<24 MiB each, 0 scripts in eco-intent)"
+      ]
+    },
+    {
+      "id": "TW-26",
+      "wave": 9,
+      "title": "Bioregional Flora Batch B — Subtropical & Wet Tropics Palms, Figs, Hoop Pine & Red Mangrove (10 Standalone Eco-Intent Dirs)",
+      "owned_paths": [
+        "C:/github/eco-intent/brachychiton-populneus/**",
+        "C:/github/eco-intent/araucaria-cunninghamii/**",
+        "C:/github/eco-intent/nothofagus-moorei/**",
+        "C:/github/eco-intent/ficus-macrophylla/**",
+        "C:/github/eco-intent/ficus-virens/**",
+        "C:/github/eco-intent/melaleuca-quinquenervia/**",
+        "C:/github/eco-intent/licuala-ramsayi/**",
+        "C:/github/eco-intent/archontophoenix-cunninghamiana/**",
+        "C:/github/eco-intent/pandanus-tectorius/**",
+        "C:/github/eco-intent/rhizophora-stylosa/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw26_tropical_subtropical_flora.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 10 standalone 1-species-per-directory pure-asset subtropical/wet-tropics tree, palm & mangrove repos with wind-sway frond/crown + sloped-terrain subterranean/buttress/stilt-prop-root compile_skl2_rig, synthesize_prospect_leaf_emf, MRP1 SeasonalFlushFruit + TurgorMorph, NLA breeze/trade-wind sway clips, EONT wind/phenology/frugivore-perch/tidal-inundation triggers, GTOP sockets, .qac palm-frond rustle cues, and actuation.vibe: Kurrajong, Hoop Pine, Antarctic Beech, Moreton Bay Fig, Curtain Strangler Fig, Broad-leaved Paperbark, circular pleated Daintree Fan Palm (licuala-ramsayi!), Bangalow Palm, Coastal Pandanus, and stilt-rooted Red Mangrove.",
+      "acceptance": [
+        "3-view PNG previews inspected via read_file verifying circular Licuala fan fronds, Araucaria whorls, Ficus buttresses/aerial lattice, and Pandanus/Mangrove prop-roots",
+        "verify_expansion_repos.py passes all 10 repos (<24 MiB each)"
+      ]
+    },
+    {
+      "id": "TW-27",
+      "wave": 9,
+      "title": "Bioregional Flora & Fungi Batch C — Symbolic Wildflowers, WA Christmas Tree & Bioluminescent Fungi (8 Standalone Eco-Intent Dirs)",
+      "owned_paths": [
+        "C:/github/eco-intent/wahlenbergia-gloriosa/**",
+        "C:/github/eco-intent/telopea-speciosissima/**",
+        "C:/github/eco-intent/swainsona-formosa/**",
+        "C:/github/eco-intent/nuytsia-floribunda/**",
+        "C:/github/eco-intent/doryanthes-excelsa/**",
+        "C:/github/eco-intent/pterostylis-nutans/**",
+        "C:/github/eco-intent/omphalotus-nidiformis/**",
+        "C:/github/eco-intent/mycena-interrupta/**",
+        "C:/github/synth/scripts/world-expansion/gen_tw27_wildflowers_fungi.py"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json"
+      ],
+      "scope": "Install 8 standalone 1-species-per-directory pure-asset wildflower & fungal repos: ACT Royal Bluebell (wahlenbergia-gloriosa), NSW Waratah, Sturt's Desert Pea, golden-blazing WA Christmas Tree (nuytsia-floribunda), 4m Gymea Lily, Nodding Greenhood Orchid (SKL2 irritable labellum pollination hinge!), Bioluminescent Ghost Fungus (omphalotus-nidiformis, grow_mycelium_anastomosis_and_bioluminescence + 530nm luciferin nocturnal .emf emission + MRP1 NocturnalBioluminescencePulse + trigger_night_bioluminescence_glow!), and cyan Pixie's Parasol (mycena-interrupta). Seal SKL2 stem/cap/root/mycelium rigs, MRP1 bloom/glow morphs, EONT triggers, GTOP pollinator/substrate sockets, and actuation.vibe.",
+      "acceptance": [
+        "3-view PNG previews inspected via read_file confirming recognizable floral inflorescences and gill-cap fungal clusters + subterranean mycelial networks",
+        "verify_expansion_repos.py passes all 8 repos cleanly"
+      ]
+    },
+    {
+      "id": "TW-28",
+      "wave": 9,
+      "title": "Turnkey Google Colab Ultra Enrichment Queue & Webizen Plenum Spatial Zone Index",
+      "owned_paths": [
+        "C:/github/synth/scripts/world-expansion/build_colab_and_plenum_queues.py",
+        "C:/github/synth/scripts/world-expansion/colab-enrichment-queue.json",
+        "C:/github/synth/scripts/world-expansion/plenum-zone-staging.json",
+        "C:/github/synth/scripts/world-expansion/FLEET-EXPANSION-REPORT.md"
+      ],
+      "integrator_routes": [
+        "C:/github/synth/scripts/world-expansion/expansion-registry.json",
+        "C:/github/synth/scripts/world-expansion/wave-verdicts.json"
+      ],
+      "scope": "Run full fleet verification across all 265 newly created 1-model-per-directory repositories (114 poiesis + 151 eco-intent). Emit: (1) colab-enrichment-queue.json listing ready-to-submit synth_colab Profile B (83GB RAM national .q42/.qar vaults) and Profile A (A100/L4 Hunyuan3D pbr_only 4K texture bakes on all vehicles/landmarks/showgrounds + TRELLIS.2 multiview/image O-Voxel enrichment starting with Buddy's two staged photos) packets for immediate launch once wellfair_human_anatomy_atlas completes; (2) plenum-zone-staging.json indexing every asset's standalone repo path, SHA-256, AABB, 6-layer completeness_score_0_100, SKL2/MRP1/EONT/GTOP animation-trigger summary, HistoricalEpochClock (2013-2026) corridor bindings, and deferred Story Capsule anchor sockets for zero-rebuild mounting in Webizen Plenum; (3) FLEET-EXPANSION-REPORT.md with complete honesty disclosures.",
+      "acceptance": [
+        "verify_expansion_repos.py --all-waves exits 0 across all completed wave repositories (1-model-per-dir, SKL2, MRP1, EONT, GTOP, actuation.vibe, 0 DOM-AX-1 violations, 0 banned words, 0 Timeline.json/placeId leaks)",
+        "colab-enrichment-queue.json and plenum-zone-staging.json validate as strict UTF-8 JSON with valid SHA-256 digests"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Captain Cook Memorial Jet",
+  "slug": "captain-cook-memorial-jet-canberra",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Shkuru Afshar \u2014 Captain James Cook Memorial-Skeleton Globe and Water Jet. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Captain_James_Cook_Memorial-Skeleton_Globe_and_Water_Jet.jpg",
+  "creator": "Shkuru Afshar",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Captain_James_Cook_Memorial-Skeleton_Globe_and_Water_Jet.jpg",
+  "sha256": "db7b86c899d37e1d3ccbd113ed2baf4b1dc89613368c9d1a6db4dadb56cffb56",
+  "files": [
+    {
+      "filename": "captain-cook-memorial-jet-canberra-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Shkuru Afshar \u2014 Captain James Cook Memorial-Skeleton Globe and Water Jet. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Captain_James_Cook_Memorial-Skeleton_Globe_and_Water_Jet.jpg",
+      "creator": "Shkuru Afshar",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Captain_James_Cook_Memorial-Skeleton_Globe_and_Water_Jet.jpg",
+      "sha256": "db7b86c899d37e1d3ccbd113ed2baf4b1dc89613368c9d1a6db4dadb56cffb56",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 667564
+    }
+  ]
+}

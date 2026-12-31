@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Ornithoptera euphorion (Cairns birdwing)",
+  "slug": "ornithoptera-euphorion",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "Kai Squires \u2014 (c) Kai Squires, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/249852385",
+  "creator": "Kai Squires",
+  "origin_uri": "https://www.inaturalist.org/observations/249852385",
+  "sha256": "66ea2f28e4015f93cec19ad9aa72c3311d1e7e95babcd91b47386c6374725d23",
+  "files": [
+    {
+      "filename": "ornithoptera-euphorion-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "Kai Squires \u2014 (c) Kai Squires, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/249852385",
+      "creator": "Kai Squires",
+      "origin_uri": "https://www.inaturalist.org/observations/249852385",
+      "sha256": "66ea2f28e4015f93cec19ad9aa72c3311d1e7e95babcd91b47386c6374725d23",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 217698
+    }
+  ]
+}

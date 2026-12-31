@@ -1,0 +1,53 @@
+{
+  "schema": "webizen.vehicle-descriptor/v1",
+  "slug": "audi-a4-avant-2009-silver",
+  "work_packet": "TW-03",
+  "era_year": 2009,
+  "make": "Audi",
+  "model": "A4 Avant",
+  "paint": "ice-silver-metallic",
+  "market": "Australia",
+  "steering": "right_hand_drive",
+  "drivetrain": "quattro",
+  "body": "sportwagon",
+  "length_m": 4.703,
+  "width_m": 1.826,
+  "height_m": 1.395,
+  "wheelbase_m": 2.808,
+  "ground_clearance_m": 0.14,
+  "tire_radius_m": 0.328,
+  "curb_mass_kg": 1610.0,
+  "joint_count": 18,
+  "clips": [
+    "IdleParked",
+    "DriveCruiseWheelSpin",
+    "SteerAckermannSweep",
+    "SuspensionJounceRebound",
+    "TailgateCampOpenClose",
+    "DoorsOpenClose"
+  ],
+  "morphs": [
+    "TyreContactPatchSquash",
+    "SuspensionLoadSag"
+  ],
+  "triggers": [
+    "trigger_driver_enter_exit",
+    "trigger_buddy_board_wagon_bay",
+    "trigger_open_tailgate_camp_setup",
+    "trigger_headlights_day_night",
+    "trigger_hitch_trailer",
+    "trigger_park_at_showground_bay"
+  ],
+  "sockets": [
+    "socket_driver_tim_v4",
+    "socket_passenger_buddy",
+    "socket_wagon_dog_bay",
+    "socket_roof_rack",
+    "socket_tow_hitch",
+    "poiesis:hasStockingSocket",
+    "poiesis:hasPlantingSocket"
+  ],
+  "fiction": true,
+  "non_violent": true,
+  "dimension_note": "Published overall length, width, height, wheelbase and ride height approximated as articulated loft solids. Map origin is the public Lake Burley Griffin basin centroid, not a dwelling."
+}

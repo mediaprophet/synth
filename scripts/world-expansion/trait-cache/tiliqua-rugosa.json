@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "tiliqua-rugosa",
+  "scientific_name": "Tiliqua rugosa",
+  "vernacular_en": "Shingleback",
+  "kingdom": "Animalia",
+  "packet": "TW-24",
+  "dimensions_si": {
+    "total_length_m": 0.35,
+    "snout_vent_m": 0.3,
+    "adult_mass_kg": 0.7,
+    "primary_extent_m": 0.35
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Cogger, H. Reptiles and Amphibians of Australia. Adult typical total length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Tiliqua%20rugosa",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Tiliqua%20rugosa"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Tiliqua rugosa",
+      "authorship": "(Gray, 1825)",
+      "rank": "species",
+      "family": "Scincidae",
+      "order": "Squamata",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/f4143ec3-f075-4993-b381-c51ba4a5261d",
+      "vernacular": "Bobtail"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

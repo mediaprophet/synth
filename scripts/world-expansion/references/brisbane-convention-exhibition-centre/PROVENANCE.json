@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Brisbane Convention and Exhibition Centre",
+  "slug": "brisbane-convention-exhibition-centre",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "John Robert McPherson \u2014 Reasonable Adjustment table Brisbane Convention and Exhibition Centre Grey St South Brisbane. License CC0-1.0. Source https://commons.wikimedia.org/wiki/File:Reasonable_Adjustment_table_Brisbane_Convention_and_Exhibition_Centre_Grey_St_South_Brisbane_P1440036.jpg",
+  "creator": "John Robert McPherson",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Reasonable_Adjustment_table_Brisbane_Convention_and_Exhibition_Centre_Grey_St_South_Brisbane_P1440036.jpg",
+  "sha256": "e360661505c04bd750d983a3e409b1dc0735d1a0421c21e3e3df3a929931340d",
+  "files": [
+    {
+      "filename": "brisbane-convention-exhibition-centre-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "John Robert McPherson \u2014 Reasonable Adjustment table Brisbane Convention and Exhibition Centre Grey St South Brisbane. License CC0-1.0. Source https://commons.wikimedia.org/wiki/File:Reasonable_Adjustment_table_Brisbane_Convention_and_Exhibition_Centre_Grey_St_South_Brisbane_P1440036.jpg",
+      "creator": "John Robert McPherson",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Reasonable_Adjustment_table_Brisbane_Convention_and_Exhibition_Centre_Grey_St_South_Brisbane_P1440036.jpg",
+      "sha256": "e360661505c04bd750d983a3e409b1dc0735d1a0421c21e3e3df3a929931340d",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 240457
+    }
+  ]
+}

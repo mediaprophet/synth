@@ -1,0 +1,55 @@
+# Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix audit: <https://ns.civics.au/synth-audit/core#> .
+
+audit:ProductionDossierShape a sh:NodeShape ;
+  sh:targetClass audit:ProductionDossier ;
+  sh:property audit:DossierTotalRowsProp ;
+  sh:property audit:DossierStaleArtifactsProp ;
+  sh:property audit:DossierMissingRevImagingProp ;
+  sh:property audit:DossierUnverifiedHumanApprovalProp ;
+  sh:property audit:DossierMissingPrefixesProp ;
+  sh:property audit:DossierValidProp .
+
+audit:DossierTotalRowsProp a sh:PropertyShape ;
+  sh:path audit:totalDossierRows ;
+  sh:datatype xsd:integer ;
+  sh:minInclusive 193 ;
+  sh:minCount 1 ;
+  sh:message "Production dossier has fewer than 193 catalogue rows." .
+
+audit:DossierStaleArtifactsProp a sh:PropertyShape ;
+  sh:path audit:staleArtifactCount ;
+  sh:datatype xsd:integer ;
+  sh:maxInclusive 0 ;
+  sh:minCount 1 ;
+  sh:message "Production dossier references one or more stale artifact digests." .
+
+audit:DossierMissingRevImagingProp a sh:PropertyShape ;
+  sh:path audit:missingRevImagingCount ;
+  sh:datatype xsd:integer ;
+  sh:maxInclusive 0 ;
+  sh:minCount 1 ;
+  sh:message "One or more completed REV dossier rows lack diagnostic imaging receipt evidence." .
+
+audit:DossierUnverifiedHumanApprovalProp a sh:PropertyShape ;
+  sh:path audit:unverifiedHumanApprovalCount ;
+  sh:datatype xsd:integer ;
+  sh:maxInclusive 0 ;
+  sh:minCount 1 ;
+  sh:message "One or more approved REV dossier rows lack QECP signature verification." .
+
+audit:DossierMissingPrefixesProp a sh:PropertyShape ;
+  sh:path audit:missingPrefixCount ;
+  sh:datatype xsd:integer ;
+  sh:maxInclusive 0 ;
+  sh:minCount 1 ;
+  sh:message "Production dossier is missing one or more required deliverable row prefixes." .
+
+audit:DossierValidProp a sh:PropertyShape ;
+  sh:path audit:valid ;
+  sh:datatype xsd:boolean ;
+  sh:hasValue true ;
+  sh:minCount 1 ;
+  sh:message "Production dossier failed one or more conformance checks." .

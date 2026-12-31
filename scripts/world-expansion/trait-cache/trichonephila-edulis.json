@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "trichonephila-edulis",
+  "scientific_name": "Trichonephila edulis",
+  "vernacular_en": "Australian golden orb-weaver",
+  "kingdom": "Animalia",
+  "packet": "TW-18",
+  "dimensions_si": {
+    "female_body_length_m": 0.02,
+    "leg_span_m": 0.08,
+    "adult_mass_kg": 0.001,
+    "primary_extent_m": 0.02
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Zborowski, P. and Storey, R. A Field Guide to Insects in Australia; CSIRO and ABRS species accounts. Adult typical body length or wingspan for rigging.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Trichonephila%20edulis",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Trichonephila%20edulis"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Trichonephila edulis",
+      "authorship": "(Labillardi\u00e8re, 1799)",
+      "rank": "species",
+      "family": "Araneidae",
+      "order": "Araneae",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/8f5648f5-7bb2-4c36-affb-88087b88b47d",
+      "vernacular": "Australian Golden Orb-weaving Spider"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

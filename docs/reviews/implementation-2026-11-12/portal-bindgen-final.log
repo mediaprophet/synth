@@ -1,0 +1,4 @@
+error: failed reading 'C:/github/synth/target-gap-review-wasm/wasm32-unknown-unknown/release/qualia_core_db.wasm'
+
+Caused by:
+    The system cannot find the file specified. (os error 2)

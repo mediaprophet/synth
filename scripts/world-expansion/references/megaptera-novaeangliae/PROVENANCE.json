@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Megaptera novaeangliae (Humpback whale)",
+  "slug": "megaptera-novaeangliae",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Jean-Paul Boerekamps \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/124584483",
+  "creator": "Jean-Paul Boerekamps",
+  "origin_uri": "https://www.inaturalist.org/observations/124584483",
+  "sha256": "d46f694c3ff9ae8c979394751fe9220f7491a7a57f49941e1ceacd4def6729cf",
+  "files": [
+    {
+      "filename": "megaptera-novaeangliae-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Jean-Paul Boerekamps \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/124584483",
+      "creator": "Jean-Paul Boerekamps",
+      "origin_uri": "https://www.inaturalist.org/observations/124584483",
+      "sha256": "d46f694c3ff9ae8c979394751fe9220f7491a7a57f49941e1ceacd4def6729cf",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 89468
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "litoria-peronii",
+  "scientific_name": "Litoria peronii",
+  "vernacular_en": "Peron's tree frog",
+  "kingdom": "Animalia",
+  "packet": "TW-24",
+  "dimensions_si": {
+    "snout_vent_m": 0.05,
+    "adult_mass_kg": 0.008,
+    "primary_extent_m": 0.05
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Cogger, H. Reptiles and Amphibians of Australia. Adult typical total length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Litoria%20peronii",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Litoria%20peronii"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Litoria peronii",
+      "authorship": "(Tschudi, 1838)",
+      "rank": "species",
+      "family": "Pelodryadidae",
+      "order": "Anura",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/d96fed14-5dd7-45f3-8b91-d2f86e5ab2f5",
+      "vernacular": "Emerald-spotted Tree Frog"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

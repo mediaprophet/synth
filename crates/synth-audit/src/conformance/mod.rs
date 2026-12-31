@@ -5,9 +5,11 @@
 //! 3. N3Logic cross-asset / runtime / spec-drift forensic defect rules (`n3_rules`)
 //! 4. Closed-world SHACL hard gate (`shacl`)
 
+pub mod dossier;
 pub mod graph;
 pub mod lift;
 pub mod n3_rules;
+pub mod quality;
 pub mod shacl;
 pub mod shex;
 
@@ -31,6 +33,8 @@ pub enum ConformancePack {
     VibeRuntime,
     SpecConformance,
     LicensingProvenance,
+    Quality,
+    Dossier,
 }
 
 impl ConformancePack {
@@ -41,8 +45,10 @@ impl ConformancePack {
             "vibe" | "runtime" | "vibe-runtime" => Ok(Self::VibeRuntime),
             "spec" | "spec-conformance" => Ok(Self::SpecConformance),
             "licensing" | "provenance" | "licensing-provenance" => Ok(Self::LicensingProvenance),
+            "quality" | "asset-quality" => Ok(Self::Quality),
+            "dossier" | "claims" => Ok(Self::Dossier),
             other => bail!(
-                "unknown conformance shape pack '{other}' (expected all|hmc|vibe|spec|licensing)"
+                "unknown conformance shape pack '{other}' (expected all|hmc|vibe|spec|licensing|quality|dossier)"
             ),
         }
     }
@@ -216,6 +222,87 @@ mod tests {
             .violations
             .iter()
             .any(|v| v.message.contains("zero target nodes")));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    fn write_test_qbdl(path: &Path, entries: &[(&str, &[u8])]) {
+        use ciborium::Value as CborValue;
+        use sha2::{Digest, Sha256};
+        let mut buf = vec![0u8; 4096];
+        let mut cursor = 4096usize;
+        let mut toc = Vec::new();
+        for (k, payload) in entries {
+            let aligned = (cursor + 4095) & !4095;
+            if aligned > buf.len() {
+                buf.resize(aligned, 0);
+            }
+            buf.extend_from_slice(payload);
+            cursor = buf.len();
+            let sha = Sha256::digest(payload).to_vec();
+            toc.push(CborValue::Map(vec![
+                (CborValue::Text("key".into()), CborValue::Text((*k).into())),
+                (CborValue::Text("offset".into()), CborValue::Integer((aligned as u64).into())),
+                (CborValue::Text("length".into()), CborValue::Integer((payload.len() as u64).into())),
+                (CborValue::Text("sha256".into()), CborValue::Bytes(sha)),
+            ]));
+        }
+        let idx_off = (buf.len() + 4095) & !4095;
+        buf.resize(idx_off, 0);
+        let mut cbor = Vec::new();
+        ciborium::into_writer(&CborValue::Array(toc), &mut cbor).unwrap();
+        buf.extend_from_slice(&cbor);
+        let total = buf.len() as u64;
+        buf[..4].copy_from_slice(b"QBDL");
+        buf[4..6].copy_from_slice(&1u16.to_le_bytes());
+        buf[6..8].copy_from_slice(&1u16.to_le_bytes());
+        buf[8..12].copy_from_slice(&(entries.len() as u32).to_le_bytes());
+        buf[12..20].copy_from_slice(&(idx_off as u64).to_le_bytes());
+        buf[20..28].copy_from_slice(&(cbor.len() as u64).to_le_bytes());
+        buf[28..36].copy_from_slice(&total.to_le_bytes());
+        let crc = crate::browser::preflight::compute_zeroed_field_crc32c(&buf, 36);
+        buf[36..40].copy_from_slice(&crc.to_le_bytes());
+        std::fs::write(path, buf).unwrap();
+    }
+
+    #[test]
+    fn hmc_lift_passes_complete_chronicle_and_fails_incomplete() {
+        let dir = std::env::temp_dir().join(format!("synth-audit-hmc-lift-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let ok_path = dir.join("complete.hmc");
+        write_test_qbdl(
+            &ok_path,
+            &[
+                ("manifest/ontological_index.cborld", b"cborld"),
+                ("manifest.q42.yaml", b"schema: yaml-ld-q42/v2\n"),
+                ("meta/info.q42", b"Q42\0\x04\x00data"),
+                ("geo/mesh.10d", b"skip"),
+                ("matter/mat.m64", b"M64\0data"),
+            ],
+        );
+        // Replace invalid .10d entry skip check by testing lift flags directly with no .10d bytes failure:
+        let incomplete_path = dir.join("incomplete.hmc");
+        write_test_qbdl(
+            &incomplete_path,
+            &[
+                ("manifest/ontological_index.cborld", b"cborld"),
+                ("meta/info.q42", b"Q42\0\x04\x00data"),
+            ],
+        );
+        let mut s_ok = AuditGraphSession::new();
+        let _ = lift::lift_path_into(&ok_path, &mut s_ok).unwrap();
+        let rep_ok = evaluate_session("complete.hmc", &mut s_ok, ConformancePack::HmcProduction).unwrap();
+        assert!(
+            rep_ok.shex.conforms,
+            "expected complete HMC ShEx to conform, got: {:?}",
+            rep_ok.shex
+        );
+
+        let mut s_inc = AuditGraphSession::new();
+        let _ = lift::lift_path_into(&incomplete_path, &mut s_inc).unwrap();
+        let rep_inc = evaluate_session("incomplete.hmc", &mut s_inc, ConformancePack::HmcProduction).unwrap();
+        assert!(!rep_inc.conforms, "expected incomplete HMC missing m64/10d to fail closed");
+        assert!(!rep_inc.shex.conforms);
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

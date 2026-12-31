@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Oecophylla smaragdina (Green tree ant)",
+  "slug": "oecophylla-smaragdina",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Jean-Paul Boerekamps \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/192706524",
+  "creator": "Jean-Paul Boerekamps",
+  "origin_uri": "https://www.inaturalist.org/observations/192706524",
+  "sha256": "709708f5e30418aba641b0ed89d23836cc373d09be9e50d861bfa6544c11fc8a",
+  "files": [
+    {
+      "filename": "oecophylla-smaragdina-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Jean-Paul Boerekamps \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/192706524",
+      "creator": "Jean-Paul Boerekamps",
+      "origin_uri": "https://www.inaturalist.org/observations/192706524",
+      "sha256": "709708f5e30418aba641b0ed89d23836cc373d09be9e50d861bfa6544c11fc8a",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 290019
+    }
+  ]
+}

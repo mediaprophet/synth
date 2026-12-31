@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Petauroides volans (Greater glider)",
+  "slug": "petauroides-volans",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "John Walter \u2014 (c) John Walter, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/46894794",
+  "creator": "John Walter",
+  "origin_uri": "https://www.inaturalist.org/observations/46894794",
+  "sha256": "6db9b3838a6a83678a395ef516f7c1a199c1dc0683b38b992f790485d2534088",
+  "files": [
+    {
+      "filename": "petauroides-volans-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "John Walter \u2014 (c) John Walter, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/46894794",
+      "creator": "John Walter",
+      "origin_uri": "https://www.inaturalist.org/observations/46894794",
+      "sha256": "6db9b3838a6a83678a395ef516f7c1a199c1dc0683b38b992f790485d2534088",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 108224
+    }
+  ]
+}

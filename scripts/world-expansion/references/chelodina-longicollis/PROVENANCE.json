@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Chelodina longicollis (Eastern long-necked turtle)",
+  "slug": "chelodina-longicollis",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "John Cull \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/148162203",
+  "creator": "John Cull",
+  "origin_uri": "https://www.inaturalist.org/observations/148162203",
+  "sha256": "ecd899e907cf2653324d99a775cb42c75d9a180c4bc8a96fa37c00bf2e976ac2",
+  "files": [
+    {
+      "filename": "chelodina-longicollis-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "John Cull \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/148162203",
+      "creator": "John Cull",
+      "origin_uri": "https://www.inaturalist.org/observations/148162203",
+      "sha256": "ecd899e907cf2653324d99a775cb42c75d9a180c4bc8a96fa37c00bf2e976ac2",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 734114
+    }
+  ]
+}

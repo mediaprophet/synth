@@ -1,0 +1,38 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "cacatua-leadbeateri",
+  "scientific_name": "Cacatua leadbeateri",
+  "vernacular_en": "Major Mitchell's cockatoo",
+  "kingdom": "Animalia",
+  "packet": "TW-19",
+  "dimensions_si": {
+    "adult_body_length_m": 0.39,
+    "wingspan_m": 0.81,
+    "adult_mass_kg": 0.4,
+    "synonym": "Lophochroa leadbeateri",
+    "primary_extent_m": 0.39
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Pizzey, G. and Knight, F. The Field Guide to the Birds of Australia; Menkhorst, P. et al. The Australian Bird Guide. Adult typical length, wingspan, and mass. Concordant with AVONET morphometric class, not a raw AVONET row download.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Cacatua%20leadbeateri",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Cacatua%20leadbeateri"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Lophochroa leadbeateri",
+      "authorship": "(Vigors, 1831)",
+      "rank": "species",
+      "family": "Cacatuidae",
+      "order": "Psittaciformes",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/5815e99d-01cd-4a92-99ba-36f480c4834d",
+      "vernacular": "Major Mitchell's Cockatoo"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

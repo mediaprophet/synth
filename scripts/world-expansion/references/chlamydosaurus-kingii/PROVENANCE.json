@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Chlamydosaurus kingii",
+  "slug": "chlamydosaurus-kingii",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Max Tibby \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/168640589",
+  "creator": "Max Tibby",
+  "origin_uri": "https://www.inaturalist.org/observations/168640589",
+  "sha256": "91a86e5a9055ece5655918cdbe1b7fca665fd038d7e4ae1f4523b35a5504e4df",
+  "files": [
+    {
+      "filename": "chlamydosaurus-kingii-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Max Tibby \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/168640589",
+      "creator": "Max Tibby",
+      "origin_uri": "https://www.inaturalist.org/observations/168640589",
+      "sha256": "91a86e5a9055ece5655918cdbe1b7fca665fd038d7e4ae1f4523b35a5504e4df",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 531558
+    }
+  ]
+}

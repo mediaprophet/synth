@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Circular Quay ferry wharf",
+  "slug": "circular-quay-ferry-wharf",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "John Ward \u2014 Sydney ferry Bellubera No 3 Wharf Circular Quay Sydney 1963. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:Sydney_ferry_Bellubera_No_3_Wharf_Circular_Quay_Sydney.jpg",
+  "creator": "John Ward",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Sydney_ferry_Bellubera_No_3_Wharf_Circular_Quay_Sydney.jpg",
+  "sha256": "90f66bba9ec1a47fe9a249318cbe601a1787f01363146046e083a7afba748fe8",
+  "files": [
+    {
+      "filename": "circular-quay-ferry-wharf-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "John Ward \u2014 Sydney ferry Bellubera No 3 Wharf Circular Quay Sydney 1963. License CC-BY-4.0. Source https://commons.wikimedia.org/wiki/File:Sydney_ferry_Bellubera_No_3_Wharf_Circular_Quay_Sydney.jpg",
+      "creator": "John Ward",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Sydney_ferry_Bellubera_No_3_Wharf_Circular_Quay_Sydney.jpg",
+      "sha256": "90f66bba9ec1a47fe9a249318cbe601a1787f01363146046e083a7afba748fe8",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 354291
+    }
+  ]
+}

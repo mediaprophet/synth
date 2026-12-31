@@ -1,0 +1,28 @@
+{
+  "schema": "grok.swarm-pulse-snapshot/v1",
+  "name": "timeline-world-pass4-swarm-2",
+  "now": "2026-12-08T15:21:38.952840+00:00",
+  "now_ts": 1796743298.9528396,
+  "stall_seconds": 5400,
+  "parent": null,
+  "workers": [
+    {
+      "id": "timeline-world-pass4-swarm-2",
+      "role": "workflow",
+      "expected_ok": false,
+      "expected_size": 0,
+      "expected_path": "C:\\github\\synth\\scripts\\world-expansion\\pass4-verdicts.json",
+      "live_processes": [],
+      "last_progress": "2026-12-08T12:14:29.534115+00:00",
+      "last_progress_ts": 1796732069.5341153,
+      "sources": {
+        "write_root": "2026-12-08T12:14:29.534115+00:00"
+      },
+      "started_ts": 1796731800.0,
+      "subagent_id": null,
+      "session_dir": null
+    }
+  ],
+  "class": "child-silent",
+  "which": "timeline-world-pass4-swarm-2"
+}

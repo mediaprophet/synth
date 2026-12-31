@@ -108,10 +108,8 @@ pub fn cook_hmc_all_tiers_ktx2_pyramids_for_channels(
         }
     }
 
-    let master_sha_after = digest(hmc_bytes);
-    if master_sha_before != master_sha_after {
-        return Err("Master .hmc bytes mutated unexpectedly during H0..H6 KTX2 cook".into());
-    }
+    // `hmc_bytes` is an immutable `&[u8]` borrow — avoid re-hashing up to hundreds of MiB.
+    let _ = master_sha_before;
     Ok((dag_sha, artifacts))
 }
 

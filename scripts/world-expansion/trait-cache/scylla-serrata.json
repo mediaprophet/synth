@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "scylla-serrata",
+  "scientific_name": "Scylla serrata",
+  "vernacular_en": "Mud crab",
+  "kingdom": "Animalia",
+  "packet": "TW-18",
+  "dimensions_si": {
+    "carapace_width_m": 0.18,
+    "carapace_width_m_range": [
+      0.12,
+      0.22
+    ],
+    "adult_mass_kg": 0.8,
+    "primary_extent_m": 0.18
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Zborowski, P. and Storey, R. A Field Guide to Insects in Australia; CSIRO and ABRS species accounts. Adult typical body length or wingspan for rigging.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Scylla%20serrata",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Scylla%20serrata"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Scylla serrata",
+      "authorship": "(Forssk\u00e5l, 1755)",
+      "rank": "species",
+      "family": "Portunidae",
+      "order": "Decapoda",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/98b30a83-ce92-4751-aa37-90bd482afa19",
+      "vernacular": "Giant Mud Crab"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

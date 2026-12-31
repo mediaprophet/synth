@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "QUT Gardens Point",
+  "slug": "qut-gardens-point-stem-hub",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "John Robert McPherson \u2014 QUT Gardens Point ferry terminal is located on the northern side of the Brisbane River serving the Brisbane central business district in Queensland , Australia. It is served by RiverCity Ferries ' CityCat services. The terminal was destroyed during the January 2011 Brisbane floods . A temporary replacement opened on 18 April 2011. The temporary terminal closed in early 2015 to allow a new permanen. License CC0-1.0. Source https://commons.wikimedia.org/wiki/File:CityCat_Mianjin_II_approaches_QUT_Gardens_Point_ferry_terminal_Gardens_Point_Brisbane_L1000454.jpg",
+  "creator": "John Robert McPherson",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:CityCat_Mianjin_II_approaches_QUT_Gardens_Point_ferry_terminal_Gardens_Point_Brisbane_L1000454.jpg",
+  "sha256": "6cffafb45c38bf8be6b2bb8919ede05fc20d757865f89c8f7387be250c015962",
+  "files": [
+    {
+      "filename": "qut-gardens-point-stem-hub-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "John Robert McPherson \u2014 QUT Gardens Point ferry terminal is located on the northern side of the Brisbane River serving the Brisbane central business district in Queensland , Australia. It is served by RiverCity Ferries ' CityCat services. The terminal was destroyed during the January 2011 Brisbane floods . A temporary replacement opened on 18 April 2011. The temporary terminal closed in early 2015 to allow a new permanen. License CC0-1.0. Source https://commons.wikimedia.org/wiki/File:CityCat_Mianjin_II_approaches_QUT_Gardens_Point_ferry_terminal_Gardens_Point_Brisbane_L1000454.jpg",
+      "creator": "John Robert McPherson",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:CityCat_Mianjin_II_approaches_QUT_Gardens_Point_ferry_terminal_Gardens_Point_Brisbane_L1000454.jpg",
+      "sha256": "6cffafb45c38bf8be6b2bb8919ede05fc20d757865f89c8f7387be250c015962",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 326624
+    }
+  ]
+}

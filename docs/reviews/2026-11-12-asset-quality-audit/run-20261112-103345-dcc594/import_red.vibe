@@ -1,0 +1,2 @@
+requires [capability("capability.invoke")];
+let m=capability.invoke("hypermedia.manifold.import_mesh",{input:"fixture.glb",format:"glb"}); let b=capability.invoke("hypermedia.manifold.compile_10d_pbr",{mesh:m}); let asset={files:[{key:"import.10d",resource:b}]};

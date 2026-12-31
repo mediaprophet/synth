@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "chenonetta-jubata",
+  "scientific_name": "Chenonetta jubata",
+  "vernacular_en": "Australian wood duck",
+  "kingdom": "Animalia",
+  "packet": "TW-21",
+  "dimensions_si": {
+    "adult_body_length_m": 0.48,
+    "wingspan_m": 0.8,
+    "adult_mass_kg": 0.8,
+    "primary_extent_m": 0.48
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Pizzey, G. and Knight, F. The Field Guide to the Birds of Australia; Menkhorst, P. et al. The Australian Bird Guide. Adult typical length, wingspan, and mass. Concordant with AVONET morphometric class, not a raw AVONET row download.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Chenonetta%20jubata",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Chenonetta%20jubata"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Chenonetta jubata",
+      "authorship": "(Latham, 1801)",
+      "rank": "species",
+      "family": "Anatidae",
+      "order": "Anseriformes",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/31944e98-202b-4c14-b480-6508740dde58",
+      "vernacular": "Australian Wood Duck"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

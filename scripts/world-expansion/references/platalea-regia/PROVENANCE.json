@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Platalea regia (Royal spoonbill)",
+  "slug": "platalea-regia",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "John Cull \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/243754598",
+  "creator": "John Cull",
+  "origin_uri": "https://www.inaturalist.org/observations/243754598",
+  "sha256": "438a78e0a2d2e28d9fe132b23485282be73e570d2a3c200db5543407904cf4bb",
+  "files": [
+    {
+      "filename": "platalea-regia-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "John Cull \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/243754598",
+      "creator": "John Cull",
+      "origin_uri": "https://www.inaturalist.org/observations/243754598",
+      "sha256": "438a78e0a2d2e28d9fe132b23485282be73e570d2a3c200db5543407904cf4bb",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 143943
+    }
+  ]
+}

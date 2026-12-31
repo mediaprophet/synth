@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "endoxyla-cinereus",
+  "scientific_name": "Endoxyla cinereus",
+  "vernacular_en": "Giant wood moth",
+  "kingdom": "Animalia",
+  "packet": "TW-16",
+  "dimensions_si": {
+    "wingspan_m": 0.2,
+    "body_length_m": 0.07,
+    "adult_mass_kg": 0.02,
+    "primary_extent_m": 0.2
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Zborowski, P. and Storey, R. A Field Guide to Insects in Australia; CSIRO and ABRS species accounts. Adult typical body length or wingspan for rigging.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Endoxyla%20cinereus",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Endoxyla%20cinereus"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Endoxyla cinereus",
+      "authorship": "(Tepper, 1890)",
+      "rank": "species",
+      "family": "Cossidae",
+      "order": "Lepidoptera",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/52fd72bc-6152-47cc-864e-5a57115771f9",
+      "vernacular": "Carpenter Moth"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

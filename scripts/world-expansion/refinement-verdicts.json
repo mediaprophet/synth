@@ -1,0 +1,28 @@
+{
+  "schema": "webizen.timeline-world-refinement-verdicts/v1",
+  "packet": "TP-07",
+  "date": "2026-12-08",
+  "updated_at": "2026-12-09T02:50:59Z",
+  "pass": true,
+  "verifiers": {
+    "verify_expansion_repos": {
+      "command": "python C:\\github\\synth\\scripts\\world-expansion\\verify_expansion_repos.py --all-waves",
+      "exit_code": 0,
+      "checked": 266,
+      "failed": 0
+    },
+    "verify_refinement_quality": {
+      "command": "python C:\\github\\synth\\scripts\\world-expansion\\verify_refinement_quality.py --all-waves",
+      "exit_code": 0,
+      "checked": 266,
+      "failed": 0
+    }
+  },
+  "queue": {
+    "schema": "webizen.colab-enrichment-queue/v3",
+    "launched": false,
+    "paths_missing": 0,
+    "hunyuan_pbr_only_jobs": 0
+  },
+  "reason": "the three verifiers exited 0, the queue schema is v3, launched is false, and no image, mesh, or source path is missing"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Caedicia simplex (Garden katydid)",
+  "slug": "caedicia-simplex",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Kris Connor \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/183268638",
+  "creator": "Kris Connor",
+  "origin_uri": "https://www.inaturalist.org/observations/183268638",
+  "sha256": "668a13dbe6fc31b5fcb35930177259c96aa3f309326277e301b6e51317225d53",
+  "files": [
+    {
+      "filename": "caedicia-simplex-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Kris Connor \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/183268638",
+      "creator": "Kris Connor",
+      "origin_uri": "https://www.inaturalist.org/observations/183268638",
+      "sha256": "668a13dbe6fc31b5fcb35930177259c96aa3f309326277e301b6e51317225d53",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 503581
+    }
+  ]
+}

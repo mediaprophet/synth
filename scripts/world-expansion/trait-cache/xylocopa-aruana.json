@@ -1,0 +1,36 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "xylocopa-aruana",
+  "scientific_name": "Xylocopa aruana",
+  "vernacular_en": "Great carpenter bee",
+  "kingdom": "Animalia",
+  "packet": "TW-17",
+  "dimensions_si": {
+    "body_length_m": 0.023,
+    "adult_mass_kg": 0.0004,
+    "primary_extent_m": 0.023
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Zborowski, P. and Storey, R. A Field Guide to Insects in Australia; CSIRO and ABRS species accounts. Adult typical body length or wingspan for rigging.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Xylocopa%20aruana",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Xylocopa%20aruana"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Xylocopa (Koptortosoma) aruana",
+      "authorship": "Ritsema, 1876",
+      "rank": "species",
+      "family": "Apidae",
+      "order": "Hymenoptera",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/89c4de08-f362-40c6-af1d-6a0b1dda23c1",
+      "vernacular": "Carpenter Bee"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

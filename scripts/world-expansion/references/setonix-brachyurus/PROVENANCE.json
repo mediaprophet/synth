@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Setonix brachyurus",
+  "slug": "setonix-brachyurus",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Astrid Osborne \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/215679244",
+  "creator": "Astrid Osborne",
+  "origin_uri": "https://www.inaturalist.org/observations/215679244",
+  "sha256": "973a8ee8f3a38f3034faf2546f27e2d8c9cb50cc115b4c5147d361842e390d9d",
+  "files": [
+    {
+      "filename": "setonix-brachyurus-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Astrid Osborne \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/215679244",
+      "creator": "Astrid Osborne",
+      "origin_uri": "https://www.inaturalist.org/observations/215679244",
+      "sha256": "973a8ee8f3a38f3034faf2546f27e2d8c9cb50cc115b4c5147d361842e390d9d",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 527136
+    }
+  ]
+}

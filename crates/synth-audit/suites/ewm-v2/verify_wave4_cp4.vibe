@@ -7,7 +7,7 @@ requires [capability("capability.invoke")];
 
 let _hyg = capability.invoke("audit.preflight.hygiene", { path: "data/ewm/cartridges", assert_valid: true });
 let _rhizo = capability.invoke("audit.preflight.inspect", {
-    path: "intenteco/eucalyptus-camaldulensis/dist/lods/eucalyptus-camaldulensis-rhizosphere.10d",
+    path: "../eco-intent/eucalyptus-camaldulensis/dist/lods/eucalyptus-camaldulensis-rhizosphere.10d",
     assert_valid: true
 });
 let _snap = capability.invoke("audit.preflight.snapshot", { path: "site/pkg/native-world/webizen_world_bg.wasm", id: "wasm_w4" });
@@ -23,7 +23,10 @@ let srv = capability.invoke("audit.server.start_static", {
         recipes: "recipes",
         publication: "publication/generated",
         migration: "migration",
-        schemas: "schemas"
+        schemas: "schemas",
+        intenteco: "../eco-intent",
+        poiesis: "../poiesis",
+        humancentrichealth: "../HumanCentricHealth"
     }
 });
 let br = capability.invoke("audit.browser.launch", { backend: "webgpu", headless: true, persistent_gpu_cache: true });

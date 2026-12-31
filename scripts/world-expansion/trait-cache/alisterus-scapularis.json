@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "alisterus-scapularis",
+  "scientific_name": "Alisterus scapularis",
+  "vernacular_en": "Australian king-parrot",
+  "kingdom": "Animalia",
+  "packet": "TW-19",
+  "dimensions_si": {
+    "adult_body_length_m": 0.43,
+    "wingspan_m": 0.55,
+    "adult_mass_kg": 0.22,
+    "primary_extent_m": 0.43
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Pizzey, G. and Knight, F. The Field Guide to the Birds of Australia; Menkhorst, P. et al. The Australian Bird Guide. Adult typical length, wingspan, and mass. Concordant with AVONET morphometric class, not a raw AVONET row download.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Alisterus%20scapularis",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Alisterus%20scapularis"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Alisterus scapularis",
+      "authorship": "(Lichtenstein, 1816)",
+      "rank": "species",
+      "family": "Psittacidae",
+      "order": "Psittaciformes",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/55213c39-1809-442e-b5fb-03fb99e8d97a",
+      "vernacular": "Australian King-parrot"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

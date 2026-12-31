@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "University of Sydney Quadrangle",
+  "slug": "usyd-main-quadrangle",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Sun jess \u2014 A photograph taken of the University of Sydney's Quadrangle. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Quadrangle,_University_of_Sydney,_April_2021.jpg",
+  "creator": "Sun jess",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Quadrangle,_University_of_Sydney,_April_2021.jpg",
+  "sha256": "894e1e0ca79e482cce1b3835bf7646189cc43d3235d6ec7a742e3415bbe1667d",
+  "files": [
+    {
+      "filename": "usyd-main-quadrangle-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Sun jess \u2014 A photograph taken of the University of Sydney's Quadrangle. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Quadrangle,_University_of_Sydney,_April_2021.jpg",
+      "creator": "Sun jess",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Quadrangle,_University_of_Sydney,_April_2021.jpg",
+      "sha256": "894e1e0ca79e482cce1b3835bf7646189cc43d3235d6ec7a742e3415bbe1667d",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 514856
+    }
+  ]
+}

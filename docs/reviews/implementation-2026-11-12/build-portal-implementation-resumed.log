@@ -1,0 +1,815 @@
+warning: patch `qualia-geospatial v0.0.41 (C:\github\qualiaDB\crates\qualia-geospatial)` was not used in the crate graph
+warning: patch `qualia-mcp v0.0.41 (C:\github\qualiaDB\crates\qualia-mcp)` was not used in the crate graph
+warning: patch `qualia-sim v0.0.41 (C:\github\qualiaDB\crates\qualia-sim)` was not used in the crate graph
+warning: patch `qualia-vision v0.0.41 (C:\github\qualiaDB\crates\qualia-vision)` was not used in the crate graph
+warning: patch `webizen-render v0.0.41 (C:\github\qualiaDB\crates\webizen-render)` was not used in the crate graph
+warning: patch `asset-production-vibe v0.1.0 (C:\github\hypermedia-production\crates\asset-production-vibe)` was not used in the crate graph
+warning: patch `pixel-buffer-output v0.17.2 (C:\github\hypermedia-production\crates\pixel-buffer-output)` was not used in the crate graph
+warning: patch `pixel-window-render-adapter v0.9.0 (C:\github\hypermedia-production\crates\pixel-window-render-adapter)` was not used in the crate graph
+warning: patch `vector-cpu-render-adapter v0.18.0 (C:\github\hypermedia-production\crates\vector-cpu-render-adapter)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling etalon-model v0.0.2 (C:\github\etalon\crates\etalon-model)
+   Compiling etalon-vibe v0.0.2 (C:\github\etalon\crates\etalon-vibe)
+   Compiling vibe v0.0.41 (C:\github\qualiaDB\crates\vibe)
+warning: unused import: `ParamSpec`
+  --> C:\github\qualiaDB\crates\vibe\src\extension_registry\eval_router.rs:26:86
+   |
+26 |     q_hash_str, BorrowedSliceView, CallerOutputSlice, ExecutionMode, FuncDescriptor, ParamSpec,
+   |                                                                                      ^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `vibe` (lib) generated 1 warning (run `cargo fix --lib -p vibe` to apply 1 suggestion)
+   Compiling etalon-inference v0.0.2 (C:\github\etalon\crates\etalon-inference)
+   Compiling qualia-core-db v0.0.41 (C:\github\qualiaDB\crates\qualia-core-db)
+warning: unused import: `CorpusConflict`
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\q42\species_corpus\codec.rs:15:20
+   |
+15 | use super::model::{CorpusConflict, SpeciesCorpus, SPECIES_CORPUS_CONTEXT};
+   |                    ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `std::io`
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\modalities\biological_ontology.rs:16:5
+   |
+16 | use std::io;
+   |     ^^^^^^^
+
+warning: unused import: `crate::NQuin`
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\modalities\biological_ontology.rs:21:5
+   |
+21 | use crate::NQuin;
+   |     ^^^^^^^^^^^^
+
+warning: unused import: `crate::QUINS_PER_BLOCK`
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\modalities\biological_ontology.rs:22:5
+   |
+22 | use crate::QUINS_PER_BLOCK;
+   |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Assembly` and `Progress`
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\replication\qbdl\carrier\mod.rs:8:26
+  |
+8 | pub(crate) use receive::{Assembly, Progress};
+  |                          ^^^^^^^^  ^^^^^^^^
+
+warning: unused imports: `MessageSequence` and `PendingMessage`
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\replication\qbdl\carrier\mod.rs:9:23
+  |
+9 | pub(crate) use send::{MessageSequence, PendingMessage};
+  |                       ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+
+warning: unused imports: `SparseWorkspaceKey` and `WorkspacePageAttempt`
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\sparse_workspace\mod.rs:13:24
+   |
+13 | pub(crate) use types::{SparseWorkspaceKey, WorkspacePageAttempt};
+   |                        ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `WorkClass`
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\owner.rs:12:58
+   |
+12 |     ReservationLedger, ResourceBudget, ResourceGovernor, WorkClass,
+   |                                                          ^^^^^^^^^
+
+warning: unused imports: `RetainedRuntime`, `RuntimeAccess`, `RuntimeCloseError`, and `RuntimeParents`
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\mod.rs:7:24
+  |
+7 | pub(crate) use state::{RetainedRuntime, RuntimeAccess, RuntimeCloseError, RuntimeParents};
+  |                        ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+
+warning: unused import: `std::fs`
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\render\botanical_anatomy.rs:75:5
+   |
+75 | use std::fs;
+   |     ^^^^^^^
+
+warning: unused import: `std::io::Write`
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\render\botanical_anatomy.rs:76:5
+   |
+76 | use std::io::Write;
+   |     ^^^^^^^^^^^^^^
+
+warning: unused import: `std::path::Path`
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\render\botanical_anatomy.rs:77:5
+   |
+77 | use std::path::Path;
+   |     ^^^^^^^^^^^^^^^
+
+warning: unused imports: `derive_segment`, `open_leaf_raw`, and `seal_leaf_raw`
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\object_stream\mod.rs:18:26
+   |
+18 | pub(crate) use segment::{derive_segment, open_leaf_raw, seal_leaf_raw};
+   |                          ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^  ^^^^^^^^^^^^^
+
+warning: unused imports: `open_master_raw` and `seal_master_raw`
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\object_stream\mod.rs:21:23
+   |
+21 | pub(crate) use wrap::{open_master_raw, seal_master_raw};
+   |                       ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+
+warning: variable does not need to be mutable
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\state\preflight.rs:88:13
+   |
+88 |         let mut sources = 0usize;
+   |             ----^^^^^^^
+   |             |
+   |             help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `MAX_CORPUS_Q42_BYTES` is never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\q42\species_corpus\codec.rs:28:11
+   |
+28 | pub const MAX_CORPUS_Q42_BYTES: usize = 256 * 1024 * 1024;
+   |           ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `LEAF_MASK` is never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\q42\species_corpus\codec.rs:43:7
+   |
+43 | const LEAF_MASK: u64 = 0xF;
+   |       ^^^^^^^^^
+
+warning: enum `Seg` is never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\q42\species_corpus\codec.rs:297:6
+    |
+297 | enum Seg {
+    |      ^^^
+
+warning: function `parse_path` is never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\q42\species_corpus\codec.rs:302:4
+    |
+302 | fn parse_path(path: &str) -> Result<Vec<Seg>, String> {
+    |    ^^^^^^^^^^
+
+warning: function `insert` is never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\q42\species_corpus\codec.rs:330:4
+    |
+330 | fn insert(root: &mut Value, segs: &[Seg], leaf: Value) -> Result<(), String> {
+    |    ^^^^^^
+
+warning: function `decode_graph` is never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\q42\species_corpus\codec.rs:366:4
+    |
+366 | fn decode_graph(
+    |    ^^^^^^^^^^^^
+
+warning: function `decode_fields` is never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\q42\species_corpus\codec.rs:431:4
+    |
+431 | fn decode_fields(
+    |    ^^^^^^^^^^^^^
+
+warning: function `contains_null_hole` is never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\q42\species_corpus\codec.rs:472:4
+    |
+472 | fn contains_null_hole(v: &Value) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^
+
+warning: enum `CarrierError` is never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\replication\qbdl\carrier\mod.rs:11:17
+   |
+11 | pub(crate) enum CarrierError {
+   |                 ^^^^^^^^^^^^
+
+warning: function `transcript` is never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\replication\qbdl\carrier\mod.rs:24:4
+   |
+24 | fn transcript(value: StrongDigest) -> Result<(), CarrierError> {
+   |    ^^^^^^^^^^
+
+warning: struct `Active` is never constructed
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\replication\qbdl\carrier\receive.rs:9:8
+  |
+9 | struct Active {
+  |        ^^^^^^
+
+warning: enum `Progress` is never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\replication\qbdl\carrier\receive.rs:16:17
+   |
+16 | pub(crate) enum Progress {
+   |                 ^^^^^^^^
+
+warning: struct `Assembly` is never constructed
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\replication\qbdl\carrier\receive.rs:23:19
+   |
+23 | pub(crate) struct Assembly<'a> {
+   |                   ^^^^^^^^
+
+warning: associated items `new`, `abort`, `accept`, `with_attempt`, and `accept_inner` are never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\replication\qbdl\carrier\receive.rs:32:19
+   |
+31 | impl<'a> Assembly<'a> {
+   | --------------------- associated items in this implementation
+32 |     pub(crate) fn new(
+   |                   ^^^
+...
+52 |     pub(crate) fn abort(&mut self) {
+   |                   ^^^^^
+...
+63 |     pub(crate) fn accept<T>(
+   |                   ^^^^^^
+...
+75 |     pub(crate) fn with_attempt<T, X>(
+   |                   ^^^^^^^^^^^^
+...
+98 |     fn accept_inner<T>(
+   |        ^^^^^^^^^^^^
+
+warning: struct `MessageSequence` is never constructed
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\replication\qbdl\carrier\send.rs:6:19
+  |
+6 | pub(crate) struct MessageSequence {
+  |                   ^^^^^^^^^^^^^^^
+
+warning: struct `PendingMessage` is never constructed
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\replication\qbdl\carrier\send.rs:10:19
+   |
+10 | pub(crate) struct PendingMessage<'a> {
+   |                   ^^^^^^^^^^^^^^
+
+warning: associated items `new` and `begin` are never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\replication\qbdl\carrier\send.rs:17:19
+   |
+16 | impl MessageSequence {
+   | -------------------- associated items in this implementation
+17 |     pub(crate) fn new(value: StrongDigest) -> Result<Self, E> {
+   |                   ^^^
+...
+24 |     pub(crate) fn begin<'a>(&mut self, bytes: &'a [u8]) -> Result<PendingMessage<'a>, E> {
+   |                   ^^^^^
+
+warning: methods `current` and `drained` are never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\replication\qbdl\carrier\send.rs:38:19
+   |
+37 | impl PendingMessage<'_> {
+   | ----------------------- methods in this implementation
+38 |     pub(crate) fn current(&self) -> Option<(ServiceRecordHeader, &[u8])> {
+   |                   ^^^^^^^
+...
+57 |     pub(crate) fn drained(&mut self) -> Result<(), E> {
+   |                   ^^^^^^^
+
+warning: field `incarnation` is never read
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\runtime\cancel.rs:56:5
+   |
+55 | pub struct OperationTable {
+   |            -------------- field in this struct
+56 |     incarnation: super::incarnation::CanonicalIncarnation,
+   |     ^^^^^^^^^^^
+
+warning: methods `bind_incarnation` and `existing_incarnation` are never used
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\runtime\cancel\incarnation.rs:5:19
+  |
+4 | impl OperationTable {
+  | ------------------- methods in this implementation
+5 |     pub(crate) fn bind_incarnation(&mut self) -> Result<CanonicalIncarnation, QdnfError> {
+  |                   ^^^^^^^^^^^^^^^^
+...
+8 |     pub(crate) const fn existing_incarnation(&self) -> CanonicalIncarnation {
+  |                         ^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `OperationSnapshot` is never constructed
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\runtime\cancel\inspect.rs:5:19
+  |
+5 | pub(crate) struct OperationSnapshot {
+  |                   ^^^^^^^^^^^^^^^^^
+
+warning: method `check_storage` is never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\runtime\cancel\inspect.rs:10:19
+   |
+ 9 | impl OperationTable {
+   | ------------------- method in this implementation
+10 |     pub(crate) fn check_storage(
+   |                   ^^^^^^^^^^^^^
+
+warning: static `NEXT` is never used
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\runtime\incarnation.rs:4:8
+  |
+4 | static NEXT: AtomicUsize = AtomicUsize::new(1);
+  |        ^^^^
+
+warning: associated items `assigned`, `bind`, and `fresh` are never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\runtime\incarnation.rs:9:25
+   |
+ 7 | impl CanonicalIncarnation {
+   | ------------------------- associated items in this implementation
+ 8 |     pub(crate) const UNASSIGNED: Self = Self(0);
+ 9 |     pub(crate) const fn assigned(self) -> bool {
+   |                         ^^^^^^^^
+...
+12 |     pub(crate) fn bind(&mut self) -> Result<Self, QdnfError> {
+   |                   ^^^^
+...
+18 |     pub(crate) fn fresh() -> Result<Self, QdnfError> {
+   |                   ^^^^^
+
+warning: function `next` is never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\runtime\incarnation.rs:22:4
+   |
+22 | fn next(source: &AtomicUsize) -> Result<usize, QdnfError> {
+   |    ^^^^
+
+warning: field `incarnation` is never read
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\runtime\leases.rs:21:5
+   |
+20 | pub struct LeaseTable {
+   |            ---------- field in this struct
+21 |     incarnation: super::incarnation::CanonicalIncarnation,
+   |     ^^^^^^^^^^^
+
+warning: methods `bind_incarnation` and `existing_incarnation` are never used
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\runtime\leases\incarnation.rs:5:19
+  |
+4 | impl LeaseTable {
+  | --------------- methods in this implementation
+5 |     pub(crate) fn bind_incarnation(&mut self) -> Result<CanonicalIncarnation, QdnfError> {
+  |                   ^^^^^^^^^^^^^^^^
+...
+8 |     pub(crate) const fn existing_incarnation(&self) -> CanonicalIncarnation {
+  |                         ^^^^^^^^^^^^^^^^^^^^
+
+warning: method `check_lease` is never used
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\runtime\leases\inspect.rs:5:19
+  |
+4 | impl LeaseTable {
+  | --------------- method in this implementation
+5 |     pub(crate) fn check_lease(
+  |                   ^^^^^^^^^^^
+
+warning: field `incarnation` is never read
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\runtime\ledger.rs:116:5
+    |
+115 | pub struct ReservationLedger {
+    |            ----------------- field in this struct
+116 |     incarnation: super::incarnation::CanonicalIncarnation,
+    |     ^^^^^^^^^^^
+
+warning: methods `bind_incarnation` and `existing_incarnation` are never used
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\runtime\ledger\incarnation.rs:5:19
+  |
+4 | impl ReservationLedger {
+  | ---------------------- methods in this implementation
+5 |     pub(crate) fn bind_incarnation(&mut self) -> Result<CanonicalIncarnation, QdnfError> {
+  |                   ^^^^^^^^^^^^^^^^
+...
+8 |     pub(crate) const fn existing_incarnation(&self) -> CanonicalIncarnation {
+  |                         ^^^^^^^^^^^^^^^^^^^^
+
+warning: method `check_reservation` is never used
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\runtime\ledger\inspect.rs:5:19
+  |
+4 | impl ReservationLedger {
+  | ---------------------- method in this implementation
+5 |     pub(crate) fn check_reservation(
+  |                   ^^^^^^^^^^^^^^^^^
+
+warning: field `incarnation` is never read
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\runtime\scheduler.rs:80:5
+   |
+79 | pub struct FairScheduler {
+   |            ------------- field in this struct
+80 |     incarnation: super::incarnation::CanonicalIncarnation,
+   |     ^^^^^^^^^^^
+
+warning: methods `bind_incarnation` and `existing_incarnation` are never used
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\runtime\scheduler\incarnation.rs:5:19
+  |
+4 | impl FairScheduler {
+  | ------------------ methods in this implementation
+5 |     pub(crate) fn bind_incarnation(&mut self) -> Result<CanonicalIncarnation, QdnfError> {
+  |                   ^^^^^^^^^^^^^^^^
+...
+8 |     pub(crate) const fn existing_incarnation(&self) -> CanonicalIncarnation {
+  |                         ^^^^^^^^^^^^^^^^^^^^
+
+warning: method `contains_work` is never used
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\net\peer\runtime\scheduler\inspect.rs:4:19
+  |
+3 | impl FairScheduler {
+  | ------------------ method in this implementation
+4 |     pub(crate) fn contains_work(&self, expected: ScheduledWork) -> bool {
+  |                   ^^^^^^^^^^^^^
+
+warning: fields `owner` and `guard` are never read
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\net\qdnf\authority\current_guard.rs:10:5
+   |
+ 9 | pub struct CurrentAuthorityGuard<'a> {
+   |            --------------------- fields in this struct
+10 |     owner: &'a Mutex<AuthorityOwner>,
+   |     ^^^^^
+11 |     guard: MutexGuard<'a, AuthorityOwner>,
+   |     ^^^^^
+
+warning: methods `check_affinity`, `check_handle`, and `revoke_handle` are never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\net\qdnf\authority\current_guard.rs:22:19
+   |
+13 | impl<'a> CurrentAuthorityGuard<'a> {
+   | ---------------------------------- methods in this implementation
+...
+22 |     pub(crate) fn check_affinity(&self, owner: &Mutex<AuthorityOwner>) -> Result<(), E> {
+   |                   ^^^^^^^^^^^^^^
+...
+28 |     pub(crate) fn check_handle(
+   |                   ^^^^^^^^^^^^
+...
+41 |     pub(crate) fn revoke_handle(
+   |                   ^^^^^^^^^^^^^
+
+warning: associated function `from_received_finished` is never used
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\net\qdnf\authority\verified\received_finished.rs:4:19
+  |
+3 | impl InstalledSessionKeys {
+  | ------------------------- associated function in this implementation
+4 |     pub(crate) fn from_received_finished(
+  |                   ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `pack` is never used
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\net\qdnf\crypto\handshake\shares\leased.rs:7:4
+  |
+7 | fn pack(kem: &[u8; 32], dh: &[u8; 32]) -> Result<SecretLease, CryptoError> {
+  |    ^^^^
+
+warning: function `initiator_share_leased` is never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\net\qdnf\crypto\handshake\shares\leased.rs:15:8
+   |
+15 | pub fn initiator_share_leased(
+   |        ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `responder_complete_leased` is never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\net\qdnf\crypto\handshake\shares\leased.rs:29:8
+   |
+29 | pub fn responder_complete_leased(
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `initiator_complete_leased` is never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\net\qdnf\crypto\handshake\shares\leased.rs:49:8
+   |
+49 | pub fn initiator_complete_leased(
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `EndpointSecrets` is never constructed
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\net\qdnf\crypto\schedule\endpoint.rs:9:12
+  |
+9 | pub struct EndpointSecrets {
+  |            ^^^^^^^^^^^^^^^
+
+warning: associated items `derive`, `finished_key`, and `traffic` are never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\net\qdnf\crypto\schedule\endpoint.rs:14:12
+   |
+13 | impl EndpointSecrets {
+   | -------------------- associated items in this implementation
+14 |     pub fn derive(shared: &SecretLease, t0: &Transcript) -> Result<Self, CryptoError> {
+   |            ^^^^^^
+...
+47 |     pub fn finished_key(&self, initiator: bool) -> Result<&[u8; 32], CryptoError> {
+   |            ^^^^^^^^^^^^
+...
+57 |     pub fn traffic(&self, t2: StrongDigest) -> Result<SecretLease, CryptoError> {
+   |            ^^^^^^^
+
+warning: field `store_incarnation` is never read
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\sparse_workspace\types.rs:15:16
+   |
+11 | pub struct SparsePageWorkspace {
+   |            ------------------- field in this struct
+...
+15 |     pub(super) store_incarnation: Generation,
+   |                ^^^^^^^^^^^^^^^^^
+   |
+   = note: `SparsePageWorkspace` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: struct `SparseWorkspaceKey` is never constructed
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\sparse_workspace\types.rs:68:19
+   |
+68 | pub(crate) struct SparseWorkspaceKey {
+   |                   ^^^^^^^^^^^^^^^^^^
+
+warning: methods `binding_key`, `reset_for_store`, `check_binding_key`, and `begin_attempt` are never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\sparse_workspace\types.rs:75:19
+   |
+74 | impl SparsePageWorkspace {
+   | ------------------------ methods in this implementation
+75 |     pub(crate) fn binding_key(&self) -> SparseWorkspaceKey {
+   |                   ^^^^^^^^^^^
+...
+85 |     pub(crate) fn reset_for_store(&mut self) -> Result<SparseWorkspaceKey, QdnfError> {
+   |                   ^^^^^^^^^^^^^^^
+...
+91 |     pub(crate) fn check_binding_key(&self, key: SparseWorkspaceKey) -> Result<(), QdnfError> {
+   |                   ^^^^^^^^^^^^^^^^^
+...
+99 |     pub(crate) fn begin_attempt(&mut self) -> WorkspacePageAttempt<'_> {
+   |                   ^^^^^^^^^^^^^
+
+warning: struct `WorkspacePageAttempt` is never constructed
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\sparse_workspace\types.rs:107:19
+    |
+107 | pub(crate) struct WorkspacePageAttempt<'a> {
+    |                   ^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `workspace` and `commit` are never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\sparse_workspace\types.rs:112:19
+    |
+111 | impl WorkspacePageAttempt<'_> {
+    | ----------------------------- methods in this implementation
+112 |     pub(crate) fn workspace(&mut self) -> &mut SparsePageWorkspace {
+    |                   ^^^^^^^^^
+...
+115 |     pub(crate) fn commit(mut self) {
+    |                   ^^^^^^
+
+warning: struct `RetainedRuntime` is never constructed
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\state\mod.rs:20:19
+   |
+20 | pub(crate) struct RetainedRuntime<'parent, 'host> {
+   |                   ^^^^^^^^^^^^^^^
+
+warning: function `charged_bytes` is never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\state\mod.rs:27:4
+   |
+27 | fn charged_bytes() -> Result<u64, E> {
+   |    ^^^^^^^^^^^^^
+
+warning: struct `RuntimeAccess` is never constructed
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\state\access.rs:12:19
+   |
+12 | pub(crate) struct RuntimeAccess<'borrow, 'parents> {
+   |                   ^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\state\access.rs:18:19
+    |
+ 17 | impl<'b, 'p> RuntimeAccess<'b, 'p> {
+    | ---------------------------------- associated items in this implementation
+ 18 |     pub(super) fn new(
+    |                   ^^^
+...
+ 30 |     pub(crate) fn verify_external_reservation(
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+ 46 |     pub(crate) fn admit(
+    |                   ^^^^^
+...
+ 55 |     pub(crate) fn poll(&mut self, now: u64) -> Result<RuntimePoll, E> {
+    |                   ^^^^
+...
+ 58 |     pub(crate) fn issue_credit(
+    |                   ^^^^^^^^^^^^
+...
+ 66 |     pub(crate) fn state(&self, ticket: &TransferTicket) -> Result<TransferState, E> {
+    |                   ^^^^^
+...
+ 69 |     pub(crate) fn cancel_epoch(&self, ticket: &TransferTicket) -> Result<CancelEpoch, E> {
+    |                   ^^^^^^^^^^^^
+...
+ 72 |     pub(crate) fn cancel(&mut self, ticket: &TransferTicket) -> Result<(), E> {
+    |                   ^^^^^^
+...
+ 75 |     pub(crate) fn expire(&mut self, now: u64) -> Result<usize, E> {
+    |                   ^^^^^^
+...
+ 78 |     pub(crate) fn complete_io(
+    |                   ^^^^^^^^^^^
+...
+ 86 |     pub(crate) fn live_transfers(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^
+...
+ 89 |     pub(crate) fn pending_schedule_records(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+ 92 |     pub(crate) fn charged_window_bytes(&self) -> u64 {
+    |                   ^^^^^^^^^^^^^^^^^^^^
+...
+ 95 |     pub(crate) fn supported_inflight(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^^
+...
+ 98 |     pub(crate) fn parent_used(&self) -> AdmissionScopes {
+    |                   ^^^^^^^^^^^
+...
+101 |     pub(crate) fn acquire_sparse_page(
+    |                   ^^^^^^^^^^^^^^^^^^^
+...
+108 |     pub(crate) fn release_sparse_page(
+    |                   ^^^^^^^^^^^^^^^^^^^
+...
+116 |     pub(crate) fn storage_stage<'s>(
+    |                   ^^^^^^^^^^^^^
+...
+135 |     pub(super) fn observe_cancellation(&mut self) -> Result<(), E> {
+    |                   ^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `RuntimeCloseError` is never constructed
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\state\close.rs:6:19
+  |
+6 | pub(crate) struct RuntimeCloseError<'parent, 'host> {
+  |                   ^^^^^^^^^^^^^^^^^
+
+warning: method `try_close` is never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\state\close.rs:18:19
+   |
+17 | impl<'parent, 'host> RetainedRuntime<'parent, 'host> {
+   | ---------------------------------------------------- method in this implementation
+18 |     pub(crate) fn try_close(mut self) -> Result<(), RuntimeCloseError<'parent, 'host>> {
+   |                   ^^^^^^^^^
+
+warning: struct `RuntimeData` is never constructed
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\state\data.rs:19:19
+   |
+19 | pub(super) struct RuntimeData {
+   |                   ^^^^^^^^^^^
+
+warning: associated items `take` and `attach` are never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\state\data.rs:43:12
+   |
+40 | impl RuntimeData {
+   | ---------------- associated items in this implementation
+...
+43 |     pub fn take(runtime: TransferRuntime<'_>) -> Self {
+   |            ^^^^
+...
+94 |     pub fn attach<'a>(
+   |            ^^^^^^
+
+warning: struct `ParentLoans` is never constructed
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\state\loans.rs:6:19
+  |
+6 | pub(super) struct ParentLoans<'s> {
+  |                   ^^^^^^^^^^^
+
+warning: function `error` is never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\state\loans.rs:12:4
+   |
+12 | fn error<T>(e: TryLockError<T>) -> E {
+   |    ^^^^^
+
+warning: associated items `acquire` and `identities` are never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\state\loans.rs:19:12
+   |
+18 | impl<'s> ParentLoans<'s> {
+   | ------------------------ associated items in this implementation
+19 |     pub fn acquire(
+   |            ^^^^^^^
+...
+36 |     pub fn identities(&self) -> ParentIdentities {
+   |            ^^^^^^^^^^
+
+warning: struct `ParentIdentities` is never constructed
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\state\parents.rs:12:19
+   |
+12 | pub(super) struct ParentIdentities {
+   |                   ^^^^^^^^^^^^^^^^
+
+warning: struct `RuntimeParents` is never constructed
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\state\parents.rs:20:19
+   |
+20 | pub(crate) struct RuntimeParents<'host> {
+   |                   ^^^^^^^^^^^^^^
+
+warning: associated items `adopt`, `admit`, `loans`, `association`, and `try_close` are never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\state\parents.rs:32:19
+    |
+ 31 | impl<'host> RuntimeParents<'host> {
+    | --------------------------------- associated items in this implementation
+ 32 |     pub(crate) fn adopt(
+    |                   ^^^^^
+...
+ 60 |     pub(crate) fn admit<'p>(
+    |                   ^^^^^
+...
+109 |     pub(super) fn loans(&self) -> Result<ParentLoans<'_>, E> {
+    |                   ^^^^^
+...
+120 |     pub(super) fn association(&self, state: &RetainedRuntime<'_, '_>) -> Result<(), E> {
+    |                   ^^^^^^^^^^^
+...
+131 |     pub(crate) fn try_close(&mut self) -> Result<(), E> {
+    |                   ^^^^^^^^^
+
+warning: method `preflight` is never used
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\state\preflight.rs:6:12
+  |
+5 | impl RuntimeData {
+  | ---------------- method in this implementation
+6 |     pub fn preflight(&self, loans: &ParentLoans<'_>) -> Result<(), E> {
+  |            ^^^^^^^^^
+
+warning: struct `Restore` is never constructed
+ --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\state\restore.rs:4:19
+  |
+4 | pub(super) struct Restore<'destination, 'parents> {
+  |                   ^^^^^^^
+
+warning: associated items `new` and `runtime` are never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\state\restore.rs:9:12
+   |
+ 8 | impl<'d, 'p> Restore<'d, 'p> {
+   | ---------------------------- associated items in this implementation
+ 9 |     pub fn new(destination: &'d mut Option<RuntimeData>, runtime: TransferRuntime<'p>) -> Self {
+   |            ^^^
+...
+15 |     pub fn runtime(&mut self) -> &mut TransferRuntime<'p> {
+   |            ^^^^^^^
+
+warning: methods `try_with_runtime` and `with_runtime_raw` are never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\state\scope.rs:8:19
+   |
+ 5 | impl<'host> RuntimeParents<'host> {
+   | --------------------------------- methods in this implementation
+...
+ 8 |     pub(crate) fn try_with_runtime<T>(
+   |                   ^^^^^^^^^^^^^^^^
+...
+21 |     pub(super) fn with_runtime_raw<T>(
+   |                   ^^^^^^^^^^^^^^^^
+
+warning: associated items `live_transfers`, `pending_schedule_records`, `charged_window_bytes`, and `move_bytes_per_poll` are never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\bundle\stream\runtime\state\scope.rs:61:19
+   |
+60 | impl RetainedRuntime<'_, '_> {
+   | ---------------------------- associated items in this implementation
+61 |     pub(crate) fn live_transfers(&self) -> Result<usize, E> {
+   |                   ^^^^^^^^^^^^^^
+...
+64 |     pub(crate) fn pending_schedule_records(&self) -> Result<usize, E> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+67 |     pub(crate) fn charged_window_bytes(&self) -> Result<u64, E> {
+   |                   ^^^^^^^^^^^^^^^^^^^^
+...
+71 |     pub(crate) fn move_bytes_per_poll() -> usize {
+   |                   ^^^^^^^^^^^^^^^^^^^
+
+warning: fields `binding` and `signatures` are never read
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\cose\types.rs:56:16
+   |
+55 | pub struct Workspace {
+   |            --------- fields in this struct
+56 |     pub(crate) binding: [u8; MAX_BINDING_BYTES],
+   |                ^^^^^^^
+57 |     pub(crate) sig_structure: [u8; MAX_SIG_STRUCTURE_BYTES],
+58 |     pub(crate) signatures: PairSignatures,
+   |                ^^^^^^^^^^
+
+warning: struct `RawSigningKeys` is never constructed
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\..\..\specialized_libs\cryptographic_library\signing_profile.rs:11:19
+   |
+11 | pub(crate) struct RawSigningKeys<'a> {
+   |                   ^^^^^^^^^^^^^^
+
+warning: function `sign_mldsa65_empty_context_into` is never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\..\..\specialized_libs\cryptographic_library\signing_profile.rs:17:15
+   |
+17 | pub(crate) fn sign_mldsa65_empty_context_into(
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `sign_ed25519_raw_into` is never used
+  --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\..\..\specialized_libs\cryptographic_library\signing_profile.rs:41:15
+   |
+41 | pub(crate) fn sign_ed25519_raw_into(
+   |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `derive_segment` is never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\object_stream\segment.rs:115:15
+    |
+115 | pub(crate) fn derive_segment(
+    |               ^^^^^^^^^^^^^^
+
+warning: function `seal_leaf_raw` is never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\object_stream\segment.rs:126:15
+    |
+126 | pub(crate) fn seal_leaf_raw(
+    |               ^^^^^^^^^^^^^
+
+warning: function `open_leaf_raw` is never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\object_stream\segment.rs:147:15
+    |
+147 | pub(crate) fn open_leaf_raw(
+    |               ^^^^^^^^^^^^^
+
+warning: function `key` is never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\object_stream\wrap.rs:130:4
+    |
+130 | fn key(kem: &[u8; 32], dh: &[u8; 32], aad: &[u8], out: &mut [u8; 32]) -> Result<(), Error> {
+    |    ^^^
+
+warning: function `seal_master_raw` is never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\object_stream\wrap.rs:142:15
+    |
+142 | pub(crate) fn seal_master_raw(
+    |               ^^^^^^^^^^^^^^^
+
+warning: function `open_master_raw` is never used
+   --> C:\github\qualiaDB\crates\qualia-core-db\src\crypto\network\object_stream\wrap.rs:162:15
+    |
+162 | pub(crate) fn open_master_raw(
+    |               ^^^^^^^^^^^^^^^
+
+warning: `qualia-core-db` (lib) generated 92 warnings (run `cargo fix --lib -p qualia-core-db` to apply 15 suggestions)
+   Compiling portal-review-driver v0.0.0 (C:\github\synth\target-gap-review-portal-driver)
+    Finished `release` profile [optimized] target(s) in 20m 35s

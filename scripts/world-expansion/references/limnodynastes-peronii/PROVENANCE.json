@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Limnodynastes peronii (Striped marsh frog)",
+  "slug": "limnodynastes-peronii",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "jstarspots \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/198541937",
+  "creator": "jstarspots",
+  "origin_uri": "https://www.inaturalist.org/observations/198541937",
+  "sha256": "9dcb89e6dd774736ccde45c99070caf18cdbc6aec271f752da8db1b6c8fd3806",
+  "files": [
+    {
+      "filename": "limnodynastes-peronii-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "jstarspots \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/198541937",
+      "creator": "jstarspots",
+      "origin_uri": "https://www.inaturalist.org/observations/198541937",
+      "sha256": "9dcb89e6dd774736ccde45c99070caf18cdbc6aec271f752da8db1b6c8fd3806",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 27655
+    }
+  ]
+}

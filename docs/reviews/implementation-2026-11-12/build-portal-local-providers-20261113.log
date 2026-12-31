@@ -1,0 +1,4 @@
+warning: C:\github\synth\Cargo.toml: file `C:\github\synth\src\main.rs` found to be present in multiple build targets:
+  * `bin` target `synth`
+  * `bin` target `synth-atlas`
+error: cannot specify features for packages outside of workspace

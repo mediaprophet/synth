@@ -1,0 +1,188 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.46s
+     Running `C:/github/synth/target-etalon-gpu-review\debug\etalon-xtask.exe test --test-threads 2`
+   Compiling etalon-model v0.0.2 (C:\github\etalon\crates\etalon-model)
+   Compiling typenum v1.20.1
+   Compiling simd-adler32 v0.3.10
+   Compiling generic-array v0.14.7
+   Compiling anyhow v1.0.104
+   Compiling crc32fast v1.5.2
+   Compiling windows_x86_64_msvc v0.52.6
+   Compiling miniz_oxide v0.9.1
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling flate2 v1.1.10
+   Compiling digest v0.10.7
+   Compiling cpufeatures v0.2.17
+   Compiling sha2 v0.10.9
+   Compiling windows-targets v0.52.6
+   Compiling memmap2 v0.9.12
+   Compiling heck v0.5.0
+   Compiling windows-sys v0.52.0
+   Compiling etalon-model-io v0.0.2 (C:\github\etalon\crates\etalon-model-io)
+   Compiling miniz_oxide v0.8.9
+   Compiling fdeflate v0.3.7
+   Compiling winit v0.30.13
+   Compiling futures-task v0.3.34
+   Compiling slab v0.4.12
+   Compiling winnow v1.0.4
+   Compiling tracing-core v0.1.36
+   Compiling tracing v0.1.44
+   Compiling toml_parser v1.1.5+spec-1.1.0
+   Compiling futures-util v0.3.34
+   Compiling png v0.18.1
+   Compiling serde_spanned v1.1.2
+   Compiling toml_datetime v1.1.2+spec-1.1.0
+   Compiling dpi v0.1.2
+   Compiling getrandom v0.3.4
+   Compiling smol_str v0.2.2
+   Compiling cursor-icon v1.2.0
+   Compiling toml_writer v1.1.3+spec-1.1.0
+   Compiling unicode-segmentation v1.13.3
+   Compiling toml v1.1.8+spec-1.1.0
+   Compiling futures-executor v0.3.33
+   Compiling encase_derive_impl v0.13.0
+   Compiling serial_test_derive v3.5.0
+   Compiling typewit v1.15.2
+   Compiling const_panic v0.2.17
+   Compiling serial_test v3.5.0
+   Compiling encase_derive v0.13.0
+   Compiling nv-flip-sys v0.1.1
+   Compiling strsim v0.11.1
+   Compiling clap_lex v1.1.1
+   Compiling clap_builder v4.6.7
+   Compiling nanorand v0.8.0
+   Compiling encase v0.13.0
+   Compiling etalon-inference v0.0.2 (C:\github\etalon\crates\etalon-inference)
+   Compiling clap_derive v4.6.7
+   Compiling zune-core v0.5.3
+   Compiling ciborium-io v0.2.2
+   Compiling pxfm v0.1.30
+   Compiling ciborium-ll v0.2.2
+   Compiling zune-jpeg v0.5.15
+   Compiling clap v4.6.7
+   Compiling moxcms v0.7.11
+   Compiling glam v0.34.1
+   Compiling strum_macros v0.28.0
+   Compiling futures-io v0.3.34
+   Compiling byteorder-lite v0.1.0
+   Compiling escape8259 v0.5.3
+   Compiling parking v2.2.1
+   Compiling futures-lite v2.6.1
+   Compiling libtest-mimic v0.8.2
+   Compiling image v0.25.9
+   Compiling strum v0.28.0
+   Compiling nv-flip v0.1.2
+   Compiling ciborium v0.2.2
+   Compiling etalon-cuda v0.0.2 (C:\github\etalon\crates\etalon-cuda)
+   Compiling etalon-sense-camera v0.0.2 (C:\github\etalon\crates\etalon-sense-camera)
+   Compiling etalon-sense-nfc v0.0.2 (C:\github\etalon\crates\etalon-sense-nfc)
+   Compiling getrandom v0.2.17
+   Compiling camino v1.2.6
+   Compiling target-triple v1.0.1
+   Compiling rand_core v0.6.4
+   Compiling glob v0.3.4
+   Compiling zstd-sys v2.1.2+zstd.1.5.7
+   Compiling etalon-sense-pcsc v0.0.2 (C:\github\etalon\crates\etalon-sense-pcsc)
+   Compiling etalon-sense-camera-windows v0.0.2 (C:\github\etalon\crates\etalon-sense-camera-windows)
+   Compiling etalon-sense-gpu v0.0.2 (C:\github\etalon\crates\etalon-sense-gpu)
+   Compiling etalon-diagnostics v0.0.2 (C:\github\etalon\crates\etalon-diagnostics)
+   Compiling etalon-test v0.0.2 (C:\github\etalon\tests)
+   Compiling etalon-sense-host v0.0.2 (C:\github\etalon\crates\etalon-sense-host)
+   Compiling etalon-sense-runtime v0.0.2 (C:\github\etalon\crates\etalon-sense-runtime)
+   Compiling etalon-sense-sdr v0.0.2 (C:\github\etalon\crates\etalon-sense-sdr)
+   Compiling etalon-sense-windows-sensors v0.0.2 (C:\github\etalon\crates\etalon-sense-windows-sensors)
+   Compiling etalon-sense-wifi v0.0.2 (C:\github\etalon\crates\etalon-sense-wifi)
+   Compiling etalon-sense-cpu v0.0.2 (C:\github\etalon\crates\etalon-sense-cpu)
+   Compiling etalon-sense-ble v0.0.2 (C:\github\etalon\crates\etalon-sense-ble)
+   Compiling etalon-sense-wasapi v0.0.2 (C:\github\etalon\crates\etalon-sense-wasapi)
+   Compiling etalon-sense-cellular v0.0.2 (C:\github\etalon\crates\etalon-sense-cellular)
+   Compiling ppv-lite86 v0.2.21
+   Compiling cargo-platform v0.3.1
+   Compiling semver v1.0.28
+   Compiling windows_x86_64_msvc v0.53.1
+   Compiling cargo_metadata v0.23.1
+   Compiling rand_chacha v0.3.1
+   Compiling trybuild v1.0.119
+   Compiling approx v0.5.1
+   Compiling rand v0.8.8
+   Compiling etalon-sense v0.0.2 (C:\github\etalon\crates\etalon-sense)
+   Compiling rand_xorshift v0.3.0
+   Compiling tracy-client-sys v0.30.0
+   Compiling nanoserde-derive v0.2.1
+   Compiling nanoserde v0.2.1
+   Compiling zstd-safe v7.4.0
+   Compiling windows-targets v0.53.5
+   Compiling glutin_egl_sys v0.7.1
+   Compiling virtue v0.0.18
+   Compiling bincode_derive v2.0.1
+   Compiling etalon-agent v0.0.2 (C:\github\etalon\crates\etalon-agent)
+   Compiling naga-test v0.0.2 (C:\github\etalon\naga-test)
+   Compiling etalon-wasm v0.0.2 (C:\github\etalon\crates\etalon-wasm)
+   Compiling spin v0.9.9
+   Compiling glutin v0.32.3
+   Compiling futures-sink v0.3.34
+   Compiling portable-atomic v1.15.0
+   Compiling unty v0.0.4
+   Compiling bincode v2.0.1
+   Compiling flume v0.12.0
+   Compiling zstd v0.13.4
+   Compiling tracy-client v0.19.0
+   Compiling hlsl-snapshots v0.0.2 (C:\github\etalon\naga\hlsl-snapshots)
+   Compiling noise v0.9.0
+   Compiling player v0.0.2 (C:\github\etalon\player)
+   Compiling same-file v1.0.6
+   Compiling glutin-winit v0.5.0
+   Compiling ktx2 v0.5.0
+   Compiling bit-vec v0.8.0
+   Compiling web-time v1.1.0
+   Compiling obj v0.10.2
+   Compiling fnv v1.0.7
+   Compiling wait-timeout v0.2.1
+   Compiling quick-error v1.2.3
+   Compiling argh_shared v0.1.19
+   Compiling encode_unicode v1.0.0
+   Compiling argh_derive v0.1.19
+   Compiling console v0.16.6
+   Compiling rusty-fork v0.3.1
+   Compiling bit-set v0.8.0
+   Compiling walkdir v2.5.0
+   Compiling rspirv v0.13.0+sdk-1.4.341.0
+   Compiling etalon-inference-contract v0.0.2 (C:\github\etalon\crates\etalon-inference-contract)
+   Compiling diff v0.1.13
+   Compiling unit-prefix v0.5.2
+   Compiling lazy_static v1.5.0
+   Compiling unarray v0.1.4
+   Compiling proptest v1.6.0
+   Compiling indicatif v0.18.6
+   Compiling argh v0.1.19
+   Compiling etalon-examples v0.0.2 (C:\github\etalon\examples\features)
+   Compiling etalon-render v0.0.2 (C:\github\etalon\crates\etalon-render)
+   Compiling etalon-benchmark v0.0.2 (C:\github\etalon\benches)
+   Compiling etalon-tensor v0.0.2 (C:\github\etalon\crates\etalon-tensor)
+   Compiling etalon-reconstruct v0.0.2 (C:\github\etalon\crates\etalon-reconstruct)
+   Compiling etalon-nquin v0.0.2 (C:\github\etalon\crates\etalon-nquin)
+   Compiling etalon-core-remote-types v0.0.2 (C:\github\etalon\etalon-core-remote-types)
+   Compiling vibescript-abi v0.0.41 (https://github.com/mediaprophet/vibe-script.git?rev=c26acd2aacceffc0778b5b96b1a935e251fd5e96#c26acd2a)
+   Compiling which v8.0.6
+   Compiling etalon-qualification v0.0.2 (C:\github\etalon\crates\etalon-qualification)
+   Compiling num_cpus v1.17.0
+   Compiling shell-words v1.1.1
+   Compiling naga-xtask v0.1.0 (C:\github\etalon\naga\xtask)
+   Compiling etalon-vibe v0.0.2 (C:\github\etalon\crates\etalon-vibe)
+   Compiling etalon-xtask v0.1.0 (C:\github\etalon\xtask)
+   Compiling etalon-core-remote v0.0.2 (C:\github\etalon\etalon-core-remote)
+error: linking with `link.exe` failed: exit code: 1104
+  |
+  = note: "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe" "/NOLOGO" "C:/github/synth/target-etalon-gpu-review\\debug\\deps\\rustcZSBoXB\\symbols.o" "<55 object files omitted>" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-msvc\\lib/{libtest-*,libgetopts-*,librustc_std_workspace_std-*}.rlib" "C:\\github\\synth\\target-etalon-gpu-review\\debug\\deps/{libetalon_sense_core-5dce4370add30b23,libetalon_nquin-95c2a784c37400a5,libetalon_model-0ead24bbfc783d65,libetalon_inference_kernel-c34ccf0e4815dfea,libvibescript_abi-35d36b40d57fae48,libetalon_wgsl_forge-1d0ecf4ea8888e34,libpollster-4a3cabf59da662eb,libfutures_channel-962fe8bd3cb4c164,libfutures_core-e893734845e68f7b,libtempfile-ea8e9dcbd0924f2e,libgetrandom-9e759e937b5f3100,libfastrand-ddeb849ec2b22ed4,libserde_json-025e2e286ac898a2,libmemchr-00e6fa34206d7de9,libitoa-711b865b0be30fb7,libzmij-6ba165f462b3e4af,libcudarc-2b2306475ab82a8b,liblibloading-f978b0b28885a275,libetalon_resources-e3209083a2ee0139,libetalon-9b44288904fc3ab0,libetalon_core-e9d8e1a4da3a1dfe,libron-96c301d29f3d4cbf,libtypeid-50351b9512090933,libetalon_hal-d3e328b0140d914f,librenderdoc_sys-66a68b6d6debf145,libmach_dxcompiler_rs-efc024a78163594f,libprofiling-da614daa85c5cd33,libetalon_naga_bridge-a24405583048916f,libglutin_wgl_sys-f7e30f46186d1af3,libglow-fb4fbad5249afc0e,libgpu_allocator-d51d2fc402a3a49c,libpresser-c0a73b3202b01a4e,libash-52cd81a9ecf9cba2,liblibloading-880404dd6abd3e58,libhashbrown-5f054024cfce2c1e,liballocator_api2-ed47cbf015a40fdb,libordered_float-a67b4d1ac952dd45,libnaga-77b7d209788851e3,liblibm-e829737a2737b56f,libunicode_ident-66268b5dba0a7c57,libpp_rs-f9777a8ee9111281,libunicode_xid-4eb480a33ef2a83f,libcodespan_reporting-27a38f78668c16f2,libunicode_width-d91c52d9af931d85,libtermcolor-fc36c98c58104206,libwinapi_util-5645ba7eed493870,libwindows_sys-af1236db9e91eb75,libspirv-9114ed8de4ef630d,libhalf-fdb83ad058d6fea8,libzerocopy-a6d51ab285d47276,libnum_traits-ad41ea92900aab91,librange_alloc-7a22754c0edd83a4,libbit_set-3b3065d978acc86f,libbit_vec-a66a08b8a8a82c40,libwindows-17bb2d45cd5055ab,libwindows_numerics-b43bce3e476b8b69,libwindows_future-1e7767ce2c0378ed,libwindows_threading-19785d942374fa97,libwindows_collections-57732f6719f4ffdc,libwindows_core-e3d0c21b5c74a39b,libwindows_strings-da1313522e71ca3d,libwindows_result-88b65cd6ed423b2f,libetalon_sync-cd8f754e78c25d46,libonce_cell-a02e7e8674a5acd0,libparking_lot-aeace35604285109,libparking_lot_core-f5f4716f71c8eb1c,libpetgraph-2c613942dd142956,libfixedbitset-762119417e9ef177,libbacktrace-faf8ed2409e7cd01,libwindows_link-199fa94acad7b381,librustc_demangle-4f1ecd3859213340,libsmallvec-5b8bdaf5084c6a55,liblock_api-e57f41014ffeeea2,libscopeguard-6895ac99c131d774,libetalon_types-32166ada54e1c0de,libraw_window_handle-4aa19ce1237a8b73,libexhaust-a210427ce4c2b446,libitertools-8c33306fc3d0fd03,libeither-8b7d39c1d9850d29,libstatic_assertions-498cb32d985df318,liblog-6a7c3f530ed92df2,libbitflags-1d6c5f57aed49a1b,libmacro_rules_attribute-6d3e17d4f92a388f,libnaga_types-e7f821f16c529a91,libindexmap-33cd9a8d4fc65135,libequivalent-e25e4d41a68c2a50,librustc_hash-8ebe5506c218bb41,libbytemuck-e901d06306fb1663,libarbitrary-07a0e35bcf2682b5,libthiserror-9bb3f557d534169d,libhashbrown-631c50a124a9889d,libfoldhash-abfc238713a3d4f8,libblake3-07d7151c6239f31b,libconstant_time_eq-b595fec1a9733b26,libcpufeatures-8519cad590b3285e,libcfg_if-3f781039b33e6218,libarrayvec-01c380534706726b,libserde-20005933c59bad59,libserde_core-ef36dd73174bfb2f,libetalon_signal-4d0b15353b4e3475}.rlib" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-msvc\\lib/{libstd-*,libpanic_unwind-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libunwind-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "kernel32.lib" "opengl32.lib" "kernel32.lib" "kernel32.lib" "kernel32.lib" "ntdll.lib" "userenv.lib" "ws2_32.lib" "dbghelp.lib" "/defaultlib:msvcrt" "/NXCOMPAT" "/LIBPATH:C:/github/synth/target-etalon-gpu-review\\debug\\build\\mach-dxcompiler-rs-8c7e079a91a16b2c\\out" "/LIBPATH:C:/github/synth/target-etalon-gpu-review\\debug\\build\\blake3-5c74de0212705814\\out" "/OUT:C:/github/synth/target-etalon-gpu-review\\debug\\deps\\etalon_vibe-60352e34c0251058.exe" "/OPT:REF,NOICF" "/DEBUG" "/PDBALTPATH:%_PDB%" "/NATVIS:<sysroot>\\lib\\rustlib\\etc\\intrinsic.natvis" "/NATVIS:<sysroot>\\lib\\rustlib\\etc\\liballoc.natvis" "/NATVIS:<sysroot>\\lib\\rustlib\\etc\\libcore.natvis" "/NATVIS:<sysroot>\\lib\\rustlib\\etc\\libstd.natvis" "/NATVIS:C:/github/synth/target-etalon-gpu-review\\debug\\deps\\rustcZSBoXB\\etalon_vibe-0.natvis" "/NATVIS:C:/github/synth/target-etalon-gpu-review\\debug\\deps\\rustcZSBoXB\\etalon_vibe-1.natvis" "/NATVIS:C:/github/synth/target-etalon-gpu-review\\debug\\deps\\rustcZSBoXB\\etalon_vibe-2.natvis"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: LINK : fatal error LNK1104: cannot open file 'atls.lib'
+          
+
+error: could not compile `etalon-vibe` (lib test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: command `'C:\Users\Hp\.rustup\toolchains\1.96.1-x86_64-pc-windows-msvc\bin\cargo.exe' test --no-run --message-format json-render-diagnostics --tests --benches --all-features` exited with code 101
+Error: Failed to run tests to generate .gpuconfig
+
+Caused by:
+    command exited with non-zero code `cargo nextest run --benches --tests --all-features -E binary(etalon-info) generate_gpuconfig_report`: 101
+error: process didn't exit successfully: `C:/github/synth/target-etalon-gpu-review\debug\etalon-xtask.exe test --test-threads 2` (exit code: 1)

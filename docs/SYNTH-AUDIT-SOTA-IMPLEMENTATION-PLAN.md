@@ -43,8 +43,9 @@ All work executed under this plan MUST satisfy every constraint below without ex
 ### Objective
 Transform `C:\github\synth\crates\synth-audit` (exposed as standalone `synth-audit`, `synth audit ...` CLI, and `synth_audit_*` MCP tools) from its initial v0.1 integration into a **comprehensive, general-purpose, state-of-the-art alternative to Playwright** that:
 1. Beats Playwright on speed, determinism, zero-JS footprint, visual/accessibility verification, tracing, and multi-worker execution for general web applications.
-2. Natively audits the entire ecosystem: `qualiaDB`, `etalon`, `hypermedia-production`, `Aether`, `webizen-website`, `synth`, `ecopunk`, `eco-intent`, `poiesis`, `wellfair`, and `qap-compiler`.
+2. Natively audits the entire ecosystem: `qualiaDB`, `etalon`, `hypermedia-production`, `Aether`, `webizen-website`, `synth`, `ecopunk`, `eco-intent`, `poiesis`, `wellfair`, `transport-cassettes`, and `qap-compiler`.
 3. Enforces fail-closed **ShEx + N3Logic + SHACL** conformance across design specs, binary containers (`.hmc`, `.10d`, `.q42`, `.m64`, `.emf`, `.ktx2`, `.p64`, `.qac`, `.qap`, `.qar`), VibeScript programs (`.vibe`), and live browser / Etalon / Aether runtime telemetry.
+4. Generates fast, multi-threaded **Diagnostic Imaging Packages** (multi-angle orthographic + oblique renders, multi-AOV modalities, parallel automated PNG triage, and a single labeled contact-sheet light-box) and enforces pre-scale **Anti-Placeholder PBR**, **Shared `AREF`/`INST` Sub-Assembly Reuse**, **1-Asset `QualiaPortal` PBR Capability Probe**, **3-Piece Golden Visual Benchmark**, and **193-Row Production Dossier (`ecopunk-model-claims-v2`)** gates before batch asset generation.
 
 ### Current Verified Baseline (Post-Incorporation)
 - `cargo test --manifest-path c:\github\synth\Cargo.toml -p synth-audit`: 25/25 unit tests + live headless Chromium VibeScript E2E (`8.63s`, zero warnings).
@@ -124,12 +125,20 @@ flowchart LR
      6. **Unattested maturity claim:** `commonsMaturityTier` ≥ `M2` with probabilistic-agent-only attestation or missing natural-person `QECP-87` signature → `audit:ForensicDefect("unattested-maturity-claim")`.
      7. **Runtime quality regression:** `backendRequested != backendSelected`, `softwareRasterizer == true` under hardware gate, `failedRequestCount > 0`, `consoleErrorCount > 0`, `externalEgressCount > 0`, `cpuSkinningFallback == true`, `initialPullRatio >= 0.15`, `fpsAvg < 60.0` on hardware gate, or `sceneEntropy < 2.5` → `audit:ForensicDefect("runtime-quality-regression")`.
      8. **Design-vs-implementation drift:** `spec:Node` at HEAD missing required `spec:implementedBy`, `spec:producesAsset`, or `spec:verifiedBy` link, or `spec:Revision` carrying unconfirmed `kind_AgentDrift` / `kind_OutOfScopeSubstitution` → `audit:ForensicDefect("design-spec-drift")`.
+     9. **Untextured flat placeholder:** Asset lacking UV01/tangents/`MAT5` PBR texture maps (or authored via flat `load_assets_colored` instead of textured `load_texture_encoded`), `.vibe` scripts limited to 2-section `loft`/primitive boxes bypassing `hypermedia-production` CAD detailing (`bevel`, `inset`, `solidify`, `revolve`/`nurbs`, `extrude`, `subdivide_catmull_clark`, `compile_structural_frame`, `drill_hole_stack_and_thread`, `synthesize_enclosure_features`), PBR look-dev (`unwrap_slim`, `compute_mikktspace`, `cook_material_graph`, `bake_mesh_maps_cage`, `generate_mesh_mask`, `height_to_normal`, `validate_pbr_albedo`, `export_packed_texture_set`, `synth_hero_materials`, `synth_auto_realism`), eroded terrain (`erode_geomorphic_heightfield`), or botanical growth (`fspm_vascular_grow`), or failing Diagnostic Imaging entropy, silhouette coverage, or albedo-variance triage → `audit:ForensicDefect("untextured-flat-placeholder")`.
+     10. **Monolithic SKU duplication / web budget breach:** Multi-SKU catalogue assets duplicating geometry instead of referencing shared `AREF`/`INST` mechanical sub-assemblies and shared `<= 2K` `MAT5` atlases, or exceeding web budgets (`< 25 MiB`/file, `< 250 MiB`/package, `<= 2048 px` texture cap) → `audit:ForensicDefect("monolithic-sku-duplication")` / `audit:ForensicDefect("web-budget-exceeded")`.
+     11. **Unverified `QualiaPortal` PBR probe:** Asset family targeting `QualiaPortal` / `webizen-website` without a passing 1-asset runtime PBR/SSAO/HDR/shadow probe receipt pinned to the active WASM SHA-256 → `audit:ForensicDefect("unverified-portal-pbr-probe")`.
+     12. **Unapproved batch scaling:** Bulk family generation (`> 3` assets) proceeding without a passing **3-Piece Golden Visual Benchmark** carrying Diagnostic Imaging triage + 4-stage conformance + verified natural-person `QECP-87` approval → `audit:ForensicDefect("unapproved-batch-scaling")`.
+     13. **Incomplete or stale production dossier:** Missing/deleted rows from `ecopunk-model-claims-v2` catalogue `2026-10-24.2`, stale claims after source/binary SHA-256 changes, missing Diagnostic Imaging evidence links, or unassessed ecosystem reuse against `C:\github\poiesis` / `C:\github\eco-intent` → `audit:ForensicDefect("incomplete-or-stale-dossier")`.
+     14. **Missing or invalid `.emf` wave profile:** `.hmc` or `.10d` asset declaring wave/optical/spectral profiles (`qdb:hasWaveProfiles` / `L0`–`L6` optical/EM/thermal strata) without a valid EMF v3 (`EmfV3DirectoryView`) or EMF v4 (`Q42EMF64`: 128B header + 128B directory + 8B TLV metadata + 64B-aligned payload envelope, Schema 134 `EmfObserverStandpoint` + epistemic band class with fail-closed `VIS_ONLY` enforcement), or failing header/directory CRC, bounds, padding, reserved-byte, or TLV checks → `audit:ForensicDefect("missing-or-invalid-emf")`.
 4. **Stage 4 — Closed-World SHACL Hard Gate & Signed Receipt (`shacl.rs`):**
-   - Executes `ShaclEngine` against four composable, blank-node-free shape packs under `crates/synth-audit/ontology/shapes/`:
+   - Executes `ShaclEngine` against composable, blank-node-free shape packs under `crates/synth-audit/ontology/shapes/`:
      - `hmc-production-shapes.shacl.ttl`
      - `vibe-runtime-shapes.shacl.ttl`
      - `spec-conformance-shapes.shacl.ttl`
      - `licensing-provenance-shapes.shacl.ttl`
+     - `asset-quality-shapes.shacl.ttl` *(Phase 6 — `--shapes quality`)*
+     - `dossier-conformance-shapes.shacl.ttl` *(Phase 6 — `--shapes dossier`)*
    - Any `ShaclSeverity::Violation` causes non-zero exit code and structured remediation output (matching `plenum_readiness.rs` remediation morphism cues).
    - Emits full JSON receipt, full step-level RDF Turtle, and valid `serde_yaml` `yaml-ld-q42/v2` with `L0`–`L6` hierarchy, SHA-256 digest, optional `QECP-87` signature, and immutable `PENDING_HUMAN_REVIEW`.
 
@@ -487,6 +496,92 @@ spec:VerifiedByProp a sh:PropertyShape ;
 
 ---
 
+### Phase 6 — Diagnostic Imaging Packages, Anti-Placeholder PBR Gates & Production Dossier Conformance
+
+#### WP-6.1 — Multi-Threaded Diagnostic Imaging Package (`synth audit image-pack` / `synth_audit_image_pack` / `audit.imaging.capture_pack`)
+- **Goal:** Cut visual review turnaround from slow sequential 2048×2048 renders and Chromium boots down to ~1–3 seconds per asset using a radiology-inspired **Diagnostic Imaging Package** (multi-angle + multi-AOV series, parallel CPU triage, single labeled contact-sheet light-box).
+- **Reuse & Files:**
+  - Reuses `VolumetricRenderer` / `PortalGpu` offscreen AOV rendering (`C:\github\synth\src\native_preview\mod.rs`) with a single reused GPU device per asset (no device tear-down between angles/AOVs; zero Chromium/WASM boot overhead).
+  - Reuses/extends pure-Rust 5×7 bitmap header compositing (`C:\github\synth\src\story\previs_gpu\contact_sheet.rs`) and PNG analytics (`crates/synth-audit/src/browser/visual.rs`).
+  - New module: `crates/synth-audit/src/imaging/{mod.rs, capture.rs, triage.rs, lightbox.rs}`, wired into `cli.rs`, `vibe_host.rs`, `src/mcp_full/{registry,dispatch}.rs`.
+- **Capture Series:**
+  - Default fast triage resolution: `512×512` (opt-in `--res 1024|2048` for final high-res review).
+  - **8 standard turnaround perspectives:** `front`, `back`, `left`, `right`, `top`, `bottom`, `iso-front`, `iso-back`.
+  - **Diagnostic AOV modalities** rendered over the same reused GPU context: `beauty`, `albedo`, `normal`, `orm`, `ao` (opt-in `shadow`, `indirect`).
+  - **`.emf` Standpoint & Spectral Verification:** Enforces Schema 134 `EmfObserverStandpoint` (e.g., `HumanPhotopicD65`, rejecting non-visible standpoints fail-closed on `VIS_ONLY` containers) and optionally renders a false-color spectral/thermal AOV tile via `qualia_core_db::render::portal::emf_preview` / `thermal_emf` when an `.emf` accompanies the `.10d`/`.hmc`.
+  - **Phase 6b Cross-Section Slices (opt-in `--slices`):** axial, sagittal, and coronal clip-plane cross-sections for verifying internal anatomical cavity containment and mechanical enclosure fitment.
+- **Multi-Threaded Automated Visual Triage (`std::thread::scope` / bounded worker pool, `< 100 ms` per package):**
+  - Runs across all captured PNGs in parallel before human/agent inspection:
+    - Alpha silhouette coverage (`< 3%` invisible/tiny/off-origin) and border-edge clipping (cropped/oversized).
+    - Shannon entropy + 2 MiB bitset unique RGB diversity (blank/solid/flat placeholder detection).
+    - Albedo variance check (catches untextured flat RGBA box-loft placeholders immediately).
+    - 2D connected-component island analysis on silhouette mask (flags detached/floating limbs, foliage, or hardware parts).
+    - Black-void / NaN / sentinel-pixel checks, normal-inversion cues, and degenerate front-vs-back identical projection checks.
+- **Outputs:**
+  - Individual view/AOV PNGs + **one labeled "Light-Box" Contact Sheet PNG** with green/amber/red pass/warn/fail tile borders and burned-in defect tags (one image load reveals every angle and defect).
+  - `diagnostic-imaging-receipt.json` + valid `yaml-ld-q42/v2` receipt with `L0`–`L6` mapping, asset SHA-256, and immutable `PENDING_HUMAN_REVIEW`.
+  - Parallel batch mode (`--workers N`) pipelining GPU capture with multi-threaded PNG encoding, triage, streaming preflight, 4-stage conformance, and contact-sheet assembly across directories and `.hmc` containers.
+- **Verification:** Synthetic fixture tests catching blank, clipped, flat-albedo, floating-island, and inverted-normal renders + real multi-view `.10d` capture producing a valid labeled light-box PNG and triage receipt in parallel mode.
+
+#### WP-6.2 — 1-Asset `QualiaPortal` PBR / SSAO / HDR Technical Capability Probe (`synth audit probe-portal` / `audit.portal.probe_pbr`)
+- **Goal:** Verify exact live runtime shading behaviour of the bundled `qualia_bg.wasm` / `webizen_world_bg.wasm` *before* authoring asset specs or batches — eliminating flat `load_assets_colored` assumptions.
+- **Files:** `crates/synth-audit/suites/probes/portal_pbr_probe.vibe` + `crates/synth-audit/src/portal_probe.rs` (wired into CLI/MCP).
+- **Changes:**
+  - Pure-CDP + VibeScript single-asset calibration probe verifying:
+    - UV01 + `load_texture_encoded(digest, mime, encoded, role, cutoff)` for `albedo`, `normal`, `orm`, and alpha-cutout textures.
+    - SSAO (`set_screen_space_ao_sample_count`), HDR exposure (`hdr_exposure_compensation`), white balance (`set_white_balance`), shadows (`set_shadows_enabled`), sky presets (`set_sky_preset`), and water surface shading (`set_water_geometry` / `set_water_surface`).
+    - Diagnostic Imaging visual diff between untextured baseline and PBR-mapped probe proving textures, normals, and AO visibly modulate the rendered frame.
+  - Emits a signed/SHA-256-pinned `portal-pbr-probe-receipt.json` bound to the exact `qualia_bg.wasm` / `webizen_world_bg.wasm` digest.
+- **Verification:** Probe executes cleanly against a live `QualiaPortal` / `webizen-website` build and fails closed if PBR textures do not visibly alter the shaded frame.
+
+#### WP-6.3 — Anti-Placeholder PBR, Shared `AREF`/`INST` Sub-Assembly & 3-Piece Golden Visual Benchmark Gate
+- **Goal:** Prevent mass generation of flat, untextured box-loft placeholders and enforce modular industrial reuse and visual quality sign-off *before* scaling across large catalogues (e.g., 218-SKU libraries).
+- **Files:**
+  - `crates/synth-audit/ontology/shapes/asset-quality-shapes.shacl.ttl` (`--shapes quality`)
+  - `crates/synth-audit/src/conformance/{lift.rs, n3_rules.rs, shacl.rs}`
+  - `crates/synth-audit/src/vibe_host.rs` (`audit.conform.benchmark_gate`)
+- **Enforced Contracts:**
+  - **Anti-Placeholder PBR Geometry & Material Contract:** Requires UV01 + `MikkTSpace` tangents, `MAT5` PBR texture maps (`albedo`/`normal`/`orm`) + `TXVR 0x0412` texel-density scaling, non-trivial silhouette/CAD detail (rejects un-beveled untextured box-loft placeholders flagged by Diagnostic Imaging triage), and optional `load_texture_encoded` runtime binding rather than `load_assets_colored`.
+  - **`hypermedia-production` Authoring-Morphism Audit:** Inspects `.vibe` AST `capability.invoke` calls via `vibe_lang::extract_vibe` to catch production/hero/vocational scripts that only invoke `loft`/primitive boxes with flat RGBA colors while bypassing `manifold.md` CAD detailing (`bevel`, `inset`, `solidify`, `revolve`/`nurbs`, `extrude`, `subdivide_catmull_clark`, `compile_structural_frame`, `drill_hole_stack_and_thread`, `synthesize_enclosure_features`), `surface.md` PBR look-dev (`unwrap_slim`, `compute_mikktspace`, `cook_material_graph`, `bake_mesh_maps_cage`, `generate_mesh_mask`, `height_to_normal`, `validate_pbr_albedo`, `export_packed_texture_set`, `synth_hero_materials`, `synth_auto_realism`), eroded terrain (`erode_geomorphic_heightfield`), and botanical growth (`fspm_vascular_grow`), emitting exact remediation morphism hints.
+  - **Shared `AREF`/`INST` Sub-Assembly & `<= 2K` Material Atlas Reuse:** Multi-SKU catalogues must reference shared canonical mechanical sub-assemblies via `AREF`/`INST` (e.g., ~25 shared ICD hardware assemblies) and shared `<= 2K` `MAT5` atlases (e.g., ~16 calibrated materials) instead of duplicating geometry across isolated scripts.
+  - **Dual-Target Delivery & Web Budget Gates:** Enforces `<= 2048×2048` textures, `< 25 MiB` per `.10d`/asset file, and `< 250 MiB` total web package budget under web delivery profiles, plus optional 1:24 printable DFM manifold/wall-thickness checks (per Plan `00`) when a fabrication target is declared.
+  - **3-Piece Golden Visual Benchmark Gate:** Blocks batch scaling beyond 3 assets in a family until a 3-piece benchmark set passes Diagnostic Imaging triage + 4-stage conformance + natural-person `QECP-87` approval:
+    1. 1 flagship vehicle/rack assembly,
+    2. 1 hero module/cassette (bevels, recessed panels, hardware detail, baked `<= 2K` PBR maps, articulated parts), and
+    3. 1 biome slice (real eroded heightfield via `erode_geomorphic_heightfield`, reused `eco-intent` flora + `poiesis` landmark, PBR terrain/road/water, SSAO/HDR lighting).
+- **Verification:** Negative tests fail flat untextured box-loft `.10d`, `> 2048 px` textures, `> 25 MiB` web assets, and unapproved `> 3`-asset batch manifests; compliant benchmark fixture passes.
+
+#### WP-6.4 — 193-Row Production Dossier (`ecopunk-model-claims-v2`) & Source-Traced Asset Plan Conformance
+- **Goal:** Enforce full traceability from source engineering documents and structured asset plans (`specs/asset-plans/00`–`06`) through the canonical 193-row per-model dossier (`ecopunk-model-claims-v2`, catalogue `2026-10-24.2`) to rendered Diagnostic Imaging evidence.
+- **Files:**
+  - `crates/synth-audit/ontology/shapes/dossier-conformance-shapes.shacl.ttl` (`--shapes dossier`)
+  - `crates/synth-audit/src/conformance/{dossier.rs, lift.rs, n3_rules.rs, shacl.rs}`
+  - `crates/synth-audit/src/vibe_host.rs` (`audit.conform.dossier`)
+- **Enforced Checks:**
+  - Parses `claims.json` (`ecopunk-model-claims-v2`, preserving pinned catalogue version `2026-10-24.2` & SHA-256) and lifts all row families (`ID`, `KN`, `SRC`, `GEO`, `MAT`, `RIG`, `ANIM`, `SIM`, `PERF`, `REV`, `PKG`) — fails closed on any deleted row or empty repeated-case inventory.
+  - Verifies source-traced `specs/asset-plans/` completeness (`00` rendering/MAT5/budget contract, `01` shared `AREF`/`INST` sub-assembly library, `02` vehicles/racks, `03` intermodal hosts, `04` complete SKU matrix with Hero/Vocational/Standard tiers, `05` biomes/landmarks/flora/roads/water/weather, `06` completion & visual acceptance ledger).
+  - Checks artifact SHA-256 freshness — automatically reopens/flags affected claims when `.10d`, `.hmc`, `.m64`, `.vibe`, or material digests change.
+  - Validates declared reuse links against existing `C:\github\poiesis` and `C:\github\eco-intent` repositories rather than duplicating assets.
+  - Requires bound Diagnostic Imaging Package receipts for visual-acceptance (`REV`) rows and enforces immutable `PENDING_HUMAN_REVIEW` unless verified by natural-person `QECP-87` signature.
+- **Verification:** Tests catch deleted catalogue row, stale claim after asset byte change, missing `REV` Diagnostic Imaging link, and unconfirmed human approval claim; complete valid dossier fixture passes.
+
+#### WP-6.5 — Full `.emf` (v3 / `Q42EMF64` v4 / Schema 134) & `.qac` Wave-Profile Pipeline Verification
+- **Goal:** Ensure every asset production pipeline genuinely produces valid, standards-compliant `.emf` (and `.qac`) wave profiles rather than omitting them or passing only a minimal 64-byte magic check.
+- **Files:**
+  - `crates/synth-audit/src/browser/preflight/{formats.rs, hmc.rs}`
+  - `crates/synth-audit/src/conformance/{lift.rs, shex.rs, n3_rules.rs, shacl.rs}`
+  - `crates/synth-audit/ontology/shapes/hmc-production-shapes.shacl.ttl`
+- **Changes:**
+  - Upgrade `inspect_emf_file` / `inspect_emf_bytes` from the current 64-byte `EMF\0`/`EMF1` stub to full streaming validation using:
+    - `qualia_core_db::q42::field_envelope` (**EMF v4 `Q42EMF64`:** 128B header + 128B directory + 8B TLV metadata + 64B-aligned payload envelope, header/directory CRCs, payload digests, zero reserved/padding bytes, non-overlapping bounds, modes `MODE_INSTANTANEOUS_E_B_V1`, `MODE_POLARIMETRIC_RAY_V1`, `MODE_SAMPLED_SPECTRUM_V1`, `MODE_BIOELECTRIC_DIPOLE_V1`), and
+    - `qualia_core_db::bundle::stream::formats::emf_v3::EmfV3DirectoryView` (**EMF v3:** header/directory/extension tail + PCM closure).
+  - Enforce **EMF Schema 134** epistemic band classes (`VIS_ONLY`, `BIOPHYSICAL_PROSPECT`, `CalibratedMeasurement`, `EMPIRICAL`, `MODEL_ESTIMATE`, `HYPOTHESIS`, `COUNTERFACTUAL`, `FICTIONAL`) and fail-closed rejection of non-visible `EmfObserverStandpoint`s on `VIS_ONLY` containers.
+  - Upgrade `hmc.rs` and `conformance/lift.rs` to track `has_emf_entry` and `has_qac_entry`, stream-validate every embedded `.emf` entry inside QBDL/ZIP `.hmc` containers, emit `qdb:hasWaveProfiles`, `audit:hasValidEmfProfile`, and `audit:emfEpistemicClass` facts, and enforce them across Stage 2 ShEx (`<LivingFormSTEMEShape>` `qdb:hasWaveProfiles`), Stage 3 Rule 14 (`missing-or-invalid-emf`), and Stage 4 SHACL.
+  - Run `inspect_emf_bytes` directly against `qualia-core-db`'s existing golden and adversarial malformed `.emf` fixture suites (`C:\github\qualiaDB\crates\qualia-core-db\src\q42\field_envelope\fixtures\{candidate,malformed}\emf_candidate-*.emf` and `adversarial_vectors/fixtures/{golden,malformed}/emf-*`).
+- **Verification:** 100% pass on all `qualia-core-db` golden `.emf` fixtures, 100% fail-closed rejection on all malformed `emf_candidate-*.emf` vectors (header/directory CRC, payload overlap, padding, reserved bytes, TLV zero-key/padding/reserved, truncated, unknown codec, count overflow), plus `.hmc` round-trip tests catching missing or corrupted embedded `.emf` entries.
+
+---
+
 ## 5. Milestone Verification Matrix & Definition of Done
 
 | Phase | Mandatory Automated Gate | Zero-JS / Governance Check |
@@ -497,5 +592,6 @@ spec:VerifiedByProp a sh:PropertyShape ;
 | Phase 3 | Live Webizen telemetry contract test + cross-driver `.vibe` suite (Chromium WebGPU, WebGL2, Etalon headless Vulkan, Aether native RSX) | Zero `qualia-*` deps inside `C:\github\chora` |
 | Phase 4 | Incremental `qualiaDB` codebase scan + `.vibe`/N3/TTL/TS/GLSL extraction + SHACL-valid `exposure-gaps.ttl` + `spec drift` test | Named blank-node-free shapes |
 | Phase 5 | Dual-run receipt parity on all 9 `ewm-v2` gates + corpus + `wellfair`/`eco-intent`/`poiesis` domain suites | Final independent adversarial review passes with zero open P0/P1 defects |
+| Phase 6 | `image-pack` 8-view/multi-AOV (incl. Schema 134 `.emf` standpoint/spectral tile) + parallel triage + labeled light-box PNG + batch `--workers N` + `probe-portal` live PBR/SSAO/HDR proof + `--shapes quality` anti-placeholder/`hypermedia-production` morphism audit/budget/DFM/`AREF`/`INST`/3-piece benchmark gate + `--shapes dossier` 193-row freshness & reuse gate + `.emf` v3/`Q42EMF64` v4/Schema 134 & adversarial fixture suite | Single-device reuse (no Chromium for native imaging); `VIS_ONLY` rejects non-visible standpoints fail-closed; `PENDING_HUMAN_REVIEW` immutable; natural-person `QECP-87` required before batch scaling |
 
-**Overall Definition of Done:** Every work packet WP-0.1 through WP-5.2 has passing executed evidence (recorded with exact commands, exit codes, and artifact paths), zero warnings in `crates/synth-audit`, zero open P0/P1 findings in a final adversarial audit pass, and zero unapproved commits or human-review sign-offs.
+**Overall Definition of Done:** Every work packet `WP-0.1` through `WP-6.5` has passing executed evidence (recorded with exact commands, exit codes, and artifact paths), zero warnings in `crates/synth-audit`, zero open P0/P1 findings in a final adversarial audit pass, and zero unapproved commits or human-review sign-offs. (`WP-0.1`–`WP-5.2` are implemented and verified; `WP-6.1`–`WP-6.5` form the next planned expansion phase.)

@@ -1,0 +1,36 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "ranoidea-caerulea",
+  "scientific_name": "Ranoidea caerulea",
+  "vernacular_en": "Australian green tree frog",
+  "kingdom": "Animalia",
+  "packet": "TW-24",
+  "dimensions_si": {
+    "snout_vent_m": 0.1,
+    "adult_mass_kg": 0.045,
+    "primary_extent_m": 0.1
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Cogger, H. Reptiles and Amphibians of Australia. Adult typical total length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Ranoidea%20caerulea",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Ranoidea%20caerulea"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Litoria caerulea",
+      "authorship": "(White, 1790)",
+      "rank": "species",
+      "family": "Pelodryadidae",
+      "order": "Anura",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/ca1bc739-bf91-41ab-bd82-6156b0ab1399",
+      "vernacular": "Green Tree Frog"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

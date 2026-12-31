@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Sydney Central station",
+  "slug": "sydney-central-clocktower-concourse",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "John Robert McPherson \u2014 Central railway station has an 85.6-metre-tall clock tower in the Free Classical style that was added at the north-western corner of the station, opening on 12 March 1921. The clock was designed by Richard Lamb and Alfred Fairfax, the co-founders of Fairfax & Roberts.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Central_Railway_Station_clock_tower_and_full_moon_Railway_Square_George_St_and_Lee_St_Haymarket_City_of_Sydney_L1000451.jpg",
+  "creator": "John Robert McPherson",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Central_Railway_Station_clock_tower_and_full_moon_Railway_Square_George_St_and_Lee_St_Haymarket_City_of_Sydney_L1000451.jpg",
+  "sha256": "0c379dc3b180d6226f66701563847c69cceb38a11104b5535c8cf56f4cca16b1",
+  "files": [
+    {
+      "filename": "sydney-central-clocktower-concourse-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "John Robert McPherson \u2014 Central railway station has an 85.6-metre-tall clock tower in the Free Classical style that was added at the north-western corner of the station, opening on 12 March 1921. The clock was designed by Richard Lamb and Alfred Fairfax, the co-founders of Fairfax & Roberts.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Central_Railway_Station_clock_tower_and_full_moon_Railway_Square_George_St_and_Lee_St_Haymarket_City_of_Sydney_L1000451.jpg",
+      "creator": "John Robert McPherson",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Central_Railway_Station_clock_tower_and_full_moon_Railway_Square_George_St_and_Lee_St_Haymarket_City_of_Sydney_L1000451.jpg",
+      "sha256": "0c379dc3b180d6226f66701563847c69cceb38a11104b5535c8cf56f4cca16b1",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 293648
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Archontophoenix cunninghamiana (Bangalow palm)",
+  "slug": "archontophoenix-cunninghamiana",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Peter de Lange \u2014 no rights reserved. License CC0-1.0. Source https://naturewatch.org.nz/observations/4504141",
+  "creator": "Peter de Lange",
+  "origin_uri": "https://naturewatch.org.nz/observations/4504141",
+  "sha256": "ddc6e3438a2b1afb0a38a27832b0b02900a5594b683e1f183ef84949bd49884b",
+  "files": [
+    {
+      "filename": "archontophoenix-cunninghamiana-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Peter de Lange \u2014 no rights reserved. License CC0-1.0. Source https://naturewatch.org.nz/observations/4504141",
+      "creator": "Peter de Lange",
+      "origin_uri": "https://naturewatch.org.nz/observations/4504141",
+      "sha256": "ddc6e3438a2b1afb0a38a27832b0b02900a5594b683e1f183ef84949bd49884b",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 1049014
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "nasutitermes-triodiae",
+  "scientific_name": "Nasutitermes triodiae",
+  "vernacular_en": "Cathedral termite",
+  "kingdom": "Animalia",
+  "packet": "TW-17",
+  "dimensions_si": {
+    "body_length_m": 0.005,
+    "worker_body_length_m": 0.005,
+    "adult_mass_kg": 5e-06,
+    "primary_extent_m": 0.005
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Zborowski, P. and Storey, R. A Field Guide to Insects in Australia; CSIRO and ABRS species accounts. Adult typical body length or wingspan for rigging.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Nasutitermes%20triodiae",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Nasutitermes%20triodiae"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Nasutitermes triodiae",
+      "authorship": "(Froggatt, 1898)",
+      "rank": "species",
+      "family": "Termitidae",
+      "order": "Blattodea",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/c57593f4-fe02-4b78-ab33-0905342091ad",
+      "vernacular": "Spinifex Termite"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

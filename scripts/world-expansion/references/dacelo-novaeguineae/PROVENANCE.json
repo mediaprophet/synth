@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Dacelo novaeguineae",
+  "slug": "dacelo-novaeguineae",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Charles J. Sharp \u2014 Laughing kookaburra ( Dacelo novaeguineae novaeguineae ), Waterworks Reserve, Hobart, TAS, Australia. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Laughing_kookaburra_(Dacelo_novaeguineae_novaeguineae)_Hobart.jpg",
+  "creator": "Charles J. Sharp",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Laughing_kookaburra_(Dacelo_novaeguineae_novaeguineae)_Hobart.jpg",
+  "sha256": "18f8e0fdafcdc5b8cd992e3b213e33b3407d8a22b0e15670f873e05f811564d4",
+  "files": [
+    {
+      "filename": "dacelo-novaeguineae-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Charles J. Sharp \u2014 Laughing kookaburra ( Dacelo novaeguineae novaeguineae ), Waterworks Reserve, Hobart, TAS, Australia. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Laughing_kookaburra_(Dacelo_novaeguineae_novaeguineae)_Hobart.jpg",
+      "creator": "Charles J. Sharp",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Laughing_kookaburra_(Dacelo_novaeguineae_novaeguineae)_Hobart.jpg",
+      "sha256": "18f8e0fdafcdc5b8cd992e3b213e33b3407d8a22b0e15670f873e05f811564d4",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 315673
+    }
+  ]
+}

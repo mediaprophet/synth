@@ -273,7 +273,7 @@ pub(super) fn produce(mcp: &StandaloneSynthMcp, args: Value) -> Result<Value, To
         "handle_lifetime": "one source evaluation; only encoded resources in this receipt are durable",
         "producer": {"id": session.profile().0, "version": session.profile().1},
         "binary": helpers::binary_identity()?,
-        "catalog": {"count": crate::production::assets::OPERATIONS.len(), "sha256": helpers::digest(&serde_json::to_vec(&crate::production::assets::catalogue()).unwrap())},
+        "catalog": {"count": crate::production::assets::OPERATIONS.len(), "sha256": cached_catalog_sha256()},
         "source_sha256": helpers::digest(source.as_bytes()), "inputs": input_records,
         "hmc": {"sha256": candidate.sha256(), "bytes": candidate.bundle().len(), "path": review_hmc},
         "quality_profile": parsed.quality_profile.as_deref().unwrap_or("production16"),
@@ -358,6 +358,13 @@ pub(super) fn produce(mcp: &StandaloneSynthMcp, args: Value) -> Result<Value, To
         .unwrap_or(0));
     summary["receipt"] = receipt;
     Ok(summary)
+}
+
+fn cached_catalog_sha256() -> &'static str {
+    static CATALOG_SHA256: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    CATALOG_SHA256.get_or_init(|| {
+        helpers::digest(&serde_json::to_vec(&crate::production::assets::catalogue()).unwrap())
+    })
 }
 
 /// Expose the 9-stage `qprod:*` production pipeline action (`init|status|advance|accept|seal`)

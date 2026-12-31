@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Fortitude Valley Brisbane",
+  "slug": "brisbane-tc-beirne-startup-precinct",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Kgbo \u2014 Hotel X Brisbane Fortitude Valley building in Brunswick Street, Brisbane, 2023. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Hotel_X_Brisbane_Fortitude_Valley,_Brunswick_Street,_Brisbane,_2023.jpg",
+  "creator": "Kgbo",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Hotel_X_Brisbane_Fortitude_Valley,_Brunswick_Street,_Brisbane,_2023.jpg",
+  "sha256": "1c029c3f28cec1741e796ede66f74915fe01426b77f52a16129569f8314d6102",
+  "files": [
+    {
+      "filename": "brisbane-tc-beirne-startup-precinct-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Kgbo \u2014 Hotel X Brisbane Fortitude Valley building in Brunswick Street, Brisbane, 2023. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Hotel_X_Brisbane_Fortitude_Valley,_Brunswick_Street,_Brisbane,_2023.jpg",
+      "creator": "Kgbo",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Hotel_X_Brisbane_Fortitude_Valley,_Brunswick_Street,_Brisbane,_2023.jpg",
+      "sha256": "1c029c3f28cec1741e796ede66f74915fe01426b77f52a16129569f8314d6102",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 483732
+    }
+  ]
+}

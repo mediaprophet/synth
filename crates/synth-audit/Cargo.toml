@@ -14,6 +14,7 @@ path = "src/main.rs"
 [features]
 default = ["ecosystem"]
 ecosystem = ["dep:qualia-core-db"]
+native-imaging = ["ecosystem", "dep:webizen-render", "dep:etalon-render"]
 
 [dependencies]
 anyhow = "1"
@@ -40,3 +41,5 @@ tree-sitter-python = "0.25"
 tree-sitter-wgsl-bevy = "0.1"
 vibe = { workspace = true }
 qualia-core-db = { workspace = true, optional = true }
+webizen-render = { workspace = true, optional = true }
+etalon-render = { workspace = true, optional = true }

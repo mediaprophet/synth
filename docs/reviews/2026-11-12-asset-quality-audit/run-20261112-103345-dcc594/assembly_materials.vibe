@@ -1,0 +1,10 @@
+requires [capability("capability.invoke")];
+let m = capability.invoke("hypermedia.manifold.revolve", {points:[[0.08,-1.0],[0.6,-0.5],[0.95,0.3],[0.55,0.9],[0.08,1.0]],segments:32});
+
+let a = capability.invoke("hypermedia.manifold.sweep_assembly_profile", {parts:[
+ {key:"body",mesh:m,color:[0.65,0.12,0.08,1.0],roughness:0.3,metallic:0.0},
+ {key:"branch",shape:"torus",radius:0.45,minor_radius:0.12,translation:[0.0,1.0,0.0],rotation:[1.57,0.0,0.0],color:[0.12,0.25,0.7,1.0],roughness:0.15}
+]});
+let s = capability.invoke("hypermedia.surface.compile_bsdf_graph",{closure:"random_walk_sss",preview_size:128,metallic:0.0,base_color:[0.65,0.12,0.08]});
+let sp = capability.invoke("hypermedia.radiance.encode_rgba_png",{image:s.preview_rgba});
+let asset = {files:[{key:"assembly.10d",resource:a.container_10d},{key:"assembly.png",resource:a.turntable_png},{key:"assembly.svg",resource:a.blueprint_svg},{key:"sss.png",resource:sp},{key:"sss.json",resource:s.bsdf_json}]};

@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Litoria peronii (Peron's tree frog)",
+  "slug": "litoria-peronii",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Harley Hatzimihail \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/403134475",
+  "creator": "Harley Hatzimihail",
+  "origin_uri": "https://www.inaturalist.org/observations/403134475",
+  "sha256": "4951dee5edab785b433663609c79e60744097525e13a6cfaba3475c9d3a3c152",
+  "files": [
+    {
+      "filename": "litoria-peronii-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Harley Hatzimihail \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/403134475",
+      "creator": "Harley Hatzimihail",
+      "origin_uri": "https://www.inaturalist.org/observations/403134475",
+      "sha256": "4951dee5edab785b433663609c79e60744097525e13a6cfaba3475c9d3a3c152",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 308668
+    }
+  ]
+}

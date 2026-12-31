@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Chalinolobus gouldii (Gould's wattled bat)",
+  "slug": "chalinolobus-gouldii",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Billie \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/317134456",
+  "creator": "Billie",
+  "origin_uri": "https://www.inaturalist.org/observations/317134456",
+  "sha256": "578c77678e540987bdb48c9dbb7940bbe72e01036135fd6f2aa9175feca8c036",
+  "files": [
+    {
+      "filename": "chalinolobus-gouldii-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Billie \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/317134456",
+      "creator": "Billie",
+      "origin_uri": "https://www.inaturalist.org/observations/317134456",
+      "sha256": "578c77678e540987bdb48c9dbb7940bbe72e01036135fd6f2aa9175feca8c036",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 510125
+    }
+  ]
+}

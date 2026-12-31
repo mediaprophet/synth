@@ -1,0 +1,36 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "mycena-interrupta",
+  "scientific_name": "Mycena interrupta",
+  "vernacular_en": "Pixie's parasol",
+  "kingdom": "Fungi",
+  "packet": "TW-27",
+  "dimensions_si": {
+    "fruiting_height_m": 0.04,
+    "cap_diameter_m": 0.02,
+    "primary_extent_m": 0.04
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Fuhrer, B. A Field Guide to Australian Fungi. Typical fruiting-body size.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Mycena%20interrupta",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Mycena%20interrupta"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Mycena interrupta",
+      "authorship": "(Berk.) Sacc.",
+      "rank": "species",
+      "family": "Mycenaceae",
+      "order": "Agaricales",
+      "kingdom": "Fungi",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://id.biodiversity.org.au/name/fungi/60024615",
+      "vernacular": "Pixie's Parasol"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

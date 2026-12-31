@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "tursiops-aduncus",
+  "scientific_name": "Tursiops aduncus",
+  "vernacular_en": "Indo-Pacific bottlenose dolphin",
+  "kingdom": "Animalia",
+  "packet": "TW-23",
+  "dimensions_si": {
+    "adult_body_length_m": 2.4,
+    "adult_body_length_m_range": [
+      2.0,
+      2.7
+    ],
+    "adult_mass_kg": 140.0,
+    "primary_extent_m": 2.4
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Menkhorst, P. and Knight, F. Field Guide to Mammals of Australia; Bannister, Kemper and Warneke cetacean accounts. Adult typical length and mass, not a record individual.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Tursiops%20aduncus",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Tursiops%20aduncus"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Tursiops aduncus",
+      "authorship": "(Ehrenberg, 1832)",
+      "rank": "species",
+      "family": "Delphinidae",
+      "order": "Artiodactyla",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/46b0789b-9609-4424-8e7f-96b6b39f3b86",
+      "vernacular": "Long-beaked Bottle-nosed Dolphin"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

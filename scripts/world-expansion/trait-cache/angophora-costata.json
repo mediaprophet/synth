@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "angophora-costata",
+  "scientific_name": "Angophora costata",
+  "vernacular_en": "Sydney red gum",
+  "kingdom": "Plantae",
+  "packet": "TW-25",
+  "dimensions_si": {
+    "adult_height_m": 25.0,
+    "adult_height_m_range": [
+      15.0,
+      30.0
+    ],
+    "dbh_m": 0.8,
+    "primary_extent_m": 25.0
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Boland, D.J. et al. Forest Trees of Australia; Flora of Australia and EUCLID eucalypt accounts. Adult typical height.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Angophora%20costata",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Angophora%20costata"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Angophora costata",
+      "authorship": "(Gaertn.) Britten",
+      "rank": "species",
+      "family": "Myrtaceae",
+      "order": "Myrtales",
+      "kingdom": "Plantae",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://id.biodiversity.org.au/taxon/apni/51439559",
+      "vernacular": "Sydney Red Gum"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

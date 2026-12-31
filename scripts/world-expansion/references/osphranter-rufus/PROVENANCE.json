@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Osphranter rufus",
+  "slug": "osphranter-rufus",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC-BY-4.0",
+  "attribution_notice": "Donald Hobern \u2014 (c) Donald Hobern, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/194617087",
+  "creator": "Donald Hobern",
+  "origin_uri": "https://www.inaturalist.org/observations/194617087",
+  "sha256": "c1cb8fae93d704984fb6cd6d7d8fa1f0fe1bfdf180c1fde767777e95628f9bda",
+  "files": [
+    {
+      "filename": "osphranter-rufus-reference.jpg",
+      "spdx_license": "CC-BY-4.0",
+      "attribution_notice": "Donald Hobern \u2014 (c) Donald Hobern, some rights reserved (CC BY). License CC-BY-4.0. Source https://www.inaturalist.org/observations/194617087",
+      "creator": "Donald Hobern",
+      "origin_uri": "https://www.inaturalist.org/observations/194617087",
+      "sha256": "c1cb8fae93d704984fb6cd6d7d8fa1f0fe1bfdf180c1fde767777e95628f9bda",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 297553
+    }
+  ]
+}

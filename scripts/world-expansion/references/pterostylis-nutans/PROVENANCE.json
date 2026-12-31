@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Pterostylis nutans (Nodding greenhood)",
+  "slug": "pterostylis-nutans",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Vale Jenny Conolly \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/179915912",
+  "creator": "Vale Jenny Conolly",
+  "origin_uri": "https://www.inaturalist.org/observations/179915912",
+  "sha256": "7d16caf04f6cbe6e07ba9b6ea0c6662b65223c105e1f04393fc4433c2eec1520",
+  "files": [
+    {
+      "filename": "pterostylis-nutans-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Vale Jenny Conolly \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/179915912",
+      "creator": "Vale Jenny Conolly",
+      "origin_uri": "https://www.inaturalist.org/observations/179915912",
+      "sha256": "7d16caf04f6cbe6e07ba9b6ea0c6662b65223c105e1f04393fc4433c2eec1520",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 459611
+    }
+  ]
+}

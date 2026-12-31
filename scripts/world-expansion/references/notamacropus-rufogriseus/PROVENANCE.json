@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Notamacropus rufogriseus",
+  "slug": "notamacropus-rufogriseus",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Anne Taylor \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/286290294",
+  "creator": "Anne Taylor",
+  "origin_uri": "https://www.inaturalist.org/observations/286290294",
+  "sha256": "1dddf9ba32a8af019f1783ef85b500551e876bdfacdf581064a1dc66b1386ff7",
+  "files": [
+    {
+      "filename": "notamacropus-rufogriseus-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Anne Taylor \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/286290294",
+      "creator": "Anne Taylor",
+      "origin_uri": "https://www.inaturalist.org/observations/286290294",
+      "sha256": "1dddf9ba32a8af019f1783ef85b500551e876bdfacdf581064a1dc66b1386ff7",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 77708
+    }
+  ]
+}

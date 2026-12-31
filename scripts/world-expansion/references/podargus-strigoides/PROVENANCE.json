@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Podargus strigoides (Tawny frogmouth)",
+  "slug": "podargus-strigoides",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "John Cull \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/195877334",
+  "creator": "John Cull",
+  "origin_uri": "https://www.inaturalist.org/observations/195877334",
+  "sha256": "a7e5181a915b4af675a82e4ad28bd22c25c3133f985729af76fdb6431c9ee5f8",
+  "files": [
+    {
+      "filename": "podargus-strigoides-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "John Cull \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/195877334",
+      "creator": "John Cull",
+      "origin_uri": "https://www.inaturalist.org/observations/195877334",
+      "sha256": "a7e5181a915b4af675a82e4ad28bd22c25c3133f985729af76fdb6431c9ee5f8",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 360635
+    }
+  ]
+}

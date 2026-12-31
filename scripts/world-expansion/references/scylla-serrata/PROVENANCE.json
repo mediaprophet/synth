@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Scylla serrata (Mud crab)",
+  "slug": "scylla-serrata",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Zolt\u00e1n Stekkelpak \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/36695304",
+  "creator": "Zolt\u00e1n Stekkelpak",
+  "origin_uri": "https://www.inaturalist.org/observations/36695304",
+  "sha256": "0587a9360d30e918c256a5888efbae7fb61b75736669666f637e24c530b7fc16",
+  "files": [
+    {
+      "filename": "scylla-serrata-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Zolt\u00e1n Stekkelpak \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/36695304",
+      "creator": "Zolt\u00e1n Stekkelpak",
+      "origin_uri": "https://www.inaturalist.org/observations/36695304",
+      "sha256": "0587a9360d30e918c256a5888efbae7fb61b75736669666f637e24c530b7fc16",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 232926
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 //! preflight suite (100% parity target with `verify_corpus_hmc.py` +
 //! `corpus_content_checks.py`).
 
+pub mod emf;
 pub mod formats;
 pub mod hmc;
 pub mod hygiene;
@@ -19,11 +20,15 @@ use serde_json::{json, Value};
 
 use crate::browser::visual::{sha256_file, sha256_hex};
 
+pub use emf::{
+    inspect_emf_bytes, inspect_emf_file, inspect_qac_bytes, inspect_qac_file,
+    validate_emf_standpoint, EmfEpistemicClass, EmfReport, EMF_MAX_FILE_BYTES, EMF_V4_MAGIC,
+    QAC_V1_MAGIC,
+};
 pub use formats::{
-    inspect_emf_file, inspect_ktx2_bytes, inspect_m64_file, inspect_n3_ttl_shex_file,
-    inspect_p64_file, inspect_q42_bytes, inspect_q42_file, inspect_qac_file, inspect_qap_file,
-    inspect_qar_file, inspect_vibe_file, inspect_yaml_ld_file, FormatReport, Ktx2Report,
-    Q42Report, PROLOG_SENTINEL_MAX_BYTES,
+    inspect_ktx2_bytes, inspect_m64_file, inspect_n3_ttl_shex_file, inspect_p64_file,
+    inspect_q42_bytes, inspect_q42_file, inspect_qap_file, inspect_qar_file, inspect_vibe_file,
+    inspect_yaml_ld_file, FormatReport, Ktx2Report, Q42Report, PROLOG_SENTINEL_MAX_BYTES,
 };
 pub use hmc::{inspect_hmc_bytes, inspect_hmc_file, HmcReport};
 pub use hygiene::{scan_hygiene, HygieneFinding};

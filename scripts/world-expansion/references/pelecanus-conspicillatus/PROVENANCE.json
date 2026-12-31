@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Pelecanus conspicillatus",
+  "slug": "pelecanus-conspicillatus",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Andrew Mercer (www.baldwhiteguy.co.nz) \u2014 Australian Pelican (Pelecanus conspicillatus) in flight at Tangalooma Island Resort, Queensland.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Australian_Pelican_-_AndrewMercer_IMG21685.jpg",
+  "creator": "Andrew Mercer (www.baldwhiteguy.co.nz)",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Australian_Pelican_-_AndrewMercer_IMG21685.jpg",
+  "sha256": "b62f42de4345b43827ecce4aa8d8932c0ab8224724e71336460d730f9380cca3",
+  "files": [
+    {
+      "filename": "pelecanus-conspicillatus-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Andrew Mercer (www.baldwhiteguy.co.nz) \u2014 Australian Pelican (Pelecanus conspicillatus) in flight at Tangalooma Island Resort, Queensland.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Australian_Pelican_-_AndrewMercer_IMG21685.jpg",
+      "creator": "Andrew Mercer (www.baldwhiteguy.co.nz)",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Australian_Pelican_-_AndrewMercer_IMG21685.jpg",
+      "sha256": "b62f42de4345b43827ecce4aa8d8932c0ab8224724e71336460d730f9380cca3",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 143004
+    }
+  ]
+}

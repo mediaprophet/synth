@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "pelecanus-conspicillatus",
+  "scientific_name": "Pelecanus conspicillatus",
+  "vernacular_en": "Australian pelican",
+  "kingdom": "Animalia",
+  "packet": "TW-21",
+  "dimensions_si": {
+    "adult_body_length_m": 1.7,
+    "wingspan_m": 2.5,
+    "adult_mass_kg": 5.5,
+    "primary_extent_m": 1.7
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Pizzey, G. and Knight, F. The Field Guide to the Birds of Australia; Menkhorst, P. et al. The Australian Bird Guide. Adult typical length, wingspan, and mass. Concordant with AVONET morphometric class, not a raw AVONET row download.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Pelecanus%20conspicillatus",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Pelecanus%20conspicillatus"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Pelecanus conspicillatus",
+      "authorship": "Temminck, 1824",
+      "rank": "species",
+      "family": "Pelecanidae",
+      "order": "Pelecaniformes",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/43abe3ea-7ccc-41cc-920f-d9cfa107207e",
+      "vernacular": "Australian Pelican"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

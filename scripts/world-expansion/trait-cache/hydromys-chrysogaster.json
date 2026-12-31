@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "hydromys-chrysogaster",
+  "scientific_name": "Hydromys chrysogaster",
+  "vernacular_en": "Rakali",
+  "kingdom": "Animalia",
+  "packet": "TW-22",
+  "dimensions_si": {
+    "head_body_length_m": 0.32,
+    "tail_length_m": 0.28,
+    "adult_mass_kg": 0.8,
+    "primary_extent_m": 0.32
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Menkhorst, P. and Knight, F. Field Guide to Mammals of Australia. Adult typical length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Hydromys%20chrysogaster",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Hydromys%20chrysogaster"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Hydromys chrysogaster",
+      "authorship": "Geoffroy, 1804",
+      "rank": "species",
+      "family": "Muridae",
+      "order": "Rodentia",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/7f791f55-1d6f-4448-91a0-996daa72081c",
+      "vernacular": "Water-rat"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

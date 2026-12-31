@@ -1,0 +1,16 @@
+crates/qualia-core-db/src/bundle/stream/index/probe.rs:41: new blank line at EOF.
+docs/manuals/standards/file-formats-standards-work-in-progress.md:3: trailing whitespace.
++**Checkpoint date:** 2026-11-12 (Australia/Sydney)  
+docs/manuals/standards/file-formats-standards-work-in-progress.md:4: trailing whitespace.
++**State:** Completed. The [format overview](file-formats-overview.md) links all six finished standards and their conformance record. The material below is historical research, not the current specification.  
+docs/manuals/standards/file-formats-standards-work-in-progress.md:169: new blank line at EOF.
+docs/manuals/standards/qbdl-streaming-expert-advisor-brief.md:5: trailing whitespace.
++**Expert advisory brief — initial comprehensive draft, 12 November 2026**  
+docs/manuals/standards/qbdl-streaming-expert-advisor-brief.md:6: trailing whitespace.
++**Status:** Design considerations and proposed requirements for expert review; not a frozen wire specification, implementation-conformance claim, or protocol identifier allocation.  
+docs/manuals/standards/qualia-decentralized-network-fabric/qdnf-imp/qbdl-streaming/work-packages.md:510: new blank line at EOF.
+tools/qbdl-stream-conformance/src/stream_storage/mod.rs:24: new blank line at EOF.
+vendor/etalon-model-6ace6cc/upstream-licenses/README.md:29: trailing whitespace.
++**Copyright (c) 2026 Timothy Charles Holborn**  
+vendor/etalon-model-6ace6cc/upstream-licenses/README.md:30: trailing whitespace.
++**https://www.linkedin.com/in/ubiquitous/ | timothy.holborn@gmail.com**  

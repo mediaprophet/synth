@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "diplacodes-bipunctata",
+  "scientific_name": "Diplacodes bipunctata",
+  "vernacular_en": "Wandering percher",
+  "kingdom": "Animalia",
+  "packet": "TW-18",
+  "dimensions_si": {
+    "wingspan_m": 0.055,
+    "body_length_m": 0.03,
+    "adult_mass_kg": 0.0001,
+    "primary_extent_m": 0.055
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Zborowski, P. and Storey, R. A Field Guide to Insects in Australia; CSIRO and ABRS species accounts. Adult typical body length or wingspan for rigging.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Diplacodes%20bipunctata",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Diplacodes%20bipunctata"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Diplacodes bipunctata",
+      "authorship": "(Brauer, 1865)",
+      "rank": "species",
+      "family": "Libellulidae",
+      "order": "Odonata",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/efe0bb66-d4c1-4da5-833e-387be4af091f",
+      "vernacular": "Wandering Percher"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

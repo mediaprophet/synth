@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "RMIT Swanston Street",
+  "slug": "rmit-swanston-academic-building",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Bahnfrend \u2014 E class tram no 6040, operating as a route 86 service from The District Docklands Shopping Centre to RMIT University Bundoora , at the Swanston Street stop in Bourke Street , Melbourne , Australia.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:E.6040_bourke,_2023_(01).jpg",
+  "creator": "Bahnfrend",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:E.6040_bourke,_2023_(01).jpg",
+  "sha256": "217872cc46246633793459c0985e86dd3120bafcd05b286ec0b7a220f9823186",
+  "files": [
+    {
+      "filename": "rmit-swanston-academic-building-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Bahnfrend \u2014 E class tram no 6040, operating as a route 86 service from The District Docklands Shopping Centre to RMIT University Bundoora , at the Swanston Street stop in Bourke Street , Melbourne , Australia.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:E.6040_bourke,_2023_(01).jpg",
+      "creator": "Bahnfrend",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:E.6040_bourke,_2023_(01).jpg",
+      "sha256": "217872cc46246633793459c0985e86dd3120bafcd05b286ec0b7a220f9823186",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 446064
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "maratus-volans",
+  "scientific_name": "Maratus volans",
+  "vernacular_en": "Peacock spider",
+  "kingdom": "Animalia",
+  "packet": "TW-18",
+  "dimensions_si": {
+    "body_length_m": 0.005,
+    "adult_mass_kg": 1e-05,
+    "primary_extent_m": 0.005
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Zborowski, P. and Storey, R. A Field Guide to Insects in Australia; CSIRO and ABRS species accounts. Adult typical body length or wingspan for rigging.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Maratus%20volans",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Maratus%20volans"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Maratus volans",
+      "authorship": "(O.P.-Cambridge, 1874)",
+      "rank": "species",
+      "family": "Salticidae",
+      "order": "Araneae",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/15ee309d-2156-4764-a879-6a725ca02d02",
+      "vernacular": "Peacock Spider"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

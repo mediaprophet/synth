@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "chelonia-mydas",
+  "scientific_name": "Chelonia mydas",
+  "vernacular_en": "Green sea turtle",
+  "kingdom": "Animalia",
+  "packet": "TW-24",
+  "dimensions_si": {
+    "carapace_length_m": 1.0,
+    "carapace_length_m_range": [
+      0.8,
+      1.2
+    ],
+    "adult_mass_kg": 130.0,
+    "primary_extent_m": 1.0
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Cogger, H. Reptiles and Amphibians of Australia. Adult typical total length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Chelonia%20mydas",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Chelonia%20mydas"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Chelonia mydas",
+      "authorship": "(Linnaeus, 1758)",
+      "rank": "species",
+      "family": "Cheloniidae",
+      "order": "Testudines",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/2d605472-979b-49b4-aed3-03a384e9f706",
+      "vernacular": "Green Turtle"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

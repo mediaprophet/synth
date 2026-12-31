@@ -1,0 +1,39 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "pterostylis-nutans",
+  "scientific_name": "Pterostylis nutans",
+  "vernacular_en": "Nodding greenhood",
+  "kingdom": "Plantae",
+  "packet": "TW-27",
+  "dimensions_si": {
+    "adult_height_m": 0.25,
+    "adult_height_m_range": [
+      0.12,
+      0.3
+    ],
+    "primary_extent_m": 0.25
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Flora of Australia and Australian National Botanic Gardens species profiles. Adult typical height.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Pterostylis%20nutans",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Pterostylis%20nutans"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Pterostylis nutans",
+      "authorship": "R.Br.",
+      "rank": "species",
+      "family": "Orchidaceae",
+      "order": "Asparagales",
+      "kingdom": "Plantae",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://id.biodiversity.org.au/taxon/apni/51412238",
+      "vernacular": "Nodding Greenhood"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

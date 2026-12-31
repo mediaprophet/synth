@@ -1,0 +1,60 @@
+# Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix audit: <https://ns.civics.au/synth-audit/core#> .
+@prefix qdb:   <https://ns.civics.au/qualiadb/core#> .
+
+audit:Container10dQualityShape a sh:NodeShape ;
+  sh:targetClass qdb:Container10d ;
+  sh:property audit:AssetNoPrimitiveBoxLoftOnlyProp ;
+  sh:property audit:AssetMaxTextureDimProp ;
+  sh:property audit:AssetFileBytesProp .
+
+audit:AssetQualitySubjectShape a sh:NodeShape ;
+  sh:targetClass audit:AssetQualitySubject ;
+  sh:property audit:AssetNoPrimitiveBoxLoftOnlyProp ;
+  sh:property audit:AssetMaxTextureDimProp ;
+  sh:property audit:AssetFileBytesProp .
+
+audit:AssetEmfRequiredQualityShape a sh:NodeShape ;
+  sh:targetClass audit:WaveProfileRequiredSubject ;
+  sh:property audit:AssetHasValidEmfProfileProp .
+
+audit:AssetBenchmarkScalingQualityShape a sh:NodeShape ;
+  sh:targetClass audit:ScaledAssetFamily ;
+  sh:property audit:AssetBenchmarkApprovedProp .
+
+audit:AssetNoPrimitiveBoxLoftOnlyProp a sh:PropertyShape ;
+  sh:path audit:primitiveBoxLoftOnly ;
+  sh:datatype xsd:boolean ;
+  sh:hasValue false ;
+  sh:minCount 1 ;
+  sh:message "Hero, vocational, or biome asset uses box/loft primitives without CAD detailing or PBR look-dev morphisms." .
+
+audit:AssetHasValidEmfProfileProp a sh:PropertyShape ;
+  sh:path audit:hasValidEmfProfile ;
+  sh:datatype xsd:boolean ;
+  sh:hasValue true ;
+  sh:minCount 1 ;
+  sh:message "Asset requiring wave profiles is missing a valid EMF profile." .
+
+audit:AssetMaxTextureDimProp a sh:PropertyShape ;
+  sh:path audit:maxTextureDim ;
+  sh:datatype xsd:integer ;
+  sh:maxInclusive 2048 ;
+  sh:minCount 1 ;
+  sh:message "Asset texture dimension exceeds web delivery budget of 2048 px." .
+
+audit:AssetFileBytesProp a sh:PropertyShape ;
+  sh:path audit:fileBytes ;
+  sh:datatype xsd:integer ;
+  sh:maxInclusive 26214400 ;
+  sh:minCount 1 ;
+  sh:message "Asset file size exceeds web delivery budget of 26214400 bytes (25 MiB)." .
+
+audit:AssetBenchmarkApprovedProp a sh:PropertyShape ;
+  sh:path audit:benchmarkApproved ;
+  sh:datatype xsd:boolean ;
+  sh:hasValue true ;
+  sh:minCount 1 ;
+  sh:message "Scaling an asset family beyond 3 SKUs requires an approved 3-piece golden visual benchmark gate." .

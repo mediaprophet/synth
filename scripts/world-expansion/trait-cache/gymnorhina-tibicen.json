@@ -1,0 +1,41 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "gymnorhina-tibicen",
+  "scientific_name": "Gymnorhina tibicen",
+  "vernacular_en": "Australian magpie",
+  "kingdom": "Animalia",
+  "packet": "TW-20",
+  "dimensions_si": {
+    "adult_body_length_m": 0.42,
+    "adult_body_length_m_range": [
+      0.37,
+      0.44
+    ],
+    "wingspan_m": 0.85,
+    "adult_mass_kg": 0.32,
+    "primary_extent_m": 0.42
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Pizzey, G. and Knight, F. The Field Guide to the Birds of Australia; Menkhorst, P. et al. The Australian Bird Guide. Adult typical length, wingspan, and mass. Concordant with AVONET morphometric class, not a raw AVONET row download.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Gymnorhina%20tibicen",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Gymnorhina%20tibicen"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Gymnorhina tibicen",
+      "authorship": "(Latham, 1801)",
+      "rank": "species",
+      "family": "Artamidae",
+      "order": "Passeriformes",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/5291343e-fdeb-4a65-8ba5-928f5b96acf5",
+      "vernacular": "Australian Magpie"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Nothofagus moorei (Antarctic beech)",
+  "slug": "nothofagus-moorei",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "wilmotsenaratne \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/375147386",
+  "creator": "wilmotsenaratne",
+  "origin_uri": "https://www.inaturalist.org/observations/375147386",
+  "sha256": "ef1907ad1b4f7931aaafe639e8a7473012ff1c8e4870c34fe0320cfc39910e36",
+  "files": [
+    {
+      "filename": "nothofagus-moorei-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "wilmotsenaratne \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/375147386",
+      "creator": "wilmotsenaratne",
+      "origin_uri": "https://www.inaturalist.org/observations/375147386",
+      "sha256": "ef1907ad1b4f7931aaafe639e8a7473012ff1c8e4870c34fe0320cfc39910e36",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 296972
+    }
+  ]
+}

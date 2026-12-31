@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "National Carillon Canberra",
+  "slug": "national-carillon-canberra",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Ymblanter \u2014 National Carillon seen from RG Menzies Walk, Parkes, Canberra, Australian Capital Territory, Australia. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Canberra_Parkes_National_Carillon_seen_from_RG_Menzies_Walk.jpg",
+  "creator": "Ymblanter",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Canberra_Parkes_National_Carillon_seen_from_RG_Menzies_Walk.jpg",
+  "sha256": "f8b5f062af9151aa5fcda72f6be2c8a20c2db90691f5b404f27be8ac632938b3",
+  "files": [
+    {
+      "filename": "national-carillon-canberra-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Ymblanter \u2014 National Carillon seen from RG Menzies Walk, Parkes, Canberra, Australian Capital Territory, Australia. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Canberra_Parkes_National_Carillon_seen_from_RG_Menzies_Walk.jpg",
+      "creator": "Ymblanter",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Canberra_Parkes_National_Carillon_seen_from_RG_Menzies_Walk.jpg",
+      "sha256": "f8b5f062af9151aa5fcda72f6be2c8a20c2db90691f5b404f27be8ac632938b3",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 552558
+    }
+  ]
+}

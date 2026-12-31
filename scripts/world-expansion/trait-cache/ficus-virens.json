@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "ficus-virens",
+  "scientific_name": "Ficus virens",
+  "vernacular_en": "Curtain fig",
+  "kingdom": "Plantae",
+  "packet": "TW-26",
+  "dimensions_si": {
+    "adult_height_m": 25.0,
+    "crown_diameter_m": 20.0,
+    "dbh_m": 1.2,
+    "primary_extent_m": 25.0
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Boland, D.J. et al. Forest Trees of Australia; Flora of Australia and EUCLID eucalypt accounts. Adult typical height.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Ficus%20virens",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Ficus%20virens"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Ficus virens",
+      "authorship": "Aiton",
+      "rank": "species",
+      "family": "Moraceae",
+      "order": "Rosales",
+      "kingdom": "Plantae",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://id.biodiversity.org.au/taxon/apni/51778393",
+      "vernacular": "White Fig"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

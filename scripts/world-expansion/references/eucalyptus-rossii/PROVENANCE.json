@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Eucalyptus rossii (Inland scribbly gum)",
+  "slug": "eucalyptus-rossii",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Quentin Groom \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/187831780",
+  "creator": "Quentin Groom",
+  "origin_uri": "https://www.inaturalist.org/observations/187831780",
+  "sha256": "e9a07793ad8993bd27b20973750f8e5fe1f4968bf697ee15e639153a8fed9e82",
+  "files": [
+    {
+      "filename": "eucalyptus-rossii-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Quentin Groom \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/187831780",
+      "creator": "Quentin Groom",
+      "origin_uri": "https://www.inaturalist.org/observations/187831780",
+      "sha256": "e9a07793ad8993bd27b20973750f8e5fe1f4968bf697ee15e639153a8fed9e82",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 616218
+    }
+  ]
+}

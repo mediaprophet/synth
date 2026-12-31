@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Omphalotus nidiformis",
+  "slug": "omphalotus-nidiformis",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Cowirrie \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/42360439",
+  "creator": "Cowirrie",
+  "origin_uri": "https://www.inaturalist.org/observations/42360439",
+  "sha256": "c269cb030529cc24b9c6fb6ee27fd36d4670ad80ef1fa7e10d85da89ef68e6e8",
+  "files": [
+    {
+      "filename": "omphalotus-nidiformis-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Cowirrie \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/42360439",
+      "creator": "Cowirrie",
+      "origin_uri": "https://www.inaturalist.org/observations/42360439",
+      "sha256": "c269cb030529cc24b9c6fb6ee27fd36d4670ad80ef1fa7e10d85da89ef68e6e8",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 89126
+    }
+  ]
+}

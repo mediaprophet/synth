@@ -1,0 +1,36 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "doryanthes-excelsa",
+  "scientific_name": "Doryanthes excelsa",
+  "vernacular_en": "Gymea lily",
+  "kingdom": "Plantae",
+  "packet": "TW-27",
+  "dimensions_si": {
+    "scape_height_m": 4.0,
+    "leaf_height_m": 1.5,
+    "primary_extent_m": 4.0
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Flora of Australia and Australian National Botanic Gardens species profiles. Adult typical height.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Doryanthes%20excelsa",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Doryanthes%20excelsa"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Doryanthes excelsa",
+      "authorship": "Correa",
+      "rank": "species",
+      "family": "Doryanthaceae",
+      "order": "Asparagales",
+      "kingdom": "Plantae",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://id.biodiversity.org.au/node/apni/2889436",
+      "vernacular": "Gymea Lily"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

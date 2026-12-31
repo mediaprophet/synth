@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Telopea speciosissima",
+  "slug": "telopea-speciosissima",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "564dude \u2014 Waratah flower (Telopea speciosissima) in New South Wales, Australia. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Waratah_flower_(Telopea_speciosissima).jpg",
+  "creator": "564dude",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Waratah_flower_(Telopea_speciosissima).jpg",
+  "sha256": "4e1cea3f2580c270cb83f24af9d52bedac4feea0402d0be90e60c0f4a5a76d56",
+  "files": [
+    {
+      "filename": "telopea-speciosissima-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "564dude \u2014 Waratah flower (Telopea speciosissima) in New South Wales, Australia. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Waratah_flower_(Telopea_speciosissima).jpg",
+      "creator": "564dude",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Waratah_flower_(Telopea_speciosissima).jpg",
+      "sha256": "4e1cea3f2580c270cb83f24af9d52bedac4feea0402d0be90e60c0f4a5a76d56",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 1300919
+    }
+  ]
+}

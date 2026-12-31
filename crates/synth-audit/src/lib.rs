@@ -7,6 +7,8 @@ pub mod cli;
 pub mod codebase;
 pub mod conformance;
 pub mod driver;
+pub mod imaging;
+pub mod portal_probe;
 pub mod rdf;
 pub mod runner;
 pub mod telemetry_contract;

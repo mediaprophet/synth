@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Eudyptula minor (Little penguin)",
+  "slug": "eudyptula-minor",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Carey_Knox_Southern_Scales \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/366283114",
+  "creator": "Carey_Knox_Southern_Scales",
+  "origin_uri": "https://www.inaturalist.org/observations/366283114",
+  "sha256": "fac58648d2e16c9265ad1066a327cb4958826173002184d5326851cff0cb2cb1",
+  "files": [
+    {
+      "filename": "eudyptula-minor-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Carey_Knox_Southern_Scales \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/366283114",
+      "creator": "Carey_Knox_Southern_Scales",
+      "origin_uri": "https://www.inaturalist.org/observations/366283114",
+      "sha256": "fac58648d2e16c9265ad1066a327cb4958826173002184d5326851cff0cb2cb1",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 696250
+    }
+  ]
+}

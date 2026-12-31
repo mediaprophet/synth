@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Pseudechis porphyriacus (Red-bellied black snake)",
+  "slug": "pseudechis-porphyriacus",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Connor Margetts \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/248888516",
+  "creator": "Connor Margetts",
+  "origin_uri": "https://www.inaturalist.org/observations/248888516",
+  "sha256": "bc63edb94846bff1b7c1c26aa6136ab0f0516b3386483600208925b2291dbeb8",
+  "files": [
+    {
+      "filename": "pseudechis-porphyriacus-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Connor Margetts \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/248888516",
+      "creator": "Connor Margetts",
+      "origin_uri": "https://www.inaturalist.org/observations/248888516",
+      "sha256": "bc63edb94846bff1b7c1c26aa6136ab0f0516b3386483600208925b2291dbeb8",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 967003
+    }
+  ]
+}

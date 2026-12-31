@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Elizabeth Quay footbridge",
+  "slug": "elizabeth-quay-footbridge-perth",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "CC-BY-SA-4.0",
+  "attribution_notice": "Orderinchaos \u2014 Looking at the Elizabeth Quay railway station from a footbridge near the Busport, Perth, Western Australia.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Elizabeth_Quay_stn_from_near_Busport.jpg",
+  "creator": "Orderinchaos",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:Elizabeth_Quay_stn_from_near_Busport.jpg",
+  "sha256": "11cad6e962575530e001609e8619f1048f34f13ea1ff1dd7e7bda44d81261dfe",
+  "files": [
+    {
+      "filename": "elizabeth-quay-footbridge-perth-reference.jpg",
+      "spdx_license": "CC-BY-SA-4.0",
+      "attribution_notice": "Orderinchaos \u2014 Looking at the Elizabeth Quay railway station from a footbridge near the Busport, Perth, Western Australia.. License CC-BY-SA-4.0. Source https://commons.wikimedia.org/wiki/File:Elizabeth_Quay_stn_from_near_Busport.jpg",
+      "creator": "Orderinchaos",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:Elizabeth_Quay_stn_from_near_Busport.jpg",
+      "sha256": "11cad6e962575530e001609e8619f1048f34f13ea1ff1dd7e7bda44d81261dfe",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 303143
+    }
+  ]
+}

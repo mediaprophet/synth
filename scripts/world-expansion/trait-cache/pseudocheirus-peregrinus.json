@@ -1,0 +1,37 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "pseudocheirus-peregrinus",
+  "scientific_name": "Pseudocheirus peregrinus",
+  "vernacular_en": "Common ringtail possum",
+  "kingdom": "Animalia",
+  "packet": "TW-22",
+  "dimensions_si": {
+    "head_body_length_m": 0.32,
+    "tail_length_m": 0.33,
+    "adult_mass_kg": 0.9,
+    "primary_extent_m": 0.32
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Menkhorst, P. and Knight, F. Field Guide to Mammals of Australia. Adult typical length and mass.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Pseudocheirus%20peregrinus",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Pseudocheirus%20peregrinus"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Pseudocheirus peregrinus",
+      "authorship": "(Boddaert, 1785)",
+      "rank": "species",
+      "family": "Pseudocheiridae",
+      "order": "Diprotodontia",
+      "kingdom": "Animalia",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://biodiversity.org.au/afd/taxa/003decd6-ec3d-468e-909d-da396a6dd1f6",
+      "vernacular": "Common Ringtail Possum"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}

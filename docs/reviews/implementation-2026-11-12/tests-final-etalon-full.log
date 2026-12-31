@@ -1,0 +1,13 @@
+   Compiling etalon-xtask v0.1.0 (C:\github\etalon\xtask)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 20.24s
+     Running `C:/github/synth/target-etalon-gpu-review\debug\etalon-xtask.exe test --test-threads 2`
+error: failed to download `arbitrary v1.4.2`
+
+Caused by:
+  attempting to make an HTTP request, but --offline was specified
+error: command `'C:\Users\Hp\.rustup\toolchains\1.96.1-x86_64-pc-windows-msvc\bin\cargo.exe' metadata '--format-version=1' --all-features --filter-platform x86_64-pc-windows-msvc` failed with exit code: 101
+Error: Failed to run tests to generate .gpuconfig
+
+Caused by:
+    command exited with non-zero code `cargo nextest run --benches --tests --all-features -E binary(etalon-info) generate_gpuconfig_report`: 102
+error: process didn't exit successfully: `C:/github/synth/target-etalon-gpu-review\debug\etalon-xtask.exe test --test-threads 2` (exit code: 1)

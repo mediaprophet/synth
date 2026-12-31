@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Austracantha minax (Jewel spider)",
+  "slug": "austracantha-minax",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "inaturalist",
+  "spdx_license": "CC0-1.0",
+  "attribution_notice": "Cowirrie \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/340995102",
+  "creator": "Cowirrie",
+  "origin_uri": "https://www.inaturalist.org/observations/340995102",
+  "sha256": "9bc440f4ae79f8617dc33d5865e6007a1fa4ba8b04edc887baf54706dcb016e8",
+  "files": [
+    {
+      "filename": "austracantha-minax-reference.jpg",
+      "spdx_license": "CC0-1.0",
+      "attribution_notice": "Cowirrie \u2014 no rights reserved. License CC0-1.0. Source https://www.inaturalist.org/observations/340995102",
+      "creator": "Cowirrie",
+      "origin_uri": "https://www.inaturalist.org/observations/340995102",
+      "sha256": "9bc440f4ae79f8617dc33d5865e6007a1fa4ba8b04edc887baf54706dcb016e8",
+      "source": "inaturalist",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 406436
+    }
+  ]
+}

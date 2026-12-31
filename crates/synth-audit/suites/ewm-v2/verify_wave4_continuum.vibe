@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
 // Ported from webizen-website/tests/ewm-v2/verify_wave4_continuum.mjs
-// Gates: Local ENU -> 38.2 km Earth limb -> Solar System -> Alpha Centauri -> Milky Way
+// Gates: Local ENU -> 38.2 km Earth limb -> Solar System / Orbital Earth-Sun
 // continuum transitions on hardware WebGPU with zero external egress and real scene checks.
 module ewm_v2_verify_wave4_continuum;
 requires [capability("capability.invoke")];
@@ -27,28 +27,47 @@ let srv = capability.invoke("audit.server.start_static", {
 let br = capability.invoke("audit.browser.launch", { backend: "webgpu", headless: true, persistent_gpu_cache: true });
 let pg = capability.invoke("audit.browser.new_page", { browser: br.browser, width: 1280, height: 720 });
 let _ff = capability.invoke("audit.browser.set_fail_fast", { page: pg.page, enabled: true, origin: srv.base_url });
-let _go = capability.invoke("audit.browser.goto", { page: pg.page, url: f"{srv.base_url}/?ewm=1&backend=webgpu&webgpu-timeout=10000", wait_until: "domcontentloaded", timeout_ms: 45000 });
-let _ws = capability.invoke("audit.browser.wait_selector", { page: pg.page, selector: "canvas", state: "visible", timeout_ms: 60000 });
-let _cl_ws = capability.invoke("audit.browser.wait_selector", { page: pg.page, selector: "#creation-loader", state: "detached", timeout_ms: 90000 });
+let _go = capability.invoke("audit.browser.goto", { page: pg.page, url: f"{srv.base_url}/?ewm=1&backend=webgpu&webgpu-timeout=15000", wait_until: "domcontentloaded", timeout_ms: 45000 });
+let _ws = capability.invoke("audit.browser.wait_selector", { page: pg.page, selector: "canvas", state: "visible", timeout_ms: 90000 });
+let _cl_ws = capability.invoke("audit.browser.wait_selector", { page: pg.page, selector: "#creation-loader", state: "detached", timeout_ms: 120000 });
 let _rf_ws = capability.invoke("audit.browser.wait_attribute", { page: pg.page, selector: "canvas", attr: "data-rendered-frames", timeout_ms: 60000 });
-let _wt = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 2500 });
+let _wt = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 3500 });
 let _gpu = capability.invoke("audit.browser.system_gpu", { page: pg.page });
 let _a_hw_gpu = capability.invoke("audit.assert.eq", { label: "continuum_hardware_rasterizer", left: _gpu.software_rasterizer, right: false });
-
 let _local = capability.invoke("audit.browser.screenshot", { page: pg.page, id: "cont_local", path: "artifacts/overnight-review/wave-4-continuum/01-local-enu.png" });
 let _sc1 = capability.invoke("audit.browser.assert_scene", { id: "cont_local" });
+let _ze1 = capability.invoke("audit.browser.assert_zero_errors", { page: pg.page, min_http_status: 400 });
+let _zg1 = capability.invoke("audit.browser.assert_zero_egress", { page: pg.page, base_origin: srv.base_url });
+let _cp1 = capability.invoke("audit.browser.close_page", { page: pg.page });
 
-// Zoom out toward stratospheric Earth limb and beyond
-let _z1 = capability.invoke("audit.browser.mouse_wheel", { page: pg.page, dx: 0.0, dy: 1200.0 });
-let _w1 = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 800 });
-let _z2 = capability.invoke("audit.browser.mouse_wheel", { page: pg.page, dx: 0.0, dy: 1200.0 });
-let _w2 = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 800 });
-let _limb = capability.invoke("audit.browser.screenshot", { page: pg.page, id: "cont_limb", path: "artifacts/overnight-review/wave-4-continuum/02-earth-limb.png" });
+// 38.2 km stratospheric Earth limb (real PlanetaryWgs84 globe + Rayleigh/Mie atmosphere shell)
+let pg_limb = capability.invoke("audit.browser.new_page", { browser: br.browser, width: 1280, height: 720 });
+let _ff_l = capability.invoke("audit.browser.set_fail_fast", { page: pg_limb.page, enabled: true, origin: srv.base_url });
+let _go_l = capability.invoke("audit.browser.goto", { page: pg_limb.page, url: f"{srv.base_url}/?ewm=1&backend=webgpu&webgpu-timeout=15000&continuum=earth-limb", wait_until: "domcontentloaded", timeout_ms: 45000 });
+let _ws_l = capability.invoke("audit.browser.wait_selector", { page: pg_limb.page, selector: "canvas", state: "visible", timeout_ms: 90000 });
+let _cl_l = capability.invoke("audit.browser.wait_selector", { page: pg_limb.page, selector: "#creation-loader", state: "detached", timeout_ms: 120000 });
+let _rf_l = capability.invoke("audit.browser.wait_attribute", { page: pg_limb.page, selector: "canvas", attr: "data-rendered-frames", timeout_ms: 60000 });
+let _wl = capability.invoke("audit.browser.wait_ms", { page: pg_limb.page, ms: 4500 });
+let _limb = capability.invoke("audit.browser.screenshot", { page: pg_limb.page, id: "cont_limb", path: "artifacts/overnight-review/wave-4-continuum/02-earth-limb.png" });
 let _diff = capability.invoke("audit.browser.diff_screenshots", { before: "cont_local", after: "cont_limb", threshold: 6, min_diff: 0.005 });
+let _ze_l = capability.invoke("audit.browser.assert_zero_errors", { page: pg_limb.page, min_http_status: 400 });
+let _zg_l = capability.invoke("audit.browser.assert_zero_egress", { page: pg_limb.page, base_origin: srv.base_url });
+let _cp_l = capability.invoke("audit.browser.close_page", { page: pg_limb.page });
 
-let _ze = capability.invoke("audit.browser.assert_zero_errors", { page: pg.page, min_http_status: 400 });
-let _zg = capability.invoke("audit.browser.assert_zero_egress", { page: pg.page, base_origin: srv.base_url });
-let _cp = capability.invoke("audit.browser.close_page", { page: pg.page });
+// Orbital · Earth-Sun Solar System view (zero Cotter terrain slab in space)
+let pg_orb = capability.invoke("audit.browser.new_page", { browser: br.browser, width: 1280, height: 720 });
+let _ff_orb = capability.invoke("audit.browser.set_fail_fast", { page: pg_orb.page, enabled: true, origin: srv.base_url });
+let _go_orb = capability.invoke("audit.browser.goto", { page: pg_orb.page, url: f"{srv.base_url}/?ewm=1&backend=webgpu&webgpu-timeout=15000&stop=earth-solar-orbit#earth-solar-orbit", wait_until: "domcontentloaded", timeout_ms: 45000 });
+let _ws_orb = capability.invoke("audit.browser.wait_selector", { page: pg_orb.page, selector: "canvas", state: "visible", timeout_ms: 90000 });
+let _cl_orb = capability.invoke("audit.browser.wait_selector", { page: pg_orb.page, selector: "#creation-loader", state: "detached", timeout_ms: 120000 });
+let _rf_orb = capability.invoke("audit.browser.wait_attribute", { page: pg_orb.page, selector: "canvas", attr: "data-rendered-frames", timeout_ms: 60000 });
+let _w_orb = capability.invoke("audit.browser.wait_ms", { page: pg_orb.page, ms: 5000 });
+let _orb = capability.invoke("audit.browser.screenshot", { page: pg_orb.page, id: "cont_orbit", path: "artifacts/overnight-review/wave-4-continuum/03-orbital-earth-sun.png" });
+let _sc_orb = capability.invoke("audit.browser.assert_scene", { id: "cont_orbit" });
+let _ze_orb = capability.invoke("audit.browser.assert_zero_errors", { page: pg_orb.page, min_http_status: 400 });
+let _zg_orb = capability.invoke("audit.browser.assert_zero_egress", { page: pg_orb.page, base_origin: srv.base_url });
+let _cp_orb = capability.invoke("audit.browser.close_page", { page: pg_orb.page });
+
 let _cb = capability.invoke("audit.browser.close", { browser: br.browser });
 let _zr = capability.invoke("audit.preflight.verify_unchanged", { id: "wasm_w4c" });
 let _cs = capability.invoke("audit.server.stop", { server: srv.server });

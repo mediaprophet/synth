@@ -1,0 +1,12 @@
+{
+  "tests": 10,
+  "passed": true,
+  "method": "fresh rustc --test executable with the same resolved drafting_geometry and qualia_core_db libraries emitted by current Cargo build; unique output avoids LNK1104",
+  "edition": "2024",
+  "unsafe_code": "forbid",
+  "executable": "C:\\github\\synth\\target-gap-review\\profile-authoring-final-20261113.exe",
+  "executable_sha256": "504f4674b1e64ffa59708c8572007268a32d4723c2c720c997159c1ff1fb7aff",
+  "root_source_sha256": "3ae4e55b906f5e57fb093b4c7f69231481edcfac1c591997da475539371704c0",
+  "native_dependencies": "target-gap-review/debug/deps; matching build native search paths and Q DirectML vendor library",
+  "log": "profile-unique-tests.log"
+}

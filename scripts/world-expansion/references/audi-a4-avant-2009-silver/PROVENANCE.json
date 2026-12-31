@@ -1,0 +1,25 @@
+{
+  "schema": "qualia.source-asset-provenance/v1",
+  "subject": "Audi A4 B8 Avant",
+  "slug": "audi-a4-avant-2009-silver",
+  "reference_kind": "open_licensed_photograph",
+  "source_api": "wikimedia-commons",
+  "spdx_license": "LicenseRef-Public-Domain",
+  "attribution_notice": "Bull-Doser \u2014 2009 Audi A4 Avant photographed in Montreal, Quebec, Canada.. License LicenseRef-Public-Domain. Source https://commons.wikimedia.org/wiki/File:%2709_Audi_A4_Avant.JPG",
+  "creator": "Bull-Doser",
+  "origin_uri": "https://commons.wikimedia.org/wiki/File:%2709_Audi_A4_Avant.JPG",
+  "sha256": "3a28ef357e76ad0722f3459c3a5ae2c173e1626119ade49763a354d0796bdef2",
+  "files": [
+    {
+      "filename": "audi-a4-avant-2009-silver-reference.jpg",
+      "spdx_license": "LicenseRef-Public-Domain",
+      "attribution_notice": "Bull-Doser \u2014 2009 Audi A4 Avant photographed in Montreal, Quebec, Canada.. License LicenseRef-Public-Domain. Source https://commons.wikimedia.org/wiki/File:%2709_Audi_A4_Avant.JPG",
+      "creator": "Bull-Doser",
+      "origin_uri": "https://commons.wikimedia.org/wiki/File:%2709_Audi_A4_Avant.JPG",
+      "sha256": "3a28ef357e76ad0722f3459c3a5ae2c173e1626119ade49763a354d0796bdef2",
+      "source": "wikimedia-commons",
+      "reference_kind": "open_licensed_photograph",
+      "bytes": 230325
+    }
+  ]
+}

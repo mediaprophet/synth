@@ -1,0 +1,40 @@
+{
+  "schema": "webizen.trait-cache/v1",
+  "slug": "eucalyptus-blakelyi",
+  "scientific_name": "Eucalyptus blakelyi",
+  "vernacular_en": "Blakely's red gum",
+  "kingdom": "Plantae",
+  "packet": "TW-25",
+  "dimensions_si": {
+    "adult_height_m": 20.0,
+    "adult_height_m_range": [
+      15.0,
+      25.0
+    ],
+    "dbh_m": 0.8,
+    "primary_extent_m": 20.0
+  },
+  "dimension_provenance": "published_australian_handbook_fallback",
+  "measurement_kind": "adult_typical_midpoint_for_rigging",
+  "citation": "Boland, D.J. et al. Forest Trees of Australia; Flora of Australia and EUCLID eucalypt accounts. Adult typical height.",
+  "not_a_raw_database_extract": true,
+  "search_links": {
+    "ala": "https://bie.ala.org.au/search?q=Eucalyptus%20blakelyi",
+    "afd_or_apni_search": "https://biodiversity.org.au/afd/search?search=Eucalyptus%20blakelyi"
+  },
+  "identifiers": {
+    "ala_namematching": {
+      "status": "matched",
+      "scientific_name": "Eucalyptus blakelyi",
+      "authorship": "Maiden",
+      "rank": "species",
+      "family": "Myrtaceae",
+      "order": "Myrtales",
+      "kingdom": "Plantae",
+      "match_type": "exactMatch",
+      "taxon_concept_id": "https://id.biodiversity.org.au/node/apni/2914510",
+      "vernacular": "Blakely's Red Gum"
+    }
+  },
+  "privacy": "Public taxon traits only. No residential coordinates."
+}
