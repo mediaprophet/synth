@@ -13,6 +13,12 @@ fn rejects_bare_scientific_hex_and_leading_dot_literals_without_unit() {
         "0x40", "0Xff", "-0x40", "+0XFF", "0x", "0x1.fp-2", "0x40p+", "0x40p",
         ".8", "-.5", "+.5", ".5e-3", ".5E+4", "0b1010", "0o755", "1_000",
         "1.2.3", "1e-3+4", "1e-3-4", "1e-3_", ".", "-.", "+.", "+-", "-", "+",
+        // R1: digit-leading remainders, malformed/chained exponents, bare 0b/0o
+        "0b10102", "0o7558", "1 2", "0.8 0.9", "10 20", "1e-3 2", "0x40 1",
+        "1e_2", "1e_", "0x1p_2", "1e m", "0x1p m", "1e\u{00A0}m",
+        "1e3e4", "1e3 e4", "1e3e+4", "1e3e-4", "1e3e_4", "1e3e m", "1e3e", "1e3E4", "1.0 e4",
+        "0x1p2p3", "0x1p2 p3", "0x1p2p+3", "0x1p2p-3", "0x1p2p_3", "0x1p2p m", "0x1p2p", "0x1p2P3", "0x40 p3",
+        "0b", "0B", "0o", "0O", "-0b", "+0O",
     ] {
         let src = format!("select [ basalt ] apply aura {{ bind = mat; roughness = {bare}; }}");
         assert!(
@@ -40,10 +46,14 @@ fn accepts_unit_annotated_literals_and_symbolic_tokens() {
         ".5e-3 m",
         "0x40 px",
         "0x40px",
+        "0x40pa",
+        "0x1p2 pa",
         "0Xff [1]",
         "0x1.fp-2 m",
         "1em",
         "1eV",
+        "1e-3 em",
+        "1e-3 eV",
         "0bar",
         "1_000 m",
         "BK7",

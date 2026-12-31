@@ -17,6 +17,10 @@ use serde_json::json;
 use super::track1_sol::rdna_waves_per_simd;
 use super::{MetricEntry, TrackReport, TrackStatus};
 
+#[path = "track3_units.rs"]
+mod track3_units;
+use track3_units::has_valid_unit_if_numeric;
+
 /// Deterministic subword-approximating tokenizer (splits identifiers on `_` and punctuation).
 pub fn count_code_tokens(src: &str) -> usize {
     let mut count = 0usize;
@@ -61,45 +65,6 @@ fn is_forbidden_aura_char(ch: char) -> bool {
         )
 }
 
-fn consume_digits(b: &[u8], mut i: usize, ok: fn(&u8) -> bool) -> usize {
-    while i < b.len() {
-        if ok(&b[i]) { i += 1; } else if b[i] == b'_' && b.get(i + 1).is_some_and(ok) { i += 2; } else { break; }
-    }
-    i
-}
-
-fn consume_exp(b: &[u8], i: usize, lo: u8, hi: u8) -> Option<usize> {
-    if !b.get(i).is_some_and(|&c| c == lo || c == hi) { return Some(i); }
-    let mut j = i + 1;
-    if matches!(b.get(j), Some(b'+' | b'-')) { j += 1; if !b.get(j).is_some_and(u8::is_ascii_digit) { return None; } }
-    if b.get(j).is_some_and(u8::is_ascii_digit) { Some(consume_digits(b, j, u8::is_ascii_digit)) }
-    else if j == b.len() { None } else { Some(i) }
-}
-
-fn has_valid_unit_if_numeric(val: &str) -> bool {
-    let b = val.as_bytes();
-    if b.is_empty() { return false; }
-    let mut i = usize::from(matches!(b[0], b'+' | b'-'));
-    let dot_num = b.get(i) == Some(&b'.') && b.get(i + 1).is_some_and(u8::is_ascii_digit);
-    if !b.get(i).is_some_and(u8::is_ascii_digit) && !dot_num {
-        return !((i > 0 || b[0] == b'.') && b.iter().all(|c| matches!(c, b'.' | b'+' | b'-')));
-    }
-    let end = match (b.get(i), b.get(i + 1)) {
-        (Some(b'0'), Some(b'x' | b'X')) => {
-            i = consume_digits(b, i + 2, u8::is_ascii_hexdigit);
-            if b.get(i) == Some(&b'.') && b.get(i + 1).is_some_and(u8::is_ascii_hexdigit) { i = consume_digits(b, i + 1, u8::is_ascii_hexdigit); }
-            consume_exp(b, i, b'p', b'P')
-        }
-        (Some(b'0'), Some(b'b' | b'B')) if matches!(b.get(i + 2), Some(b'0' | b'1')) => Some(consume_digits(b, i + 2, |c| matches!(c, b'0' | b'1'))),
-        (Some(b'0'), Some(b'o' | b'O')) if matches!(b.get(i + 2), Some(b'0'..=b'7')) => Some(consume_digits(b, i + 2, |c| matches!(c, b'0'..=b'7'))),
-        _ => {
-            i = consume_digits(b, i, u8::is_ascii_digit);
-            if b.get(i) == Some(&b'.') { i = consume_digits(b, i + 1, u8::is_ascii_digit); }
-            consume_exp(b, i, b'e', b'E')
-        }
-    };
-    end.is_some_and(|e| { let u = val[e..].trim(); !u.is_empty() && !u.starts_with(['.', '+', '-', '_']) })
-}
 
 /// Parse and validate a **template-level** `.q42` / VibeScript mutation block:
 /// `select [ <selector> ] apply aura { bind = ...; <param> = <value_with_SI_unit>; ... }`.
