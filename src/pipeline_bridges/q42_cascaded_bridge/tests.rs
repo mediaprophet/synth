@@ -117,3 +117,32 @@ fn working_memory_guards_and_honest_full_pbr_compression() {
     );
     assert!(full_r >= 10.0 && delta_r >= 10.0, "full={full_r:.2}x delta={delta_r:.2}x");
 }
+
+#[test]
+fn followup_duplicate_nquin_modifiers_and_empty_or_duplicate_set_keys_fail_closed() {
+    let valid_parity = seal_nquin(q_hash("e1"), q_hash("p1"), q_hash("o1"), C_SYNTH_MUTATION, 0).parity;
+    let dup_parity = format!("@nquin e1 p1 o1 parity=0xDEAD parity={valid_parity:#x}");
+    let dup_parity_same = format!("@nquin e1 p1 o1 parity={valid_parity:#x} parity={valid_parity:#x}");
+    for bad in [
+        "@nquin e1 p1 o1 ctx=0x01 ctx=0x02",
+        "@nquin e1 p1 o1 ctx=c1 ctx=c1",
+        "@nquin e1 p1 o1 meta=1 meta=2",
+        "@nquin e1 p1 o1 clock=1 clock=2",
+        "@nquin e1 p1 o1 meta=1 clock=2",
+        "@nquin e1 p1 o1 clock=1 meta=2",
+        dup_parity.as_str(),
+        dup_parity_same.as_str(),
+        "@set rock =0.5",
+        "@set rock roughness=0.3 =0.5",
+        "@set rock roughness=0.3 roughness=0.8",
+        "@set rock roughness=0.3 roughness=0.3",
+        "@set rock roughness=9.9 roughness=0.3",
+    ] {
+        let out = decode_q42_cascaded(bad);
+        assert!(
+            !out.rejected_subgraphs.is_empty() && out.nquins.is_empty(),
+            "expected fail-closed reject for: {bad}"
+        );
+    }
+    assert!(decode_q42_cascaded("@set rock roughness=0.3\n@set rock metal=0.4").rejected_subgraphs.is_empty());
+}

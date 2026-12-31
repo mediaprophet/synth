@@ -5,7 +5,7 @@
 //! Self-contained Dual-Phase Cascaded `.q42` Decoding & Multi-Turn Spatial Working Memory bridge
 //! for Synth agents (`NS-WP4`, Monograph §§4.1 & 4.5). Zero extra crate dependencies.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use qualia_core_db::{q_hash, NQuin};
 pub const HARD_MAX_RAYMARCH_STEPS: u32 = 31;
 pub const DEFAULT_LOOP_BOUND: u32 = 31;
@@ -360,13 +360,18 @@ fn decode_bind_line<'a>(s: u64, toks: impl Iterator<Item = &'a str>, actions: &m
 }
 
 fn decode_set_line<'a>(s: u64, toks: impl Iterator<Item = &'a str>, violations: &mut Vec<BridgeViolation>, emitted: &mut Vec<NQuin>) {
-    let mut count = 0usize;
+    let (mut count, mut seen_keys) = (0usize, BTreeSet::new());
     for kv in toks {
         count += 1;
-        match kv.split_once('=').and_then(|(k, v)| v.parse::<f32>().ok().map(|f| (k, f))) {
-            Some((k, f)) if param_is_valid(k, f) => emitted.push(seal_nquin(s, q_hash(&format!("urn:qualia:q42:mut:param:{k}")), pack_f32(f), C_SYNTH_MUTATION, 0)),
-            Some((k, f)) => violations.push(BridgeViolation::ConservationViolation(format!("{k}={f}"))),
-            None => violations.push(BridgeViolation::SyntaxError(format!("bad @set '{kv}'"))),
+        let Some((k, v)) = kv.split_once('=') else { violations.push(BridgeViolation::SyntaxError(format!("bad @set '{kv}'"))); continue; };
+        if k.is_empty() { violations.push(BridgeViolation::SyntaxError(format!("empty @set key in '{kv}'"))); continue; }
+        if !seen_keys.insert(k) { violations.push(BridgeViolation::SyntaxError(format!("duplicate @set key '{k}'"))); continue; }
+        match v.parse::<f32>() {
+            Ok(f) if param_is_valid(k, f) => if violations.is_empty() {
+                emitted.push(seal_nquin(s, q_hash(&format!("urn:qualia:q42:mut:param:{k}")), pack_f32(f), C_SYNTH_MUTATION, 0));
+            },
+            Ok(f) => violations.push(BridgeViolation::ConservationViolation(format!("{k}={f}"))),
+            Err(_) => violations.push(BridgeViolation::SyntaxError(format!("bad @set '{kv}'"))),
         }
     }
     if count == 0 {
@@ -386,9 +391,12 @@ fn decode_nquin_line<'a>(s: u64, mut toks: impl Iterator<Item = &'a str>, violat
     let (Some(p), Some(o)) = (parse_id_or_hex(p_tok), parse_id_or_hex(o_tok)) else {
         violations.push(BridgeViolation::SyntaxError("invalid hex @nquin token".into())); return;
     };
-    let (mut ctx, mut meta, mut declared) = (C_SYNTH_MUTATION, 0u64, None);
+    let (mut ctx, mut meta, mut declared, mut seen) = (C_SYNTH_MUTATION, 0u64, None, 0u8);
     for kv in toks {
         let Some((k, v)) = kv.split_once('=') else { violations.push(BridgeViolation::SyntaxError(format!("bad modifier '{kv}'"))); continue; };
+        let bit = match k { "ctx" => 1, "meta" | "clock" => 2, "parity" => 4, _ => 0 };
+        if bit != 0 && (seen & bit) != 0 { violations.push(BridgeViolation::SyntaxError(format!("duplicate @nquin modifier '{k}'"))); continue; }
+        seen |= bit;
         match k {
             "ctx" => match parse_id_or_hex(v) { Some(c) => ctx = c, None => violations.push(BridgeViolation::SyntaxError(format!("bad ctx '{v}'"))) },
             "meta" | "clock" => match parse_u64_hex_or_dec(v) { Some(m) => meta = m, None => violations.push(BridgeViolation::SyntaxError(format!("bad meta '{v}'"))) },
