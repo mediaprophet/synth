@@ -8,6 +8,7 @@
 pub mod burst_cli_mcp;
 pub mod h6_export_cli_mcp;
 pub mod hero_materials_cli_mcp;
+pub mod q42_cascaded_bridge;
 
 #[cfg(test)]
 mod tests;
