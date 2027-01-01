@@ -54,7 +54,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/qualiaDB
-          ref: b7bd0c44b4c59048d353811f2df85ee7b15a6e62
+          ref: f4aab861c8a7ca0a53e058472e50185cb93a0196
           path: qualiaDB
 
       - uses: actions/checkout@v5
@@ -66,19 +66,19 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/hypermedia-production
-          ref: 001fb09871f47e762f13f04bde63dbc0e98e43a4
+          ref: dfd4930450a0125df564946d5062ff656a2db394
           path: hypermedia-production
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/Aether
-          ref: 7d159eae51d2dc41cc07227352ad49e3b40f90bd
+          ref: 733c0f4ef730ffb5863bd66c35e820ca0d353483
           path: Aether
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/etalon
-          ref: b91fdf3052fd27a23b3b7a0bfb8ce99fc8704589
+          ref: f447757b933c9195d2c746b03aa63672f8a0c433
           path: etalon
 
       - name: Install Rust toolchain
@@ -139,6 +139,7 @@ jobs:
             Webizen AI Synth ${{ env.RELEASE_TAG }} — CNSA 2.0 `QECP-87` (`Ed25519 + ML-DSA-87`) signed installer plus portable CLI (Windows, macOS, Debian Bookworm Linux `amd64` & `arm64`).
 
             ### Highlights
+            - **`0.0.41.8` Stack Upgrade (`NS-WP1`–`NS-WP6`, Wave 3 SCC & `FOLLOWUP-SYNTH`):** Neuro-Symbolic Shader Synthesis with `etalon-wgsl-forge` uniformity taint analysis and arena-IR autodiff (JVP/VJP/Anvil VGPR checkpointing), `O(VertexFormats)` visibility-buffer cohort batching, Anvil-specialized fused `.p64` kernels, `Aether` Two-Speed Live Polish loop, `qualia-poet-host` / Wave 3 SCC crate extractions, hardened `qap-compiler` CBOR/zeroize checks, and `FOLLOWUP-SYNTH` Track 3 aura literal/unit guards.
             - **1,300-Morphism Studio (`84` Categories, `3,900` `NQuin48` Triples):** Holographic 10D v2 (`HOLO` `0x0306`), two-tier `AREF`/`IOVR`/`INST` constituency, 7-layer `L0`–`L6` (`L6QuantumPhysics`) manifests, `ShEx -> N3Logic -> SHACL` anatomical/pathological topology validation, and fail-closed `source-asset-licensing.n3` 3D conversion.
             - **4-Layer `.emf` Spectral Wave-Optics WESL Pipeline (`Q42EMF64` v4):** 4-wavelength Hero Wavelength Spectral Sampling, Cauchy/Sellmeier dispersion & polarized complex Fresnel Stokes transport, 3-tier boundary collapse (`Rgba16Float` `CIE 1931 XYZ -> Rec.2020 -> AgX`, `[UV, PAR, NIR, Thermal_LWIR]` ecological irradiance, offline `OpenEXR 2.0` / `.emf`), 256 WESL archetypes (`H0`–`H5` + Mobile WebGL2 ES 3.00).
             - **8-Tool Multi-Scene Storytelling Pipeline (`synth story` CLI & `synth_story_*` MCP):** `SanctuaryScrubberGate` zero-raw-PII ingress, binary `story_bible.q42` SHACL continuity + `QECP-87` natural-person voice/likeness consent vault, Colab Wave v3 per-shot resumable checkpoints, `OpenEXR 2.0` HDR16F, `.qac` v1 Ambisonic HOA + EBU R128 + ITU-R BS.1770-4, `QBDL` v1 `StoryMaster.hmc`, frame-sequence ITU-R BT.1702 Harding PSE QC, CMAF `.m4s`, `EPUB 3.3` + SMIL 3.0, and `PDF/X-4`.
@@ -210,7 +211,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/qualiaDB
-          ref: b7bd0c44b4c59048d353811f2df85ee7b15a6e62
+          ref: f4aab861c8a7ca0a53e058472e50185cb93a0196
           path: qualiaDB
 
       - uses: actions/checkout@v5
@@ -222,25 +223,25 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/hypermedia-production
-          ref: 001fb09871f47e762f13f04bde63dbc0e98e43a4
+          ref: dfd4930450a0125df564946d5062ff656a2db394
           path: hypermedia-production
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/qap-compiler
-          ref: eeb980c5b191478b4052a37d85c40109368b1558
+          ref: dbb1ff55e49aa3b4beece7d11164ef5c198fc85e
           path: qap-compiler
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/Aether
-          ref: 7d159eae51d2dc41cc07227352ad49e3b40f90bd
+          ref: 733c0f4ef730ffb5863bd66c35e820ca0d353483
           path: Aether
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/etalon
-          ref: b91fdf3052fd27a23b3b7a0bfb8ce99fc8704589
+          ref: f447757b933c9195d2c746b03aa63672f8a0c433
           path: etalon
 
       - name: Install Rust toolchain

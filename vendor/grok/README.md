@@ -2,7 +2,7 @@
 
 Antigravity’s SDK is `vendor/antigravity-sdk-python`. This directory is the Grok equivalent: MCP wiring, a Grok skill, and a JSON invoke helper. It does not add a modeller. Hypermedia morphisms stay in Synth; Grok calls them.
 
-Catalog: **1,300** morphisms (`OPERATIONS.len() == ontology::MORPHISMS.len() == 1300`, 150 legacy seed + 1,150 expansion across 84 categories, 3,900 NQuin48). Canonical contract: `C:\github\synth\AGENTS.md`. Public identity: **0.0.41.35**.
+Catalog: **1,300** morphisms (`OPERATIONS.len() == ontology::MORPHISMS.len() == 1300`, 150 legacy seed + 1,150 expansion across 84 categories, 3,900 NQuin48). Canonical contract: `C:\github\synth\AGENTS.md`. Public identity: **0.0.41.36**.
 
 ## What this gives Grok
 

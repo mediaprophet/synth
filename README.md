@@ -1,4 +1,4 @@
-# Webizen AI Synth (`v0.0.41.35`)
+# Webizen AI Synth (`v0.0.41.36`)
 
 Webizen AI Synth is the general-purpose VibeScript asset-production, spectral wave-optics studio, and multi-scene storytelling **development tool** (`produce`, `preview`, `compile`, `story`, `colab`, `mcp`, `operator`, `serve`). `QualiaPortal` plus the native/WASM world host is the visitor runtime.
 
@@ -12,7 +12,7 @@ Tagged, CNSA 2.0 hybrid post-quantum signed installers and portable binaries are
 
 - **Windows (`x86_64`):** `WebizenAI-Synth-Setup-windows-x86_64.exe` (portable: `synth-windows-x86_64.exe`)
 - **macOS (`aarch64` Apple Silicon):** `WebizenAI-Synth-macos-aarch64.dmg` (portable: `synth-macos-aarch64`)
-- **Debian Bookworm Linux (`amd64` & `arm64`, `glibc <= 2.36`):** `webizen-ai-synth_0.0.41.35_amd64.deb` / `webizen-ai-synth_0.0.41.35_arm64.deb` (portable: `synth-linux-x86_64` / `synth-linux-aarch64`)
+- **Debian Bookworm Linux (`amd64` & `arm64`, `glibc <= 2.36`):** `webizen-ai-synth_0.0.41.36_amd64.deb` / `webizen-ai-synth_0.0.41.36_arm64.deb` (portable: `synth-linux-x86_64` / `synth-linux-aarch64`)
 
 Every release artifact ships with `.sha256` and `.sig` sidecars signed using **QualiaDB `QECP-87` (`Ed25519 + ML-DSA-87`)** (`7,321`-byte `QECP\x01\x87` dual signature bundle under context `synth.release.sha256.v1`):
 
@@ -98,7 +98,10 @@ All **256 WESL shader archetypes (`0x00..0xFF`)** specialize across Anvil `H0`â€
 | `synth hero-materials` | `synth_hero_materials` | 32-material hero catalog validate/compile & Phase 3 vertical slice packager (`WP-SOTA-19`) |
 | `synth auto-realism` | `synth_auto_realism` | Zero-prompt 36-technique PBR/spectral/cinematography & 11-guild biosphere pipeline: all global foliage types, ferns, conifers, monocots, succulents, bryophytes, lichens, kelp, and fungi (`AgX` over `ACES`, anti-*Liquidambar* guard, chitin-glucan fungal BSSRDF + bioluminescence, `MAT5` + `MM64` + `KTX2`) |
 
-### 6. `0.0.41.7` Platform Upgrades (`v0.0.41.35`)
+### 6. `0.0.41.8` Stack Upgrade (`v0.0.41.36`)
+Unified `0.0.41.8` pins (`qualiaDB@f4aab861`, `etalon@f447757b`, `hypermedia-production@dfd49304`, `Aether@733c0f4e`, `qap-compiler@dbb1ff55`, `vibe-script@b8903e6c`): Neuro-Symbolic Shader Synthesis (`NS-WP1`â€“`NS-WP6`), `etalon-wgsl-forge` uniformity taint analysis and arena-IR autodiff, `O(VertexFormats)` visibility-buffer cohorts, Wave 3 SCC crate extractions (`qualia-poet-host`), and `FOLLOWUP-SYNTH` Track 3 aura/unit guards.
+
+### 7. `0.0.41.7` Platform Upgrades (`v0.0.41.35`)
 
 - **Multi-Host `.p64` Specialist Runtime v5.0 (`--features p64-forge` / `crates/synth-p64-forge`):** `synth scaffold`, `synth forge`, and `synth arena` with externally-pinned `--energy-authority-pk-digest <64-hex>`, deterministic Gate 3 (`exact_ticks=125`, `exact_clock_us=2_083_333`), 8-profile Path C1 O-LoRA + Path C2 tokenizer-derived vocabulary pruning with inverse-mapped teacher distillation (`vendor/colab/synth_forge_train.py`), and `prism`-validated WGSL + `Q16.16` 9-operator kernels (`etalon-inference-kernel`).
 - **QualiaDB v2.5 Security & Economics Foundation:** 24-round width-4 Hades/Poseidon-M31 Davies-Meyer `RLN-ZK` (`219` PQ ZKBoo rounds), non-custodial Sanctuary Issuer delegation, NUMS `FOUNDING_STEWARD_PK_DIGESTS` (`qualia-pouw-guilds`), Plonky3 `Mersenne31` STARK (`qualia-pouw`), CashVM `70/20/10` (`MuSig2` + stateful `FROST` DKG + `expected_policy_hash`), Tier-B `.hmc` `VibeCrestMetaBlock`, and dual-2027 CARF/DCRR fiscal boundary (`HDCW`).

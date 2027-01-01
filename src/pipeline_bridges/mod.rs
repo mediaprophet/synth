@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
 // Human-rights, human-dignity, human-agency, and Permissive Commons vocabulary exclusively.
 
-//! Unified CLI and MCP bridges for Synth v0.0.41.35 pipelines:
+//! Unified CLI and MCP bridges for Synth v0.0.41.36 pipelines:
 //! `synth_qprod`, `synth_cook_dag`, `synth_upgrade_assets`, `synth_build_cotter_watercourse`,
 //! `synth_burst_offload`, `synth_h6_master_export`, `synth_hero_materials`, and `synth_auto_realism`.
 

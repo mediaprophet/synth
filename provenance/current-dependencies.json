@@ -1,6 +1,6 @@
 {
-  "qualification": "Webizen AI Synth v0.0.41.35 unified 0.0.41.7 stack pins (1,300 morphisms / 84 categories / 3,900 NQuin48 triples, QualiaDB v2.5, Multi-Host .p64 v5.0, UTF-8/UTF-16 GeoTIFF/BigTIFF/COG/JPEG2000, Track C QMSH v2/MAT6/Certified Unicode WESL/4D Stokes/NTC/ReSTIR DI/XR, O(delta) SlotResidencyStore, WP-SOTA-01..23, 8-tool storytelling pipeline, QECP-87 signing)",
-  "release_version": "0.0.41.35",
+  "qualification": "Webizen AI Synth v0.0.41.36 unified 0.0.41.8 stack pins (1,300 morphisms / 84 categories / 3,900 NQuin48 triples, Neuro-Symbolic Shader Synthesis NS-WP1..NS-WP6, etalon-wgsl-forge uniformity & arena-IR autodiff, O(VertexFormats) visibility-buffer cohorts, Wave 3 SCC crate extractions / qualia-poet-host, FOLLOWUP-SYNTH Track 3 aura/unit guards, QualiaDB v2.5, Multi-Host .p64 v5.0, QECP-87 signing)",
+  "release_version": "0.0.41.36",
   "repositories": [
     {
       "name": "anvil",
@@ -11,37 +11,37 @@
     {
       "name": "etalon",
       "url": "https://github.com/mediaprophet/etalon.git",
-      "commit": "b91fdf3052fd27a23b3b7a0bfb8ce99fc8704589",
+      "commit": "f447757b933c9195d2c746b03aa63672f8a0c433",
       "usage": "4-layer EMF spectral wave-optics WESL stdlib, 256 shader archetypes, Certified Unicode WESL Effect Graph sandbox, prism-validated .p64 multi-host WGSL/Q16.16 kernels, QMSH v2/MAT6/ReSTIR DI/4D Stokes/NTC/XR, and WebGL2 ES 3.00 lowering"
     },
     {
       "name": "qualiaDB",
       "url": "https://github.com/mediaprophet/qualiaDB.git",
-      "commit": "b7bd0c44b4c59048d353811f2df85ee7b15a6e62",
+      "commit": "f4aab861c8a7ca0a53e058472e50185cb93a0196",
       "usage": "VibeScript runtime, Holographic 10D v2, QualiaDB v2.5 (24-round Poseidon-M31 RLN-ZK, non-custodial Sanctuary Issuer, Bio-PoUW guilds, CashVM 70/20/10, dual-2027 HDCW), Multi-Host .p64 v5.0 runtime/remuneration/scorer/trunks, O(delta) SlotResidencyStore, Unicode creator IRIs, QECP-87 signing, and internal SPARQL"
     },
     {
       "name": "hypermedia-production",
       "url": "https://github.com/mediaprophet/hypermedia-production.git",
-      "commit": "001fb09871f47e762f13f04bde63dbc0e98e43a4",
+      "commit": "dfd4930450a0125df564946d5062ff656a2db394",
       "usage": "1,300 categorical ontology morphisms across 84 categories (3,900 NQuin48 triples), UTF-8/UTF-16 TIFF/BigTIFF/COG/JPEG2000 codecs (locus-geospatial-codecs), asset_upgrader, svt_dag_cook, hero_materials, hmc_chronicle_packager, and cotter_watercourse"
     },
     {
       "name": "Aether",
       "url": "https://github.com/mediaprophet/Aether.git",
-      "commit": "7d159eae51d2dc41cc07227352ad49e3b40f90bd",
+      "commit": "733c0f4ef730ffb5863bd66c35e820ca0d353483",
       "usage": "Native GPU/CPU operator UI, WP-5 scrollable/editable native inputs, and WP-SOTA-18/21 hospitality_lens / RSX badge / HardingFlashGuard components"
     },
     {
       "name": "qap-compiler",
       "url": "https://github.com/mediaprophet/qap-compiler.git",
-      "commit": "eeb980c5b191478b4052a37d85c40109368b1558",
+      "commit": "dbb1ff55e49aa3b4beece7d11164ef5c198fc85e",
       "usage": "Debian glibc 2.36 binary verification, .qap/.qar container packaging, and QECP verification"
     },
     {
       "name": "vibe-script",
       "url": "https://github.com/mediaprophet/vibe-script.git",
-      "commit": "50c8b186443f687772430d4194b326a9e3614465",
+      "commit": "b8903e6c674af1d2c79081ca2e3b730ec6d59d95",
       "usage": "SDK distribution/tooling reference; compiled ABI is unified with QualiaDB's local vibescript-abi"
     }
   ]
