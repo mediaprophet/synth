@@ -251,8 +251,8 @@ pub(super) fn produce(mcp: &StandaloneSynthMcp, args: Value) -> Result<Value, To
     let html_bytes = html.as_ref().map(|_| crate::present::render_session_html(&session)).transpose()
         .map_err(|e| ToolError::new("present_render_failed", e))?;
     if let Some(path) = &hmc {
-        qualia_core_db::poet_host::invoke::studio_store::checkpoint::save_bundle(path, candidate.bundle(),
-            qualia_core_db::poet_host::invoke::studio_store::checkpoint::ExpectedFile::Absent, limits.package_bytes)
+        qualia_poet_host::invoke::studio_store::checkpoint::save_bundle(path, candidate.bundle(),
+            qualia_poet_host::invoke::studio_store::checkpoint::ExpectedFile::Absent, limits.package_bytes)
             .map_err(|e| ToolError::new("hmc_save_failed", e))?;
     }
     if let (Some(path), Some(content)) = (&html, html_bytes) {

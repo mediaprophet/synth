@@ -1,5 +1,5 @@
 use super::*;
-use qualia_core_db::poet_host::{
+use qualia_poet_host::{
     invoke::studio_store::checkpoint as io,
     native_authority::{PackageWriteIntent, PackageWriteReceipt},
 };

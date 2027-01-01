@@ -3,7 +3,7 @@ use crate::production::ProductionSession;
 use qualia_cooperative_core::authoring::{
     authorize, AuthoringAction, AuthoringRequest, DocumentRevision,
 };
-use qualia_core_db::poet_host::native_authority::{
+use qualia_poet_host::native_authority::{
     DocumentTransaction, NativeAuthority, SessionHandle,
 };
 use std::sync::{

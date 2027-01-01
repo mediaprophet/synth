@@ -25,6 +25,7 @@ webizen-render = { workspace = true, optional = true }
 vibe = { workspace = true }
 vibescript-abi = { workspace = true }
 qualia-cooperative-core = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "f4aab861c8a7ca0a53e058472e50185cb93a0196" }
+qualia-poet-host = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "f4aab861c8a7ca0a53e058472e50185cb93a0196", default-features = false, features = ["vibe-host-full"] }
 qualia-mcp = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "f4aab861c8a7ca0a53e058472e50185cb93a0196", default-features = false, features = ["authoring", "engine-tools"] }
 serde = { workspace = true }
 serde_json = { workspace = true }

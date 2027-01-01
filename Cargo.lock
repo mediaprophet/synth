@@ -9779,6 +9779,7 @@ dependencies = [
  "qualia-cooperative-core",
  "qualia-core-db",
  "qualia-mcp",
+ "qualia-poet-host",
  "rustls",
  "serde",
  "serde_json",

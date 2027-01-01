@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
 
-use qualia_core_db::poet_host::invoke::studio_store::checkpoint::{self as io, ExpectedFile};
+use qualia_poet_host::invoke::studio_store::checkpoint::{self as io, ExpectedFile};
 use std::{path::PathBuf, sync::atomic::AtomicBool};
 use crate::production::{ProducerRegistry, ProductionLimits};
 
