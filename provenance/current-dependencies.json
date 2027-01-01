@@ -1,6 +1,6 @@
 {
-  "qualification": "Webizen AI Synth v0.0.41.36 unified 0.0.41.8 stack pins (1,300 morphisms / 84 categories / 3,900 NQuin48 triples, Neuro-Symbolic Shader Synthesis NS-WP1..NS-WP6, etalon-wgsl-forge uniformity & arena-IR autodiff, O(VertexFormats) visibility-buffer cohorts, Wave 3 SCC crate extractions / qualia-poet-host, FOLLOWUP-SYNTH Track 3 aura/unit guards, QualiaDB v2.5, Multi-Host .p64 v5.0, QECP-87 signing)",
-  "release_version": "0.0.41.36",
+  "qualification": "Webizen AI Synth v0.0.41.37 unified 0.0.41.8 stack pins (1,300 morphisms / 84 categories / 3,900 NQuin48 triples, Neuro-Symbolic Shader Synthesis NS-WP1..NS-WP6, etalon-wgsl-forge uniformity & arena-IR autodiff, O(VertexFormats) visibility-buffer cohorts, Wave 3 SCC crate extractions / qualia-poet-host, FOLLOWUP-SYNTH Track 3 aura/unit guards, QualiaDB v2.5, Multi-Host .p64 v5.0, QECP-87 signing)",
+  "release_version": "0.0.41.37",
   "repositories": [
     {
       "name": "anvil",
@@ -17,19 +17,19 @@
     {
       "name": "qualiaDB",
       "url": "https://github.com/mediaprophet/qualiaDB.git",
-      "commit": "f4aab861c8a7ca0a53e058472e50185cb93a0196",
+      "commit": "805bfeb14e6596d285f5510aae7f7ec80a9d0bd9",
       "usage": "VibeScript runtime, Holographic 10D v2, QualiaDB v2.5 (24-round Poseidon-M31 RLN-ZK, non-custodial Sanctuary Issuer, Bio-PoUW guilds, CashVM 70/20/10, dual-2027 HDCW), Multi-Host .p64 v5.0 runtime/remuneration/scorer/trunks, O(delta) SlotResidencyStore, Unicode creator IRIs, QECP-87 signing, and internal SPARQL"
     },
     {
       "name": "hypermedia-production",
       "url": "https://github.com/mediaprophet/hypermedia-production.git",
-      "commit": "dfd4930450a0125df564946d5062ff656a2db394",
+      "commit": "249981295e3d4a767fc6c7dac473e22a2a12e3c2",
       "usage": "1,300 categorical ontology morphisms across 84 categories (3,900 NQuin48 triples), UTF-8/UTF-16 TIFF/BigTIFF/COG/JPEG2000 codecs (locus-geospatial-codecs), asset_upgrader, svt_dag_cook, hero_materials, hmc_chronicle_packager, and cotter_watercourse"
     },
     {
       "name": "Aether",
       "url": "https://github.com/mediaprophet/Aether.git",
-      "commit": "733c0f4ef730ffb5863bd66c35e820ca0d353483",
+      "commit": "8c5f9d43b52eac4e8e93dbf1623155399185261b",
       "usage": "Native GPU/CPU operator UI, WP-5 scrollable/editable native inputs, and WP-SOTA-18/21 hospitality_lens / RSX badge / HardingFlashGuard components"
     },
     {

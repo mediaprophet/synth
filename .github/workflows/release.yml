@@ -54,7 +54,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/qualiaDB
-          ref: f4aab861c8a7ca0a53e058472e50185cb93a0196
+          ref: 805bfeb14e6596d285f5510aae7f7ec80a9d0bd9
           path: qualiaDB
 
       - uses: actions/checkout@v5
@@ -66,13 +66,13 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/hypermedia-production
-          ref: dfd4930450a0125df564946d5062ff656a2db394
+          ref: 249981295e3d4a767fc6c7dac473e22a2a12e3c2
           path: hypermedia-production
 
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/Aether
-          ref: 733c0f4ef730ffb5863bd66c35e820ca0d353483
+          ref: 8c5f9d43b52eac4e8e93dbf1623155399185261b
           path: Aether
 
       - uses: actions/checkout@v5
@@ -211,7 +211,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/qualiaDB
-          ref: f4aab861c8a7ca0a53e058472e50185cb93a0196
+          ref: 805bfeb14e6596d285f5510aae7f7ec80a9d0bd9
           path: qualiaDB
 
       - uses: actions/checkout@v5
@@ -223,7 +223,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/hypermedia-production
-          ref: dfd4930450a0125df564946d5062ff656a2db394
+          ref: 249981295e3d4a767fc6c7dac473e22a2a12e3c2
           path: hypermedia-production
 
       - uses: actions/checkout@v5
@@ -235,7 +235,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/Aether
-          ref: 733c0f4ef730ffb5863bd66c35e820ca0d353483
+          ref: 8c5f9d43b52eac4e8e93dbf1623155399185261b
           path: Aether
 
       - uses: actions/checkout@v5
