@@ -1,6 +1,6 @@
 {
-  "qualification": "Webizen AI Synth v0.0.41.37 unified 0.0.41.8 stack pins (1,300 morphisms / 84 categories / 3,900 NQuin48 triples, Neuro-Symbolic Shader Synthesis NS-WP1..NS-WP6, etalon-wgsl-forge uniformity & arena-IR autodiff, O(VertexFormats) visibility-buffer cohorts, Wave 3 SCC crate extractions / qualia-poet-host, FOLLOWUP-SYNTH Track 3 aura/unit guards, QualiaDB v2.5, Multi-Host .p64 v5.0, QECP-87 signing)",
-  "release_version": "0.0.41.37",
+  "qualification": "Webizen AI Synth v0.0.41.38 unified 0.0.41.8 stack pins (1,300 morphisms / 84 categories / 3,900 NQuin48 triples, Neuro-Symbolic Shader Synthesis NS-WP1..NS-WP6, etalon-wgsl-forge uniformity & arena-IR autodiff, O(VertexFormats) visibility-buffer cohorts, Wave 3 SCC crate extractions / qualia-poet-host, FOLLOWUP-SYNTH Track 3 aura/unit guards, QualiaDB v2.5, Multi-Host .p64 v5.0, QECP-87 signing)",
+  "release_version": "0.0.41.38",
   "repositories": [
     {
       "name": "anvil",
@@ -23,7 +23,7 @@
     {
       "name": "hypermedia-production",
       "url": "https://github.com/mediaprophet/hypermedia-production.git",
-      "commit": "249981295e3d4a767fc6c7dac473e22a2a12e3c2",
+      "commit": "6d888253d823dc40adce82ebbd370547f637cef2",
       "usage": "1,300 categorical ontology morphisms across 84 categories (3,900 NQuin48 triples), UTF-8/UTF-16 TIFF/BigTIFF/COG/JPEG2000 codecs (locus-geospatial-codecs), asset_upgrader, svt_dag_cook, hero_materials, hmc_chronicle_packager, and cotter_watercourse"
     },
     {

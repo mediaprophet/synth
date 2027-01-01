@@ -432,3 +432,57 @@ fn parse_subject_domain_accepts_both_domains_and_rejects_unknown() {
     .is_err());
 }
 
+#[test]
+fn stale_ontological_index_classifies_as_needs_upgrade_while_corrupt_hmc_is_parse_error() {
+    let dir = UpgradeTempDir::new("stale-ontological-index");
+    let repo = dir.path().join("repo");
+    fs::create_dir_all(repo.join("dist")).unwrap();
+
+    let payload = b"KTX2-svt-stub-bytes-for-stale-index-test".to_vec();
+    let mut writer = BundleWriter::new().with_page_align_4096(true);
+    writer
+        .add_file("textures/svt/aabbccdd.ktx2", "image/ktx2", payload.clone(), None)
+        .unwrap();
+    let planned = writer.planned_entries().unwrap();
+    let chunk = &planned[0];
+    let mut idx = OntologicalIndex::new(
+        "did:q42:test:stale-index",
+        CommonsMaturityTier::M0AgentSeededProvisionalSketch,
+    );
+    idx.entities.push(OntologicalEntityRecord {
+        uri: "urn:qualia:entity:stale-test".into(),
+        kind: "STEM-E".into(),
+        scale_min_m: 1.0,
+        scale_max_m: 10.0,
+        cohort_ids: Vec::new(),
+    });
+    idx.tier_chunk_table.push(TierChunkEntry {
+        uri: "urn:qualia:entity:stale-test".into(),
+        tier: 0,
+        entry_key: chunk.key.clone(),
+        byte_offset: chunk.offset.saturating_add(4096),
+        byte_length: chunk.length.saturating_add(64),
+        sha256_hex: sha256_hex(&payload),
+    });
+    let stale_cbor = idx.encode_to_cbor().unwrap();
+    writer
+        .add_file(
+            qualia_core_db::bundle::ONTOLOGICAL_INDEX_ENTRY_KEY,
+            "ontological_index",
+            stale_cbor,
+            None,
+        )
+        .unwrap();
+    fs::write(repo.join("dist/stale.hmc"), writer.build().unwrap()).unwrap();
+    fs::write(repo.join("dist/corrupt.hmc"), b"NOT_A_VALID_QBDL_OR_ZIP_BUNDLE").unwrap();
+
+    let discovered =
+        discover_and_classify_repo(&repo, &[], DEFAULT_ONTOLOGICAL_INDEX_MAX_BYTES).unwrap();
+    let stale = discovered.iter().find(|d| d.rel_path == "dist/stale.hmc").unwrap();
+    assert_eq!(stale.state, AssetAuditState::NeedsUpgrade);
+    assert!(stale.reasons.iter().any(|r| r.starts_with("stale_ontological_index:")));
+
+    let corrupt = discovered.iter().find(|d| d.rel_path == "dist/corrupt.hmc").unwrap();
+    assert_eq!(corrupt.state, AssetAuditState::ParseError);
+}
+

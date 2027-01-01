@@ -44,6 +44,35 @@ pub(super) fn inspect_asset_state(
     }
 }
 
+fn has_swapped_mat5_flags(mslice: &[u8]) -> bool {
+    if mslice.len() < 24 || &mslice[..4] != b"MAT5" {
+        return false;
+    }
+    let version = u32::from_le_bytes([mslice[4], mslice[5], mslice[6], mslice[7]]);
+    let mat_count = u32::from_le_bytes([mslice[8], mslice[9], mslice[10], mslice[11]]) as usize;
+    let record_bytes =
+        u32::from_le_bytes([mslice[16], mslice[17], mslice[18], mslice[19]]) as usize;
+    if version != 5 || mat_count == 0 || record_bytes != 576 {
+        return false;
+    }
+    let Some(required) = 24usize.checked_add(mat_count.saturating_mul(record_bytes)) else {
+        return false;
+    };
+    if mslice.len() < required {
+        return false;
+    }
+    (0..mat_count).any(|i| {
+        let base = 24 + i * record_bytes;
+        let (b8, b9, b10, b11) = (
+            mslice[base + 8],
+            mslice[base + 9],
+            mslice[base + 10],
+            mslice[base + 11],
+        );
+        (2..=0x7F).contains(&b8) && b9 == 0 && b10 <= 1 && b11 <= 2
+    })
+}
+
 /// Structural `.10d` validator aligned with `asset_upgrader::upgrade_10d_bytes` (`HOLO` `0x0306`,
 /// `PROC`, `PRV1`, `MAT5`, `TXVR` `0x0412` when textured, and sibling donor flora LOD texture checks).
 fn inspect_10d_state_with_context(
@@ -85,7 +114,7 @@ fn inspect_10d_state_with_context(
         match SectionType::from_u8(desc.section_type) {
             Some(SectionType::Materials) => {
                 has_materials = true;
-                mat_is_mat5 = sec.starts_with(&MAGIC_MAT5);
+                mat_is_mat5 = sec.starts_with(&MAGIC_MAT5) && !has_swapped_mat5_flags(sec);
             }
             Some(SectionType::ProceduralSynthesis) => has_proc = true,
             Some(SectionType::ProvenanceSidecar) => has_prov = true,
@@ -203,7 +232,7 @@ fn inspect_hmc_state(
     match verify_hmc_ontological_index_file_if_present(abs_path, max_index_bytes) {
         Ok(Some(_)) if has_index_key => {}
         Ok(_) => missing.push("missing_manifest_ontological_index".into()),
-        Err(e) => return (AssetAuditState::ParseError, vec![format!("ontological_index_error: {e}")]),
+        Err(e) => missing.push(format!("stale_ontological_index: {e}")),
     }
 
     let (org_hint, repo_slug) = infer_repo_org_and_slug(root, Some(rel_path));
