@@ -353,13 +353,20 @@ fn inspect_hmc_state(
     }
 
     let mut has_uncooked_png = false;
+    let mut has_superseded_png = false;
     for entry in bundle.entries() {
         if let Some(sub_bytes) = bundle.get(&entry.key) {
             let sha: [u8; 32] = Sha256::digest(sub_bytes).into();
             if is_cookable_raster_entry(&entry.key, &entry.kind, &sha, &referenced_mat_digests) {
                 let sha_hex = sha256_hex(sub_bytes);
                 let expected_ktx_key = cooked_ktx2_hmc_key(&sha_hex);
-                if bundle.entry(&expected_ktx_key).is_none() && !logical_ktx2_ids.contains(&sha_hex) {
+                let has_ktx2 = bundle.entry(&expected_ktx_key).is_some()
+                    || bundle.entry(&format!("textures/ktx2/{sha_hex}/zstd.ktx2")).is_some()
+                    || bundle.entry(&format!("textures/ktx2/{sha_hex}/rgba8.ktx2")).is_some()
+                    || logical_ktx2_ids.contains(&sha_hex);
+                if has_ktx2 {
+                    has_superseded_png = true;
+                } else {
                     has_uncooked_png = true;
                     break;
                 }
@@ -370,6 +377,7 @@ fn inspect_hmc_state(
     if missing_unkeyed_tex { missing.push("legacy_unkeyed_ktx2_texture".into()); }
     if missing_ktx2_prefixes { missing.push("missing_ktx2_toc_mip_prefixes".into()); }
     if has_uncooked_png { missing.push("uncooked_png_texture_missing_ktx2_pyramid".into()); }
+    if has_superseded_png { missing.push("superseded_duplicate_png_raster".into()); }
     if missing_emf_envelope { missing.push("missing_emf_toc_inline_envelope".into()); }
     if invalid_embedded_m64 { missing.push("invalid_embedded_domain_m64".into()); }
     if legacy_embedded_10d { missing.push("legacy_embedded_10d".into()); }
