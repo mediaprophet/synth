@@ -1,0 +1,172 @@
+{
+  "schema": "synth.gamification.arena/v1",
+  "arena_id": "arena.earth_flat_and_grades.v1",
+  "aliases": [
+    "arena.b1_flat_and_grade10.v1",
+    "arena.b2_vehicle_proving_ground.v1",
+    "arena.b3_fauna_locomotion_pad.v1"
+  ],
+  "version": "1.0.0",
+  "fixture_status": "CANONICAL_ARENA_DEFINITION",
+  "license": "CC-BY-NC-ND-4.0",
+  "author": "Timothy Charles Holborn",
+  "copyright": "Copyright (c) 2027 Timothy Charles Holborn (https://www.linkedin.com/in/ubiquitous/ | timothy.holborn@gmail.com)",
+  "rights_basis": "UDHR Article 27(2) / ICESCR Article 15(1)(c) — moral and material interests of the author; aligned with finite-recoupment Permissive Commons commercial licensing",
+  "title": "Earth Standard Gravity Flat Pad, 10% & 15% Grade Ramps, and Barrier Block",
+  "multiscale_layers": [
+    "L0Continuum",
+    "L1RigidArticulated",
+    "L2SoftBodyFluid",
+    "L3MolecularChemical",
+    "L4CellularBiological",
+    "L5EcologicalGeomorphic",
+    "L6QuantumPhysics"
+  ],
+  "physics": {
+    "gravity_regime": "EarthStandardG",
+    "surface_gravity_mm_per_s2": 9807,
+    "surface_pressure_pa": 101325,
+    "vacuum": false,
+    "atmosphere_composition_bps": {
+      "N2": 7808,
+      "O2": 2095,
+      "Ar": 93,
+      "CO2": 4
+    },
+    "airborne_acoustics_allowed": true,
+    "speed_of_sound_mm_per_s": 343000,
+    "rayleigh_mie_scattering_enabled": true,
+    "hard_vacuum_shadows_required": false,
+    "earthshine_enabled": false,
+    "orbital_energy_drift_bps_max": 100,
+    "fixed_timestep_us": 16667,
+    "determinism_seed_hex": "517c000000010000ea77980700000001"
+  },
+  "grounding_policy": {
+    "b1_ground_gap_enforced": true,
+    "b1_ground_gap_waiver_reason": null,
+    "max_subsurface_penetration_mm": 5,
+    "max_ground_gap_mm": 10,
+    "legacy_bronze_max_ground_gap_mm": 25,
+    "settle_duration_ms": 2000,
+    "max_final_tilt_drift_mrad": 87,
+    "max_final_linear_speed_mm_per_s": 5
+  },
+  "lighting_and_emf": {
+    "default_illuminant": "DaylightD65",
+    "default_illuminant_cct_k": 6504,
+    "secondary_illuminants": [
+      "Tungsten_2700K",
+      "WhiteLED_4000K",
+      "NarrowBandSodium_589nm"
+    ],
+    "default_observer_standpoint": "HumanPhotopicD65",
+    "default_epistemic_class": "VIS_ONLY",
+    "min_illuminant_sweep_count": 3
+  },
+  "bounds_mm": {
+    "min_x_mm": -60000,
+    "max_x_mm": 60000,
+    "min_y_mm": -5000,
+    "max_y_mm": 25000,
+    "min_z_mm": -60000,
+    "max_z_mm": 60000
+  },
+  "terrain_zones": [
+    {
+      "zone_id": "zone_flat_ground",
+      "kind": "flat_plane",
+      "origin_mm": { "x": 0, "y": 0, "z": 0 },
+      "size_mm": { "x": 100000, "y": 0, "z": 100000 },
+      "elevation_start_mm": 0,
+      "elevation_end_mm": 0,
+      "grade_bps": 0,
+      "slope_mrad": 0,
+      "static_friction_bps": 8500,
+      "dynamic_friction_bps": 7000,
+      "held_out_counterfactual": false
+    },
+    {
+      "zone_id": "zone_ramp_grade_10pct",
+      "kind": "inclined_ramp",
+      "origin_mm": { "x": -10000, "y": 0, "z": -18000 },
+      "run_mm": 20000,
+      "rise_mm": 2000,
+      "width_mm": 10000,
+      "grade_pct": 10,
+      "grade_bps": 1000,
+      "slope_mrad": 100,
+      "static_friction_bps": 8500,
+      "dynamic_friction_bps": 7000,
+      "held_out_counterfactual": false
+    },
+    {
+      "zone_id": "zone_ramp_grade_15pct",
+      "kind": "inclined_ramp",
+      "origin_mm": { "x": -10000, "y": 0, "z": 18000 },
+      "run_mm": 20000,
+      "rise_mm": 3000,
+      "width_mm": 10000,
+      "grade_pct": 15,
+      "grade_bps": 1500,
+      "slope_mrad": 149,
+      "static_friction_bps": 8000,
+      "dynamic_friction_bps": 6500,
+      "wet_stress_friction_bps": 4200,
+      "held_out_counterfactual": false
+    },
+    {
+      "zone_id": "zone_speed_bump_100mm",
+      "kind": "convex_bump",
+      "origin_mm": { "x": 8000, "y": 0, "z": 0 },
+      "length_mm": 600,
+      "height_mm": 100,
+      "width_mm": 8000,
+      "held_out_counterfactual": false
+    },
+    {
+      "zone_id": "zone_fauna_undulation_pad",
+      "kind": "undulating_pad",
+      "origin_mm": { "x": -25000, "y": 0, "z": 0 },
+      "size_mm": { "x": 30000, "y": 0, "z": 30000 },
+      "max_amplitude_mm": 150,
+      "wavelength_mm": 6000,
+      "static_friction_bps": 8200,
+      "dynamic_friction_bps": 6800,
+      "held_out_counterfactual": false
+    },
+    {
+      "zone_id": "zone_counterfactual_barrier_block",
+      "kind": "rigid_barrier_block",
+      "origin_mm": { "x": 18000, "y": 0, "z": 0 },
+      "size_mm": { "x": 1200, "y": 2000, "z": 6000 },
+      "rigid_immovable": true,
+      "mass_kg": 0,
+      "static_friction_bps": 9000,
+      "dynamic_friction_bps": 7500,
+      "held_out_counterfactual": true
+    }
+  ],
+  "proving_ground": {
+    "track_length_mm": 50000,
+    "min_vehicle_drive_distance_mm": 5000,
+    "min_vehicle_turn_yaw_mrad": 349,
+    "zero_input_drift_max_mm": 5,
+    "barrier_penetration_max_mm": 5,
+    "unbraked_grade_15pct_rollback_expected": true,
+    "collider_visual_iou_min_bps": 9500
+  },
+  "gravity_drop_probe": {
+    "release_height_mm": 5000,
+    "expected_gravity_mm_per_s2": 9807,
+    "tolerance_bps": 500,
+    "expected_free_fall_ms": 1010
+  },
+  "applicable_behavior_packs": [
+    "B1_SpatialGrounding",
+    "B2_VehicleDynamics",
+    "B2_ArticulatedMechanism",
+    "B3_FaunaLocomotion",
+    "B6_CustomInteraction"
+  ]
+}

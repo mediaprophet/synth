@@ -1,0 +1,125 @@
+{
+  "schema": "synth.gamification.arena-manifest/v1",
+  "version": "1.0.0",
+  "fixture_status": "CANONICAL_ARENA_MANIFEST",
+  "license": "CC-BY-NC-ND-4.0",
+  "author": "Timothy Charles Holborn",
+  "copyright": "Copyright (c) 2027 Timothy Charles Holborn (https://www.linkedin.com/in/ubiquitous/ | timothy.holborn@gmail.com)",
+  "rights_basis": "UDHR Article 27(2) / ICESCR Article 15(1)(c) — moral and material interests of the author; aligned with finite-recoupment Permissive Commons commercial licensing",
+  "hash_algorithm": "SHA-256",
+  "arena_count": 5,
+  "arenas": [
+    {
+      "arena_id": "arena.earth_flat_and_grades.v1",
+      "aliases": [
+        "arena.b1_flat_and_grade10.v1",
+        "arena.b2_vehicle_proving_ground.v1",
+        "arena.b3_fauna_locomotion_pad.v1"
+      ],
+      "file": "arena_flat_earth_9807.json",
+      "file_bytes": 5303,
+      "sha256": "e39c36a5642c99776fee6f540a1a6fb7cbc6db01b4d2b18a0e302997cd732b39",
+      "gravity_regime": "EarthStandardG",
+      "surface_gravity_mm_per_s2": 9807,
+      "surface_pressure_pa": 101325,
+      "vacuum": false,
+      "b1_ground_gap_enforced": true,
+      "airborne_acoustics_allowed": true,
+      "default_illuminant": "DaylightD65",
+      "applicable_behavior_packs": [
+        "B1_SpatialGrounding",
+        "B2_VehicleDynamics",
+        "B2_ArticulatedMechanism",
+        "B3_FaunaLocomotion",
+        "B6_CustomInteraction"
+      ]
+    },
+    {
+      "arena_id": "arena.enterable_room_and_camera.v1",
+      "aliases": [
+        "arena.b4_human_capsule_standard.v1",
+        "arena.b5_camera_stress_courtyard.v1"
+      ],
+      "file": "arena_enterable_room.json",
+      "file_bytes": 6736,
+      "sha256": "201d95aedf66455ae041fba790ed7d8e5f7b91fea24b7b055f35caffc19f239e",
+      "gravity_regime": "EarthStandardG",
+      "surface_gravity_mm_per_s2": 9807,
+      "surface_pressure_pa": 101325,
+      "vacuum": false,
+      "b1_ground_gap_enforced": true,
+      "airborne_acoustics_allowed": true,
+      "default_illuminant": "DaylightD65",
+      "applicable_behavior_packs": [
+        "B1_SpatialGrounding",
+        "B4_ArchitecturalEnterability",
+        "B5_CameraStability"
+      ]
+    },
+    {
+      "arena_id": "arena.lunar_vacuum_1620.v1",
+      "aliases": [
+        "arena.b15_lunar_mare_vacuum.v1"
+      ],
+      "file": "arena_lunar_vacuum_1620.json",
+      "file_bytes": 4629,
+      "sha256": "05cca0aa79c5646abcf3ed9caf1ac166289857dbe6c4efe17caebf6310f2e86d",
+      "gravity_regime": "LunarLowG",
+      "surface_gravity_mm_per_s2": 1620,
+      "surface_pressure_pa": 0,
+      "vacuum": true,
+      "b1_ground_gap_enforced": true,
+      "airborne_acoustics_allowed": false,
+      "default_illuminant": "SolarAM0_5778K",
+      "applicable_behavior_packs": [
+        "B1_SpatialGrounding",
+        "B2_VehicleDynamics",
+        "B3_FaunaLocomotion",
+        "B15_SpaceOrbitalGravityPhysics"
+      ]
+    },
+    {
+      "arena_id": "arena.martian_thin_atmo_3721.v1",
+      "aliases": [
+        "arena.b15_mars_co2_dust.v1"
+      ],
+      "file": "arena_martian_thin_atmo_3721.json",
+      "file_bytes": 4475,
+      "sha256": "854bf89aa09418bcada5a3c5ab163ddc3a0f5fba247ecd8443c464783468c73f",
+      "gravity_regime": "MartianLowG",
+      "surface_gravity_mm_per_s2": 3721,
+      "surface_pressure_pa": 610,
+      "vacuum": false,
+      "b1_ground_gap_enforced": true,
+      "airborne_acoustics_allowed": true,
+      "default_illuminant": "SolarAM0_5778K_Mars152AU",
+      "applicable_behavior_packs": [
+        "B1_SpatialGrounding",
+        "B2_VehicleDynamics",
+        "B11_EnvironmentTransitionAndAudioSync",
+        "B15_SpaceOrbitalGravityPhysics"
+      ]
+    },
+    {
+      "arena_id": "arena.zero_g_orbital.v1",
+      "aliases": [
+        "arena.b15_zero_g_leo_docking.v1"
+      ],
+      "file": "arena_zero_g_orbital.json",
+      "file_bytes": 3685,
+      "sha256": "7ed1c05bb37bf264b36227f93705b2fe6c13b3f263c0b1ece868846e0c6c0fa2",
+      "gravity_regime": "ZeroG_Microgravity",
+      "surface_gravity_mm_per_s2": 0,
+      "surface_pressure_pa": 0,
+      "vacuum": true,
+      "b1_ground_gap_enforced": false,
+      "airborne_acoustics_allowed": false,
+      "default_illuminant": "SolarAM0_5778K",
+      "applicable_behavior_packs": [
+        "B1_SpatialGrounding",
+        "B5_CameraStability",
+        "B15_SpaceOrbitalGravityPhysics"
+      ]
+    }
+  ]
+}

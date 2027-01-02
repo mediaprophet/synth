@@ -1,0 +1,723 @@
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix oa:      <http://www.w3.org/ns/oa#> .
+@prefix qdb:     <https://ns.webcivics.net/qualiadb#> .
+@prefix qprod:   <https://ns.civics.au/qualiadb/production#> .
+@prefix etalon:  <https://ns.webcivics.net/etalon#> .
+@prefix values:  <https://ns.webcivics.net/values/> .
+@prefix oc:      <https://ns.webcivics.net/ontological-currency/> .
+@prefix synthg:  <https://ns.webcivics.net/synth/gamification#> .
+
+# ===========================================================================
+# synth-gamification.n3 (v2.9) — RDFS Vocabulary
+#
+# Copyright (c) 2027 Timothy Charles Holborn
+# https://www.linkedin.com/in/ubiquitous/ | timothy.holborn@gmail.com
+# License: CC BY-NC-ND 4.0 (aligned with finite-recoupment Permissive Commons;
+# UDHR Article 27(2) / ICESCR Article 15(1)(c)).
+#
+# Lightweight RDFS vocabulary for QualiaDB 42 MiB Prolog Sentinel .q42 volumes.
+# Integrates with values: (agent-accountability.n3), oc: (ontological-currencies.n3),
+# and qprod: (9-stage production pipeline). All numeric scores, ratios, and
+# thresholds use exact integer / SI scaling (bps, MilliHz, Um, Us, MilliLsb).
+# ===========================================================================
+
+synthg: a rdfs:Resource ;
+    dcterms:title "Synth Gamification, Production Lifecycle Benchmarks & Provenance League Vocabulary (v2.8)" ;
+    dcterms:creator "Timothy Charles Holborn" ;
+    dcterms:created "2027-01-02"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by-nc-nd/4.0/> ;
+    rdfs:comment "RDFS vocabulary for Mission/Scene/Asset/QuestChain objective points across qprod STAGE-1..STAGE-9, ResearchDossier, ArtBible, CreativeIntentProfile, VisualTriageProfile, 9 custom award archetypes, human craft discipline tracks, cooperative relay handoffs, AI accountability slashing, and Provenance League." .
+
+# --- 1. Unit-Firewalled Points Token Class ---
+
+synthg:ProductionPointUnit a rdfs:Class ;
+    rdfs:subClassOf oc:OntologicalCurrencyInstrument ;
+    rdfs:label "Production Point Unit" ;
+    rdfs:comment "Non-monetary integer verification/progress point unit. Mutually disjoint from oc:FiduciarySettlementUnit, oc:FiniteRecoveryShare, and personal debt unless bound by a separate ratified agreement digest." .
+
+# --- 2. Mission / QuestChain / Scene / Asset / Objective Hierarchy ---
+
+synthg:Mission a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Production Mission" .
+synthg:StudioExpedition a rdfs:Class ; rdfs:subClassOf synthg:Mission ; rdfs:label "Cooperative Studio Expedition" .
+synthg:QuestChain a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Mission Chapter / Quest Chain" .
+synthg:ReleaseMilestone a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Release Milestone" .
+synthg:Scene a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Production Scene" .
+synthg:Asset a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Production Asset" .
+synthg:AssetFamily a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Multi-Variant Asset Family" .
+synthg:AssetVariant a rdfs:Class ; rdfs:subClassOf synthg:Asset ; rdfs:label "Asset Family Variant" .
+synthg:LookDevFork a rdfs:Class ; rdfs:subClassOf synthg:Asset ; rdfs:label "Non-Destructive Look-Dev Fork" .
+synthg:CreativeDecisionRecord a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Creative Decision Record (CDR)" .
+synthg:SharedKitLibrary a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Shared Asset Kit Library" .
+synthg:LocalizationPack a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Multilingual / Cultural Localization Pack" .
+synthg:MakingOfRetrospective a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Making-Of Director Retrospective" .
+synthg:ScopeEpoch a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Mission Scope Epoch" .
+synthg:ReuseCreditEvent a rdfs:Class ; rdfs:subClassOf qdb:NQuinRecord ; rdfs:label "Cross-Mission Reuse Credit Event" .
+synthg:StarterWalkthrough a rdfs:Class ; rdfs:subClassOf synthg:Mission ; rdfs:label "Chapter 0 First Spark Starter Mission" .
+synthg:CreativeBriefPacket a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Standardized Stage Handoff Brief Packet" .
+synthg:PeerReviewPool a rdfs:Class ; rdfs:subClassOf prov:Organization ; rdfs:label "Reciprocal Cross-Studio Peer Review Pool" .
+synthg:PeerExchangeAttestation a rdfs:Class ; rdfs:subClassOf synthg:HumanAttestation ; rdfs:label "Peer-Review Exchange Attestation" .
+synthg:PeerSpecHandoff a rdfs:Class ; rdfs:subClassOf synthg:StageHandoff ; rdfs:label "Solo Peer-Review Spec Handoff" .
+synthg:CraftPortfolioBundle a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Selective-Disclosure Craft Portfolio Bundle" .
+synthg:ProductionObjective a rdfs:Class ; rdfs:subClassOf values:Task ; rdfs:label "Production Objective" .
+synthg:BountyContract a rdfs:Class ; rdfs:subClassOf synthg:ProductionObjective ; rdfs:label "Bounty Contract" .
+synthg:AttemptSeries a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Cumulative Attempt Series" .
+synthg:VerifiedNegativeFinding a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Verified Negative Research/Engineering Finding" .
+synthg:ResearchDossier a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Stage-1 Research Dossier" .
+synthg:ArtBible a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Mission/Scene Art Bible" .
+synthg:TargetArtworkPack a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Target Artwork and Look-Dev Pack" .
+synthg:CreativeIntentProfile a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Creative Intent Regime Profile" .
+synthg:VisualTriageProfile a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Context-Specific Visual Triage Profile" .
+synthg:OptimisationProfile a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Optimisation Budget Profile" .
+synthg:ReviewPass a rdfs:Class ; rdfs:subClassOf prov:Activity ; rdfs:label "Art-Direction Dailies Review Pass" .
+
+# --- 3. Human Craft Progression & Cooperative Crews ---
+
+synthg:CraftDisciplineTrack a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Human Craft Discipline Track" .
+synthg:HumanCraftProfile a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Non-Competitive Human Craft Portfolio" .
+synthg:DisciplineMasteryStanding a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Zero-Decay Discipline Mastery Standing" .
+synthg:StudioCrew a rdfs:Class ; rdfs:subClassOf prov:Organization ; rdfs:label "Cooperative Studio Crew" .
+synthg:StageHandoff a rdfs:Class ; rdfs:subClassOf prov:Activity ; rdfs:label "Clean-Baton Stage Handoff" .
+synthg:RoleAttribution a rdfs:Class ; rdfs:subClassOf prov:Attribution ; rdfs:label "Human/AI Role Attribution" .
+
+# --- 4. Agents, Attempts, Scoped Proof Bundles & Benchmarks ---
+
+synthg:ModelProcessAgent a rdfs:Class ; rdfs:subClassOf values:ArtificialAgent ; rdfs:label "Model or Process Agent" .
+synthg:SubmissionAttempt a rdfs:Class ; rdfs:subClassOf prov:Activity ; rdfs:label "Submission Attempt" .
+synthg:AdversarialChallenge a rdfs:Class ; rdfs:subClassOf prov:Activity ; rdfs:label "Adversarial Breaker Challenge" .
+synthg:HumanAttestation a rdfs:Class ; rdfs:subClassOf prov:Activity ; rdfs:label "Natural-Person Steward Attestation" .
+synthg:EscrowLedgerRecord a rdfs:Class ; rdfs:subClassOf qdb:NQuinRecord ; rdfs:label "Escrow Ledger Record" .
+synthg:ProvenanceLeagueStanding a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Provenance League Standing" .
+synthg:BenchmarkEnvironmentFingerprint a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Benchmark Environment Fingerprint" .
+synthg:BenchmarkSuiteRun a rdfs:Class ; rdfs:subClassOf prov:Activity ; rdfs:label "Benchmark Suite Run" .
+synthg:GoldenBenchmarkGate a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "3-Piece Golden Visual Benchmark Gate" .
+
+# Scoped DeterministicProofBundle subclasses (prevents cross-stage SHACL paralysis)
+synthg:DeterministicProofBundle a rdfs:Class ; rdfs:subClassOf values:Verification ; rdfs:label "Deterministic Proof Bundle" .
+synthg:ResearchEvidenceProofBundle a rdfs:Class ; rdfs:subClassOf synthg:DeterministicProofBundle ; rdfs:label "STAGE-1 Research Evidence Proof" .
+synthg:TargetArtProofBundle a rdfs:Class ; rdfs:subClassOf synthg:DeterministicProofBundle ; rdfs:label "STAGE-2 Target Artwork Proof" .
+synthg:ShaderCraftProofBundle a rdfs:Class ; rdfs:subClassOf synthg:DeterministicProofBundle ; rdfs:label "STAGE-4/5 Shader & Geometry Proof" .
+synthg:RuntimeCdpProofBundle a rdfs:Class ; rdfs:subClassOf synthg:DeterministicProofBundle ; rdfs:label "STAGE-6/8 Pure-CDP Runtime Proof" .
+synthg:ContainerSealProofBundle a rdfs:Class ; rdfs:subClassOf synthg:DeterministicProofBundle ; rdfs:label "STAGE-8/9 Container & Streaming Seal Proof" .
+synthg:TargetArtParityProofBundle a rdfs:Class ; rdfs:subClassOf synthg:DeterministicProofBundle ; rdfs:label "STAGE-6 Target-Art Parity Proof" .
+synthg:NeuroSymbolicTrackReceipt a rdfs:Class ; rdfs:subClassOf synthg:DeterministicProofBundle ; rdfs:label "Neuro-Symbolic 5-Track Receipt" .
+synthg:H6MasterReceipt a rdfs:Class ; rdfs:subClassOf synthg:DeterministicProofBundle ; rdfs:label "H6 Master Harding/EXR/QAC Receipt" .
+synthg:FourViewParityReceipt a rdfs:Class ; rdfs:subClassOf synthg:DeterministicProofBundle ; rdfs:label "4-View ML-DSA-65 Parity Receipt" .
+synthg:ImagingTriageReceipt a rdfs:Class ; rdfs:subClassOf synthg:DeterministicProofBundle ; rdfs:label "Diagnostic Imaging Triage Receipt" .
+synthg:DfmManufacturabilityReceipt a rdfs:Class ; rdfs:subClassOf synthg:DeterministicProofBundle ; rdfs:label "DFM Manufacturability Receipt" .
+synthg:InclusiveDesignProofBundle a rdfs:Class ; rdfs:subClassOf synthg:DeterministicProofBundle ; rdfs:label "Inclusive Design / CVD / Vestibular Proof" .
+synthg:ExhibitArchiveProofBundle a rdfs:Class ; rdfs:subClassOf synthg:DeterministicProofBundle ; rdfs:label "3-Part Open Master & Exhibit Archive Proof" .
+
+# --- 5. Nine Custom Award Archetypes & AwardPack ---
+
+synthg:AwardPack a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Reusable Award Pack" .
+synthg:CustomAwardDefinition a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Custom Award Definition" .
+synthg:ThresholdAward a rdfs:Class ; rdfs:subClassOf synthg:CustomAwardDefinition ; rdfs:label "Threshold / Mastery Award" .
+synthg:MilestoneAward a rdfs:Class ; rdfs:subClassOf synthg:CustomAwardDefinition ; rdfs:label "Milestone / Composite Objective Award" .
+synthg:StreakAward a rdfs:Class ; rdfs:subClassOf synthg:CustomAwardDefinition ; rdfs:label "Streak / Survival Consistency Award" .
+synthg:LeagueDistinctionAward a rdfs:Class ; rdfs:subClassOf synthg:CustomAwardDefinition ; rdfs:label "Comparative League Distinction Award" .
+synthg:StewardCommendationAward a rdfs:Class ; rdfs:subClassOf synthg:CustomAwardDefinition ; rdfs:label "Human-Curated Steward Commendation Award" .
+synthg:ProgressiveLadderAward a rdfs:Class ; rdfs:subClassOf synthg:CustomAwardDefinition ; rdfs:label "Progressive Ladder Award" .
+synthg:RestorationAward a rdfs:Class ; rdfs:subClassOf synthg:CustomAwardDefinition ; rdfs:label "Restoration / Technical-Debt Rescue Award" .
+synthg:StewardshipAward a rdfs:Class ; rdfs:subClassOf synthg:CustomAwardDefinition ; rdfs:label "Stewardship & Mentoring Award" .
+synthg:DiscoveryAward a rdfs:Class ; rdfs:subClassOf synthg:CustomAwardDefinition ; rdfs:label "Zero-FOMO Discovery Award" .
+
+synthg:AgentWarningMarker a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "AI Agent Warning or Quarantine Marker" .
+synthg:AwardGrant a rdfs:Class ; rdfs:subClassOf qdb:NQuinRecord ; rdfs:label "Award Grant Record" .
+synthg:AwardRevocation a rdfs:Class ; rdfs:subClassOf qdb:NQuinRecord ; rdfs:label "Award Revocation Record" .
+
+# --- 6. Ten-Class AI Slashing Taxonomy (ModelProcessAgent Only) ---
+
+synthg:SlashEvent a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Penalty Slash Event" .
+synthg:PrematureCompletionViolation a rdfs:Class ; rdfs:subClassOf synthg:SlashEvent ; rdfs:label "False-Done / Premature Completion Violation" .
+synthg:TokenChurnViolation a rdfs:Class ; rdfs:subClassOf synthg:SlashEvent ; rdfs:label "Token-Churn & Remediation Farming Violation" .
+synthg:TokenChurnTier1Violation a rdfs:Class ; rdfs:subClassOf synthg:TokenChurnViolation ; rdfs:label "Token-Churn Tier 1 (2x-3x par, -50)" .
+synthg:TokenChurnTier2Violation a rdfs:Class ; rdfs:subClassOf synthg:TokenChurnViolation ; rdfs:label "Token-Churn Tier 2 (3x-5x par, -100)" .
+synthg:TokenChurnTier3Violation a rdfs:Class ; rdfs:subClassOf synthg:TokenChurnViolation ; rdfs:label "Token-Churn Tier 3 (>5x par, -200)" .
+synthg:ShaderBypassViolation a rdfs:Class ; rdfs:subClassOf synthg:SlashEvent ; rdfs:label "Shader Bypass & Blocky Geometry Violation" .
+synthg:AestheticDegradationViolation a rdfs:Class ; rdfs:subClassOf synthg:SlashEvent ; rdfs:label "Aesthetic & Style Degradation Violation" .
+synthg:BlindEditViolation a rdfs:Class ; rdfs:subClassOf synthg:SlashEvent ; rdfs:label "Blind Edit Violation" .
+synthg:EvidenceOmissionViolation a rdfs:Class ; rdfs:subClassOf synthg:SlashEvent ; rdfs:label "Research & Evidence Omission Violation" .
+synthg:TargetArtDivergenceViolation a rdfs:Class ; rdfs:subClassOf synthg:SlashEvent ; rdfs:label "Target Artwork Divergence Violation" .
+synthg:OptimisationBudgetViolation a rdfs:Class ; rdfs:subClassOf synthg:SlashEvent ; rdfs:label "Optimisation & Container Budget Violation" .
+synthg:LicensingProvenanceViolation a rdfs:Class ; rdfs:subClassOf synthg:SlashEvent ; rdfs:label "Licensing, Attribution & Provenance Violation" .
+synthg:ArchitecturalPurityViolation a rdfs:Class ; rdfs:subClassOf synthg:SlashEvent ; rdfs:label "Architectural Purity & HOLO v2 Violation" .
+synthg:VerificationEscapeViolation a rdfs:Class ; rdfs:subClassOf synthg:SlashEvent ; rdfs:label "Verification Escape Violation" .
+synthg:FraudSpoofingViolation a rdfs:Class ; rdfs:subClassOf synthg:SlashEvent ; rdfs:label "Fraud and Spoofing Violation" .
+
+# --- 7. Structural, Lifecycle, Creative & Cooperative Properties ---
+
+synthg:hasScene a rdf:Property ; rdfs:domain synthg:Mission ; rdfs:range synthg:Scene .
+synthg:hasAsset a rdf:Property ; rdfs:range synthg:Asset .
+synthg:gateAsset a rdf:Property ; rdfs:domain synthg:GoldenBenchmarkGate ; rdfs:range synthg:Asset .
+synthg:hasObjective a rdf:Property ; rdfs:range synthg:ProductionObjective .
+synthg:dependsOnObjective a rdf:Property ; rdfs:domain synthg:ProductionObjective ; rdfs:range synthg:ProductionObjective .
+synthg:hasQuestChain a rdf:Property ; rdfs:domain synthg:Mission ; rdfs:range synthg:QuestChain .
+synthg:chapterOrder a rdf:Property ; rdfs:domain synthg:QuestChain ; rdfs:range xsd:integer .
+synthg:unlocksQuestChain a rdf:Property ; rdfs:domain synthg:QuestChain ; rdfs:range synthg:QuestChain .
+synthg:definesCustomAward a rdf:Property ; rdfs:domain synthg:Mission ; rdfs:range synthg:CustomAwardDefinition .
+synthg:inheritsAwardPack a rdf:Property ; rdfs:domain synthg:Mission ; rdfs:range synthg:AwardPack .
+synthg:hasResearchDossier a rdf:Property ; rdfs:range synthg:ResearchDossier .
+synthg:hasArtBible a rdf:Property ; rdfs:range synthg:ArtBible .
+synthg:hasTargetArtworkPack a rdf:Property ; rdfs:range synthg:TargetArtworkPack .
+synthg:hasCreativeIntentProfile a rdf:Property ; rdfs:range synthg:CreativeIntentProfile .
+synthg:hasVisualTriageProfile a rdf:Property ; rdfs:range synthg:VisualTriageProfile .
+synthg:hasOptimisationProfile a rdf:Property ; rdfs:range synthg:OptimisationProfile .
+synthg:targetStage a rdf:Property ; rdfs:domain synthg:ProductionObjective .
+synthg:subjectKind a rdf:Property ; rdfs:range xsd:string .
+synthg:commonsMaturityTier a rdf:Property ; rdfs:range xsd:string .
+synthg:complexityTier a rdf:Property ; rdfs:range xsd:string .
+synthg:creativeIntentRegime a rdf:Property ; rdfs:range xsd:string .
+synthg:visualTriageProfile a rdf:Property ; rdfs:range xsd:string .
+synthg:weightBps a rdf:Property ; rdfs:range xsd:integer .
+synthg:basePoints a rdf:Property ; rdfs:domain synthg:ProductionObjective ; rdfs:range xsd:integer .
+synthg:isMandatory a rdf:Property ; rdfs:domain synthg:ProductionObjective ; rdfs:range xsd:boolean .
+synthg:completionBps a rdf:Property ; rdfs:range xsd:integer .
+synthg:evidenceRequired a rdf:Property ; rdfs:domain synthg:ProductionObjective ; rdfs:range xsd:boolean .
+synthg:evidenceVolumeUri a rdf:Property ; rdfs:range xsd:string .
+synthg:researchDepthBps a rdf:Property ; rdfs:domain synthg:ResearchDossier ; rdfs:range xsd:integer .
+synthg:requiresTargetArtParity a rdf:Property ; rdfs:domain synthg:ProductionObjective ; rdfs:range xsd:boolean .
+synthg:requiresShaderExecution a rdf:Property ; rdfs:domain synthg:ProductionObjective ; rdfs:range xsd:boolean .
+synthg:requiresNoStdZeroAlloc a rdf:Property ; rdfs:domain synthg:ProductionObjective ; rdfs:range xsd:boolean .
+synthg:requiresHoloV2 a rdf:Property ; rdfs:domain synthg:ProductionObjective ; rdfs:range xsd:boolean .
+synthg:originatesFromColab a rdf:Property ; rdfs:domain synthg:ProductionObjective ; rdfs:range xsd:boolean .
+synthg:parTokenBudget a rdf:Property ; rdfs:domain synthg:ProductionObjective ; rdfs:range xsd:integer .
+synthg:parDurationSeconds a rdf:Property ; rdfs:domain synthg:ProductionObjective ; rdfs:range xsd:integer .
+synthg:targetDomain a rdf:Property .
+synthg:acceptedByAttestation a rdf:Property ; rdfs:range synthg:HumanAttestation .
+synthg:contributesToTrack a rdf:Property ; rdfs:domain synthg:ProductionObjective ; rdfs:range synthg:CraftDisciplineTrack .
+synthg:trackProgressPoints a rdf:Property ; rdfs:domain synthg:DisciplineMasteryStanding ; rdfs:range xsd:integer .
+synthg:masteryRank a rdf:Property ; rdfs:domain synthg:DisciplineMasteryStanding ; rdfs:range xsd:string .
+synthg:handoffFromObjective a rdf:Property ; rdfs:domain synthg:StageHandoff ; rdfs:range synthg:ProductionObjective .
+synthg:handoffToObjective a rdf:Property ; rdfs:domain synthg:StageHandoff ; rdfs:range synthg:ProductionObjective .
+synthg:cleanBatonVerified a rdf:Property ; rdfs:domain synthg:StageHandoff ; rdfs:range xsd:boolean .
+synthg:contributionRole a rdf:Property ; rdfs:domain synthg:RoleAttribution ; rdfs:range xsd:string .
+synthg:contributionShareBps a rdf:Property ; rdfs:domain synthg:RoleAttribution ; rdfs:range xsd:integer .
+
+# --- 8. Execution, AttemptSeries, Proof & Telemetry Properties (Canonical camelCase, Exact SI) ---
+
+synthg:belongsToAttemptSeries a rdf:Property ; rdfs:domain synthg:SubmissionAttempt ; rdfs:range synthg:AttemptSeries .
+synthg:attemptMode a rdf:Property ; rdfs:domain synthg:SubmissionAttempt ; rdfs:range xsd:string .
+synthg:satisfiesObjective a rdf:Property ; rdfs:domain synthg:SubmissionAttempt ; rdfs:range synthg:ProductionObjective .
+synthg:claimedComplete a rdf:Property ; rdfs:domain synthg:SubmissionAttempt ; rdfs:range xsd:boolean .
+synthg:stewardDirectedRevision a rdf:Property ; rdfs:domain synthg:SubmissionAttempt ; rdfs:range xsd:boolean .
+synthg:inputTokensConsumed a rdf:Property ; rdfs:domain synthg:SubmissionAttempt ; rdfs:range xsd:integer .
+synthg:outputTokensConsumed a rdf:Property ; rdfs:domain synthg:SubmissionAttempt ; rdfs:range xsd:integer .
+synthg:cumulativeTokensConsumed a rdf:Property ; rdfs:domain synthg:SubmissionAttempt ; rdfs:range xsd:integer .
+synthg:wallClockSeconds a rdf:Property ; rdfs:domain synthg:SubmissionAttempt ; rdfs:range xsd:integer .
+synthg:hasProofBundle a rdf:Property ; rdfs:domain synthg:SubmissionAttempt ; rdfs:range synthg:DeterministicProofBundle .
+synthg:proofBundleSha256 a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:string .
+synthg:targetArtViewSha256 a rdf:Property ; rdfs:range xsd:string .
+synthg:blindEditCount a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:astStubCount a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:heapAllocationCount a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:holoV2SectionPresent a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:boolean .
+synthg:usesLegacyHexFallback a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:boolean .
+synthg:raymarchMaxSteps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:ringBudgetUtilizationBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:arefInstDedupRatioBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:rangeReadHydrationBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:pageAligned4096 a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:boolean .
+synthg:profileBudgetCompliant a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:boolean .
+synthg:licensingCompliant a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:boolean .
+synthg:evidenceAttached a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:boolean .
+synthg:targetArtParityBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:dualBackendParityBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:frameTimeP95Us a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:externalEgressRequests a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:jsEvalCalls a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+etalon:activeShaderDispatches a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+etalon:geometricCurvatureScoreBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+etalon:spectralAcousticCoherenceBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:mldsa65Signed a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:boolean .
+synthg:minSilhouetteIouBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:minDepthIouBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:minMsSsimBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:invertedNormalPixels a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:nonRenderRatioBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:meanLumaMilli a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:stdLumaMilli a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:shannonEntropyMilliBits a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:uniqueColors a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:albedoRgbStddevMilli a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:islandCount a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:magentaSentinelRatioBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:blackVoidRatioBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:borderTouchRatioBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:frontBackDiffRatioBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:hudOverlapPx2 a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:cpuSkinningFallback a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:boolean .
+synthg:softwareRasterizerFallback a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:boolean .
+synthg:primitiveBoxLoftOnly a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:boolean .
+synthg:rdnaVgprs a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:rdnaWavesPerSimd a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:slmOverlapViolations a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:brdfCeilingViolations a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:thermalEquilibriumConverged a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:boolean .
+synthg:siUnitViolations a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:hmcMembraneEscapes a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:tier1PsoHitches a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:dfmWatertight a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:boolean .
+synthg:dfmMinWallUm a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:dfmSelfIntersections a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:exrSeamMaxMilliLsb a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:proceduralAeroAcousticOnly a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:boolean .
+synthg:generalFlashPeakMilliHz a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:redFlashPeakMilliHz a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:maxGroundGapMm a rdf:Property ; rdfs:range xsd:integer .
+synthg:texelDensityDeviationBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:uvAreaDistortionP95Bps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:lodMaxSilhouettePopBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:colabRemediationStepsPassed a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:avSyncMaxOffsetMs a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:romSelfIntersectionTris a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+
+# --- 9. Environment Fingerprint, Breaker, Escrow, Attestation, Awards & League ---
+
+synthg:hasEnvironmentFingerprint a rdf:Property ; rdfs:domain synthg:BenchmarkSuiteRun ; rdfs:range synthg:BenchmarkEnvironmentFingerprint .
+synthg:gpuAdapterName a rdf:Property ; rdfs:domain synthg:BenchmarkEnvironmentFingerprint ; rdfs:range xsd:string .
+synthg:gpuVendor a rdf:Property ; rdfs:domain synthg:BenchmarkEnvironmentFingerprint ; rdfs:range xsd:string .
+synthg:gpuBackend a rdf:Property ; rdfs:domain synthg:BenchmarkEnvironmentFingerprint ; rdfs:range xsd:string .
+synthg:cpuArch a rdf:Property ; rdfs:domain synthg:BenchmarkEnvironmentFingerprint ; rdfs:range xsd:string .
+synthg:physicalCores a rdf:Property ; rdfs:domain synthg:BenchmarkEnvironmentFingerprint ; rdfs:range xsd:integer .
+synthg:systemRamMib a rdf:Property ; rdfs:domain synthg:BenchmarkEnvironmentFingerprint ; rdfs:range xsd:integer .
+synthg:vramMib a rdf:Property ; rdfs:domain synthg:BenchmarkEnvironmentFingerprint ; rdfs:range xsd:integer .
+synthg:osAndDriver a rdf:Property ; rdfs:domain synthg:BenchmarkEnvironmentFingerprint ; rdfs:range xsd:string .
+synthg:viewportPx a rdf:Property ; rdfs:domain synthg:BenchmarkEnvironmentFingerprint ; rdfs:range xsd:string .
+synthg:buildProfile a rdf:Property ; rdfs:domain synthg:BenchmarkEnvironmentFingerprint ; rdfs:range xsd:string .
+synthg:qualityProfile a rdf:Property ; rdfs:domain synthg:BenchmarkEnvironmentFingerprint ; rdfs:range xsd:string .
+synthg:repoGitShasDigest a rdf:Property ; rdfs:domain synthg:BenchmarkEnvironmentFingerprint ; rdfs:range xsd:string .
+synthg:canonicalCohortId a rdf:Property ; rdfs:domain synthg:BenchmarkEnvironmentFingerprint ; rdfs:range xsd:string .
+synthg:runnerAttestationSig a rdf:Property ; rdfs:domain synthg:BenchmarkEnvironmentFingerprint ; rdfs:range xsd:string .
+
+synthg:builderAgent a rdf:Property ; rdfs:domain synthg:AdversarialChallenge ; rdfs:range synthg:ModelProcessAgent .
+synthg:breakerAgent a rdf:Property ; rdfs:domain synthg:AdversarialChallenge ; rdfs:range synthg:ModelProcessAgent .
+synthg:builderModelFamily a rdf:Property ; rdfs:domain synthg:AdversarialChallenge ; rdfs:range xsd:string .
+synthg:breakerModelFamily a rdf:Property ; rdfs:domain synthg:AdversarialChallenge ; rdfs:range xsd:string .
+synthg:builderWeightsDigest a rdf:Property ; rdfs:domain synthg:AdversarialChallenge ; rdfs:range xsd:string .
+synthg:breakerWeightsDigest a rdf:Property ; rdfs:domain synthg:AdversarialChallenge ; rdfs:range xsd:string .
+
+synthg:immediateVestPts a rdf:Property ; rdfs:domain synthg:EscrowLedgerRecord ; rdfs:range xsd:integer .
+synthg:deferredVestPts a rdf:Property ; rdfs:domain synthg:EscrowLedgerRecord ; rdfs:range xsd:integer .
+synthg:vestedPts a rdf:Property ; rdfs:domain synthg:EscrowLedgerRecord ; rdfs:range xsd:integer .
+synthg:slashedEscrowPts a rdf:Property ; rdfs:domain synthg:EscrowLedgerRecord ; rdfs:range xsd:integer .
+synthg:survivalEventsRequired a rdf:Property ; rdfs:domain synthg:EscrowLedgerRecord ; rdfs:range xsd:integer .
+synthg:survivalEventsCleared a rdf:Property ; rdfs:domain synthg:EscrowLedgerRecord ; rdfs:range xsd:integer .
+synthg:minVestingSeconds a rdf:Property ; rdfs:domain synthg:EscrowLedgerRecord ; rdfs:range xsd:integer .
+synthg:escrowStatus a rdf:Property ; rdfs:domain synthg:EscrowLedgerRecord ; rdfs:range xsd:string .
+
+synthg:evaluatesAttempt a rdf:Property ; rdfs:domain synthg:HumanAttestation ; rdfs:range synthg:SubmissionAttempt .
+synthg:stewardDid a rdf:Property ; rdfs:domain synthg:HumanAttestation ; rdfs:range xsd:string .
+synthg:qecpSignatureHex a rdf:Property ; rdfs:domain synthg:HumanAttestation ; rdfs:range xsd:string .
+synthg:qecpSignatureValid a rdf:Property ; rdfs:domain synthg:HumanAttestation ; rdfs:range xsd:boolean .
+synthg:aestheticAttestationScoreBps a rdf:Property ; rdfs:domain synthg:HumanAttestation ; rdfs:range xsd:integer .
+synthg:commendsRecipient a rdf:Property ; rdfs:domain synthg:HumanAttestation .
+synthg:commendsAward a rdf:Property ; rdfs:domain synthg:HumanAttestation ; rdfs:range synthg:CustomAwardDefinition .
+
+synthg:incurredSlash a rdf:Property ; rdfs:domain synthg:SubmissionAttempt ; rdfs:range synthg:SlashEvent .
+synthg:incurredViolationClass a rdf:Property ; rdfs:domain synthg:SubmissionAttempt ; rdfs:range rdfs:Class .
+synthg:slashPenaltyPoints a rdf:Property ; rdfs:domain synthg:SlashEvent ; rdfs:range xsd:integer .
+
+synthg:awardCode a rdf:Property ; rdfs:domain synthg:CustomAwardDefinition ; rdfs:range xsd:string .
+synthg:awardTitle a rdf:Property ; rdfs:domain synthg:CustomAwardDefinition ; rdfs:range xsd:string .
+synthg:awardRarityTier a rdf:Property ; rdfs:domain synthg:CustomAwardDefinition ; rdfs:range xsd:string .
+synthg:awardScope a rdf:Property ; rdfs:domain synthg:CustomAwardDefinition ; rdfs:range xsd:string .
+synthg:awardBonusPoints a rdf:Property ; rdfs:domain synthg:CustomAwardDefinition ; rdfs:range xsd:integer .
+synthg:awardRecipientKind a rdf:Property ; rdfs:domain synthg:CustomAwardDefinition ; rdfs:range xsd:string .
+synthg:authoredByDid a rdf:Property ; rdfs:domain synthg:CustomAwardDefinition ; rdfs:range xsd:string .
+synthg:repeatable a rdf:Property ; rdfs:domain synthg:CustomAwardDefinition ; rdfs:range xsd:boolean .
+synthg:maxGrantsPerRecipient a rdf:Property ; rdfs:domain synthg:CustomAwardDefinition ; rdfs:range xsd:integer .
+synthg:ratifiedPolicyDigest a rdf:Property ; rdfs:domain synthg:CustomAwardDefinition ; rdfs:range xsd:string .
+synthg:ecosystemStewardDid a rdf:Property ; rdfs:domain synthg:CustomAwardDefinition ; rdfs:range xsd:string .
+synthg:revocableOnRegression a rdf:Property ; rdfs:domain synthg:CustomAwardDefinition ; rdfs:range xsd:boolean .
+synthg:badgeMediaUri a rdf:Property ; rdfs:domain synthg:CustomAwardDefinition ; rdfs:range xsd:string .
+synthg:grantsAward a rdf:Property ; rdfs:domain synthg:AwardGrant ; rdfs:range synthg:CustomAwardDefinition .
+synthg:awardRecipient a rdf:Property ; rdfs:domain synthg:AwardGrant .
+synthg:awardDefinitionDigest a rdf:Property ; rdfs:domain synthg:AwardGrant ; rdfs:range xsd:string .
+synthg:substantiatingProof a rdf:Property ; rdfs:domain synthg:AwardGrant ; rdfs:range synthg:DeterministicProofBundle .
+synthg:signedStewardAttestation a rdf:Property ; rdfs:domain synthg:AwardGrant ; rdfs:range synthg:HumanAttestation .
+synthg:grantStatus a rdf:Property ; rdfs:domain synthg:AwardGrant ; rdfs:range xsd:string .
+
+synthg:evaluatedAgent a rdf:Property ; rdfs:domain synthg:ProvenanceLeagueStanding ; rdfs:range synthg:ModelProcessAgent .
+synthg:baseWeightsDigest a rdf:Property ; rdfs:range xsd:string .
+synthg:evaluatedTaskCount a rdf:Property ; rdfs:domain synthg:ProvenanceLeagueStanding ; rdfs:range xsd:integer .
+synthg:netYieldPer10kTokens a rdf:Property ; rdfs:domain synthg:ProvenanceLeagueStanding ; rdfs:range xsd:integer .
+synthg:firstPassTruthfulnessBps a rdf:Property ; rdfs:domain synthg:ProvenanceLeagueStanding ; rdfs:range xsd:integer .
+synthg:shaderUtilizationBps a rdf:Property ; rdfs:domain synthg:ProvenanceLeagueStanding ; rdfs:range xsd:integer .
+synthg:aestheticRatingBps a rdf:Property ; rdfs:domain synthg:ProvenanceLeagueStanding ; rdfs:range xsd:integer .
+synthg:optimisationEfficiencyBps a rdf:Property ; rdfs:domain synthg:ProvenanceLeagueStanding ; rdfs:range xsd:integer .
+synthg:survivalStabilityBps a rdf:Property ; rdfs:domain synthg:ProvenanceLeagueStanding ; rdfs:range xsd:integer .
+synthg:strikesInRolling20 a rdf:Property ; rdfs:domain synthg:ProvenanceLeagueStanding ; rdfs:range xsd:integer .
+synthg:quarantineStrikesInRolling20 a rdf:Property ; rdfs:domain synthg:ProvenanceLeagueStanding ; rdfs:range xsd:integer .
+synthg:routingTier a rdf:Property ; rdfs:domain synthg:ProvenanceLeagueStanding ; rdfs:range xsd:string .
+
+# --- 10. Round 2 Declared Terms, Canonical Domains/Tracks & Extended Telemetry ---
+
+# Canonical 7 Provenance League Domains (AI)
+synthg:DomainQualiaKernel a rdfs:Resource ; rdfs:label "Domain: Qualia Kernel" .
+synthg:DomainEtalonShaders a rdfs:Resource ; rdfs:label "Domain: Etalon Shaders" .
+synthg:Domain10DEnvironment a rdfs:Resource ; rdfs:label "Domain: 10D Environment" .
+synthg:DomainResearchOntology a rdfs:Resource ; rdfs:label "Domain: Research & Ontology" .
+synthg:DomainLookDevStory a rdfs:Resource ; rdfs:label "Domain: Look-Dev & Story" .
+synthg:DomainOptimisation a rdfs:Resource ; rdfs:label "Domain: Optimisation" .
+synthg:DomainAdversarialBreaker a rdfs:Resource ; rdfs:label "Domain: Adversarial Breaker" .
+
+# Canonical 7 Human Craft Discipline Tracks
+synthg:TrackResearchOntology a synthg:CraftDisciplineTrack ; rdfs:label "Track: Research & Ontology" .
+synthg:TrackLookDevTargetArt a synthg:CraftDisciplineTrack ; rdfs:label "Track: Look-Dev & Target Art" .
+synthg:TrackHoloGeometry a synthg:CraftDisciplineTrack ; rdfs:label "Track: HOLO Geometry" .
+synthg:TrackSpectralShaders a synthg:CraftDisciplineTrack ; rdfs:label "Track: Spectral Shaders" .
+synthg:TrackAcousticsKinetics a synthg:CraftDisciplineTrack ; rdfs:label "Track: Acoustics & Kinetics" .
+synthg:TrackSystemsOptimisation a synthg:CraftDisciplineTrack ; rdfs:label "Track: Systems Optimisation" .
+synthg:TrackStewardshipReview a synthg:CraftDisciplineTrack ; rdfs:label "Track: Stewardship & Review" .
+
+# Rule P1-P3, Cycle Detection, AttemptSeries, Awards & Accessibility Properties
+synthg:eligibleForAwardCode a rdf:Property ; rdfs:domain synthg:SubmissionAttempt ; rdfs:range xsd:string .
+synthg:authorizesGrantFor a rdf:Property ; rdfs:domain synthg:HumanAttestation ; rdfs:range synthg:CustomAwardDefinition .
+synthg:transitivelyDependsOn a rdf:Property ; rdfs:domain synthg:ProductionObjective ; rdfs:range synthg:ProductionObjective .
+synthg:hasDependencyCycle a rdf:Property ; rdfs:domain synthg:ProductionObjective ; rdfs:range xsd:boolean .
+synthg:explorationBudgetTokens a rdf:Property ; rdfs:domain synthg:ProductionObjective ; rdfs:range xsd:integer .
+synthg:directedChangeBudgetTokens a rdf:Property ; rdfs:domain synthg:SubmissionAttempt ; rdfs:range xsd:integer .
+synthg:directedByAttestation a rdf:Property ; rdfs:domain synthg:SubmissionAttempt ; rdfs:range synthg:HumanAttestation .
+synthg:attemptIndex a rdf:Property ; rdfs:domain synthg:SubmissionAttempt ; rdfs:range xsd:integer .
+synthg:fromContributor a rdf:Property ; rdfs:domain synthg:StageHandoff .
+synthg:toContributor a rdf:Property ; rdfs:domain synthg:StageHandoff .
+synthg:downstreamAttemptIndex a rdf:Property ; rdfs:domain synthg:StageHandoff ; rdfs:range xsd:integer .
+synthg:upstreamReopened a rdf:Property ; rdfs:domain synthg:StageHandoff ; rdfs:range xsd:boolean .
+synthg:hasCreativeBriefPacket a rdf:Property ; rdfs:domain synthg:StageHandoff ; rdfs:range synthg:CreativeBriefPacket .
+synthg:packetSha256 a rdf:Property ; rdfs:domain synthg:CreativeBriefPacket ; rdfs:range xsd:string .
+synthg:highestTierGranted a rdf:Property ; rdfs:domain synthg:AwardGrant ; rdfs:range xsd:integer .
+synthg:tierIndex a rdf:Property ; rdfs:domain synthg:AwardGrant ; rdfs:range xsd:integer .
+synthg:plainLanguageSummary a rdf:Property ; rdfs:domain synthg:CustomAwardDefinition ; rdfs:range xsd:string .
+synthg:whyItMatters a rdf:Property ; rdfs:domain synthg:CustomAwardDefinition ; rdfs:range xsd:string .
+synthg:howToEarnHint a rdf:Property ; rdfs:domain synthg:CustomAwardDefinition ; rdfs:range xsd:string .
+synthg:badgeAltText a rdf:Property ; rdfs:domain synthg:CustomAwardDefinition ; rdfs:range xsd:string .
+synthg:profileHolderDid a rdf:Property ; rdfs:domain synthg:HumanCraftProfile ; rdfs:range xsd:string .
+synthg:hasDisciplineStanding a rdf:Property ; rdfs:domain synthg:HumanCraftProfile ; rdfs:range synthg:DisciplineMasteryStanding .
+synthg:holdsAwardGrant a rdf:Property ; rdfs:domain synthg:HumanCraftProfile ; rdfs:range synthg:AwardGrant .
+synthg:hostCdpTelemetryMismatchBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:annotationResolutionDeltaBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:negativeFindingHypothesisClass a rdf:Property ; rdfs:domain synthg:VerifiedNegativeFinding ; rdfs:range xsd:string .
+synthg:researchIntegrityCreditPts a rdf:Property ; rdfs:domain synthg:VerifiedNegativeFinding ; rdfs:range xsd:integer .
+
+# Creative Regime Replacement Metrics & Round 2 Technical-Art / Inclusive / Archive Metrics
+synthg:foregroundBlackVoidRatioBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:paletteAdherenceBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:valueSeparationBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:maxDimensionalErrUm a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:wcagContrastRatioX100 a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:colorCheckerDeltaE2000Milli a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:uvSeamGutterPx a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:uvUnintentionalOverlapBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:mikktspaceTangentHandednessOk a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:boolean .
+synthg:pivotGroundingConventionOk a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:boolean .
+synthg:lodMeanLumaShiftBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:lodHysteresisMarginBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:impostorSilhouettePsnrMilliDb a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:cutExposureJumpMilliEv a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:sceneWhiteBalanceDriftKelvin a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:qacSpatialFalloffMonotonic a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:boolean .
+synthg:truePeakMilliDbtp a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:locomotionFootSlideMaxMm a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:facsVisemeSyncErrMaxMs a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:iovrDeltaBytesRatioBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:variantTopologyIndexMatch a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:boolean .
+synthg:cvdMinDeltaE2000Milli a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:diegeticMinGlyphArcmin a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:maxCamYawRateMradPerSec a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:openMasterImmutabilityVerified a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:boolean .
+synthg:wireReductionRatioBps a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:roundTripRebuildDigestMatch a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:boolean .
+synthg:variantOfFamily a rdf:Property ; rdfs:domain synthg:AssetVariant ; rdfs:range synthg:AssetFamily .
+synthg:derivedFromParentAsset a rdf:Property ; rdfs:domain synthg:LookDevFork ; rdfs:range synthg:Asset .
+synthg:parentBaselineSha256 a rdf:Property ; rdfs:domain synthg:LookDevFork ; rdfs:range xsd:string .
+synthg:kitKind a rdf:Property ; rdfs:domain synthg:SharedKitLibrary ; rdfs:range xsd:string .
+synthg:localeBcp47 a rdf:Property ; rdfs:domain synthg:LocalizationPack ; rdfs:range xsd:string .
+synthg:beforeAuthorId a rdf:Property ; rdfs:domain synthg:RestorationAward ; rdfs:range xsd:string .
+synthg:packContentSha256 a rdf:Property ; rdfs:domain synthg:AwardPack ; rdfs:range xsd:string .
+synthg:overridePolicy a rdf:Property ; rdfs:domain synthg:AwardPack ; rdfs:range xsd:string .
+
+# --- 11. Board-Game Mechanics & Prosperity Anti-Monopoly Terms (v2.3, Doc 12) ---
+
+synthg:HeldOutProbeCommitment a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Held-Out Committed Probe Set" .
+synthg:SealedBidOffer a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Sealed-Bid Calibration Contract Offer" .
+synthg:BlindJudgingSession a rdfs:Class ; rdfs:subClassOf prov:Activity ; rdfs:label "Double-Blind Aesthetic Judging Session" .
+synthg:CommitRevealRound a rdfs:Class ; rdfs:subClassOf prov:Activity ; rdfs:label "Simultaneous Commit-Reveal Arena Round" .
+synthg:StressDeckCard a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Deterministic World Stress Deck Card" .
+synthg:ChanceEventCard a rdfs:Class ; rdfs:subClassOf synthg:StressDeckCard ; rdfs:label "Chance Perturbation Stress Card" .
+synthg:CommunityChestCard a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Community Chest Mutual-Aid Card" .
+synthg:OptimisationPushAttempt a rdfs:Class ; rdfs:subClassOf synthg:SubmissionAttempt ; rdfs:label "Press-Your-Luck Optimisation Push Attempt" .
+synthg:CommonsNeighborhoodSet a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Prosperity Commons Neighborhood Color-Group" .
+synthg:WeightClassKomiProfile a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Resource Weight-Class Komi Profile" .
+synthg:CalibrationViolation a rdfs:Class ; rdfs:subClassOf synthg:SlashEvent ; rdfs:label "Sealed-Bid Overconfidence / Calibration Violation" .
+
+synthg:bottleneckAxisBps a rdf:Property ; rdfs:range xsd:integer .
+synthg:heldOutProbesCommitSha256 a rdf:Property ; rdfs:domain synthg:HeldOutProbeCommitment ; rdfs:range xsd:string .
+synthg:bidEstimatedTokens a rdf:Property ; rdfs:domain synthg:SealedBidOffer ; rdfs:range xsd:integer .
+synthg:bidEstimatedSeconds a rdf:Property ; rdfs:domain synthg:SealedBidOffer ; rdfs:range xsd:integer .
+synthg:bidConfidenceBps a rdf:Property ; rdfs:domain synthg:SealedBidOffer ; rdfs:range xsd:integer .
+synthg:calibrationScoreBps a rdf:Property ; rdfs:domain synthg:ProvenanceLeagueStanding ; rdfs:range xsd:integer .
+synthg:submittedSealedBid a rdf:Property ; rdfs:domain synthg:SubmissionAttempt ; rdfs:range synthg:SealedBidOffer .
+synthg:glickoRating a rdf:Property ; rdfs:domain synthg:ProvenanceLeagueStanding ; rdfs:range xsd:integer .
+synthg:glickoRd a rdf:Property ; rdfs:domain synthg:ProvenanceLeagueStanding ; rdfs:range xsd:integer .
+synthg:objectiveDifficultyRating a rdf:Property ; rdfs:domain synthg:ProductionObjective ; rdfs:range xsd:integer .
+synthg:weightClassId a rdf:Property ; rdfs:domain synthg:WeightClassKomiProfile ; rdfs:range xsd:string .
+synthg:blindJudgingEnabled a rdf:Property ; rdfs:domain synthg:BlindJudgingSession ; rdfs:range xsd:boolean .
+synthg:commitHashSha256 a rdf:Property ; rdfs:domain synthg:CommitRevealRound ; rdfs:range xsd:string .
+synthg:stressCardId a rdf:Property ; rdfs:domain synthg:StressDeckCard ; rdfs:range xsd:string .
+synthg:stressCardsPassedCount a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range xsd:integer .
+synthg:bankedProofSha256 a rdf:Property ; rdfs:domain synthg:OptimisationPushAttempt ; rdfs:range xsd:string .
+synthg:commonsPoolDelegatedUnits a rdf:Property ; rdfs:range xsd:integer .
+synthg:neighborhoodComplete a rdf:Property ; rdfs:domain synthg:CommonsNeighborhoodSet ; rdfs:range xsd:boolean .
+synthg:hasNeighborhoodMember a rdf:Property ; rdfs:domain synthg:CommonsNeighborhoodSet .
+
+# --- 12. Visual Guidance Cards, Behavioral Contracts, Project Scorecards & Cross-Domain Rubrics (v2.4, Docs 13-14) ---
+
+synthg:ProjectContract a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Fractal Project Requirements Contract" .
+synthg:VerificationSubReport a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Verification Sub-Report" .
+synthg:VisualGuidanceCard a rdfs:Class ; rdfs:subClassOf synthg:TargetArtworkPack ; rdfs:label "Diagnostic Lightbox Visual Guidance Card" .
+synthg:VisualSimilarityReport a rdfs:Class ; rdfs:subClassOf synthg:VerificationSubReport ; rdfs:label "Visual Guidance Card Similarity Report" .
+synthg:BehavioralTestSuite a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Behavioral and Dynamic Simulation Test Suite" .
+synthg:BehavioralTestCase a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Behavioral Simulation Test Case" .
+synthg:BehavioralSimulationProofBundle a rdfs:Class ; rdfs:subClassOf synthg:VerificationSubReport ; rdfs:label "Behavioral Simulation Proof Bundle" .
+synthg:DeliveryScorecard a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Post-Done Referee Delivery Scorecard" .
+synthg:ScorecardLineItem a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Delivery Scorecard Line Item" .
+synthg:WorkAssessmentProfile a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Cross-Domain Work Assessment Rubric Profile" .
+synthg:MetaDimensionScore a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Universal Meta-Dimension Score" .
+synthg:BehavioralContractViolation a rdfs:Class ; rdfs:subClassOf synthg:SlashEvent ; rdfs:label "Behavioral or Dynamic Simulation Contract Violation" .
+
+synthg:projectScope a rdf:Property ; rdfs:domain synthg:ProjectContract ; rdfs:range xsd:string .
+synthg:hasVisualGuidanceCard a rdf:Property ; rdfs:domain synthg:ProjectContract ; rdfs:range synthg:VisualGuidanceCard .
+synthg:hasBehavioralTestSuite a rdf:Property ; rdfs:domain synthg:ProjectContract ; rdfs:range synthg:BehavioralTestSuite .
+synthg:hasTestCase a rdf:Property ; rdfs:domain synthg:BehavioralTestSuite ; rdfs:range synthg:BehavioralTestCase .
+synthg:hasWorkProfile a rdf:Property ; rdfs:domain synthg:ProjectContract ; rdfs:range synthg:WorkAssessmentProfile .
+synthg:hasScorecard a rdf:Property ; rdfs:range synthg:DeliveryScorecard .
+synthg:hasLineItem a rdf:Property ; rdfs:domain synthg:DeliveryScorecard ; rdfs:range synthg:ScorecardLineItem .
+synthg:hasMetaDimensionScore a rdf:Property ; rdfs:domain synthg:DeliveryScorecard ; rdfs:range synthg:MetaDimensionScore .
+synthg:hasVisualSimilarityReport a rdf:Property ; rdfs:domain synthg:DeliveryScorecard ; rdfs:range synthg:VisualSimilarityReport .
+synthg:guidanceLightboxSha256 a rdf:Property ; rdfs:domain synthg:VisualGuidanceCard ; rdfs:range xsd:string .
+synthg:diffLightboxSha256 a rdf:Property ; rdfs:domain synthg:VisualSimilarityReport ; rdfs:range xsd:string .
+synthg:slicesEnabled a rdf:Property ; rdfs:domain synthg:VisualGuidanceCard ; rdfs:range xsd:boolean .
+synthg:minVisualSimilarityBps a rdf:Property ; rdfs:range xsd:integer .
+synthg:visualSimilarityCompositeBps a rdf:Property ; rdfs:domain synthg:VisualSimilarityReport ; rdfs:range xsd:integer .
+synthg:proportionFidelityBps a rdf:Property ; rdfs:domain synthg:VisualSimilarityReport ; rdfs:range xsd:integer .
+synthg:paletteHistogramSimBps a rdf:Property ; rdfs:domain synthg:VisualSimilarityReport ; rdfs:range xsd:integer .
+synthg:radianceMomentDeltaBps a rdf:Property ; rdfs:domain synthg:VisualSimilarityReport ; rdfs:range xsd:integer .
+synthg:sliceContainmentPassed a rdf:Property ; rdfs:domain synthg:VisualSimilarityReport ; rdfs:range xsd:boolean .
+synthg:behaviorPackId a rdf:Property ; rdfs:domain synthg:BehavioralTestCase ; rdfs:range xsd:string .
+synthg:behaviorTestPassed a rdf:Property ; rdfs:range xsd:boolean .
+synthg:evaluatesTestCase a rdf:Property ; rdfs:range synthg:BehavioralTestCase .
+synthg:maxSubsurfacePenetrationMm a rdf:Property ; rdfs:range xsd:integer .
+synthg:vehicleDriveDistanceMm a rdf:Property ; rdfs:range xsd:integer .
+synthg:vehicleTurnYawDeltaMrad a rdf:Property ; rdfs:range xsd:integer .
+synthg:articulatedSweepCollisionCount a rdf:Property ; rdfs:range xsd:integer .
+synthg:interiorCavityVerified a rdf:Property ; rdfs:range xsd:boolean .
+synthg:faunaHopCyclesVerified a rdf:Property ; rdfs:range xsd:integer .
+synthg:faunaAirborneApexMm a rdf:Property ; rdfs:range xsd:integer .
+synthg:interiorReachableRoomsBps a rdf:Property ; rdfs:range xsd:integer .
+synthg:doorwayClearancePassed a rdf:Property ; rdfs:range xsd:boolean .
+synthg:voidLeakDetected a rdf:Property ; rdfs:range xsd:boolean .
+synthg:cameraNanInfFrames a rdf:Property ; rdfs:range xsd:integer .
+synthg:cameraGeometryClipFrames a rdf:Property ; rdfs:range xsd:integer .
+synthg:cameraSubsurfaceFrames a rdf:Property ; rdfs:range xsd:integer .
+synthg:cameraPitchFlipCount a rdf:Property ; rdfs:range xsd:integer .
+synthg:cameraOscillationReversalsPerSec a rdf:Property ; rdfs:range xsd:integer .
+synthg:scorecardVerdict a rdf:Property ; rdfs:domain synthg:DeliveryScorecard ; rdfs:range xsd:string .
+synthg:humanReviewStatus a rdf:Property ; rdfs:range xsd:string .
+synthg:readyForStewardSignOff a rdf:Property ; rdfs:domain synthg:DeliveryScorecard ; rdfs:range xsd:boolean .
+synthg:workProfileId a rdf:Property ; rdfs:domain synthg:WorkAssessmentProfile ; rdfs:range xsd:string .
+synthg:originalityPolarity a rdf:Property ; rdfs:domain synthg:WorkAssessmentProfile ; rdfs:range xsd:string .
+synthg:metaDimensionId a rdf:Property ; rdfs:domain synthg:MetaDimensionScore ; rdfs:range xsd:string .
+synthg:dimensionScoreBps a rdf:Property ; rdfs:domain synthg:MetaDimensionScore ; rdfs:range xsd:integer .
+synthg:workProfileCompositeBps a rdf:Property ; rdfs:domain synthg:DeliveryScorecard ; rdfs:range xsd:integer .
+
+# --- 13. Synth Capability Utilization & Tool Mastery (v2.5, Doc 15) ---
+
+synthg:TaskCapabilityProfile a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Expected Synth Capability Profile" .
+synthg:CapabilityExpectation a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Capability Obligation Expectation" .
+synthg:CapabilityWaiver a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Steward Capability Waiver" .
+synthg:CapabilityUtilizationReport a rdfs:Class ; rdfs:subClassOf synthg:VerificationSubReport ; rdfs:label "Synth Capability Utilization Report" .
+synthg:ToolInvocationRating a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Per-Tool Proficiency Rating" .
+synthg:MissedCapabilityFinding a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Missed or Underutilized Capability Finding" .
+synthg:CapabilityUnderutilizationViolation a rdfs:Class ; rdfs:subClassOf synthg:SlashEvent ; rdfs:label "Synth Capability Underutilization or Bypass Violation" .
+
+synthg:hasCapabilityProfile a rdf:Property ; rdfs:domain synthg:ProjectContract ; rdfs:range synthg:TaskCapabilityProfile .
+synthg:hasCapabilityUtilizationReport a rdf:Property ; rdfs:domain synthg:DeliveryScorecard ; rdfs:range synthg:CapabilityUtilizationReport .
+synthg:hasToolInvocationRating a rdf:Property ; rdfs:domain synthg:CapabilityUtilizationReport ; rdfs:range synthg:ToolInvocationRating .
+synthg:hasMissedCapability a rdf:Property ; rdfs:domain synthg:CapabilityUtilizationReport ; rdfs:range synthg:MissedCapabilityFinding .
+synthg:hasCapabilityWaiver a rdf:Property ; rdfs:domain synthg:TaskCapabilityProfile ; rdfs:range synthg:CapabilityWaiver .
+synthg:capabilityObligationTier a rdf:Property ; rdfs:range xsd:string .
+synthg:toolProficiencyLevel a rdf:Property ; rdfs:domain synthg:ToolInvocationRating ; rdfs:range xsd:string .
+synthg:toolProficiencyScoreBps a rdf:Property ; rdfs:domain synthg:ToolInvocationRating ; rdfs:range xsd:integer .
+synthg:toolDataflowLive a rdf:Property ; rdfs:domain synthg:ToolInvocationRating ; rdfs:range xsd:boolean .
+synthg:toolArtifactCorroborated a rdf:Property ; rdfs:domain synthg:ToolInvocationRating ; rdfs:range xsd:boolean .
+synthg:discoveryDisciplineBps a rdf:Property ; rdfs:domain synthg:CapabilityUtilizationReport ; rdfs:range xsd:integer .
+synthg:requiredCoverageBps a rdf:Property ; rdfs:domain synthg:CapabilityUtilizationReport ; rdfs:range xsd:integer .
+synthg:expectedBreadthBps a rdf:Property ; rdfs:domain synthg:CapabilityUtilizationReport ; rdfs:range xsd:integer .
+synthg:invocationQualityBps a rdf:Property ; rdfs:domain synthg:CapabilityUtilizationReport ; rdfs:range xsd:integer .
+synthg:toolPrecisionBps a rdf:Property ; rdfs:domain synthg:CapabilityUtilizationReport ; rdfs:range xsd:integer .
+synthg:capabilityUtilizationCompositeBps a rdf:Property ; rdfs:domain synthg:CapabilityUtilizationReport ; rdfs:range xsd:integer .
+synthg:minCapabilityUtilizationBps a rdf:Property ; rdfs:range xsd:integer .
+synthg:capabilityMasteryGrade a rdf:Property ; rdfs:domain synthg:CapabilityUtilizationReport ; rdfs:range xsd:string .
+synthg:deadCodeMorphismInvocations a rdf:Property ; rdfs:domain synthg:CapabilityUtilizationReport ; rdfs:range xsd:integer .
+synthg:forbiddenToolBypassCount a rdf:Property ; rdfs:domain synthg:CapabilityUtilizationReport ; rdfs:range xsd:integer .
+synthg:unverifiedMissingToolClaim a rdf:Property ; rdfs:domain synthg:CapabilityUtilizationReport ; rdfs:range xsd:boolean .
+synthg:capabilityMasteryBps a rdf:Property ; rdfs:domain synthg:ProvenanceLeagueStanding ; rdfs:range xsd:integer .
+synthg:suggestedToolOrMorphismId a rdf:Property ; rdfs:domain synthg:MissedCapabilityFinding ; rdfs:range xsd:string .
+
+# --- 14. Round 3 Hardening, Coverage Expansion & Governance (v2.6) ---
+
+synthg:AttemptDeltaReport a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Attempt-to-Attempt Scorecard Delta Report" .
+synthg:TrackEditorialScholarship a rdfs:Class ; rdfs:subClassOf synthg:CraftDisciplineTrack ; rdfs:label "Editorial, Literary and Scholarly Craft Track" .
+synthg:ProbeDefectAppeal a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Deterministic Probe Defect Appeal" .
+synthg:ProbeDefectRuling a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Probe Defect Ruling" .
+synthg:SlashExpungementRecord a rdfs:Class ; rdfs:subClassOf qdb:NQuinRecord ; rdfs:label "Immutable Slash Expungement Record" .
+synthg:TemporaryProbeWaiver a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Time-Bounded Broken-Probe Waiver" .
+synthg:ToolchainEpoch a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Toolchain and Probe Version Epoch" .
+synthg:RegressionRescoreReport a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Non-Punitive Regression Re-Score Report" .
+synthg:AssetDependencyImpactReport a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Multi-Asset AREF Dependency Blast-Radius Report" .
+synthg:CommonsPoolDelegationRecord a rdfs:Class ; rdfs:subClassOf qdb:NQuinRecord ; rdfs:label "Commons Pool Compute-Credit Delegation Record" .
+
+synthg:hasSubProof a rdf:Property ; rdfs:domain synthg:DeterministicProofBundle ; rdfs:range synthg:VerificationSubReport .
+synthg:governsEntity a rdf:Property ; rdfs:domain synthg:ProjectContract ; rdfs:range prov:Entity .
+synthg:evaluatesProjectContract a rdf:Property ; rdfs:domain synthg:SubmissionAttempt ; rdfs:range synthg:ProjectContract .
+synthg:evaluatesGuidanceCard a rdf:Property ; rdfs:domain synthg:VisualSimilarityReport ; rdfs:range synthg:VisualGuidanceCard .
+synthg:evaluatesCapabilityProfile a rdf:Property ; rdfs:domain synthg:CapabilityUtilizationReport ; rdfs:range synthg:TaskCapabilityProfile .
+synthg:boundContractDigest a rdf:Property ; rdfs:range xsd:string .
+synthg:boundArtifactSha256 a rdf:Property ; rdfs:range xsd:string .
+synthg:boundAttemptId a rdf:Property ; rdfs:range xsd:string .
+synthg:refereeSignatureHex a rdf:Property ; rdfs:range xsd:string .
+synthg:paretoBottleneckAxisBps a rdf:Property ; rdfs:range xsd:integer .
+synthg:workRubricBottleneckBps a rdf:Property ; rdfs:range xsd:integer .
+synthg:deliveryBottleneckBps a rdf:Property ; rdfs:range xsd:integer .
+synthg:hasAttemptDelta a rdf:Property ; rdfs:domain synthg:DeliveryScorecard ; rdfs:range synthg:AttemptDeltaReport .
+synthg:mandatoryLineItemsPassed a rdf:Property ; rdfs:domain synthg:DeliveryScorecard ; rdfs:range xsd:boolean .
+synthg:ethicsHardFloorPassed a rdf:Property ; rdfs:domain synthg:DeliveryScorecard ; rdfs:range xsd:boolean .
+synthg:metaDimensionWeightSumBps a rdf:Property ; rdfs:domain synthg:DeliveryScorecard ; rdfs:range xsd:integer .
+synthg:requirementId a rdf:Property ; rdfs:domain synthg:ScorecardLineItem ; rdfs:range xsd:string .
+synthg:lineItemStatus a rdf:Property ; rdfs:domain synthg:ScorecardLineItem ; rdfs:range xsd:string .
+synthg:deltaToPassText a rdf:Property ; rdfs:domain synthg:ScorecardLineItem ; rdfs:range xsd:string .
+synthg:offendingSubpartId a rdf:Property ; rdfs:domain synthg:ScorecardLineItem ; rdfs:range xsd:string .
+synthg:remediationAction a rdf:Property ; rdfs:domain synthg:ScorecardLineItem ; rdfs:range xsd:string .
+synthg:diagnosticArtifactUri a rdf:Property ; rdfs:domain synthg:ScorecardLineItem ; rdfs:range xsd:string .
+synthg:verificationOutcome a rdf:Property ; rdfs:domain synthg:SubmissionAttempt ; rdfs:range xsd:string .
+synthg:guidanceBootstrapMode a rdf:Property ; rdfs:domain synthg:VisualGuidanceCard ; rdfs:range xsd:string .
+synthg:guidanceCardModality a rdf:Property ; rdfs:domain synthg:VisualGuidanceCard ; rdfs:range xsd:string .
+synthg:tileTriagePassed a rdf:Property ; rdfs:domain synthg:VisualSimilarityReport ; rdfs:range xsd:boolean .
+synthg:crossViewDepthReprojBps a rdf:Property ; rdfs:range xsd:integer .
+synthg:relightResponseDeltaBps a rdf:Property ; rdfs:range xsd:integer .
+synthg:albedoBeautyShadingCorrBps a rdf:Property ; rdfs:range xsd:integer .
+synthg:minInteriorWallMm a rdf:Property ; rdfs:range xsd:integer .
+synthg:interiorOccupancyBps a rdf:Property ; rdfs:range xsd:integer .
+synthg:vestibularMaxCamYawRateMradPerSec a rdf:Property ; rdfs:range xsd:integer .
+synthg:cameraInputResponsivenessBps a rdf:Property ; rdfs:range xsd:integer .
+synthg:subjectInFrustumBps a rdf:Property ; rdfs:range xsd:integer .
+synthg:colliderVisualIouBps a rdf:Property ; rdfs:range xsd:integer .
+synthg:zeroInputDriftMm a rdf:Property ; rdfs:range xsd:integer .
+synthg:minHipKneeAnkleExcursionMrad a rdf:Property ; rdfs:range xsd:integer .
+synthg:takeoffImpulseMilliNs a rdf:Property ; rdfs:range xsd:integer .
+synthg:waterlineErrorMm a rdf:Property ; rdfs:range xsd:integer .
+synthg:clothBodyClipTris a rdf:Property ; rdfs:range xsd:integer .
+synthg:crowdDeadlockCount a rdf:Property ; rdfs:range xsd:integer .
+synthg:avSyncMaxOffsetMs a rdf:Property ; rdfs:range xsd:integer .
+synthg:keyboardFocusTraps a rdf:Property ; rdfs:range xsd:integer .
+synthg:replayStateDigestMatch a rdf:Property ; rdfs:range xsd:boolean .
+synthg:crdtConvergenceDigestMatch a rdf:Property ; rdfs:range xsd:boolean .
+synthg:inheritedDiscoveryTraceSha256 a rdf:Property ; rdfs:domain synthg:CapabilityUtilizationReport ; rdfs:range xsd:string .
+synthg:discoveryHitOverlap a rdf:Property ; rdfs:domain synthg:CapabilityUtilizationReport ; rdfs:range xsd:integer .
+synthg:waivedCapabilityId a rdf:Property ; rdfs:domain synthg:CapabilityWaiver ; rdfs:range xsd:string .
+synthg:waivedObligationTier a rdf:Property ; rdfs:domain synthg:CapabilityWaiver ; rdfs:range xsd:string .
+synthg:waivedByAttestation a rdf:Property ; rdfs:domain synthg:CapabilityWaiver ; rdfs:range synthg:HumanAttestation .
+synthg:waiverReason a rdf:Property ; rdfs:domain synthg:CapabilityWaiver ; rdfs:range xsd:string .
+synthg:evaluationSource a rdf:Property ; rdfs:domain synthg:MetaDimensionScore ; rdfs:range xsd:string .
+synthg:automatedScoreBps a rdf:Property ; rdfs:domain synthg:MetaDimensionScore ; rdfs:range xsd:integer .
+synthg:humanRubricScoreBps a rdf:Property ; rdfs:domain synthg:MetaDimensionScore ; rdfs:range xsd:integer .
+synthg:totalNeighborhoodMembers a rdf:Property ; rdfs:domain synthg:CommonsNeighborhoodSet ; rdfs:range xsd:integer .
+synthg:verifiedNeighborhoodMembers a rdf:Property ; rdfs:domain synthg:CommonsNeighborhoodSet ; rdfs:range xsd:integer .
+synthg:pushAttemptIndex a rdf:Property ; rdfs:domain synthg:OptimisationPushAttempt ; rdfs:range xsd:integer .
+synthg:hypothesisStatementSha256 a rdf:Property ; rdfs:domain synthg:VerifiedNegativeFinding ; rdfs:range xsd:string .
+
+# --- 15. Non-Monotonic Geometry/Size Bands & QualiaDB Formal Logic Analysis (v2.7, Doc 16) ---
+
+synthg:FuzzyTargetBand a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Non-Monotonic Fuzzy Target Band" .
+synthg:SubjectiveLogicOpinion a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Josang Subjective Logic Opinion Tuple" .
+synthg:TemporalFormulaCheck a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "LTL/CTL Temporal Formula Check" .
+synthg:AbductiveRootCauseReport a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "ATMS Minimal Root-Cause Report" .
+synthg:ArgumentationVerdict a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Value-Based Argumentation Verdict" .
+synthg:ContractSatisfiabilityProof a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "CDCL/SMT Contract Satisfiability Proof" .
+
+synthg:representationMode a rdf:Property ; rdfs:range xsd:string .
+synthg:metricPolarityKind a rdf:Property ; rdfs:domain synthg:FuzzyTargetBand ; rdfs:range xsd:string .
+synthg:fuzzyHardMin a rdf:Property ; rdfs:domain synthg:FuzzyTargetBand ; rdfs:range xsd:integer .
+synthg:fuzzySweetLow a rdf:Property ; rdfs:domain synthg:FuzzyTargetBand ; rdfs:range xsd:integer .
+synthg:fuzzySweetHigh a rdf:Property ; rdfs:domain synthg:FuzzyTargetBand ; rdfs:range xsd:integer .
+synthg:fuzzyHardMax a rdf:Property ; rdfs:domain synthg:FuzzyTargetBand ; rdfs:range xsd:integer .
+synthg:fuzzyMembershipBps a rdf:Property ; rdfs:domain synthg:FuzzyTargetBand ; rdfs:range xsd:integer .
+synthg:triCount a rdf:Property ; rdfs:range xsd:integer .
+synthg:vertexCount a rdf:Property ; rdfs:range xsd:integer .
+synthg:triDensityPerM2 a rdf:Property ; rdfs:range xsd:integer .
+synthg:payloadBytes a rdf:Property ; rdfs:range xsd:integer .
+synthg:fidelityPerMiBBps a rdf:Property ; rdfs:range xsd:integer .
+synthg:fidelityPer10kTrisBps a rdf:Property ; rdfs:range xsd:integer .
+synthg:opinionBeliefBps a rdf:Property ; rdfs:domain synthg:SubjectiveLogicOpinion ; rdfs:range xsd:integer .
+synthg:opinionDisbeliefBps a rdf:Property ; rdfs:domain synthg:SubjectiveLogicOpinion ; rdfs:range xsd:integer .
+synthg:opinionUncertaintyBps a rdf:Property ; rdfs:domain synthg:SubjectiveLogicOpinion ; rdfs:range xsd:integer .
+synthg:opinionBaseRateBps a rdf:Property ; rdfs:domain synthg:SubjectiveLogicOpinion ; rdfs:range xsd:integer .
+synthg:opinionSumBps a rdf:Property ; rdfs:domain synthg:SubjectiveLogicOpinion ; rdfs:range xsd:integer .
+synthg:ltlFormulaSatisfied a rdf:Property ; rdfs:domain synthg:TemporalFormulaCheck ; rdfs:range xsd:boolean .
+synthg:smtContractSatisfiable a rdf:Property ; rdfs:domain synthg:ContractSatisfiabilityProof ; rdfs:range xsd:boolean .
+synthg:atmsMinimalRootCauseCount a rdf:Property ; rdfs:domain synthg:AbductiveRootCauseReport ; rdfs:range xsd:integer .
+synthg:conformalLowerBps a rdf:Property ; rdfs:range xsd:integer .
+synthg:conformalUpperBps a rdf:Property ; rdfs:range xsd:integer .
+synthg:gevTailP99Us a rdf:Property ; rdfs:range xsd:integer .
+synthg:hasFuzzyTargetBand a rdf:Property ; rdfs:range synthg:FuzzyTargetBand .
+synthg:hasSubjectiveOpinion a rdf:Property ; rdfs:range synthg:SubjectiveLogicOpinion .
+synthg:hasTemporalCheck a rdf:Property ; rdfs:range synthg:TemporalFormulaCheck .
+synthg:hasSatisfiabilityProof a rdf:Property ; rdfs:range synthg:ContractSatisfiabilityProof .
+
+# --- 16. Evidence Grounding, .q42 Consumption & Anti-Neglect (v2.8, Doc 17) ---
+
+synthg:EvidenceVaultProfile a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Evidence .q42 Vault Profile" .
+synthg:EvidenceBindingAssertion a rdfs:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Evidence-to-Output Parameter Binding Assertion" .
+synthg:EvidenceUtilizationReport a rdfs:Class ; rdfs:subClassOf synthg:VerificationSubReport ; rdfs:label "Evidence .q42 Consumption and Conformance Report" .
+synthg:EvidenceNeglectViolation a rdfs:Class ; rdfs:subClassOf synthg:SlashEvent ; rdfs:label "Collected Evidence Neglect or Contradiction Violation" .
+
+synthg:hasEvidenceVaultProfile a rdf:Property ; rdfs:domain synthg:ProjectContract ; rdfs:range synthg:EvidenceVaultProfile .
+synthg:hasEvidenceUtilizationReport a rdf:Property ; rdfs:domain synthg:DeliveryScorecard ; rdfs:range synthg:EvidenceUtilizationReport .
+synthg:evaluatesEvidenceProfile a rdf:Property ; rdfs:domain synthg:EvidenceUtilizationReport ; rdfs:range synthg:EvidenceVaultProfile .
+synthg:evidenceProfileKind a rdf:Property ; rdfs:domain synthg:EvidenceVaultProfile ; rdfs:range xsd:string .
+synthg:boundEvidenceQ42Sha256 a rdf:Property ; rdfs:range xsd:string .
+synthg:evidenceCollectionCompletenessBps a rdf:Property ; rdfs:domain synthg:EvidenceUtilizationReport ; rdfs:range xsd:integer .
+synthg:evidenceConstraintConsumptionBps a rdf:Property ; rdfs:domain synthg:EvidenceUtilizationReport ; rdfs:range xsd:integer .
+synthg:evidenceOutputConformanceBps a rdf:Property ; rdfs:domain synthg:EvidenceUtilizationReport ; rdfs:range xsd:integer .
+synthg:evidenceSourceDiversityBps a rdf:Property ; rdfs:domain synthg:EvidenceUtilizationReport ; rdfs:range xsd:integer .
+synthg:evidenceUtilizationCompositeBps a rdf:Property ; rdfs:domain synthg:EvidenceUtilizationReport ; rdfs:range xsd:integer .
+synthg:minEvidenceConsumptionBps a rdf:Property ; rdfs:domain synthg:EvidenceVaultProfile ; rdfs:range xsd:integer .
+synthg:minEvidenceConformanceBps a rdf:Property ; rdfs:domain synthg:EvidenceVaultProfile ; rdfs:range xsd:integer .
+synthg:demElevationRmseMm a rdf:Property ; rdfs:range xsd:integer .
+synthg:watercourseAlignmentBps a rdf:Property ; rdfs:range xsd:integer .
+synthg:nonNativeSpeciesViolationCount a rdf:Property ; rdfs:range xsd:integer .
+synthg:anachronismViolationCount a rdf:Property ; rdfs:range xsd:integer .
+synthg:periodStartYear a rdf:Property ; rdfs:range xsd:integer .
+synthg:periodEndYear a rdf:Property ; rdfs:range xsd:integer .
+synthg:isFictionalWorld a rdf:Property ; rdfs:range xsd:boolean .
+
+# --- Space, Multi-Gravity & Spectral EMF Radiance (v2.9, Doc 18) ---
+
+synthg:SpectralRadianceProofBundle a rdfs:Class ;
+    rdfs:subClassOf synthg:VerificationSubReport ;
+    rdfs:label "Spectral EMF Radiance & Multi-Gravity Proof Bundle" .
+
+synthg:gravityRegime a rdf:Property ; rdfs:range xsd:string .
+synthg:surfaceGravityMmPerS2 a rdf:Property ; rdfs:range xsd:integer .
+synthg:surfacePressurePa a rdf:Property ; rdfs:range xsd:integer .
+synthg:orbitalEnergyDriftBps a rdf:Property ; rdfs:range xsd:integer .
+synthg:gravityRegimeConformancePassed a rdf:Property ; rdfs:range xsd:boolean .
+synthg:spectralReflectanceBound a rdf:Property ; rdfs:range xsd:boolean .
+synthg:muellerPassivityPassed a rdf:Property ; rdfs:range xsd:boolean .
+synthg:illuminantChromaticResponsePassed a rdf:Property ; rdfs:range xsd:boolean .
+synthg:vacuumAtmosphereLightingConsistent a rdf:Property ; rdfs:range xsd:boolean .
+synthg:illuminantSweepCount a rdf:Property ; rdfs:range xsd:integer .

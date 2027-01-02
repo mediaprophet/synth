@@ -1,0 +1,91 @@
+# Copyright (c) 2027 Timothy Charles Holborn
+# https://www.linkedin.com/in/ubiquitous/ | timothy.holborn@gmail.com
+# License: CC BY-NC-ND 4.0 (aligned with finite-recoupment Permissive Commons;
+# UDHR Article 27(2) / ICESCR Article 15(1)(c)).
+
+# First-15-Minutes Cold-Start Mission ("Chapter 0: First Spark").
+# Scaffold via: synth mission init <dir> --archetype starter-first-spark
+# Weights and point pools are auto-balanced; no manual bps editing needed.
+
+schema: "synth.gamification.mission/v2.2"
+manifest_format: "yaml-ld-q42/v2"
+
+mission:
+  id: "urn:synth:mission:starter-first-spark"
+  title: "First Spark — Your First Verified Creation"
+  creator: "Your Name"
+  steward_did: "did:qi:example-new-creator"
+  license: "CC-BY-NC-ND-4.0"
+  archetype: "StarterFirstSpark"
+  chapter_label: "Chapter 0: First Spark (~15 min)"
+  quality_profile: "preview"
+  complexity_tier: "TierS_Micro"
+  display_level_default: "Level0_Intent" # plain-language %, zero raw bps jargon
+
+creative_intent_profile:
+  regime: "PhotorealBiosphere" # or StylizedIllustrative | EngineeredTwinPrecision | InteractiveQapUi
+  stylization_level_bps: 0
+  palette_entropy_mode: "physical_varied"
+  shading_model_intent: "physical_emf_ggx"
+  target_art_parity_mode: "radiance_and_silhouette"
+  target_art_parity_floor_bps: 6500
+
+objectives:
+  - id: "obj.spark.01.intent"
+    title: "Step 1 (~4 min): Capture your idea (2-sentence brief + 1 reference sketch or photo)"
+    stage: "STAGE-2:SPECIFY"
+    weight_bps: 2500
+    base_points: 25
+    mandatory: true
+    contributes_to_track: "TrackLookDevTargetArt"
+    probes: ["brief_present", "reference_digest_recorded"]
+    par_budget: { tokens: 8000, wall_clock_seconds: 300, energy_millijoules: 4000 }
+    par_budget_source: "starter_template_default"
+    exploration_budget_tokens: 4000
+
+  - id: "obj.spark.02.craft"
+    title: "Step 2 (~7 min): Create or import 1 simple .10d v2 prop (or .svg badge) and preview it"
+    stage: "STAGE-4:CRAFT"
+    weight_bps: 5000
+    base_points: 50
+    mandatory: true
+    depends_on: ["obj.spark.01.intent"]
+    requires_holo_v2: true
+    contributes_to_track: "TrackHoloGeometry"
+    probes: ["synth_produce_present", "holo_v2_section_present"]
+    par_budget: { tokens: 20000, wall_clock_seconds: 600, energy_millijoules: 10000 }
+    par_budget_source: "starter_template_default"
+    exploration_budget_tokens: 10000
+
+  - id: "obj.spark.03.verify_and_pin"
+    title: "Step 3 (~4 min): Run preflight, pin 1 camera note in annotations/v2 & inspect your Trophy Card"
+    stage: "STAGE-5:SUBSTANTIATE"
+    weight_bps: 2500
+    base_points: 25
+    mandatory: true
+    depends_on: ["obj.spark.02.craft"]
+    contributes_to_track: "TrackStewardshipReview"
+    probes: ["synth_audit_preflight", "first_annotation_pinned"]
+    par_budget: { tokens: 8000, wall_clock_seconds: 300, energy_millijoules: 4000 }
+    par_budget_source: "starter_template_default"
+    exploration_budget_tokens: 4000
+
+custom_awards:
+  - id: "urn:synth:award:starter:first-spark"
+    title: "First Spark"
+    plain_language_summary: "You completed your first verified Synth creation from idea to preview!"
+    why_it_matters: "Every great world begins with one clean, reproducible building block."
+    how_to_earn_hint: "Finish all 3 short steps in Chapter 0."
+    badge_alt_text: "Warm circular Bronze spark medallion indicating your first completed Synth creation."
+    archetype: "MilestoneAward"
+    authored_by_did: "did:qi:example-new-creator"
+    recipient_kind: "NaturalPerson"
+    rarity_tier: "Bronze"
+    scope: "MissionLocal"
+    bonus_points: 25
+    repeatable: false
+    revocable_on_regression: false
+    badge_media: "assets/badges/first-spark-bronze.svg"
+    criteria:
+      require_verified_proof_bundle: true
+      required_objectives: ["obj.spark.01.intent", "obj.spark.02.craft", "obj.spark.03.verify_and_pin"]

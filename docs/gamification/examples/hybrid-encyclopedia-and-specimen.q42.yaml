@@ -1,0 +1,148 @@
+%YAML 1.2
+---
+# Copyright (c) 2027 Timothy Charles Holborn — https://www.linkedin.com/in/ubiquitous/ | timothy.holborn@gmail.com
+# License: CC BY-NC-ND 4.0 (aligned with finite-recoupment Permissive Commons; UDHR Art. 27(2) / ICESCR Art. 15(1)(c)).
+# EXAMPLE_FIXTURE_ONLY: All SHA-256 digests below are synthetic 64-hex fixture values, not live sealed binaries.
+
+"@context":
+  "@vocab": "https://ns.webcivics.net/synth/gamification#"
+  dcterms: "http://purl.org/dc/terms/"
+  values: "https://ns.webcivics.net/values/"
+  oc: "https://ns.webcivics.net/ontological-currency/"
+
+schema: "yaml-ld-q42/v2"
+fixture_notice: "EXAMPLE_FIXTURE_ONLY"
+multiscale_layers:
+  - "L0Continuum"
+  - "L1RigidArticulated"
+  - "L2SoftBodyFluid"
+  - "L3MolecularChemical"
+  - "L4CellularBiological"
+  - "L5EcologicalGeomorphic"
+  - "L6QuantumPhysics"
+
+project_contract:
+  "@id": "urn:synth:project:osphranter-rufus-entry-and-specimen"
+  "@type": "ProjectContract"
+  dcterms:title: "Red Kangaroo (Osphranter rufus) — Encyclopedia Entry & 3D Specimen"
+  project_scope: "Publication"
+  governs_entity: "urn:synth:taxon:osphranter-rufus"
+  complexity_tier: "TierL_Hero"
+  base_points_pool: 1000
+  license_spdx: "CC-BY-NC-ND-4.0"
+  human_review_required: true
+  human_review_status: "PENDING_HUMAN_REVIEW"
+
+  primary_work_profile:
+    "@type": "WorkAssessmentProfile"
+    work_profile_id: "EncyclopediaReference"
+    originality_polarity: "NeutralSynthesisRequired"
+    profile_weight_bps: 7000
+    meta_dimension_weights_bps:
+      StructuralIntegrity: 1500
+      FidelityAndAccuracy: 2500
+      OriginalityVsSynthesis: 1000
+      ProvenanceAndAttribution: 2500
+      UsabilityAndInteroperability: 1500
+      EthicsAndRightsCompliance: 1000
+
+  secondary_work_profiles:
+    - "@type": "WorkAssessmentProfile"
+      work_profile_id: "Spatial3DModel"
+      originality_polarity: "FidelityLocked"
+      profile_weight_bps: 3000
+      meta_dimension_weights_bps:
+        StructuralIntegrity: 2500
+        FidelityAndAccuracy: 2500
+        OriginalityVsSynthesis: 1000
+        ProvenanceAndAttribution: 1500
+        UsabilityAndInteroperability: 1500
+        EthicsAndRightsCompliance: 1000
+
+  has_behavioral_test_suite:
+    "@type": "BehavioralTestSuite"
+    fixed_timestep_us: 16667
+    determinism_seed_hex: "517c000000030000deadbeef00000002"
+    test_cases:
+      - id: "beh-grounding"
+        behavior_pack_id: "B1_SpatialGrounding"
+        arena_id: "arena.b1_flat_and_grade10.v1"
+        is_mandatory: true
+      - id: "beh-macropod-hop"
+        behavior_pack_id: "B3_FaunaLocomotion"
+        arena_id: "arena.b3_fauna_locomotion_pad.v1"
+        is_mandatory: true
+        assertions:
+          fauna_hop_cycles_verified_min: 3
+          fauna_airborne_apex_min_mm: 250
+          locomotion_foot_slide_max_mm: 15
+          min_hip_knee_ankle_excursion_mrad: 350
+      - id: "beh-camera-observe"
+        behavior_pack_id: "B5_CameraStability"
+        arena_id: "arena.b5_camera_stress_courtyard.v1"
+        is_mandatory: true
+
+  has_capability_profile:
+    "@type": "TaskCapabilityProfile"
+    min_capability_utilization_bps: 7500
+    archetypes:
+      - "BiosphereTaxonNonFiction"
+      - "KnowledgeGraphScholarlyPublication"
+    required_capabilities:
+      - "synth_production_rules"
+      - "synth_compile_q42"
+      - "query_sparql"
+      - "synth_audit_conform"
+      - "validate_shacl"
+      - "synth_validate_model"
+      - "synth_audit_image_pack"
+      - "synth_verify_outputs"
+    expected_capabilities:
+      - "synth_bioportal"
+      - "synth_auto_realism"
+      - "hypermedia.kinetics.rig_biomechanical_archetype"
+      - "hypermedia.layout.typeset_paged_foliation"
+
+  has_evidence_vault_profile:
+    "@id": "urn:synth:evidence-profile:osphranter-rufus"
+    "@type": "EvidenceVaultProfile"
+    evidence_profile_kind: "SpeciesTaxon"
+    is_fictional_world: false
+    min_evidence_consumption_bps: 7500
+    min_evidence_conformance_bps: 8500
+    bound_evidence_q42_sha256: "4444444444444444444444444444444444444444444444444444444444444444"
+
+example_scorecard:
+  "@id": "urn:synth:scorecard:osphranter-rufus:attempt-1"
+  "@type": "DeliveryScorecard"
+  bound_artifact_sha256: "3333333333333333333333333333333333333333333333333333333333333333"
+  scorecard_verdict: "PASSED_PENDING_STEWARD_SIGN_OFF"
+  human_review_status: "PENDING_HUMAN_REVIEW"
+  mandatory_line_items_passed: true
+  ethics_hard_floor_passed: true
+  meta_dimension_weight_sum_bps: 10000
+  ready_for_steward_sign_off: true
+  primary_profile_composite_bps: 9455
+  secondary_profile_composite_bps: 9260
+  hybrid_project_composite_bps: 9396
+  work_rubric_bottleneck_bps: 8800
+  breaker_citation_entailment_sample_pct: 25
+  breaker_citation_entailment_passed: true
+  human_track_routing:
+    TrackResearchOntology: 5000
+    TrackEditorialScholarship: 5000
+  has_evidence_utilization_report:
+    "@type": "EvidenceUtilizationReport"
+    evaluates_evidence_profile: "urn:synth:evidence-profile:osphranter-rufus"
+    bound_evidence_q42_sha256: "4444444444444444444444444444444444444444444444444444444444444444"
+    bound_artifact_sha256: "3333333333333333333333333333333333333333333333333333333333333333"
+    evidence_collection_completeness_bps: 9600
+    evidence_constraint_consumption_bps: 9400
+    evidence_output_conformance_bps: 9600
+    evidence_source_diversity_bps: 9200
+    evidence_utilization_composite_bps: 9500
+    non_native_species_violation_count: 0
+    anachronism_violation_count: 0
+  awards_eligible:
+    - id: "evidence-faithful-craftsman"
+      bonus_points: 75

@@ -1,0 +1,107 @@
+{
+  "schema": "synth.gamification.arena/v1",
+  "arena_id": "arena.zero_g_orbital.v1",
+  "aliases": [
+    "arena.b15_zero_g_leo_docking.v1"
+  ],
+  "version": "1.0.0",
+  "fixture_status": "CANONICAL_ARENA_DEFINITION",
+  "license": "CC-BY-NC-ND-4.0",
+  "author": "Timothy Charles Holborn",
+  "copyright": "Copyright (c) 2027 Timothy Charles Holborn (https://www.linkedin.com/in/ubiquitous/ | timothy.holborn@gmail.com)",
+  "rights_basis": "UDHR Article 27(2) / ICESCR Article 15(1)(c) — moral and material interests of the author; aligned with finite-recoupment Permissive Commons commercial licensing",
+  "title": "Zero-G Orbital Microgravity Free-Drift Arena (0 mm/s^2, 0 Pa, Docking Port Clearance, AM0 + Earthshine)",
+  "multiscale_layers": [
+    "L0Continuum",
+    "L1RigidArticulated",
+    "L2SoftBodyFluid",
+    "L3MolecularChemical",
+    "L4CellularBiological",
+    "L5EcologicalGeomorphic",
+    "L6QuantumPhysics"
+  ],
+  "orbital_frame": {
+    "reference_frame": "LEO_FreeDrift_J2000",
+    "nominal_altitude_m": 408000,
+    "orbital_velocity_mm_per_s": 7660000,
+    "orbital_period_s": 5560,
+    "orbital_energy_drift_bps_max": 100,
+    "phantom_atmospheric_drag_allowed": false
+  },
+  "physics": {
+    "gravity_regime": "ZeroG_Microgravity",
+    "surface_gravity_mm_per_s2": 0,
+    "surface_pressure_pa": 0,
+    "vacuum": true,
+    "atmosphere_composition_bps": {},
+    "airborne_acoustics_allowed": false,
+    "max_exterior_airborne_acoustic_energy_mj": 0,
+    "permitted_acoustic_modes": [
+      "structure_borne_contact",
+      "pressurized_module_interior",
+      "deep_space_rf_link"
+    ],
+    "speed_of_sound_mm_per_s": 0,
+    "rayleigh_mie_scattering_enabled": false,
+    "hard_vacuum_shadows_required": true,
+    "earthshine_enabled": true,
+    "earthshine_irradiance_w_per_m2": 410,
+    "earthshine_albedo_bps": 3000,
+    "earthshine_dominant_cct_k": 7200,
+    "orbital_energy_drift_bps_max": 100,
+    "fixed_timestep_us": 16667,
+    "determinism_seed_hex": "517c0000000500000000000000000005"
+  },
+  "grounding_policy": {
+    "b1_ground_gap_enforced": false,
+    "b1_ground_gap_waiver_reason": "ZeroG_Microgravity free-drift orbital frame; spacecraft must not be forced onto a ground plane",
+    "ground_plane_present": false,
+    "max_subsurface_penetration_mm": 0,
+    "max_ground_gap_mm": null,
+    "inter_body_collision_check_enforced": true
+  },
+  "lighting_and_emf": {
+    "default_illuminant": "SolarAM0_5778K",
+    "default_illuminant_cct_k": 5778,
+    "solar_irradiance_w_per_m2": 1361,
+    "secondary_illuminants": [
+      "Earthshine_Albedo_7200K",
+      "WhiteLED_4000K",
+      "NarrowBandSodium_589nm"
+    ],
+    "default_observer_standpoint": "HumanPhotopicD65",
+    "default_epistemic_class": "VIS_ONLY",
+    "min_illuminant_sweep_count": 3
+  },
+  "bounds_mm": {
+    "min_x_mm": -50000,
+    "max_x_mm": 50000,
+    "min_y_mm": -50000,
+    "max_y_mm": 50000,
+    "min_z_mm": -50000,
+    "max_z_mm": 50000
+  },
+  "docking_port_clearance": {
+    "port_id": "dock_nadir_idss_01",
+    "ring_inner_diameter_mm": 800,
+    "ring_outer_diameter_mm": 1560,
+    "approach_corridor_length_mm": 10000,
+    "lateral_clearance_min_mm": 200,
+    "alignment_tolerance_mrad": 17,
+    "max_approach_speed_mm_per_s": 100,
+    "max_docking_collisions": 0,
+    "tether_keepout_radius_mm": 500
+  },
+  "free_drift_conservation": {
+    "linear_momentum_drift_bps_max": 50,
+    "angular_momentum_drift_bps_max": 50,
+    "attitude_rcs_settle_max_ms": 5000,
+    "radiative_thermal_balance_required": true,
+    "orbital_energy_drift_bps_max": 100
+  },
+  "applicable_behavior_packs": [
+    "B1_SpatialGrounding",
+    "B5_CameraStability",
+    "B15_SpaceOrbitalGravityPhysics"
+  ]
+}

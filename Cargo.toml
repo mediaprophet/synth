@@ -31,6 +31,7 @@ serde = { workspace = true }
 serde_json = { workspace = true }
 serde_yaml = "0.9"
 sha2 = { workspace = true }
+synth-gamification = { path = "crates/synth-gamification" }
 blake3 = "1"
 tempfile = "3.27"
 etalon-render = { workspace = true }
@@ -68,7 +69,7 @@ gpu-vbd-contact = ["asset-production-vibe/gpu-vbd-contact"]
 
 [workspace]
 resolver = "2"
-members = [".", "crates/synth-p64-forge", "crates/synth-audit"]
+members = [".", "crates/synth-p64-forge", "crates/synth-audit", "crates/synth-gamification"]
 default-members = ["."]
 
 [workspace.dependencies]

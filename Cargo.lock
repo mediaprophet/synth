@@ -10017,6 +10017,7 @@ dependencies = [
  "serde_yaml",
  "sha2 0.10.9",
  "synth-audit",
+ "synth-gamification",
  "synth-p64-forge",
  "tempfile",
  "ureq",
@@ -10057,6 +10058,17 @@ dependencies = [
  "webizen-render",
  "webpki-roots 0.26.11",
  "zstd",
+]
+
+[[package]]
+name = "synth-gamification"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "serde_yaml",
+ "sha2 0.10.9",
+ "thiserror 2.0.21",
 ]
 
 [[package]]

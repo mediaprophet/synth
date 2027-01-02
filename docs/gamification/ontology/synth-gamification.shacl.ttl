@@ -1,0 +1,501 @@
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix etalon: <https://ns.webcivics.net/etalon#> .
+@prefix values: <https://ns.webcivics.net/values/> .
+@prefix oc:     <https://ns.webcivics.net/ontological-currency/> .
+@prefix synthg: <https://ns.webcivics.net/synth/gamification#> .
+
+# ===========================================================================
+# synth-gamification.shacl.ttl (v2.9) — Fail-Closed Scoped SHACL Gatekeepers
+#
+# Copyright (c) 2027 Timothy Charles Holborn
+# https://www.linkedin.com/in/ubiquitous/ | timothy.holborn@gmail.com
+# License: CC BY-NC-ND 4.0 (aligned with finite-recoupment Permissive Commons;
+# UDHR Article 27(2) / ICESCR Article 15(1)(c)).
+# ===========================================================================
+
+# 1. Unit-Conflation Firewall: ProductionPointUnit != FiduciarySettlementUnit / FiniteRecoveryShare
+synthg:ProductionPointFirewallShape a sh:NodeShape ;
+    sh:targetClass synthg:ProductionPointUnit ;
+    sh:not [ sh:class oc:FiduciarySettlementUnit ] ;
+    sh:not [ sh:class oc:FiniteRecoveryShare ] ;
+    sh:message "Unit-conflation firewall violation: synthg:ProductionPointUnit cannot be conflated with monetary settlement or recovery shares." .
+
+# 2. Human Protection Guards: Natural persons NEVER receive SlashEvents, WarningMarkers, or League standings
+synthg:NaturalPersonNoSlashShape a sh:NodeShape ;
+    sh:targetClass synthg:SlashEvent ;
+    sh:property [
+        sh:path prov:wasAssociatedWith ;
+        sh:minCount 1 ;
+        sh:class synthg:ModelProcessAgent ;
+        sh:not [ sh:class values:NaturalPerson ] ;
+        sh:message "Human-protection violation: SlashEvent applies only to ModelProcessAgent, never NaturalPerson." ;
+    ] .
+
+synthg:NaturalPersonNoWarningMarkerShape a sh:NodeShape ;
+    sh:targetClass synthg:AgentWarningMarker ;
+    sh:property [
+        sh:path prov:wasAssociatedWith ;
+        sh:minCount 1 ;
+        sh:class synthg:ModelProcessAgent ;
+        sh:not [ sh:class values:NaturalPerson ] ;
+        sh:message "Human-protection violation: AgentWarningMarker cannot target NaturalPerson." ;
+    ] .
+
+synthg:NaturalPersonNoLeagueShape a sh:NodeShape ;
+    sh:targetClass synthg:ProvenanceLeagueStanding ;
+    sh:property [
+        sh:path synthg:evaluatedAgent ;
+        sh:minCount 1 ;
+        sh:class synthg:ModelProcessAgent ;
+        sh:not [ sh:class values:NaturalPerson ] ;
+        sh:message "Human-protection violation: ProvenanceLeagueStanding ranks AI ModelProcessAgents only." ;
+    ] .
+
+# 3. Verified Completion Guard (cardinality-1 claimedComplete prevents dual true+false bypass!)
+synthg:VerifiedCompletionShape a sh:NodeShape ;
+    sh:targetClass synthg:SubmissionAttempt ;
+    sh:property [ sh:path synthg:claimedComplete ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path synthg:stewardDirectedRevision ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:or (
+        [ sh:property [ sh:path synthg:claimedComplete ; sh:hasValue false ] ]
+        [ sh:property [
+            sh:path synthg:hasProofBundle ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:node synthg:CoreProofBundleShape ;
+        ] ]
+    ) ;
+    sh:message "SubmissionAttempt must declare single boolean claimedComplete and stewardDirectedRevision; claimedComplete=true requires valid CoreProofBundleShape." .
+
+# 3b. Steward-Directed Revision Waiver Guard (cannot self-waive TokenChurn)
+synthg:StewardDirectedRevisionGuardShape a sh:NodeShape ;
+    sh:targetClass synthg:SubmissionAttempt ;
+    sh:or (
+        [ sh:property [ sh:path synthg:stewardDirectedRevision ; sh:hasValue false ] ]
+        [ sh:property [ sh:path synthg:stewardDirectedRevision ; sh:hasValue true ] ;
+          sh:property [ sh:path synthg:directedByAttestation ; sh:minCount 1 ; sh:node synthg:HumanAttestationShape ] ;
+          sh:property [ sh:path synthg:directedChangeBudgetTokens ; sh:minCount 1 ; sh:minInclusive 1 ] ]
+    ) .
+
+# 4. Core Proof Bundle Shape (universal invariants, sh:minCount 1 fails closed on omission)
+synthg:CoreProofBundleShape a sh:NodeShape ;
+    sh:targetClass synthg:DeterministicProofBundle ;
+    sh:property [ sh:path synthg:proofBundleSha256 ; sh:minCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path synthg:boundContractDigest ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path synthg:boundArtifactSha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path synthg:boundAttemptId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path synthg:refereeSignatureHex ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{128,}$" ] ;
+    sh:property [ sh:path synthg:astStubCount ; sh:minCount 1 ; sh:maxInclusive 0 ] ;
+    sh:property [ sh:path synthg:blindEditCount ; sh:minCount 1 ; sh:maxInclusive 0 ] ;
+    sh:property [ sh:path synthg:licensingCompliant ; sh:minCount 1 ; sh:hasValue true ] ;
+    sh:message "CoreProofBundleShape failed: requires valid 64-hex digests, referee signature, 0 stubs, 0 blind edits, and licensingCompliant=true." .
+
+# 5. Shader & Geometry Proof Shape (scoped to ShaderCraftProofBundle only)
+synthg:ShaderCraftProofShape a sh:NodeShape ;
+    sh:targetClass synthg:ShaderCraftProofBundle ;
+    sh:property [ sh:path synthg:heapAllocationCount ; sh:minCount 1 ; sh:maxInclusive 0 ] ;
+    sh:property [ sh:path synthg:usesLegacyHexFallback ; sh:minCount 1 ; sh:hasValue false ] ;
+    sh:property [ sh:path etalon:activeShaderDispatches ; sh:minCount 1 ; sh:minInclusive 1 ] ;
+    sh:property [ sh:path etalon:geometricCurvatureScoreBps ; sh:minCount 1 ; sh:minInclusive 7500 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path etalon:spectralAcousticCoherenceBps ; sh:minCount 1 ; sh:minInclusive 8000 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:raymarchMaxSteps ; sh:minCount 1 ; sh:maxExclusive 32 ] .
+
+# 6. Runtime Pure-CDP Shape (scoped to RuntimeCdpProofBundle only)
+synthg:RuntimeCdpProofShape a sh:NodeShape ;
+    sh:targetClass synthg:RuntimeCdpProofBundle ;
+    sh:property [ sh:path synthg:softwareRasterizerFallback ; sh:minCount 1 ; sh:hasValue false ] ;
+    sh:property [ sh:path synthg:cpuSkinningFallback ; sh:minCount 1 ; sh:hasValue false ] ;
+    sh:property [ sh:path synthg:hudOverlapPx2 ; sh:minCount 1 ; sh:maxInclusive 0 ] ;
+    sh:property [ sh:path synthg:externalEgressRequests ; sh:minCount 1 ; sh:maxInclusive 0 ] ;
+    sh:property [ sh:path synthg:jsEvalCalls ; sh:minCount 1 ; sh:maxInclusive 0 ] ;
+    sh:property [ sh:path synthg:frameTimeP95Us ; sh:minCount 1 ; sh:maxInclusive 33333 ] .
+
+# 7. Container & Streaming Seal Shape (scoped to ContainerSealProofBundle only)
+synthg:ContainerSealProofShape a sh:NodeShape ;
+    sh:targetClass synthg:ContainerSealProofBundle ;
+    sh:property [ sh:path synthg:profileBudgetCompliant ; sh:minCount 1 ; sh:hasValue true ] ;
+    sh:property [ sh:path synthg:pageAligned4096 ; sh:minCount 1 ; sh:hasValue true ] ;
+    sh:property [ sh:path synthg:nonRenderRatioBps ; sh:minCount 1 ; sh:maxInclusive 1500 ] .
+
+# 8. Target-Art Parity Proof Shape (scoped to TargetArtParityProofBundle only)
+synthg:TargetArtParityProofShape a sh:NodeShape ;
+    sh:targetClass synthg:TargetArtParityProofBundle ;
+    sh:property [ sh:path synthg:targetArtParityBps ; sh:minCount 1 ; sh:minInclusive 6500 ; sh:maxInclusive 10000 ] .
+
+# 9. 4-View ML-DSA-65 Parity Shape
+synthg:FourViewParityShape a sh:NodeShape ;
+    sh:targetClass synthg:FourViewParityReceipt ;
+    sh:property [ sh:path synthg:mldsa65Signed ; sh:minCount 1 ; sh:hasValue true ] ;
+    sh:property [ sh:path synthg:minSilhouetteIouBps ; sh:minCount 1 ; sh:minInclusive 9200 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:minDepthIouBps ; sh:minCount 1 ; sh:minInclusive 9200 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:minMsSsimBps ; sh:minCount 1 ; sh:minInclusive 8800 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:invertedNormalPixels ; sh:minCount 1 ; sh:maxInclusive 0 ] .
+
+# 10. Diagnostic Imaging Triage Shape (universal magenta leak guard)
+synthg:ImagingTriageShape a sh:NodeShape ;
+    sh:targetClass synthg:ImagingTriageReceipt ;
+    sh:property [ sh:path synthg:magentaSentinelRatioBps ; sh:minCount 1 ; sh:maxExclusive 100 ] .
+
+# 11. Neuro-Symbolic Tracks 1-5 Safety Shape
+synthg:NeuroSymbolicTrackShape a sh:NodeShape ;
+    sh:targetClass synthg:NeuroSymbolicTrackReceipt ;
+    sh:property [ sh:path synthg:slmOverlapViolations ; sh:minCount 1 ; sh:maxInclusive 0 ] ;
+    sh:property [ sh:path synthg:brdfCeilingViolations ; sh:minCount 1 ; sh:maxInclusive 0 ] ;
+    sh:property [ sh:path synthg:hmcMembraneEscapes ; sh:minCount 1 ; sh:maxInclusive 0 ] ;
+    sh:property [ sh:path synthg:tier1PsoHitches ; sh:minCount 1 ; sh:maxInclusive 0 ] .
+
+# 12. H6 Master Harding / EXR / Procedural QAC Shape (exact SI MilliHz!)
+synthg:H6MasterShape a sh:NodeShape ;
+    sh:targetClass synthg:H6MasterReceipt ;
+    sh:property [ sh:path synthg:generalFlashPeakMilliHz ; sh:minCount 1 ; sh:maxExclusive 3000 ] ;
+    sh:property [ sh:path synthg:redFlashPeakMilliHz ; sh:minCount 1 ; sh:maxExclusive 3000 ] ;
+    sh:property [ sh:path synthg:exrSeamMaxMilliLsb ; sh:minCount 1 ; sh:maxExclusive 1000 ] ;
+    sh:property [ sh:path synthg:proceduralAeroAcousticOnly ; sh:minCount 1 ; sh:hasValue true ] .
+
+# 13. DFM Manufacturability Shape (includes dfmWatertight true)
+synthg:DfmManufacturabilityShape a sh:NodeShape ;
+    sh:targetClass synthg:DfmManufacturabilityReceipt ;
+    sh:property [ sh:path synthg:dfmWatertight ; sh:minCount 1 ; sh:hasValue true ] ;
+    sh:property [ sh:path synthg:dfmMinWallUm ; sh:minCount 1 ; sh:minInclusive 800 ] ;
+    sh:property [ sh:path synthg:dfmSelfIntersections ; sh:minCount 1 ; sh:maxInclusive 0 ] .
+
+# 14. Custom Award Definition Guard (per-tier caps, repeatable bounds, EcosystemLeague ratification)
+synthg:CustomAwardDefinitionShape a sh:NodeShape ;
+    sh:targetClass synthg:CustomAwardDefinition ;
+    sh:property [ sh:path synthg:awardTitle ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path synthg:authoredByDid ; sh:minCount 1 ; sh:pattern "^did:qi:" ] ;
+    sh:property [ sh:path synthg:awardRecipientKind ; sh:minCount 1 ; sh:in ( "NaturalPerson" "ModelProcessAgent" "TeamOrProject" "Any" ) ] ;
+    sh:property [ sh:path synthg:revocableOnRegression ; sh:minCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:or (
+        [ sh:property [ sh:path synthg:awardRarityTier ; sh:hasValue "Bronze" ] ;
+          sh:property [ sh:path synthg:awardBonusPoints ; sh:minCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 40 ] ]
+        [ sh:property [ sh:path synthg:awardRarityTier ; sh:hasValue "Silver" ] ;
+          sh:property [ sh:path synthg:awardBonusPoints ; sh:minCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 75 ] ]
+        [ sh:property [ sh:path synthg:awardRarityTier ; sh:hasValue "Gold" ] ;
+          sh:property [ sh:path synthg:awardBonusPoints ; sh:minCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 120 ] ]
+        [ sh:property [ sh:path synthg:awardRarityTier ; sh:hasValue "Platinum" ] ;
+          sh:property [ sh:path synthg:awardBonusPoints ; sh:minCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 180 ] ]
+        [ sh:property [ sh:path synthg:awardRarityTier ; sh:hasValue "StewardDistinction" ] ;
+          sh:property [ sh:path synthg:awardBonusPoints ; sh:minCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 250 ] ]
+    ) ;
+    sh:or (
+        [ sh:property [ sh:path synthg:repeatable ; sh:hasValue false ] ]
+        [ sh:property [ sh:path synthg:maxGrantsPerRecipient ; sh:minCount 1 ; sh:minInclusive 1 ; sh:maxInclusive 25 ] ]
+    ) ;
+    sh:or (
+        [ sh:property [ sh:path synthg:awardScope ; sh:in ( "MissionLocal" "ProjectWide" "Organization" ) ] ]
+        [ sh:property [ sh:path synthg:awardScope ; sh:hasValue "EcosystemLeague" ] ;
+          sh:property [ sh:path synthg:ratifiedPolicyDigest ; sh:minCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+          sh:property [ sh:path synthg:ecosystemStewardDid ; sh:minCount 1 ; sh:pattern "^did:qi:" ; sh:disjoint synthg:authoredByDid ] ]
+    ) .
+
+synthg:StewardshipAwardHumanOnlyShape a sh:NodeShape ;
+    sh:targetClass synthg:StewardshipAward ;
+    sh:property [ sh:path synthg:awardRecipientKind ; sh:hasValue "NaturalPerson" ] .
+
+synthg:AwardGrantShape a sh:NodeShape ;
+    sh:targetClass synthg:AwardGrant ;
+    sh:property [ sh:path synthg:grantsAward ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path synthg:awardRecipient ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path synthg:awardDefinitionDigest ; sh:minCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path synthg:grantStatus ; sh:minCount 1 ; sh:in ( "Active" "PendingSurvival" "Revoked" "Superseded" "HistoricallyEarned" ) ] .
+
+# 15. Hardened Natural-Person Steward Attestation & M2/M3 Maturity Gate
+synthg:HumanAttestationShape a sh:NodeShape ;
+    sh:targetClass synthg:HumanAttestation ;
+    sh:property [ sh:path synthg:stewardDid ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^did:qi:" ] ;
+    sh:property [ sh:path prov:wasAssociatedWith ; sh:minCount 1 ; sh:class values:NaturalPerson ; sh:not [ sh:class values:ArtificialAgent ] ; sh:disjoint synthg:commendsRecipient ] ;
+    sh:property [ sh:path synthg:qecpSignatureHex ; sh:minCount 1 ; sh:pattern "^[0-9a-f]{128,}$" ] ;
+    sh:property [ sh:path synthg:qecpSignatureValid ; sh:minCount 1 ; sh:hasValue true ] ;
+    sh:property [ sh:path synthg:aestheticAttestationScoreBps ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] .
+
+synthg:MaturityStewardGateShape a sh:NodeShape ;
+    sh:targetClass synthg:Scene, synthg:Asset ;
+    sh:or (
+        [ sh:property [ sh:path synthg:commonsMaturityTier ; sh:in ( "M0" "M1" "M2_Provisional" ) ] ]
+        [ sh:property [ sh:path synthg:commonsMaturityTier ; sh:in ( "M2" "M3" ) ] ;
+          sh:property [ sh:path synthg:acceptedByAttestation ; sh:minCount 1 ; sh:node synthg:HumanAttestationShape ] ]
+    ) .
+
+# 16. Strict Breaker Independence Shape (minCount 1 + maxCount 1 on BOTH builder & breaker!)
+synthg:AdversarialChallengeShape a sh:NodeShape ;
+    sh:targetClass synthg:AdversarialChallenge ;
+    sh:property [ sh:path synthg:builderAgent ; sh:minCount 1 ; sh:maxCount 1 ; sh:disjoint synthg:breakerAgent ] ;
+    sh:property [ sh:path synthg:breakerAgent ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path synthg:builderModelFamily ; sh:minCount 1 ; sh:maxCount 1 ; sh:disjoint synthg:breakerModelFamily ] ;
+    sh:property [ sh:path synthg:breakerModelFamily ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path synthg:builderWeightsDigest ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ; sh:disjoint synthg:breakerWeightsDigest ] ;
+    sh:property [ sh:path synthg:breakerWeightsDigest ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] .
+
+# 17. Benchmark Environment Fingerprint & Escrow Ledger Shapes
+synthg:BenchmarkEnvironmentFingerprintShape a sh:NodeShape ;
+    sh:targetClass synthg:BenchmarkEnvironmentFingerprint ;
+    sh:property [ sh:path synthg:gpuAdapterName ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path synthg:gpuBackend ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path synthg:viewportPx ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path synthg:buildProfile ; sh:minCount 1 ; sh:in ( "release" "dev" ) ] ;
+    sh:property [ sh:path synthg:canonicalCohortId ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path synthg:repoGitShasDigest ; sh:minCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path synthg:runnerAttestationSig ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+synthg:EscrowLedgerRecordShape a sh:NodeShape ;
+    sh:targetClass synthg:EscrowLedgerRecord ;
+    sh:property [ sh:path synthg:immediateVestPts ; sh:minCount 1 ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path synthg:deferredVestPts ; sh:minCount 1 ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path synthg:survivalEventsRequired ; sh:minCount 1 ; sh:minInclusive 10 ] ;
+    sh:property [ sh:path synthg:minVestingSeconds ; sh:minCount 1 ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path synthg:escrowStatus ; sh:minCount 1 ; sh:in ( "PendingSurvival" "Vested" "Slashed" "SupersededWithoutDefect" ) ] .
+
+# 18. Round 2 Proof Shapes (STAGE-1 Research, STAGE-2 Target Art, Inclusive Design, Open Master Archive, Handoff, Role & AwardPack)
+synthg:ResearchEvidenceProofShape a sh:NodeShape ;
+    sh:targetClass synthg:ResearchEvidenceProofBundle ;
+    sh:property [ sh:path synthg:evidenceAttached ; sh:minCount 1 ; sh:hasValue true ] ;
+    sh:property [ sh:path synthg:evidenceVolumeUri ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+synthg:TargetArtProofShape a sh:NodeShape ;
+    sh:targetClass synthg:TargetArtProofBundle ;
+    sh:property [ sh:path synthg:targetArtViewSha256 ; sh:minCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] .
+
+synthg:VisualTriageProfileEnumShape a sh:NodeShape ;
+    sh:targetClass synthg:DeterministicProofBundle ;
+    sh:property [
+        sh:path synthg:visualTriageProfile ;
+        sh:in ( "IsolatedHeroObject" "FullBleedEnvironment" "NocturnalLowKey" "MinimalistMonochrome" "FoliageCanopy" "SymmetricTwin" "LocomotionMode" "StaticAsset" ) ;
+    ] .
+
+synthg:InclusiveDesignProofShape a sh:NodeShape ;
+    sh:targetClass synthg:InclusiveDesignProofBundle ;
+    sh:property [ sh:path synthg:cvdMinDeltaE2000Milli ; sh:minCount 1 ; sh:minInclusive 6000 ] ;
+    sh:property [ sh:path synthg:wcagContrastRatioX100 ; sh:minCount 1 ; sh:minInclusive 450 ] ;
+    sh:property [ sh:path synthg:diegeticMinGlyphArcmin ; sh:minCount 1 ; sh:minInclusive 12 ] ;
+    sh:property [ sh:path synthg:maxCamYawRateMradPerSec ; sh:minCount 1 ; sh:maxInclusive 1047 ] .
+
+synthg:ExhibitArchiveProofShape a sh:NodeShape ;
+    sh:targetClass synthg:ExhibitArchiveProofBundle ;
+    sh:property [ sh:path synthg:openMasterImmutabilityVerified ; sh:minCount 1 ; sh:hasValue true ] ;
+    sh:property [ sh:path synthg:roundTripRebuildDigestMatch ; sh:minCount 1 ; sh:hasValue true ] .
+
+synthg:StageHandoffShape a sh:NodeShape ;
+    sh:targetClass synthg:StageHandoff ;
+    sh:property [ sh:path synthg:fromContributor ; sh:minCount 1 ; sh:maxCount 1 ; sh:disjoint synthg:toContributor ] ;
+    sh:property [ sh:path synthg:toContributor ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path synthg:hasCreativeBriefPacket ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+synthg:AwardPackShape a sh:NodeShape ;
+    sh:targetClass synthg:AwardPack ;
+    sh:property [ sh:path synthg:packContentSha256 ; sh:minCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path synthg:overridePolicy ; sh:minCount 1 ; sh:hasValue "strictly_tighter_only" ] .
+
+synthg:RoleAttributionHumanGuardShape a sh:NodeShape ;
+    sh:targetClass synthg:RoleAttribution ;
+    sh:or (
+        [ sh:property [ sh:path synthg:contributionRole ; sh:in ( "AssistedExecution" "BreakerAudit" ) ] ]
+        [ sh:property [ sh:path synthg:contributionRole ; sh:in ( "DirectCraft" "CreativeDirection" "ResearchCuration" "StewardReview" ) ] ;
+          sh:property [ sh:path prov:agent ; sh:minCount 1 ; sh:class values:NaturalPerson ; sh:not [ sh:class values:ArtificialAgent ] ] ]
+    ) .
+
+# 19-23. Board-Game Mechanics & Benchmark-Theory Shapes (v2.3, Doc 12)
+synthg:HeldOutProbeCommitmentShape a sh:NodeShape ;
+    sh:targetClass synthg:HeldOutProbeCommitment ;
+    sh:property [ sh:path synthg:heldOutProbesCommitSha256 ; sh:minCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] .
+
+synthg:SealedBidOfferShape a sh:NodeShape ;
+    sh:targetClass synthg:SealedBidOffer ;
+    sh:property [ sh:path synthg:bidEstimatedTokens ; sh:minCount 1 ; sh:minInclusive 1 ] ;
+    sh:property [ sh:path synthg:bidConfidenceBps ; sh:minCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path prov:wasAssociatedWith ; sh:minCount 1 ; sh:class synthg:ModelProcessAgent ; sh:not [ sh:class values:NaturalPerson ] ] .
+
+synthg:BlindJudgingSessionShape a sh:NodeShape ;
+    sh:targetClass synthg:BlindJudgingSession ;
+    sh:property [ sh:path synthg:blindJudgingEnabled ; sh:minCount 1 ; sh:hasValue true ] .
+
+synthg:CommitRevealRoundShape a sh:NodeShape ;
+    sh:targetClass synthg:CommitRevealRound ;
+    sh:property [ sh:path synthg:commitHashSha256 ; sh:minCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path prov:wasAssociatedWith ; sh:minCount 1 ; sh:class synthg:ModelProcessAgent ; sh:not [ sh:class values:NaturalPerson ] ] .
+
+synthg:OptimisationPushShape a sh:NodeShape ;
+    sh:targetClass synthg:OptimisationPushAttempt ;
+    sh:property [ sh:path synthg:bankedProofSha256 ; sh:minCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path synthg:pushAttemptIndex ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ; sh:maxInclusive 3 ] ;
+    sh:property [ sh:path prov:wasAssociatedWith ; sh:minCount 1 ; sh:class synthg:ModelProcessAgent ; sh:not [ sh:class values:NaturalPerson ] ] .
+
+# 24-30. Visual Guidance Cards, Behavioral Proofs, Delivery Scorecards, Work Rubrics & Capability Mastery (v2.6, Docs 13-15)
+synthg:VisualGuidanceCardShape a sh:NodeShape ;
+    sh:targetClass synthg:VisualGuidanceCard ;
+    sh:property [ sh:path synthg:guidanceLightboxSha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path synthg:minVisualSimilarityBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] .
+
+synthg:VisualSimilarityReportShape a sh:NodeShape ;
+    sh:targetClass synthg:VisualSimilarityReport ;
+    sh:property [ sh:path synthg:evaluatesGuidanceCard ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path synthg:boundArtifactSha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path synthg:visualSimilarityCompositeBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:tileTriagePassed ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path synthg:diffLightboxSha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] .
+
+synthg:BehavioralSimulationProofShape a sh:NodeShape ;
+    sh:targetClass synthg:BehavioralSimulationProofBundle ;
+    sh:property [ sh:path synthg:evaluatesTestCase ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path synthg:boundArtifactSha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path synthg:behaviorTestPassed ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path synthg:maxSubsurfacePenetrationMm ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path synthg:cameraNanInfFrames ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path synthg:cameraGeometryClipFrames ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path synthg:cameraSubsurfaceFrames ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path synthg:cameraPitchFlipCount ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path synthg:cameraOscillationReversalsPerSec ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path synthg:cameraInputResponsivenessBps ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] .
+
+synthg:DeliveryScorecardShape a sh:NodeShape ;
+    sh:targetClass synthg:DeliveryScorecard ;
+    sh:property [ sh:path synthg:scorecardVerdict ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "PENDING_REFEREE_SCORECARD" "FAILED_REWORK_REQUIRED" "PASSED_PENDING_STEWARD_SIGN_OFF" "APPROVED_SEALED" "DISPUTED_REVISION_REQUESTED" ) ] ;
+    sh:property [ sh:path synthg:humanReviewStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "PENDING_HUMAN_REVIEW" "APPROVED" "REVISION_REQUESTED" ) ] ;
+    sh:property [ sh:path synthg:hasLineItem ; sh:minCount 1 ] ;
+    sh:or (
+        [ sh:property [ sh:path synthg:humanReviewStatus ; sh:in ( "PENDING_HUMAN_REVIEW" "REVISION_REQUESTED" ) ] ;
+          sh:property [ sh:path synthg:scorecardVerdict ; sh:in ( "PENDING_REFEREE_SCORECARD" "FAILED_REWORK_REQUIRED" "PASSED_PENDING_STEWARD_SIGN_OFF" "DISPUTED_REVISION_REQUESTED" ) ] ]
+        [ sh:property [ sh:path synthg:humanReviewStatus ; sh:hasValue "APPROVED" ] ;
+          sh:property [ sh:path synthg:acceptedByAttestation ; sh:minCount 1 ; sh:node synthg:HumanAttestationShape ] ]
+    ) ;
+    sh:or (
+        [ sh:property [ sh:path synthg:scorecardVerdict ; sh:in ( "PENDING_REFEREE_SCORECARD" "FAILED_REWORK_REQUIRED" "DISPUTED_REVISION_REQUESTED" ) ] ]
+        [ sh:property [ sh:path synthg:scorecardVerdict ; sh:in ( "PASSED_PENDING_STEWARD_SIGN_OFF" "APPROVED_SEALED" ) ] ;
+          sh:property [ sh:path synthg:mandatoryLineItemsPassed ; sh:minCount 1 ; sh:hasValue true ] ;
+          sh:property [ sh:path synthg:ethicsHardFloorPassed ; sh:minCount 1 ; sh:hasValue true ] ;
+          sh:property [ sh:path synthg:metaDimensionWeightSumBps ; sh:minCount 1 ; sh:hasValue 10000 ] ]
+    ) .
+
+synthg:WorkAssessmentProfileShape a sh:NodeShape ;
+    sh:targetClass synthg:WorkAssessmentProfile ;
+    sh:property [ sh:path synthg:workProfileId ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "LiteraryBook" "MonographNonFiction" "VisualFineArt" "Spatial3DModel" "EncyclopediaReference" "ScientificPaper" "InteractiveQapSoftware" "MusicalSpatialAudioWork" "FilmAnimationChronicle" "DatasetOntologyCorpus" "EngineeringCadDfmSimulation" ) ] ;
+    sh:property [ sh:path synthg:originalityPolarity ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "OriginalVoicePreferred" "CreativeInnovationPreferred" "FidelityLocked" "SpecificationLocked" "NeutralSynthesisRequired" "NoveltyOrReplicationRequired" ) ] .
+
+synthg:CapabilityUtilizationReportShape a sh:NodeShape ;
+    sh:targetClass synthg:CapabilityUtilizationReport ;
+    sh:property [ sh:path synthg:evaluatesCapabilityProfile ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path synthg:boundArtifactSha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path synthg:discoveryDisciplineBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:requiredCoverageBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:expectedBreadthBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:invocationQualityBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:toolPrecisionBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:capabilityUtilizationCompositeBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:deadCodeMorphismInvocations ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path synthg:forbiddenToolBypassCount ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path synthg:unverifiedMissingToolClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path synthg:hasToolInvocationRating ; sh:minCount 1 ] ;
+    sh:property [ sh:path synthg:capabilityMasteryGrade ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "Exemplary_FullSynthMastery" "Proficient_WellUtilized" "Partial_Underutilized" "Deficient_MisusedOrOmitted" "Bypassed_Disqualified" ) ] .
+
+synthg:ToolInvocationRatingShape a sh:NodeShape ;
+    sh:targetClass synthg:ToolInvocationRating ;
+    sh:property [ sh:path synthg:toolProficiencyLevel ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "L0_Omitted" "L1_MisusedOrBypassed" "L2_BareDefaultOrStub" "L3_CompetentWired" "L4_FullCapabilityMastery" ) ] ;
+    sh:property [ sh:path synthg:toolProficiencyScoreBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:toolDataflowLive ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path synthg:toolArtifactCorroborated ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+# 31-37. Round 3 Governance, Waiver, Meta-Dimension, Negative Finding, Neighborhood & Firewall Shapes (v2.6)
+synthg:ProjectContractShape a sh:NodeShape ;
+    sh:targetClass synthg:ProjectContract ;
+    sh:property [ sh:path synthg:projectScope ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "SingleAsset" "Scene" "Mission" "Publication" "ApplicationQap" "CorpusDataset" ) ] ;
+    sh:property [ sh:path synthg:hasWorkProfile ; sh:minCount 1 ] .
+
+synthg:TaskCapabilityProfileShape a sh:NodeShape ;
+    sh:targetClass synthg:TaskCapabilityProfile ;
+    sh:property [ sh:path synthg:minCapabilityUtilizationBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] .
+
+synthg:CapabilityWaiverShape a sh:NodeShape ;
+    sh:targetClass synthg:CapabilityWaiver ;
+    sh:property [ sh:path synthg:waivedCapabilityId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path synthg:waivedObligationTier ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "Expected" ] ;
+    sh:property [ sh:path synthg:waivedByAttestation ; sh:minCount 1 ; sh:maxCount 1 ; sh:node synthg:HumanAttestationShape ] ;
+    sh:property [ sh:path synthg:waiverReason ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+synthg:MetaDimensionScoreShape a sh:NodeShape ;
+    sh:targetClass synthg:MetaDimensionScore ;
+    sh:property [ sh:path synthg:metaDimensionId ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "StructuralIntegrity" "FidelityAndAccuracy" "OriginalityVsSynthesis" "ProvenanceAndAttribution" "UsabilityAndInteroperability" "EthicsAndRightsCompliance" ) ] ;
+    sh:property [ sh:path synthg:dimensionScoreBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] ;
+    sh:or (
+        [ sh:property [ sh:path synthg:metaDimensionId ; sh:in ( "StructuralIntegrity" "FidelityAndAccuracy" "OriginalityVsSynthesis" "UsabilityAndInteroperability" ) ] ;
+          sh:property [ sh:path synthg:weightBps ; sh:minCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] ]
+        [ sh:property [ sh:path synthg:metaDimensionId ; sh:in ( "EthicsAndRightsCompliance" "ProvenanceAndAttribution" ) ] ;
+          sh:property [ sh:path synthg:weightBps ; sh:minCount 1 ; sh:minInclusive 500 ; sh:maxInclusive 10000 ] ]
+    ) .
+
+synthg:VerifiedNegativeFindingShape a sh:NodeShape ;
+    sh:targetClass synthg:VerifiedNegativeFinding ;
+    sh:property [ sh:path synthg:hypothesisStatementSha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path synthg:negativeFindingHypothesisClass ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "ShaderPrecisionLimit" "PhysicalInfeasibility" "LicensingIncompatibility" "MemoryBoundExceeded" "BiologicalTaxonConflict" "NumericalInstability" ) ] ;
+    sh:property [ sh:path synthg:researchIntegrityCreditPts ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 40 ] .
+
+synthg:CommonsNeighborhoodSetShape a sh:NodeShape ;
+    sh:targetClass synthg:CommonsNeighborhoodSet ;
+    sh:property [ sh:path synthg:hasNeighborhoodMember ; sh:minCount 3 ] ;
+    sh:property [ sh:path synthg:totalNeighborhoodMembers ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 3 ] ;
+    sh:property [ sh:path synthg:verifiedNeighborhoodMembers ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ] .
+
+synthg:CommonsPoolDelegationFirewallShape a sh:NodeShape ;
+    sh:targetClass synthg:CommonsPoolDelegationRecord ;
+    sh:not [ sh:class oc:FiduciarySettlementUnit ] ;
+    sh:not [ sh:class oc:FiniteRecoveryShare ] ;
+    sh:property [ sh:path prov:wasAssociatedWith ; sh:minCount 1 ; sh:not [ sh:class values:NaturalPerson ] ] .
+
+# 38-40. Non-Monotonic Target Band, Subjective Logic & SMT Satisfiability Shapes (v2.7, Doc 16)
+synthg:FuzzyTargetBandShape a sh:NodeShape ;
+    sh:targetClass synthg:FuzzyTargetBand ;
+    sh:property [ sh:path synthg:metricPolarityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "HigherIsBetter" "LowerIsBetter" "TargetBandFuzzy" "ParetoRatioEfficiency" ) ] ;
+    sh:property [ sh:path synthg:fuzzyHardMin ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path synthg:fuzzySweetLow ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path synthg:fuzzySweetHigh ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path synthg:fuzzyHardMax ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ] ;
+    sh:property [ sh:path synthg:fuzzyMembershipBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] .
+
+synthg:SubjectiveLogicOpinionShape a sh:NodeShape ;
+    sh:targetClass synthg:SubjectiveLogicOpinion ;
+    sh:property [ sh:path synthg:opinionBeliefBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:opinionDisbeliefBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:opinionUncertaintyBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:opinionBaseRateBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:opinionSumBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue 10000 ] .
+
+synthg:ContractSatisfiabilityProofShape a sh:NodeShape ;
+    sh:targetClass synthg:ContractSatisfiabilityProof ;
+    sh:property [ sh:path synthg:smtContractSatisfiable ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue true ] ;
+    sh:property [ sh:path synthg:boundContractDigest ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] .
+
+# 41-42. Evidence Vault Profile & Anti-Neglect Report Shapes (v2.8, Doc 17)
+synthg:EvidenceVaultProfileShape a sh:NodeShape ;
+    sh:targetClass synthg:EvidenceVaultProfile ;
+    sh:property [ sh:path synthg:evidenceProfileKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "SpeciesTaxon" "EarthTerrainGis" "HistoricalRepresentation" "EngineeredReference" "SpaceAstrophysical" "FictionalWorldCanon" ) ] ;
+    sh:property [ sh:path synthg:minEvidenceConsumptionBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:minEvidenceConformanceBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] .
+
+synthg:EvidenceUtilizationReportShape a sh:NodeShape ;
+    sh:targetClass synthg:EvidenceUtilizationReport ;
+    sh:property [ sh:path synthg:evaluatesEvidenceProfile ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path synthg:boundEvidenceQ42Sha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path synthg:boundArtifactSha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path synthg:evidenceCollectionCompletenessBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:evidenceConstraintConsumptionBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:evidenceOutputConformanceBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:evidenceSourceDiversityBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:evidenceUtilizationCompositeBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:nonNativeSpeciesViolationCount ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path synthg:anachronismViolationCount ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ] .
+
+# 43. Space Multi-Gravity & Spectral EMF Radiance Proof Shape (v2.9, Doc 18)
+synthg:SpectralRadianceProofShape a sh:NodeShape ;
+    sh:targetClass synthg:SpectralRadianceProofBundle ;
+    sh:property [ sh:path synthg:boundArtifactSha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path synthg:gravityRegime ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "EarthStandardG" "LunarLowG" "MartianLowG" "HighGPlanetary" "ZeroG_Microgravity" "OrbitalKeplerianNBody" "RelativisticFrame" ) ] ;
+    sh:property [ sh:path synthg:surfaceGravityMmPerS2 ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path synthg:surfacePressurePa ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path synthg:orbitalEnergyDriftBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 10000 ] ;
+    sh:property [ sh:path synthg:illuminantSweepCount ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ] ;
+    sh:property [ sh:path synthg:gravityRegimeConformancePassed ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path synthg:spectralReflectanceBound ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path synthg:muellerPassivityPassed ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path synthg:illuminantChromaticResponsePassed ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path synthg:vacuumAtmosphereLightingConsistent ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] .

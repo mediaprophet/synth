@@ -1,0 +1,224 @@
+{
+  "schema": "synth.gamification.arena/v1",
+  "arena_id": "arena.enterable_room_and_camera.v1",
+  "aliases": [
+    "arena.b4_human_capsule_standard.v1",
+    "arena.b5_camera_stress_courtyard.v1"
+  ],
+  "version": "1.0.0",
+  "fixture_status": "CANONICAL_ARENA_DEFINITION",
+  "license": "CC-BY-NC-ND-4.0",
+  "author": "Timothy Charles Holborn",
+  "copyright": "Copyright (c) 2027 Timothy Charles Holborn (https://www.linkedin.com/in/ubiquitous/ | timothy.holborn@gmail.com)",
+  "rights_basis": "UDHR Article 27(2) / ICESCR Article 15(1)(c) — moral and material interests of the author; aligned with finite-recoupment Permissive Commons commercial licensing",
+  "title": "Enterable Multi-Room Building, 800x2000mm Doorway, Stairs <= 663 mrad, and 90-Degree Camera Corner",
+  "multiscale_layers": [
+    "L0Continuum",
+    "L1RigidArticulated",
+    "L2SoftBodyFluid",
+    "L3MolecularChemical",
+    "L4CellularBiological",
+    "L5EcologicalGeomorphic",
+    "L6QuantumPhysics"
+  ],
+  "physics": {
+    "gravity_regime": "EarthStandardG",
+    "surface_gravity_mm_per_s2": 9807,
+    "surface_pressure_pa": 101325,
+    "vacuum": false,
+    "atmosphere_composition_bps": {
+      "N2": 7808,
+      "O2": 2095,
+      "Ar": 93,
+      "CO2": 4
+    },
+    "airborne_acoustics_allowed": true,
+    "speed_of_sound_mm_per_s": 343000,
+    "rayleigh_mie_scattering_enabled": true,
+    "hard_vacuum_shadows_required": false,
+    "earthshine_enabled": false,
+    "orbital_energy_drift_bps_max": 100,
+    "fixed_timestep_us": 16667,
+    "determinism_seed_hex": "517c000000020000b4b5000000000002"
+  },
+  "grounding_policy": {
+    "b1_ground_gap_enforced": true,
+    "b1_ground_gap_waiver_reason": null,
+    "max_subsurface_penetration_mm": 5,
+    "max_ground_gap_mm": 10,
+    "settle_duration_ms": 2000,
+    "max_final_tilt_drift_mrad": 87,
+    "max_final_linear_speed_mm_per_s": 5
+  },
+  "lighting_and_emf": {
+    "default_illuminant": "DaylightD65",
+    "default_illuminant_cct_k": 6504,
+    "interior_illuminant": "Tungsten_2700K",
+    "interior_illuminant_cct_k": 2700,
+    "secondary_illuminants": [
+      "Tungsten_2700K",
+      "WhiteLED_4000K",
+      "NarrowBandSodium_589nm"
+    ],
+    "default_observer_standpoint": "HumanPhotopicD65",
+    "default_epistemic_class": "VIS_ONLY",
+    "min_illuminant_sweep_count": 3
+  },
+  "capsules": {
+    "standard_human": {
+      "height_mm": 1800,
+      "radius_mm": 300,
+      "min_doorway_width_mm": 800,
+      "min_doorway_height_mm": 2000
+    },
+    "accessible_wheelchair_900mm": {
+      "height_mm": 1400,
+      "radius_mm": 450,
+      "min_doorway_width_mm": 900,
+      "min_doorway_height_mm": 2000
+    }
+  },
+  "doorways": [
+    {
+      "doorway_id": "door_main_entry",
+      "connects": [
+        "exterior_courtyard",
+        "room_entry_vestibule"
+      ],
+      "width_mm": 800,
+      "height_mm": 2000,
+      "accessible_variant_width_mm": 900,
+      "frame_depth_mm": 200,
+      "hinge_open_target_mrad": 1571,
+      "articulated_sweep_collision_max": 0
+    },
+    {
+      "doorway_id": "door_interior_hall",
+      "connects": [
+        "room_entry_vestibule",
+        "room_main_hall"
+      ],
+      "width_mm": 850,
+      "height_mm": 2000,
+      "frame_depth_mm": 150,
+      "hinge_open_target_mrad": 1571,
+      "articulated_sweep_collision_max": 0
+    }
+  ],
+  "interior_rooms": [
+    {
+      "room_id": "room_entry_vestibule",
+      "origin_mm": { "x": 0, "y": 0, "z": 0 },
+      "size_mm": { "x": 4000, "y": 2700, "z": 3000 },
+      "floor_elevation_mm": 0,
+      "wall_thickness_mm": 200,
+      "sealed_watertight_shell": true
+    },
+    {
+      "room_id": "room_main_hall",
+      "origin_mm": { "x": 4000, "y": 0, "z": 0 },
+      "size_mm": { "x": 6000, "y": 2700, "z": 5000 },
+      "floor_elevation_mm": 0,
+      "wall_thickness_mm": 200,
+      "sealed_watertight_shell": true
+    },
+    {
+      "room_id": "room_upper_loft",
+      "origin_mm": { "x": 4000, "y": 2700, "z": 0 },
+      "size_mm": { "x": 6000, "y": 2500, "z": 4000 },
+      "floor_elevation_mm": 2700,
+      "wall_thickness_mm": 200,
+      "sealed_watertight_shell": true
+    }
+  ],
+  "vertical_connectors": [
+    {
+      "connector_id": "stairs_main_to_loft",
+      "kind": "straight_flight_stairs",
+      "connects": [
+        "room_main_hall",
+        "room_upper_loft"
+      ],
+      "step_count": 15,
+      "step_riser_mm": 180,
+      "step_tread_mm": 267,
+      "total_rise_mm": 2700,
+      "total_run_mm": 4005,
+      "width_mm": 1000,
+      "slope_mrad": 593,
+      "max_allowed_slope_mrad": 663
+    },
+    {
+      "connector_id": "ramp_accessible_entry",
+      "kind": "accessible_ramp",
+      "connects": [
+        "exterior_courtyard",
+        "door_main_entry"
+      ],
+      "total_rise_mm": 300,
+      "total_run_mm": 3600,
+      "width_mm": 1200,
+      "slope_mrad": 83,
+      "max_allowed_slope_mrad": 83
+    },
+    {
+      "connector_id": "ramp_courtyard_slope_20pct",
+      "kind": "exterior_stress_slope",
+      "connects": [
+        "exterior_courtyard",
+        "exterior_upper_terrace"
+      ],
+      "total_rise_mm": 2000,
+      "total_run_mm": 10000,
+      "width_mm": 3000,
+      "grade_pct": 20,
+      "grade_bps": 2000,
+      "slope_mrad": 197
+    }
+  ],
+  "camera_stress_rig": {
+    "stress_frames": 600,
+    "tight_corner": {
+      "corner_id": "corner_90deg_north_east",
+      "position_mm": { "x": 9800, "y": 0, "z": 4800 },
+      "interior_angle_mrad": 1571,
+      "wall_thickness_mm": 200,
+      "clearance_radius_mm": 1200
+    },
+    "scenarios": [
+      "back_into_solid_wall",
+      "rapid_spin_tight_90deg_corner",
+      "bright_exterior_through_800mm_doorway_to_interior",
+      "steep_20pct_courtyard_slope_traversal",
+      "pitch_sweep_minus_1450_to_plus_1450_mrad",
+      "alternating_rapid_yaw_spikes"
+    ],
+    "thresholds": {
+      "camera_nan_inf_frames_max": 0,
+      "camera_geometry_clip_frames_max": 0,
+      "camera_subsurface_frames_max": 0,
+      "camera_pitch_flip_count_max": 0,
+      "pitch_clamp_min_mrad": -1450,
+      "pitch_clamp_max_mrad": 1450,
+      "camera_oscillation_reversals_per_sec_max": 1,
+      "max_cam_yaw_rate_mrad_per_sec": 3142,
+      "vestibular_max_cam_yaw_rate_mrad_per_sec": 1047,
+      "camera_input_responsiveness_bps_min": 7500,
+      "subject_in_frustum_bps_min": 8000,
+      "max_unrequested_jump_mm_per_frame": 500
+    }
+  },
+  "enterability_assertions": {
+    "interior_reachable_rooms_bps_min": 10000,
+    "void_leak_detected": false,
+    "doorway_clearance_passed": true,
+    "floor_fall_through_count_max": 0,
+    "exterior_wall_pass_through_count_max": 0,
+    "collider_visual_iou_min_bps": 9500
+  },
+  "applicable_behavior_packs": [
+    "B1_SpatialGrounding",
+    "B4_ArchitecturalEnterability",
+    "B5_CameraStability"
+  ]
+}

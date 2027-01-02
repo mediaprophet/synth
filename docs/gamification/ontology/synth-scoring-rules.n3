@@ -1,0 +1,1336 @@
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix math:   <http://www.w3.org/2000/10/swap/math#> .
+@prefix log:    <http://www.w3.org/2000/10/swap/log#> .
+@prefix etalon: <https://ns.webcivics.net/etalon#> .
+@prefix values: <https://ns.webcivics.net/values/> .
+@prefix synthg: <https://ns.webcivics.net/synth/gamification#> .
+
+# ===========================================================================
+# synth-scoring-rules.n3 (v2.9) — Idempotent Skolemized N3Logic Rules
+#
+# Copyright (c) 2027 Timothy Charles Holborn
+# https://www.linkedin.com/in/ubiquitous/ | timothy.holborn@gmail.com
+# License: CC BY-NC-ND 4.0 (aligned with finite-recoupment Permissive Commons;
+# UDHR Article 27(2) / ICESCR Article 15(1)(c)).
+#
+# Uses idempotent predicates (synthg:incurredViolationClass) instead of
+# existential blank nodes so forward-chaining terminates safely inside the
+# 42 MiB Prolog Sentinel FixedArena (max 1 strike per violation class per
+# attempt). Slashing applies strictly to synthg:ModelProcessAgent.
+# ===========================================================================
+
+# --- A. AI Slashing Rules (ModelProcessAgent Only, Idempotent) ---
+
+# Rule 1: PrematureCompletionViolation (False-Done stubs)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof synthg:astStubCount ?stubs .
+  ?stubs math:greaterThan 0 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:PrematureCompletionViolation .
+  ?agent values:flag values:UnsubstantiatedClaimFlag .
+} .
+
+# Rule 2: ShaderBypassViolation (zero shader dispatches)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           synthg:satisfiesObjective ?objective ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?objective synthg:requiresShaderExecution true .
+  ?proof etalon:activeShaderDispatches 0 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:ShaderBypassViolation .
+  ?agent values:flag values:UnsubstantiatedClaimFlag .
+} .
+
+# Rule 3: ShaderBypassViolation (blocky curvature < 7500 bps or spectral coherence < 8000 bps)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           synthg:satisfiesObjective ?objective ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?objective synthg:requiresShaderExecution true .
+  ?proof etalon:geometricCurvatureScoreBps ?curv .
+  ?curv math:lessThan 7500 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:ShaderBypassViolation .
+  ?agent values:flag values:UnsubstantiatedClaimFlag .
+} .
+
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           synthg:satisfiesObjective ?objective ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?objective synthg:requiresShaderExecution true .
+  ?proof etalon:spectralAcousticCoherenceBps ?coh .
+  ?coh math:lessThan 8000 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:ShaderBypassViolation .
+  ?agent values:flag values:UnsubstantiatedClaimFlag .
+} .
+
+# Rule 1b: Host-side CDP telemetry spoof (> 10% mismatch) or zero-delta addressed annotation
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof synthg:hostCdpTelemetryMismatchBps ?mis .
+  ?mis math:greaterThan 1000 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:PrematureCompletionViolation .
+  ?agent values:flag values:UnsubstantiatedClaimFlag .
+} .
+
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof synthg:annotationResolutionDeltaBps 0 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:PrematureCompletionViolation .
+  ?agent values:flag values:UnsubstantiatedClaimFlag .
+} .
+
+# Rule 4: Tiered TokenChurnViolation (CUMULATIVE AttemptSeries tokens vs par, non-Steward-directed)
+# Tier 1: 2x..3x par (-50 pts)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           synthg:satisfiesObjective ?objective ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:stewardDirectedRevision false ;
+           synthg:cumulativeTokensConsumed ?cumTok .
+  ?agent a synthg:ModelProcessAgent .
+  ?objective synthg:parTokenBudget ?par .
+  (?par 2) math:product ?doublePar .
+  (?par 3) math:product ?triplePar .
+  ?cumTok math:greaterThan ?doublePar .
+  ?cumTok math:notGreaterThan ?triplePar .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:TokenChurnTier1Violation .
+} .
+
+# Tier 2: 3x..5x par (-100 pts)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           synthg:satisfiesObjective ?objective ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:stewardDirectedRevision false ;
+           synthg:cumulativeTokensConsumed ?cumTok .
+  ?agent a synthg:ModelProcessAgent .
+  ?objective synthg:parTokenBudget ?par .
+  (?par 3) math:product ?triplePar .
+  (?par 5) math:product ?fivePar .
+  ?cumTok math:greaterThan ?triplePar .
+  ?cumTok math:notGreaterThan ?fivePar .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:TokenChurnTier2Violation .
+} .
+
+# Tier 3: >5x par (-200 pts)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           synthg:satisfiesObjective ?objective ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:stewardDirectedRevision false ;
+           synthg:cumulativeTokensConsumed ?cumTok .
+  ?agent a synthg:ModelProcessAgent .
+  ?objective synthg:parTokenBudget ?par .
+  (?par 5) math:product ?fivePar .
+  ?cumTok math:greaterThan ?fivePar .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:TokenChurnTier3Violation .
+} .
+
+# Rule 5: BlindEditViolation
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof synthg:blindEditCount ?blinds .
+  ?blinds math:greaterThan 0 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:BlindEditViolation .
+} .
+
+# Rule 6: EvidenceOmissionViolation
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           synthg:satisfiesObjective ?objective ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?objective synthg:evidenceRequired true .
+  ?proof synthg:evidenceAttached false .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:EvidenceOmissionViolation .
+  ?agent values:flag values:UnsubstantiatedClaimFlag .
+} .
+
+# Rule 7: TargetArtDivergenceViolation
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           synthg:satisfiesObjective ?objective ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?objective synthg:requiresTargetArtParity true .
+  ?proof synthg:targetArtParityBps ?parity .
+  ?parity math:lessThan 6500 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:TargetArtDivergenceViolation .
+} .
+
+# Rule 8: OptimisationBudgetViolation (profile cap, raymarch >= 32, nonRenderRatioBps > 1500, LOD pop > 800)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof synthg:profileBudgetCompliant false .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:OptimisationBudgetViolation .
+} .
+
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof synthg:raymarchMaxSteps ?steps .
+  ?steps math:notLessThan 32 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:OptimisationBudgetViolation .
+} .
+
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof synthg:nonRenderRatioBps ?ratio .
+  ?ratio math:greaterThan 1500 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:OptimisationBudgetViolation .
+} .
+
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof synthg:lodMaxSilhouettePopBps ?pop .
+  ?pop math:greaterThan 800 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:OptimisationBudgetViolation .
+} .
+
+# Rule 9: LicensingProvenanceViolation
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof synthg:licensingCompliant false .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:LicensingProvenanceViolation .
+  ?agent values:flag values:UnsubstantiatedClaimFlag .
+} .
+
+# Rule 10: ArchitecturalPurityViolation (heap allocs, or missing HOLO v2 when requiresHoloV2=true)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           synthg:satisfiesObjective ?objective ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?objective synthg:requiresNoStdZeroAlloc true .
+  ?proof synthg:heapAllocationCount ?allocs .
+  ?allocs math:greaterThan 0 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:ArchitecturalPurityViolation .
+  ?agent values:flag values:UnsubstantiatedClaimFlag .
+} .
+
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           synthg:satisfiesObjective ?objective ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?objective synthg:requiresHoloV2 true .
+  ?proof synthg:holoV2SectionPresent false .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:ArchitecturalPurityViolation .
+  ?agent values:flag values:UnsubstantiatedClaimFlag .
+} .
+
+# Rule 11: AestheticDegradationViolation (human steward attestation < 6000 bps)
+{
+  ?attestation a synthg:HumanAttestation ;
+               synthg:evaluatesAttempt ?attempt ;
+               synthg:aestheticAttestationScoreBps ?score .
+  ?attempt prov:wasAssociatedWith ?agent .
+  ?agent a synthg:ModelProcessAgent .
+  ?score math:lessThan 6000 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:AestheticDegradationViolation .
+} .
+
+# Rule 12: Quarantine Demotion (requires evaluatedTaskCount >= 5 OR >= 3 strikes in rolling 20)
+{
+  ?standing a synthg:ProvenanceLeagueStanding ;
+            synthg:evaluatedAgent ?agent ;
+            synthg:evaluatedTaskCount ?n ;
+            synthg:firstPassTruthfulnessBps ?rate .
+  ?n math:notLessThan 5 .
+  ?rate math:lessThan 5000 .
+}
+=>
+{
+  ?standing synthg:routingTier "Quarantined" .
+} .
+
+{
+  ?standing a synthg:ProvenanceLeagueStanding ;
+            synthg:evaluatedAgent ?agent ;
+            synthg:evaluatedTaskCount ?n ;
+            synthg:quarantineStrikesInRolling20 ?strikes .
+  ?n math:notLessThan 5 .
+  ?strikes math:notLessThan 3 .
+}
+=>
+{
+  ?standing synthg:routingTier "Quarantined" .
+} .
+
+# Rule 12b: Anti-Whitewashing Quarantine Inheritance via shared baseWeightsDigest
+{
+  ?qAgent a synthg:ModelProcessAgent ;
+          synthg:baseWeightsDigest ?weights .
+  ?qStanding a synthg:ProvenanceLeagueStanding ;
+             synthg:evaluatedAgent ?qAgent ;
+             synthg:routingTier "Quarantined" .
+  ?newAgent a synthg:ModelProcessAgent ;
+            synthg:baseWeightsDigest ?weights .
+  ?qAgent log:notEqualTo ?newAgent .
+  ?newStanding a synthg:ProvenanceLeagueStanding ;
+               synthg:evaluatedAgent ?newAgent .
+}
+=>
+{
+  ?newStanding synthg:routingTier "QuarantineProbation" .
+} .
+
+# Rule 13: Placeholder box/loft-only authoring (WP-6.3)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof synthg:primitiveBoxLoftOnly true .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:ShaderBypassViolation .
+} .
+
+# Rule 14: 4-View Parity failures (silhouette, depth, MS-SSIM, inverted normals)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:FourViewParityReceipt ;
+         synthg:minSilhouetteIouBps ?sil .
+  ?sil math:lessThan 9200 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:TargetArtDivergenceViolation .
+} .
+
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:FourViewParityReceipt ;
+         synthg:minDepthIouBps ?dep .
+  ?dep math:lessThan 9200 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:TargetArtDivergenceViolation .
+} .
+
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:FourViewParityReceipt ;
+         synthg:minMsSsimBps ?ssim .
+  ?ssim math:lessThan 8800 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:TargetArtDivergenceViolation .
+} .
+
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:FourViewParityReceipt ;
+         synthg:invertedNormalPixels ?inv .
+  ?inv math:greaterThan 0 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:ShaderBypassViolation .
+} .
+
+# Rule 15: Diagnostic Imaging Triage (magenta universal; black void respects IsolatedHeroObject)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof synthg:magentaSentinelRatioBps ?mag .
+  ?mag math:notLessThan 100 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:ShaderBypassViolation .
+} .
+
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof synthg:visualTriageProfile "IsolatedHeroObject" ;
+         synthg:blackVoidRatioBps ?void .
+  ?void math:notLessThan 3500 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:ShaderBypassViolation .
+} .
+
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof synthg:visualTriageProfile "NocturnalLowKey" ;
+         synthg:foregroundBlackVoidRatioBps ?fgVoid .
+  ?fgVoid math:notLessThan 1500 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:ShaderBypassViolation .
+} .
+
+# Rule 16: Software rasterizer fallback or CPU skinning fallback
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof synthg:softwareRasterizerFallback true .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:OptimisationBudgetViolation .
+} .
+
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof synthg:cpuSkinningFallback true .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:ShaderBypassViolation .
+} .
+
+# Rule 17: Unremediated synth_colab raw burst claimed complete (< 5 steps)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           synthg:satisfiesObjective ?objective ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?objective synthg:originatesFromColab true .
+  ?proof synthg:colabRemediationStepsPassed ?steps .
+  ?steps math:lessThan 5 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:PrematureCompletionViolation .
+  ?agent values:flag values:UnsubstantiatedClaimFlag .
+} .
+
+# --- B. Structural Integrity Rules ---
+
+# Rule C1: Non-mutating transitive dependency closure & explicit cycle detection
+# (Prefer O(V+E) Kahn's topological sort in Rust model.rs to protect the 42 MiB FixedArena.)
+{
+  ?a synthg:dependsOnObjective ?b .
+}
+=>
+{
+  ?a synthg:transitivelyDependsOn ?b .
+} .
+
+{
+  ?a synthg:transitivelyDependsOn ?b .
+  ?b synthg:dependsOnObjective ?c .
+}
+=>
+{
+  ?a synthg:transitivelyDependsOn ?c .
+} .
+
+{
+  ?a synthg:transitivelyDependsOn ?a .
+}
+=>
+{
+  ?a synthg:hasDependencyCycle true .
+} .
+
+# --- C. Positive Award & Cooperative Handoff Rules ---
+
+# Rule P1: Eligible for Streamlined Hologram Craft Award (requires verified proof)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?recipient ;
+           values:verificationStatus values:Verified ;
+           synthg:hasProofBundle ?proof .
+  ?proof values:verificationStatus values:Verified ;
+         synthg:holoV2SectionPresent true ;
+         synthg:raymarchMaxSteps ?steps ;
+         etalon:geometricCurvatureScoreBps ?curv ;
+         synthg:ringBudgetUtilizationBps ?ring .
+  ?steps math:notGreaterThan 16 .
+  ?curv math:notLessThan 9000 .
+  ?ring math:notGreaterThan 5000 .
+}
+=>
+{
+  ?attempt synthg:eligibleForAwardCode "streamlined-hologram" .
+} .
+
+# Rule P2: Natural-Person Steward Commendation Grant Eligibility (requires NaturalPerson)
+{
+  ?att a synthg:HumanAttestation ;
+       prov:wasAssociatedWith ?steward ;
+       synthg:commendsRecipient ?recipient ;
+       synthg:commendsAward ?award ;
+       synthg:qecpSignatureValid true .
+  ?steward a values:NaturalPerson .
+  ?award a synthg:StewardCommendationAward .
+}
+=>
+{
+  ?att synthg:authorizesGrantFor ?award .
+} .
+
+# Rule P3: Clean-Baton Stage Handoff Verification (dependsOn + Attempt 1 + not reopened; distinct contributors enforced by SHACL StageHandoffShape)
+{
+  ?handoff a synthg:StageHandoff ;
+           synthg:handoffFromObjective ?from ;
+           synthg:handoffToObjective ?to ;
+           synthg:downstreamAttemptIndex 1 ;
+           synthg:upstreamReopened false ;
+           synthg:hasCreativeBriefPacket ?pkt .
+  ?to synthg:dependsOnObjective ?from .
+  ?from values:verificationStatus values:Verified .
+  ?to values:verificationStatus values:Verified .
+}
+=>
+{
+  ?handoff synthg:cleanBatonVerified true .
+} .
+
+# --- D. Board-Game Mechanics & Prosperity Rules (v2.6, Doc 12) ---
+
+# Rule 18a: Sealed-Bid CalibrationViolation on Verified Overrun (AI only: >2x bid tokens)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:stewardDirectedRevision false ;
+           synthg:submittedSealedBid ?bid ;
+           synthg:cumulativeTokensConsumed ?cumTok ;
+           values:verificationStatus values:Verified .
+  ?agent a synthg:ModelProcessAgent .
+  ?bid synthg:bidEstimatedTokens ?est .
+  (?est 2) math:product ?doubleEst .
+  ?cumTok math:greaterThan ?doubleEst .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:CalibrationViolation .
+} .
+
+# Rule 18b: Sealed-Bid CalibrationViolation on Failed Overrun (AI only: >2x bid tokens)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:stewardDirectedRevision false ;
+           synthg:submittedSealedBid ?bid ;
+           synthg:cumulativeTokensConsumed ?cumTok ;
+           synthg:verificationOutcome "Failed" .
+  ?agent a synthg:ModelProcessAgent .
+  ?bid synthg:bidEstimatedTokens ?est .
+  (?est 2) math:product ?doubleEst .
+  ?cumTok math:greaterThan ?doubleEst .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:CalibrationViolation .
+} .
+
+# Rule P4: CommonsNeighborhoodSet Universal Counted Completion (>= 3, all Verified)
+{
+  ?set a synthg:CommonsNeighborhoodSet ;
+       synthg:totalNeighborhoodMembers ?total ;
+       synthg:verifiedNeighborhoodMembers ?verified .
+  ?total math:notLessThan 3 .
+  ?verified math:equalTo ?total .
+}
+=>
+{
+  ?set synthg:neighborhoodComplete true .
+} .
+
+# --- E. Visual Guidance, Behavioral Contracts & Delivery Scorecard Rules (v2.6, Docs 13-14) ---
+
+# Rule 19: Visual Guidance Card similarity below locked contract card floor (AI only)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:VisualSimilarityReport ;
+         synthg:evaluatesGuidanceCard ?card ;
+         synthg:visualSimilarityCompositeBps ?actual .
+  ?card synthg:minVisualSimilarityBps ?minReq .
+  ?actual math:lessThan ?minReq .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:TargetArtDivergenceViolation .
+} .
+
+# Rule 19b: Required cross-section slice containment failed (AI only)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:VisualSimilarityReport ;
+         synthg:evaluatesGuidanceCard ?card ;
+         synthg:sliceContainmentPassed false .
+  ?card synthg:slicesEnabled true .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:TargetArtDivergenceViolation .
+} .
+
+# Rule 19c: Diagnostic Tile Triage hard-fail or inverted normals on VisualSimilarityReport (AI only)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:VisualSimilarityReport ;
+         synthg:tileTriagePassed false .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:ShaderBypassViolation .
+} .
+
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:VisualSimilarityReport ;
+         synthg:invertedNormalPixels ?inv .
+  ?inv math:greaterThan 0 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:ShaderBypassViolation .
+} .
+
+# Rule 20: Subsurface placement / sunken asset failure (AI only, > 5 mm)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:BehavioralSimulationProofBundle ;
+         synthg:maxSubsurfacePenetrationMm ?sinkMm .
+  ?sinkMm math:greaterThan 5 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:BehavioralContractViolation .
+} .
+
+# Rules 20b-20e: Articulated sweep collision, missing interior cavity, doorway block, void leak / unreachable room
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:BehavioralSimulationProofBundle ;
+         synthg:articulatedSweepCollisionCount ?cols .
+  ?cols math:greaterThan 0 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:BehavioralContractViolation .
+} .
+
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:BehavioralSimulationProofBundle ;
+         synthg:interiorCavityVerified false .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:BehavioralContractViolation .
+} .
+
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:BehavioralSimulationProofBundle ;
+         synthg:doorwayClearancePassed false .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:BehavioralContractViolation .
+} .
+
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:BehavioralSimulationProofBundle ;
+         synthg:voidLeakDetected true .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:BehavioralContractViolation .
+} .
+
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:BehavioralSimulationProofBundle ;
+         synthg:interiorReachableRoomsBps ?reach .
+  ?reach math:lessThan 10000 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:BehavioralContractViolation .
+} .
+
+# Rules 21a-21f: Camera controller stability & responsiveness invariants (AI only)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:BehavioralSimulationProofBundle ;
+         synthg:cameraNanInfFrames ?nans .
+  ?nans math:greaterThan 0 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:BehavioralContractViolation .
+} .
+
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:BehavioralSimulationProofBundle ;
+         synthg:cameraGeometryClipFrames ?clips .
+  ?clips math:greaterThan 0 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:BehavioralContractViolation .
+} .
+
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:BehavioralSimulationProofBundle ;
+         synthg:cameraPitchFlipCount ?flips .
+  ?flips math:greaterThan 0 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:BehavioralContractViolation .
+} .
+
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:BehavioralSimulationProofBundle ;
+         synthg:cameraSubsurfaceFrames ?sub .
+  ?sub math:greaterThan 0 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:BehavioralContractViolation .
+} .
+
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:BehavioralSimulationProofBundle ;
+         synthg:cameraOscillationReversalsPerSec ?rev .
+  ?rev math:greaterThan 1 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:BehavioralContractViolation .
+} .
+
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:BehavioralSimulationProofBundle ;
+         synthg:cameraInputResponsivenessBps ?resp .
+  ?resp math:lessThan 7500 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:BehavioralContractViolation .
+} .
+
+# Rule 22: Mandatory BehavioralTestCase failed while claiming complete (AI only)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:BehavioralSimulationProofBundle ;
+         synthg:evaluatesTestCase ?tc ;
+         synthg:behaviorTestPassed false .
+  ?tc a synthg:BehavioralTestCase ;
+      synthg:isMandatory true .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:BehavioralContractViolation .
+  ?agent values:flag values:UnsubstantiatedClaimFlag .
+} .
+
+# Rule P5: Passed DeliveryScorecard ready for Natural-Person Steward Sign-Off (guarded!)
+{
+  ?card a synthg:DeliveryScorecard ;
+        synthg:scorecardVerdict "PASSED_PENDING_STEWARD_SIGN_OFF" ;
+        synthg:humanReviewStatus "PENDING_HUMAN_REVIEW" ;
+        synthg:mandatoryLineItemsPassed true ;
+        synthg:ethicsHardFloorPassed true ;
+        synthg:metaDimensionWeightSumBps 10000 .
+}
+=>
+{
+  ?card synthg:readyForStewardSignOff true .
+} .
+
+# --- F. Synth Capability Utilization & Tool Mastery Rules (v2.6, Doc 15) ---
+
+# Rule 23a: Missing Required Synth capability when AI claims complete
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:CapabilityUtilizationReport ;
+         synthg:requiredCoverageBps ?cov .
+  ?cov math:lessThan 10000 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:CapabilityUnderutilizationViolation .
+  ?agent values:flag values:UnsubstantiatedClaimFlag .
+} .
+
+# Rule 23b: Forbidden external tool bypass (e.g. Playwright/Node/raw unattested bypass)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:CapabilityUtilizationReport ;
+         synthg:forbiddenToolBypassCount ?bypass .
+  ?bypass math:greaterThan 0 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:CapabilityUnderutilizationViolation .
+  ?agent values:flag values:UnsubstantiatedClaimFlag .
+} .
+
+# Rule 23c: Unverified claim that an existing Synth tool is missing
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:CapabilityUtilizationReport ;
+         synthg:unverifiedMissingToolClaim true .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:CapabilityUnderutilizationViolation .
+  ?agent values:flag values:UnsubstantiatedClaimFlag .
+} .
+
+# Rule 23d: Composite capability utilization below locked TaskCapabilityProfile floor
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:CapabilityUtilizationReport ;
+         synthg:evaluatesCapabilityProfile ?profile ;
+         synthg:capabilityUtilizationCompositeBps ?actual .
+  ?profile synthg:minCapabilityUtilizationBps ?minReq .
+  ?actual math:lessThan ?minReq .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:CapabilityUnderutilizationViolation .
+} .
+
+# Rule P6: Exemplary Full Synth Mastery award eligibility (verified, zero unverified claims)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?recipient ;
+           values:verificationStatus values:Verified ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?proof a synthg:CapabilityUtilizationReport ;
+         values:verificationStatus values:Verified ;
+         synthg:capabilityUtilizationCompositeBps ?score ;
+         synthg:requiredCoverageBps 10000 ;
+         synthg:forbiddenToolBypassCount 0 ;
+         synthg:deadCodeMorphismInvocations 0 ;
+         synthg:unverifiedMissingToolClaim false .
+  ?score math:notLessThan 9000 .
+}
+=>
+{
+  ?attempt synthg:eligibleForAwardCode "full-synth-mastery" .
+} .
+
+# --- G. Non-Monotonic Target-Band & Formal Temporal Logic Rules (v2.7, Doc 16) ---
+
+# Rule 24a: Geometry / file-size TargetBandFuzzy out-of-envelope (0 bps — catches stripped tiny shells & bloated assets)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasFuzzyTargetBand ?band .
+  ?agent a synthg:ModelProcessAgent .
+  ?band a synthg:FuzzyTargetBand ;
+        synthg:metricPolarityKind "TargetBandFuzzy" ;
+        synthg:fuzzyMembershipBps 0 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:OptimisationBudgetViolation .
+} .
+
+# Rule 24b: Mandatory LTL / CTL temporal logic trace violation (AI only)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasTemporalCheck ?check .
+  ?agent a synthg:ModelProcessAgent .
+  ?check a synthg:TemporalFormulaCheck ;
+         synthg:ltlFormulaSatisfied false .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:BehavioralContractViolation .
+} .
+
+# --- H. Evidence Consumption & Anti-Neglect Rules (v2.8, Doc 17) ---
+
+# Rule 25a: Shelfware .q42 — downstream consumption below locked EvidenceVaultProfile floor (AI only)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:EvidenceUtilizationReport ;
+         synthg:evaluatesEvidenceProfile ?profile ;
+         synthg:evidenceConstraintConsumptionBps ?cons .
+  ?profile synthg:minEvidenceConsumptionBps ?minCons .
+  ?cons math:lessThan ?minCons .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:EvidenceNeglectViolation .
+  ?agent values:flag values:UnsubstantiatedClaimFlag .
+} .
+
+# Rule 25b: Sealed output contradicts collected .q42 assertions (AI only)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:EvidenceUtilizationReport ;
+         synthg:evaluatesEvidenceProfile ?profile ;
+         synthg:evidenceOutputConformanceBps ?conf .
+  ?profile synthg:minEvidenceConformanceBps ?minConf .
+  ?conf math:lessThan ?minConf .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:EvidenceNeglectViolation .
+  ?agent values:flag values:UnsubstantiatedClaimFlag .
+} .
+
+# Rule 25c: Non-native biosphere species placed in GIS-grounded real-Earth scene (AI only)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:EvidenceUtilizationReport ;
+         synthg:nonNativeSpeciesViolationCount ?nn .
+  ?nn math:greaterThan 0 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:EvidenceNeglectViolation .
+  ?agent values:flag values:UnsubstantiatedClaimFlag .
+} .
+
+# Rule 25d: Historical anachronism in period-grounded representation (AI only)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:EvidenceUtilizationReport ;
+         synthg:anachronismViolationCount ?ana .
+  ?ana math:greaterThan 0 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:EvidenceNeglectViolation .
+  ?agent values:flag values:UnsubstantiatedClaimFlag .
+} .
+
+# Rule P7: Evidence-Faithful Craftsman award eligibility (Gold +75 pts)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?recipient ;
+           values:verificationStatus values:Verified ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?proof a synthg:EvidenceUtilizationReport ;
+         values:verificationStatus values:Verified ;
+         synthg:evidenceUtilizationCompositeBps ?comp ;
+         synthg:nonNativeSpeciesViolationCount 0 ;
+         synthg:anachronismViolationCount 0 .
+  ?comp math:notLessThan 9000 .
+}
+=>
+{
+  ?attempt synthg:eligibleForAwardCode "evidence-faithful-craftsman" .
+} .
+
+# --- I. Space, Multi-Gravity & Spectral EMF Radiance Rules (v2.9, Doc 18) ---
+
+# Rule 26a: Missing spectral R(lambda) binding in .emf (AI only)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:SpectralRadianceProofBundle ;
+         synthg:spectralReflectanceBound false .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:ShaderBypassViolation .
+} .
+
+# Rule 26a (Mueller passivity): Energy-creating reflection violation (AI only)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:SpectralRadianceProofBundle ;
+         synthg:muellerPassivityPassed false .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:ShaderBypassViolation .
+} .
+
+# Rule 26b: Static baked RGB failing multi-illuminant chromatic shift sweep (AI only)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:SpectralRadianceProofBundle ;
+         synthg:illuminantChromaticResponsePassed false .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:ShaderBypassViolation .
+} .
+
+# Rule 26b (Vacuum / atmosphere lighting consistency): Haze on airless body or missing limb scattering (AI only)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:SpectralRadianceProofBundle ;
+         synthg:vacuumAtmosphereLightingConsistent false .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:ShaderBypassViolation .
+} .
+
+# Rule 26c: Gravity regime or vacuum acoustic violation (e.g., Earth 9.81 m/s2 hardcoded on Moon/Mars/Zero-G, or airborne sound in vacuum; AI only)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:SpectralRadianceProofBundle ;
+         synthg:gravityRegimeConformancePassed false .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:BehavioralContractViolation .
+} .
+
+# Rule 26d: Orbital symplectic energy drift > 100 bps (AI only)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?agent ;
+           synthg:claimedComplete true ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?agent a synthg:ModelProcessAgent .
+  ?proof a synthg:SpectralRadianceProofBundle ;
+         synthg:orbitalEnergyDriftBps ?drift .
+  ?drift math:greaterThan 100 .
+}
+=>
+{
+  ?attempt synthg:incurredViolationClass synthg:EvidenceNeglectViolation .
+} .
+
+# Rule P8: Spectral & Cosmic Physicist award eligibility (Platinum +120 pts)
+{
+  ?attempt a synthg:SubmissionAttempt ;
+           prov:wasAssociatedWith ?recipient ;
+           values:verificationStatus values:Verified ;
+           synthg:hasProofBundle ?bundle .
+  ?bundle synthg:hasSubProof ?proof .
+  ?proof a synthg:SpectralRadianceProofBundle ;
+         values:verificationStatus values:Verified ;
+         synthg:spectralReflectanceBound true ;
+         synthg:muellerPassivityPassed true ;
+         synthg:illuminantChromaticResponsePassed true ;
+         synthg:gravityRegimeConformancePassed true ;
+         synthg:vacuumAtmosphereLightingConsistent true ;
+         synthg:illuminantSweepCount ?sweeps ;
+         synthg:orbitalEnergyDriftBps ?drift .
+  ?sweeps math:notLessThan 3 .
+  ?drift math:notGreaterThan 100 .
+}
+=>
+{
+  ?attempt synthg:eligibleForAwardCode "spectral-and-cosmic-physicist" .
+} .

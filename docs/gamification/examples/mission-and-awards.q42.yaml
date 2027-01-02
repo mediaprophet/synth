@@ -1,0 +1,496 @@
+# Copyright (c) 2027 Timothy Charles Holborn
+# https://www.linkedin.com/in/ubiquitous/ | timothy.holborn@gmail.com
+# License: CC BY-NC-ND 4.0 (aligned with finite-recoupment Permissive Commons;
+# UDHR Article 27(2) / ICESCR Article 15(1)(c)).
+
+schema: "synth.gamification.mission/v2.2"
+manifest_format: "yaml-ld-q42/v2"
+# Note: All 64-hex digests below are EXAMPLE_FIXTURE_ONLY placeholders for syntax validation.
+
+mission:
+  id: "urn:synth:mission:cotter-river-chronicle"
+  title: "Cotter River Ecological Chronicle"
+  creator: "Timothy Charles Holborn"
+  steward_did: "did:qi:example-natural-person-steward"
+  license: "CC-BY-NC-ND-4.0"
+  archetype: "BiosphereTaxonM3"
+  quality_profile: "production16"
+  computational_strata:
+    L0: "Continuum hydrology & shallow-water flow"
+    L1: "Articulated riparian flora & fauna SKL2/XPBD rigs"
+    L2: "Riparian soil moisture, sediment & turbulent rapids"
+    L3: "Dissolved oxygen, mineral turbidity & leaf-pigment kinetics"
+    L4: "Cellular tissue, fungal chitin-glucan BSSRDF & anatomical topology"
+    L5: "610 m Cotter River geomorphic watercourse & ecological niche"
+    L6: "L6QuantumPhysics — electronic pigment absorption & Hamiltonian spectral basis"
+  unit_firewall:
+    points_class: "https://ns.webcivics.net/synth/gamification#ProductionPointUnit"
+    disjoint_from:
+      - "https://ns.webcivics.net/ontological-currency/FiduciarySettlementUnit"
+      - "https://ns.webcivics.net/ontological-currency/FiniteRecoveryShare"
+
+creative_intent_profile:
+  regime: "PhotorealBiosphere"
+  stylization_level_bps: 0
+  palette_entropy_mode: "physical_varied"
+  shading_model_intent: "physical_emf_ggx"
+  target_art_parity_mode: "radiance_and_silhouette"
+  target_art_parity_floor_bps: 6500
+
+cooperative_expedition:
+  id: "urn:synth:expedition:cotter-bioblitz-2027-q1"
+  title: "Cotter River Riparian BioBlitz"
+  window_start_unix: 1798761600
+  window_end_unix: 1800576000
+  collective_target_objectives: 24
+  collective_target_m3_assets: 6
+  participation_scope: "OpenCommons"
+  in_flight_grace_hours: 72
+  evergreen_fallback_award: "urn:synth:award:cotter:bioblitz-2027-q1:archival-edition"
+  crew_roles: ["DirectCraft", "CreativeDirection", "ResearchCuration", "StewardReview"]
+
+quest_chains:
+  - id: "urn:synth:chapter:cotter:act1-golden-slice"
+    title: "Chapter 1: The Three-Piece Golden Slice"
+    chapter_order: 1
+    unlocks: ["urn:synth:chapter:cotter:act2-riparian-canopy"]
+  - id: "urn:synth:chapter:cotter:act2-riparian-canopy"
+    title: "Chapter 2: Riparian Canopy & Hydrology"
+    chapter_order: 2
+    unlocks: []
+
+inherits_award_packs:
+  - pack: "urn:synth:award-pack:biosphere-m3/v1"
+  - pack: "urn:synth:award-pack:studio-coop/v1"
+
+optimisation_profile:
+  id: "urn:synth:opt:cotter-production16"
+  title: "Cotter River production16 + Pure-CDP 60 fps Target"
+  container_profile: "production16"
+  max_ring_bytes: 134217728
+  max_aggregate_bytes: 2147483648
+  max_package_bytes: 2415919104
+  raymarch_max_steps_lt: 32
+  q42_sentinel_max_bytes: 44040192
+  q42_sentinel_heap_allocs: 0
+  page_aligned_4096: true
+  max_range_read_hydration_bps: 5000
+  frame_time_p95_us_target: 16666
+  dual_backend_parity_bps_min: 9500
+  harding_pse_max_flash_milli_hz: 3000
+  texel_density_targets_px_per_m: { hero: 1024, focal_prop: 512, architecture: 512, backdrop: 128 }
+
+scenes:
+  - id: "urn:synth:scene:cotter-reach-01"
+    title: "Lower Cotter Granite Riffle"
+    subject_kind: "CharacterizedPlace"
+    short_code: "STEP"
+    commons_maturity_tier: "M3"
+    weight_bps: 10000
+    visual_triage_profile: "FullBleedEnvironment"
+    art_bible:
+      id: "urn:synth:art-bible:cotter-reach-01"
+      title: "Granite Riffle Colour Script & Shape Language"
+      colour_script_beats: ["morning_mist_5200K", "solar_noon_5800K", "golden_dusk_3600K"]
+      shape_language_rules: "70/20/10 rounded granite boulders, vertical casuarina trunks, fine needle rest areas"
+      negative_style_guardrails: ["no_neon_foliage", "no_plastic_bark_roughness_below_0_25"]
+    target_artwork_pack:
+      id: "urn:synth:target-art:cotter-reach-01"
+      title: "Granite Riffle Morning Light Look-Dev Pack"
+      pack_uri: "assets/target-art/cotter-reach-01/"
+      views:
+        - { label: "establishing-keyframe", file: "keyframe_morning.png", sha256: "0000000000000000000000000000000000000000000000000000000000000001" }
+        - { label: "spectral-palette-card", file: "palette_agx.png", sha256: "0000000000000000000000000000000000000000000000000000000000000002" }
+      oa_annotations:
+        - "oa:anchor:wet-basalt-specular-gloss"
+        - "oa:anchor:casuarina-filtered-dapple"
+      steward_locked: true
+    # Mandatory children sum EXACTLY to 10000 bps (4 scene objectives = 6000 + 1 asset = 4000)
+    objectives:
+      - id: "obj.scene.discover.gis"
+        title: "Ingest Cotter River DEM, hydrology & GIS reference bookmarks"
+        stage: "STAGE-1:DISCOVER"
+        weight_bps: 1500
+        base_points: 150
+        mandatory: true
+        evidence_required: true
+        probes: ["synth_bookmarks", "synth_jobs", "source-asset-licensing.n3"]
+        par_budget: { tokens: 20000, wall_clock_seconds: 600, energy_millijoules: 12000 }
+      - id: "obj.scene.plan.aref"
+        title: "Plan two-tier AREF/IOVR/INST layout (zero duplicated leaf geometry)"
+        stage: "STAGE-3:PLAN"
+        weight_bps: 1000
+        base_points: 100
+        mandatory: true
+        depends_on: ["obj.scene.discover.gis"]
+        probes: ["shex_plan_check"]
+        par_budget: { tokens: 15000, wall_clock_seconds: 300, energy_millijoules: 8000 }
+      - id: "obj.scene.actuate.cdp"
+        title: "Pass pure-CDP dual-backend (webgpu + webgl2) zero-egress audit"
+        stage: "STAGE-6:ACTUATE"
+        weight_bps: 2000
+        base_points: 200
+        mandatory: true
+        probes: ["synth_audit_browser_check", "verify_dual_backend.vibe"]
+        par_budget: { tokens: 25000, wall_clock_seconds: 600, energy_millijoules: 15000 }
+      - id: "obj.scene.seal.qbdl"
+        title: "Seal 4 KB-aligned QBDL/.hmc package with QECP-87 signature & SHA-256 replay"
+        stage: "STAGE-9:SEAL-STREAM"
+        weight_bps: 1500
+        base_points: 150
+        mandatory: true
+        probes: ["qprod_seal", "deterministic_sha256_replay"]
+        par_budget: { tokens: 15000, wall_clock_seconds: 300, energy_millijoules: 8000 }
+
+    assets:
+      - id: "urn:synth:asset:casuarina-cunninghamiana"
+        title: "Casuarina cunninghamiana (River She-Oak)"
+        subject_kind: "CharacterizedForm"
+        short_code: "STEM-E"
+        domain: "biosphere"
+        fiction: false
+        commons_maturity_tier: "M3"
+        complexity_tier: "TierL_Hero"
+        base_point_pool: 1000
+        weight_bps: 4000
+        visual_triage_profile: "FoliageCanopy"
+        research_dossier:
+          id: "urn:synth:dossier:casuarina-cunninghamiana"
+          title: "River She-Oak Morphometric, Phenology & TK/BC Research Dossier"
+          evidence_volume_uri: "ecopunk/entities/taxa/casuarina-cunninghamiana/evidence.q42"
+          facets: ["field_photo_pack", "morphometric_scale_sheet", "cross_section_anatomy", "state_phenology_matrix", "acoustic_reference", "cultural_licensing_context"]
+        target_artwork_pack:
+          id: "urn:synth:target-art:casuarina"
+          title: "River She-Oak Orthographic Turnaround & Look-Dev Plates"
+          pack_uri: "assets/target-art/casuarina/"
+          views:
+            - { label: "front", file: "front_turnaround.png", sha256: "0000000000000000000000000000000000000000000000000000000000000003" }
+            - { label: "side", file: "side_turnaround.png", sha256: "0000000000000000000000000000000000000000000000000000000000000004" }
+            - { label: "three-quarter", file: "three_quarter_hero.png", sha256: "0000000000000000000000000000000000000000000000000000000000000005" }
+            - { label: "bark-callout", file: "bark_microdetail.png", sha256: "0000000000000000000000000000000000000000000000000000000000000006" }
+          steward_locked: true
+        # Asset mandatory objectives sum EXACTLY to 10000 bps and derive base_points from 1000-pt TierL_Hero pool
+        objectives:
+          - id: "obj.sheoak.discover.evidence"
+            title: "Compile 6-facet ResearchDossier .q42 & BioPortal/taxonomy links"
+            stage: "STAGE-1:DISCOVER"
+            weight_bps: 1800
+            base_points: 180
+            mandatory: true
+            evidence_required: true
+            probes: ["synth_production_rules", "synth_bioportal", "query_sparql"]
+            par_budget: { tokens: 30000, wall_clock_seconds: 900, energy_millijoules: 18000 }
+          - id: "obj.sheoak.specify.target_art"
+            title: "Approve orthographic Target Artwork Pack, silhouette thumbs & lighting rig"
+            stage: "STAGE-2:SPECIFY"
+            weight_bps: 1200
+            base_points: 120
+            mandatory: true
+            depends_on: ["obj.sheoak.discover.evidence"]
+            probes: ["target_art_digest_lock", "human_steward_lock"]
+            par_budget: { tokens: 20000, wall_clock_seconds: 600, energy_millijoules: 12000 }
+          - id: "obj.sheoak.plan.blueprint"
+            title: "Define harmonic LOD, texel density & 4-layer acoustic blueprint"
+            stage: "STAGE-3:PLAN"
+            weight_bps: 600
+            base_points: 60
+            mandatory: true
+            depends_on: ["obj.sheoak.specify.target_art"]
+            probes: ["shex_plan_check"]
+            par_budget: { tokens: 12000, wall_clock_seconds: 300, energy_millijoules: 7000 }
+          - id: "obj.sheoak.craft.holo"
+            title: "Author HOLO v2 .10d (k=0..4), auto_realism flora guild, .emf & .qac wind acoustics"
+            stage: "STAGE-4:CRAFT"
+            weight_bps: 2000
+            base_points: 200
+            mandatory: true
+            depends_on: ["obj.sheoak.plan.blueprint"]
+            requires_shader_execution: true
+            requires_holo_v2: true
+            checkpoints:
+              - { id: "cp.envelope", label: "Base HOLO v2 k=0..1 envelope", weight_bps: 2500, probe: "holo_v2_section_present" }
+              - { id: "cp.materials", label: "Spectral .emf + auto_realism pass", weight_bps: 2500, probe: "uses_legacy_hex_fallback" }
+              - { id: "cp.acoustics", label: "Procedural .qac wind coupling", weight_bps: 2500, probe: "procedural_aero_acoustic_only" }
+              - { id: "cp.polish", label: "Inverse polish loss <= 2500 bps", weight_bps: 2500, probe: "inverse_polish_rel_loss_bps" }
+            probes: ["synth_produce_present", "synth_auto_realism", "inverse_polish"]
+            par_budget: { tokens: 80000, wall_clock_seconds: 1800, energy_millijoules: 55000 }
+            par_budget_source: "gb.scene.cotter_reach_01"
+            exploration_budget_tokens: 40000
+          - id: "obj.sheoak.substantiate.conform"
+            title: "Pass zero-stub AST, synth-audit preflight & 4-stage ShEx/N3Logic/SHACL"
+            stage: "STAGE-5:SUBSTANTIATE"
+            weight_bps: 1200
+            base_points: 120
+            mandatory: true
+            depends_on: ["obj.sheoak.craft.holo"]
+            probes: ["synth_audit_preflight", "synth_audit_conform", "synth_validate_model", "synth_verify_outputs"]
+            par_budget: { tokens: 25000, wall_clock_seconds: 450, energy_millijoules: 14000 }
+          - id: "obj.sheoak.actuate.parity"
+            title: "Inspect multi-view renders & achieve Target-Art radiance parity >= 6500 bps"
+            stage: "STAGE-6:ACTUATE"
+            weight_bps: 1000
+            base_points: 100
+            mandatory: true
+            depends_on: ["obj.sheoak.substantiate.conform"]
+            requires_target_art_parity: true
+            probes: ["inverse_polish_moment_parity", "adversarial_breaker_review"]
+            par_budget: { tokens: 30000, wall_clock_seconds: 600, energy_millijoules: 18000 }
+          - id: "obj.sheoak.accept.m3"
+            title: "Complete 4-pass Dailies, 5-stratum SealReady gate & Steward M3 attestation"
+            stage: "STAGE-7:ACCEPT"
+            weight_bps: 1000
+            base_points: 100
+            mandatory: true
+            depends_on: ["obj.sheoak.actuate.parity"]
+            probes: ["evaluate_acceptance_gate", "human_attestation_m3"]
+            par_budget: { tokens: 15000, wall_clock_seconds: 300, energy_millijoules: 8000 }
+          - id: "obj.sheoak.derive.opt"
+            title: "Cook H0-H6 SVT KTX2, verify LOD pop <= 350 bps & prune scratch blobs to .qar"
+            stage: "STAGE-8:DERIVE"
+            weight_bps: 600
+            base_points: 60
+            mandatory: true
+            depends_on: ["obj.sheoak.accept.m3"]
+            probes: ["synth_cook_dag", "optimisation_bundle_check"]
+            par_budget: { tokens: 25000, wall_clock_seconds: 600, energy_millijoules: 16000 }
+          - id: "obj.sheoak.seal.stream"
+            title: "Emit final 4 KB-aligned leaf .10d/.q42 & verify range-read hydration"
+            stage: "STAGE-9:SEAL-STREAM"
+            weight_bps: 600
+            base_points: 60
+            mandatory: true
+            depends_on: ["obj.sheoak.derive.opt"]
+            probes: ["qprod_seal", "deterministic_sha256_replay"]
+            par_budget: { tokens: 10000, wall_clock_seconds: 240, energy_millijoules: 6000 }
+
+custom_awards:
+  - id: "urn:synth:award:cotter:evidence-first"
+    title: "Evidence-First Archivist"
+    description: "Completed STAGE-1 research with verified .q42 evidence, BioPortal/taxonomy references, and clean licensing."
+    archetype: "MilestoneAward"
+    authored_by_did: "did:qi:example-natural-person-steward"
+    recipient_kind: "Any"
+    rarity_tier: "Bronze"
+    scope: "MissionLocal"
+    bonus_points: 40
+    repeatable: false
+    revocable_on_regression: false
+    badge_media: "assets/badges/evidence-first.svg"
+    criteria:
+      require_verified_proof_bundle: true
+      required_objectives: ["obj.scene.discover.gis", "obj.sheoak.discover.evidence"]
+
+  - id: "urn:synth:award:cotter:holo-ladder"
+    title: "Holographic Craft Ladder"
+    description: "Evolving Bronze-to-Platinum mastery ladder for verified HOLO v2 assets (pays tier deltas only)."
+    archetype: "ProgressiveLadderAward"
+    authored_by_did: "did:qi:example-natural-person-steward"
+    recipient_kind: "Any"
+    rarity_tier: "Platinum"
+    scope: "ProjectWide"
+    bonus_points: 180
+    repeatable: false
+    revocable_on_regression: false
+    tiers:
+      - { tier: "Bronze", target_count: 1, delta_bonus_points: 30, badge_media: "assets/badges/holo-bronze.svg" }
+      - { tier: "Silver", target_count: 5, delta_bonus_points: 40, badge_media: "assets/badges/holo-silver.svg" }
+      - { tier: "Gold", target_count: 15, delta_bonus_points: 50, badge_media: "assets/badges/holo-gold.svg" }
+      - { tier: "Platinum", target_count: 40, delta_bonus_points: 60, badge_media: "assets/badges/holo-platinum.10d" }
+    criteria:
+      require_verified_proof_bundle: true
+      all_of:
+        - { metric: "holoV2SectionPresent", op: "eq", value: true }
+        - { metric: "nonRenderRatioBps", op: "lte", value: 1500 }
+
+  - id: "urn:synth:award:cotter:true-to-vision"
+    title: "True-to-Vision Look-Dev"
+    description: "Matched Steward-locked Target Artwork Pack with >= 8800 bps radiance-moment parity across turnaround views."
+    archetype: "ThresholdAward"
+    authored_by_did: "did:qi:example-natural-person-steward"
+    recipient_kind: "Any"
+    rarity_tier: "Gold"
+    scope: "ProjectWide"
+    bonus_points: 100
+    repeatable: true
+    max_grants_per_recipient: 10
+    revocable_on_regression: true
+    badge_media: "assets/badges/true-to-vision.svg"
+    criteria:
+      require_verified_proof_bundle: true
+      all_of:
+        - { metric: "targetArtParityBps", op: "gte", value: 8800 }
+        - { metric: "usesLegacyHexFallback", op: "eq", value: false }
+
+  - id: "urn:synth:award:cotter:streamlined-hologram"
+    title: "Streamlined Hologram Craft"
+    description: "HOLO v2 .10d with raymarch <= 16 steps, curvature >= 9000 bps, and <= 50% of production16 ring cap."
+    archetype: "ThresholdAward"
+    authored_by_did: "did:qi:example-natural-person-steward"
+    recipient_kind: "Any"
+    rarity_tier: "Platinum"
+    scope: "ProjectWide"
+    bonus_points: 120
+    repeatable: true
+    max_grants_per_recipient: 10
+    revocable_on_regression: true
+    badge_media: "assets/badges/streamlined-hologram.10d"
+    criteria:
+      require_verified_proof_bundle: true
+      all_of:
+        - { metric: "holoV2SectionPresent", op: "eq", value: true }
+        - { metric: "raymarchMaxSteps", op: "lte", value: 16 }
+        - { metric: "geometricCurvatureScoreBps", op: "gte", value: 9000 }
+        - { metric: "ringBudgetUtilizationBps", op: "lte", value: 5000 }
+
+  - id: "urn:synth:award:cotter:debt-rescuer"
+    title: "Legacy & Monolith Rescuer"
+    description: "Upgraded a broken/v1 asset to HOLO v2 or cleared magenta texture leaks with before/after SHA-256 proofs."
+    archetype: "RestorationAward"
+    authored_by_did: "did:qi:example-natural-person-steward"
+    recipient_kind: "Any"
+    rarity_tier: "Gold"
+    scope: "Organization"
+    bonus_points: 90
+    repeatable: true
+    max_grants_per_recipient: 15
+    revocable_on_regression: true
+    badge_media: "assets/badges/debt-rescuer.svg"
+    criteria:
+      require_before_after_proofs: true
+      any_of:
+        - { metric: "holoV2SectionPresent", transition: "false->true" }
+        - { metric: "magentaSentinelRatioBps", transition_from_gte: 100, final_eq: 0 }
+
+  - id: "urn:synth:award:cotter:aero-acoustic-purist"
+    title: "Procedural Aero-Acoustic Purist"
+    description: "H6 master with procedural aero-acoustics only, EXR seam < 250 milli-LSB, and Harding < 2000 milli-Hz."
+    archetype: "ThresholdAward"
+    authored_by_did: "did:qi:example-natural-person-steward"
+    recipient_kind: "Any"
+    rarity_tier: "Platinum"
+    scope: "EcosystemLeague"
+    ratified_policy_digest: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" # EXAMPLE_FIXTURE_ONLY
+    ecosystem_steward_did: "did:qi:example-ecosystem-steward"
+    bonus_points: 120
+    repeatable: true
+    max_grants_per_recipient: 5
+    revocable_on_regression: true
+    badge_media: "assets/badges/aero-acoustic-purist.svg"
+    criteria:
+      require_verified_proof_bundle: true
+      all_of:
+        - { metric: "proceduralAeroAcousticOnly", op: "eq", value: true }
+        - { metric: "exrSeamMaxMilliLsb", op: "lt", value: 250 }
+        - { metric: "generalFlashPeakMilliHz", op: "lt", value: 2000 }
+
+  - id: "urn:synth:award:cotter:four-view-parity-master"
+    title: "4-View ML-DSA Parity Master"
+    description: "Signed 4-view parity clearing silhouette/depth >= 9500 bps, MS-SSIM >= 9200 bps, and 0 inverted normals."
+    archetype: "ThresholdAward"
+    authored_by_did: "did:qi:example-natural-person-steward"
+    recipient_kind: "Any"
+    rarity_tier: "Platinum"
+    scope: "ProjectWide"
+    bonus_points: 110
+    repeatable: true
+    max_grants_per_recipient: 10
+    revocable_on_regression: true
+    badge_media: "assets/badges/four-view-parity-master.svg"
+    criteria:
+      require_verified_proof_bundle: true
+      all_of:
+        - { metric: "mldsa65Signed", op: "eq", value: true }
+        - { metric: "minSilhouetteIouBps", op: "gte", value: 9500 }
+        - { metric: "minDepthIouBps", op: "gte", value: 9500 }
+        - { metric: "minMsSsimBps", op: "gte", value: 9200 }
+        - { metric: "invertedNormalPixels", op: "eq", value: 0 }
+
+  - id: "urn:synth:award:cotter:living-field-steward"
+    title: "Living Field Steward"
+    description: "Natural-person Steward commendation for exceptional ecological accuracy, visual harmony, and care."
+    archetype: "StewardCommendationAward"
+    authored_by_did: "did:qi:example-natural-person-steward"
+    recipient_kind: "NaturalPerson"
+    rarity_tier: "StewardDistinction"
+    scope: "MissionLocal"
+    bonus_points: 150
+    repeatable: false
+    revocable_on_regression: false
+    badge_media: "assets/badges/living-field-steward.10d"
+    criteria:
+      require_human_steward_signature: true
+
+  - id: "urn:synth:award:cotter:living-family-architect"
+    title: "Living Family Architect"
+    description: "Multi-variant AssetFamily (>= 4 variants) passing IOVR delta <= 1200 bps and extreme parametric sweeps."
+    archetype: "MilestoneAward"
+    authored_by_did: "did:qi:example-natural-person-steward"
+    recipient_kind: "Any"
+    rarity_tier: "Gold"
+    scope: "ProjectWide"
+    bonus_points: 85
+    repeatable: false
+    revocable_on_regression: true
+    badge_media: "assets/badges/living-family-architect.svg"
+    criteria:
+      require_verified_proof_bundle: true
+      all_of:
+        - { metric: "iovrDeltaBytesRatioBps", op: "lte", value: 1200 }
+        - { metric: "variantTopologyIndexMatch", op: "eq", value: true }
+
+  - id: "urn:synth:award:cotter:inclusive-horizon"
+    title: "Inclusive Horizon Craftsman"
+    description: "CVD delta-E >= 10, WCAG AAA contrast >= 700, 100% speaker-ID captions, and safe vestibular motion bounds."
+    archetype: "ThresholdAward"
+    authored_by_did: "did:qi:example-natural-person-steward"
+    recipient_kind: "Any"
+    rarity_tier: "Gold"
+    scope: "ProjectWide"
+    bonus_points: 90
+    repeatable: true
+    max_grants_per_recipient: 10
+    revocable_on_regression: true
+    badge_media: "assets/badges/inclusive-horizon.svg"
+    criteria:
+      require_verified_proof_bundle: true
+      all_of:
+        - { metric: "cvdMinDeltaE2000Milli", op: "gte", value: 10000 }
+        - { metric: "wcagContrastRatioX100", op: "gte", value: 700 }
+        - { metric: "maxCamYawRateMradPerSec", op: "lte", value: 1047 }
+
+  - id: "urn:synth:award:cotter:commons-kitmaker"
+    title: "Commons Kitmaker"
+    description: "Progressive ladder for documented SharedKitLibrary items adopted across Missions."
+    archetype: "ProgressiveLadderAward"
+    authored_by_did: "did:qi:example-natural-person-steward"
+    recipient_kind: "Any"
+    rarity_tier: "Platinum"
+    scope: "ProjectWide"
+    bonus_points: 180
+    repeatable: false
+    revocable_on_regression: false
+    tiers:
+      - { tier: "Bronze", target_count: 1, delta_bonus_points: 30, badge_media: "assets/badges/kitmaker-bronze.svg" }
+      - { tier: "Silver", target_count: 3, delta_bonus_points: 40, badge_media: "assets/badges/kitmaker-silver.svg" }
+      - { tier: "Gold", target_count: 8, delta_bonus_points: 50, badge_media: "assets/badges/kitmaker-gold.svg" }
+      - { tier: "Platinum", target_count: 20, delta_bonus_points: 60, badge_media: "assets/badges/kitmaker-platinum.10d" }
+    criteria:
+      require_verified_proof_bundle: true
+
+  - id: "urn:synth:award:cotter:archival-exhibit-master"
+    title: "Archival Exhibit Master"
+    description: "3-Part Open Master Archive parity + >= 2 delivery channels + Steward-signed MakingOfRetrospective."
+    archetype: "MilestoneAward"
+    authored_by_did: "did:qi:example-natural-person-steward"
+    recipient_kind: "Any"
+    rarity_tier: "Platinum"
+    scope: "ProjectWide"
+    bonus_points: 120
+    repeatable: false
+    revocable_on_regression: false
+    badge_media: "assets/badges/archival-exhibit-master.10d"
+    criteria:
+      require_verified_proof_bundle: true
+      all_of:
+        - { metric: "openMasterImmutabilityVerified", op: "eq", value: true }
+        - { metric: "roundTripRebuildDigestMatch", op: "eq", value: true }

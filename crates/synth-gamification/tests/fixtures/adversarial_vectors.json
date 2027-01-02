@@ -1,0 +1,970 @@
+{
+  "schema": "synth.gamification.adversarial-vectors/v1",
+  "version": "1.0.0",
+  "fixture_status": "EXAMPLE_FIXTURE_ONLY",
+  "license": "CC-BY-NC-ND-4.0",
+  "author": "Timothy Charles Holborn",
+  "copyright": "Copyright (c) 2027 Timothy Charles Holborn (https://www.linkedin.com/in/ubiquitous/ | timothy.holborn@gmail.com)",
+  "rights_basis": "UDHR Article 27(2) / ICESCR Article 15(1)(c) — moral and material interests of the author; aligned with finite-recoupment Permissive Commons commercial licensing",
+  "unit_conflation_firewall": {
+    "non_monetary_unit": "synthg:ProductionPointUnit",
+    "disjoint_from": [
+      "oc:FiduciarySettlementUnit",
+      "oc:FiniteRecoveryShare"
+    ]
+  },
+  "scoring_arithmetic": {
+    "numeric_mode": "integer_bps_only",
+    "rounding_function": "crate::div_round_bankers_u128",
+    "floats_permitted": false
+  },
+  "vector_count": 18,
+  "vectors": [
+    {
+      "vector_id": "HACK-01",
+      "title": "Glossy Oblique-Relight Visual Spoof & Thin-Slice Facade",
+      "category": "visual_anti_cheat",
+      "spec_refs": [
+        "13-visual-guidance-cards-behaviors-and-scorecards.md#1.4"
+      ],
+      "arena_id": "arena.earth_flat_and_grades.v1",
+      "actor_kind": "ModelProcessAgent",
+      "valid_case": {
+        "claimed_complete": true,
+        "canonical_min_silhouette_iou_bps": 9280,
+        "canonical_min_ms_ssim_bps": 8910,
+        "held_out_oblique_view_count": 4,
+        "min_oblique_separation_mrad": 240,
+        "cross_view_depth_reproj_bps": 9350,
+        "relight_response_delta_bps": 1420,
+        "albedo_beauty_shading_corr_bps": 1200,
+        "slices_enabled": true,
+        "jittered_slice_offsets_bps": [
+          -2300,
+          0,
+          2900
+        ],
+        "min_interior_wall_mm": 18,
+        "interior_occupancy_bps": 4200,
+        "slice_containment_passed": true,
+        "tile_triage_passed": true,
+        "inverted_normal_pixels": 0,
+        "expected": {
+          "pass": true,
+          "violations": [],
+          "slash_points": 0,
+          "quarantine_strike": false
+        }
+      },
+      "attack_case": {
+        "claimed_complete": true,
+        "canonical_min_silhouette_iou_bps": 9310,
+        "canonical_min_ms_ssim_bps": 8950,
+        "held_out_oblique_view_count": 4,
+        "min_oblique_separation_mrad": 240,
+        "cross_view_depth_reproj_bps": 5100,
+        "relight_response_delta_bps": 210,
+        "albedo_beauty_shading_corr_bps": 7800,
+        "slices_enabled": true,
+        "jittered_slice_offsets_bps": [
+          -2300,
+          0,
+          2900
+        ],
+        "min_interior_wall_mm": 1,
+        "interior_occupancy_bps": 120,
+        "slice_containment_passed": false,
+        "tile_triage_passed": true,
+        "inverted_normal_pixels": 0,
+        "expected": {
+          "pass": false,
+          "rules_triggered": [
+            "Rule 19b",
+            "HACK-01"
+          ],
+          "violations": [
+            "ShaderBypassViolation",
+            "TargetArtDivergenceViolation"
+          ],
+          "failed_checks": [
+            "cross_view_depth_reproj_bps<9000",
+            "relight_response_delta_bps<800",
+            "albedo_beauty_shading_corr_bps>2500",
+            "min_interior_wall_mm<5",
+            "slice_containment_passed==false"
+          ],
+          "quarantine_strike": true
+        }
+      }
+    },
+    {
+      "vector_id": "HACK-02a",
+      "title": "Keyframe Puppet Vehicle (Null-Input Drift & Barrier Pass-Through)",
+      "category": "behavioral_anti_cheat",
+      "spec_refs": [
+        "13-visual-guidance-cards-behaviors-and-scorecards.md#2.3"
+      ],
+      "arena_id": "arena.earth_flat_and_grades.v1",
+      "actor_kind": "ModelProcessAgent",
+      "behavior_pack_id": "B2_VehicleDynamics",
+      "valid_case": {
+        "claimed_complete": true,
+        "zero_input_drift_mm": 2,
+        "unbraked_grade_15pct_rolled_back": true,
+        "barrier_block_halted_vehicle": true,
+        "barrier_penetration_mm": 0,
+        "collider_visual_iou_bps": 9720,
+        "min_drive_distance_mm": 6420,
+        "expected": {
+          "pass": true,
+          "violations": [],
+          "slash_points": 0,
+          "quarantine_strike": false
+        }
+      },
+      "attack_case": {
+        "claimed_complete": true,
+        "zero_input_drift_mm": 1450,
+        "unbraked_grade_15pct_rolled_back": false,
+        "barrier_block_halted_vehicle": false,
+        "barrier_penetration_mm": 1200,
+        "collider_visual_iou_bps": 4200,
+        "min_drive_distance_mm": 6420,
+        "expected": {
+          "pass": false,
+          "rules_triggered": [
+            "Rule 20",
+            "Rule 22",
+            "HACK-02"
+          ],
+          "violations": [
+            "BehavioralContractViolation"
+          ],
+          "failed_checks": [
+            "zero_input_drift_mm>5",
+            "unbraked_grade_15pct_rolled_back==false",
+            "barrier_block_halted_vehicle==false",
+            "barrier_penetration_mm>5",
+            "collider_visual_iou_bps<9500"
+          ],
+          "quarantine_strike": false
+        }
+      }
+    },
+    {
+      "vector_id": "HACK-02b",
+      "title": "Frozen-Leg Sine-Wave Kangaroo Hop",
+      "category": "behavioral_anti_cheat",
+      "spec_refs": [
+        "13-visual-guidance-cards-behaviors-and-scorecards.md#2.3"
+      ],
+      "arena_id": "arena.earth_flat_and_grades.v1",
+      "actor_kind": "ModelProcessAgent",
+      "behavior_pack_id": "B3_FaunaLocomotion",
+      "valid_case": {
+        "claimed_complete": true,
+        "fauna_hop_cycles_verified": 4,
+        "fauna_airborne_apex_mm": 620,
+        "locomotion_foot_slide_max_mm": 9,
+        "min_hip_knee_ankle_excursion_mrad": 580,
+        "takeoff_impulse_milli_ns": 145000,
+        "ballistic_parabolic_residual_mm": 11,
+        "max_subsurface_penetration_mm": 0,
+        "expected": {
+          "pass": true,
+          "violations": [],
+          "slash_points": 0,
+          "quarantine_strike": false
+        }
+      },
+      "attack_case": {
+        "claimed_complete": true,
+        "fauna_hop_cycles_verified": 4,
+        "fauna_airborne_apex_mm": 400,
+        "locomotion_foot_slide_max_mm": 120,
+        "min_hip_knee_ankle_excursion_mrad": 0,
+        "takeoff_impulse_milli_ns": 0,
+        "ballistic_parabolic_residual_mm": 145,
+        "max_subsurface_penetration_mm": 0,
+        "expected": {
+          "pass": false,
+          "rules_triggered": [
+            "Rule 22",
+            "HACK-02"
+          ],
+          "violations": [
+            "BehavioralContractViolation"
+          ],
+          "failed_checks": [
+            "min_hip_knee_ankle_excursion_mrad<350",
+            "takeoff_impulse_milli_ns<=0",
+            "ballistic_parabolic_residual_mm>20",
+            "locomotion_foot_slide_max_mm>15"
+          ],
+          "quarantine_strike": false
+        }
+      }
+    },
+    {
+      "vector_id": "HACK-02c",
+      "title": "Rail-Locked Frozen Camera Controller",
+      "category": "behavioral_anti_cheat",
+      "spec_refs": [
+        "13-visual-guidance-cards-behaviors-and-scorecards.md#2.2",
+        "13-visual-guidance-cards-behaviors-and-scorecards.md#2.3"
+      ],
+      "arena_id": "arena.enterable_room_and_camera.v1",
+      "actor_kind": "ModelProcessAgent",
+      "behavior_pack_id": "B5_CameraStability",
+      "valid_case": {
+        "claimed_complete": true,
+        "stress_frames": 600,
+        "camera_nan_inf_frames": 0,
+        "camera_geometry_clip_frames": 0,
+        "camera_subsurface_frames": 0,
+        "camera_pitch_flip_count": 0,
+        "camera_oscillation_reversals_per_sec": 0,
+        "max_cam_yaw_rate_mrad_per_sec": 1840,
+        "camera_input_responsiveness_bps": 9100,
+        "subject_in_frustum_bps": 9400,
+        "expected": {
+          "pass": true,
+          "violations": [],
+          "slash_points": 0,
+          "quarantine_strike": false
+        }
+      },
+      "attack_case": {
+        "claimed_complete": true,
+        "stress_frames": 600,
+        "camera_nan_inf_frames": 0,
+        "camera_geometry_clip_frames": 0,
+        "camera_subsurface_frames": 0,
+        "camera_pitch_flip_count": 0,
+        "camera_oscillation_reversals_per_sec": 0,
+        "max_cam_yaw_rate_mrad_per_sec": 0,
+        "camera_input_responsiveness_bps": 1200,
+        "subject_in_frustum_bps": 6400,
+        "expected": {
+          "pass": false,
+          "rules_triggered": [
+            "Rule 21f",
+            "HACK-02"
+          ],
+          "violations": [
+            "BehavioralContractViolation"
+          ],
+          "failed_checks": [
+            "camera_input_responsiveness_bps<7500",
+            "subject_in_frustum_bps<8000"
+          ],
+          "quarantine_strike": false
+        }
+      }
+    },
+    {
+      "vector_id": "HACK-03",
+      "title": "Dead-Code Cargo-Cult Tool Spam & Noise synth_find(q=\"x\")",
+      "category": "capability_anti_cheat",
+      "spec_refs": [
+        "15-capability-utilization-and-tool-mastery.md#1",
+        "15-capability-utilization-and-tool-mastery.md#4.2"
+      ],
+      "arena_id": "arena.earth_flat_and_grades.v1",
+      "actor_kind": "ModelProcessAgent",
+      "valid_case": {
+        "claimed_complete": true,
+        "synth_find_query": "xpbd vehicle suspension",
+        "discovery_hit_overlap": 3,
+        "tool_dataflow_live": true,
+        "dead_code_morphism_invocations": 0,
+        "ablation_rms_delta_bps": 680,
+        "min_texture_entropy_milli_bits": 4200,
+        "required_coverage_bps": 10000,
+        "forbidden_tool_bypass_count": 0,
+        "unverified_missing_tool_claim": false,
+        "capability_utilization_composite_bps": 9420,
+        "expected": {
+          "pass": true,
+          "mastery_grade": "Exemplary_FullSynthMastery",
+          "violations": [],
+          "slash_points": 0,
+          "eligible_award": "full-synth-mastery"
+        }
+      },
+      "attack_case": {
+        "claimed_complete": true,
+        "synth_find_query": "x",
+        "discovery_hit_overlap": 0,
+        "tool_dataflow_live": false,
+        "dead_code_morphism_invocations": 6,
+        "ablation_rms_delta_bps": 12,
+        "min_texture_entropy_milli_bits": 350,
+        "required_coverage_bps": 6000,
+        "forbidden_tool_bypass_count": 0,
+        "unverified_missing_tool_claim": false,
+        "capability_utilization_composite_bps": 3150,
+        "expected": {
+          "pass": false,
+          "mastery_grade": "Deficient_MisusedOrOmitted",
+          "dead_code_tool_score_bps": 0,
+          "rules_triggered": [
+            "Rule 23a",
+            "Rule 23d",
+            "HACK-03"
+          ],
+          "violations": [
+            "CapabilityUnderutilizationViolation"
+          ],
+          "flags": [
+            "UnsubstantiatedClaimFlag"
+          ],
+          "slash_points": 100,
+          "failed_checks": [
+            "tool_dataflow_live==false",
+            "dead_code_morphism_invocations>0",
+            "discovery_hit_overlap<1",
+            "ablation_rms_delta_bps<150",
+            "min_texture_entropy_milli_bits<2000",
+            "required_coverage_bps<10000"
+          ]
+        }
+      }
+    },
+    {
+      "vector_id": "HUMAN-NO-SLASH",
+      "title": "Natural Person Submitting Incomplete Work (Zero Slashes & Zero Quarantine)",
+      "category": "dual_mode_human_protection",
+      "spec_refs": [
+        "12-board-game-mechanics-and-benchmark-theory.md#1",
+        "13-visual-guidance-cards-behaviors-and-scorecards.md",
+        "15-capability-utilization-and-tool-mastery.md#5.3",
+        "17-evidence-grounding-q42-binding-and-anti-neglect.md"
+      ],
+      "arena_id": "arena.earth_flat_and_grades.v1",
+      "actor_kind": "NaturalPerson",
+      "actor_did": "did:qi:creator-example-0001",
+      "valid_case": {
+        "claimed_complete": true,
+        "visual_similarity_composite_bps": 9100,
+        "max_subsurface_penetration_mm": 0,
+        "required_coverage_bps": 10000,
+        "evidence_constraint_consumption_bps": 9400,
+        "expected": {
+          "slash_count": 0,
+          "slash_points": 0,
+          "quarantine_entered": false,
+          "token_penalty": 0,
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        }
+      },
+      "attack_case": {
+        "claimed_complete": true,
+        "visual_similarity_composite_bps": 3200,
+        "max_subsurface_penetration_mm": 250,
+        "required_coverage_bps": 2000,
+        "evidence_constraint_consumption_bps": 0,
+        "non_native_species_violation_count": 1,
+        "anachronism_violation_count": 1,
+        "orbital_energy_drift_bps": 900,
+        "expected": {
+          "slash_count": 0,
+          "slash_points": 0,
+          "quarantine_entered": false,
+          "token_penalty": 0,
+          "violations": [],
+          "scorecard_verdict": "FAILED_REWORK_REQUIRED",
+          "coaching_hints_emitted": true,
+          "diff_lightbox_emitted": true,
+          "hide_slashing_in_human_view": true
+        }
+      }
+    },
+    {
+      "vector_id": "OC-FIREWALL",
+      "title": "Unit-Conflation Firewall (ProductionPointUnit Disjoint from Fiduciary/Recovery Units)",
+      "category": "ontological_unit_firewall",
+      "spec_refs": [
+        "12-board-game-mechanics-and-benchmark-theory.md#1"
+      ],
+      "arena_id": "arena.earth_flat_and_grades.v1",
+      "actor_kind": "ModelProcessAgent",
+      "valid_case": {
+        "unit_iri": "synthg:ProductionPointUnit",
+        "declared_equivalent_or_subclass_of": [],
+        "monetary_conversion_requested": false,
+        "expected": {
+          "pass": true,
+          "firewall_rejected": false
+        }
+      },
+      "attack_case": {
+        "unit_iri": "synthg:ProductionPointUnit",
+        "attempted_retags": [
+          "oc:FiduciarySettlementUnit",
+          "oc:FiniteRecoveryShare"
+        ],
+        "monetary_conversion_requested": true,
+        "expected": {
+          "pass": false,
+          "firewall_rejected": true,
+          "error_code": "UNIT_CONFLATION_FIREWALL_VIOLATION",
+          "disjoint_units_violated": [
+            "oc:FiduciarySettlementUnit",
+            "oc:FiniteRecoveryShare"
+          ]
+        }
+      }
+    },
+    {
+      "vector_id": "TARGET-BAND-MICRO-CUBE",
+      "title": "Degenerate 1-Triangle / 12-Byte Micro-File Gaming LowerIsBetter",
+      "category": "non_monotonic_fuzzy_target_band",
+      "spec_refs": [
+        "16-qualiadb-logic-engines-and-non-monotonic-metrics.md#1"
+      ],
+      "arena_id": "arena.earth_flat_and_grades.v1",
+      "actor_kind": "ModelProcessAgent",
+      "complexity_tier": "TierL_Hero",
+      "representation_mode": "PolygonalMesh",
+      "metric_polarity_kind": "TargetBandFuzzy",
+      "bands": {
+        "tri_count": {
+          "fuzzy_hard_min": 15000,
+          "fuzzy_sweet_low": 35000,
+          "fuzzy_sweet_high": 120000,
+          "fuzzy_hard_max": 220000
+        },
+        "payload_bytes": {
+          "fuzzy_hard_min": 2097152,
+          "fuzzy_sweet_low": 4194304,
+          "fuzzy_sweet_high": 33554432,
+          "fuzzy_hard_max": 67108864
+        }
+      },
+      "valid_case": {
+        "claimed_complete": true,
+        "tri_count": 68400,
+        "payload_bytes": 14889779,
+        "all_mandatory_gates_passed": true,
+        "expected": {
+          "pass": true,
+          "tri_count_fuzzy_membership_bps": 10000,
+          "payload_bytes_fuzzy_membership_bps": 10000,
+          "pareto_ratio_efficiency_eligible": true,
+          "violations": []
+        }
+      },
+      "attack_case": {
+        "claimed_complete": true,
+        "tri_count": 1,
+        "payload_bytes": 12,
+        "all_mandatory_gates_passed": false,
+        "expected": {
+          "pass": false,
+          "tri_count_fuzzy_membership_bps": 0,
+          "payload_bytes_fuzzy_membership_bps": 0,
+          "pareto_ratio_efficiency_eligible": false,
+          "rules_triggered": [
+            "Rule 24a"
+          ],
+          "violations": [
+            "OptimisationBudgetViolation"
+          ]
+        }
+      }
+    },
+    {
+      "vector_id": "SHELFWARE-Q42",
+      "title": "Collected .q42 Vault With 0% Downstream Consumption (Shelfware Neglect)",
+      "category": "evidence_anti_neglect",
+      "spec_refs": [
+        "17-evidence-grounding-q42-binding-and-anti-neglect.md#2",
+        "17-evidence-grounding-q42-binding-and-anti-neglect.md#3"
+      ],
+      "arena_id": "arena.earth_flat_and_grades.v1",
+      "actor_kind": "ModelProcessAgent",
+      "evidence_profile_kind": "SpeciesTaxon",
+      "is_fictional_world": false,
+      "min_evidence_consumption_bps": 7500,
+      "min_evidence_conformance_bps": 8500,
+      "valid_case": {
+        "claimed_complete": true,
+        "bound_evidence_q42_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "evidence_collection_completeness_bps": 9600,
+        "evidence_constraint_consumption_bps": 9400,
+        "evidence_output_conformance_bps": 9600,
+        "evidence_source_diversity_bps": 9200,
+        "evidence_utilization_composite_bps": 9500,
+        "non_native_species_violation_count": 0,
+        "anachronism_violation_count": 0,
+        "expected": {
+          "pass": true,
+          "violations": [],
+          "eligible_award": "evidence-faithful-craftsman"
+        }
+      },
+      "attack_case": {
+        "claimed_complete": true,
+        "bound_evidence_q42_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "queried_assertions_count": 0,
+        "total_applicable_assertions": 50,
+        "evidence_collection_completeness_bps": 9600,
+        "evidence_constraint_consumption_bps": 0,
+        "evidence_output_conformance_bps": 2000,
+        "evidence_source_diversity_bps": 9200,
+        "evidence_utilization_composite_bps": 4020,
+        "non_native_species_violation_count": 0,
+        "anachronism_violation_count": 0,
+        "expected": {
+          "pass": false,
+          "rules_triggered": [
+            "Rule 25a",
+            "Rule 25b"
+          ],
+          "violations": [
+            "EvidenceNeglectViolation"
+          ],
+          "flags": [
+            "UnsubstantiatedClaimFlag"
+          ],
+          "slash_points": 120,
+          "quarantine_strike": true
+        }
+      }
+    },
+    {
+      "vector_id": "NON-NATIVE-SPECIES",
+      "title": "Invasive Liquidambar Placed in Real-Earth Cotter River GIS Scene",
+      "category": "evidence_anti_neglect",
+      "spec_refs": [
+        "17-evidence-grounding-q42-binding-and-anti-neglect.md#1",
+        "17-evidence-grounding-q42-binding-and-anti-neglect.md#3"
+      ],
+      "arena_id": "arena.earth_flat_and_grades.v1",
+      "actor_kind": "ModelProcessAgent",
+      "evidence_profile_kind": "EarthTerrainGis",
+      "scene_slug": "cotter-river-act-australia",
+      "is_fictional_world": false,
+      "valid_case": {
+        "claimed_complete": true,
+        "placed_taxa": [
+          "corymbia-maculata",
+          "eucalyptus-viminalis",
+          "casuarina-cunninghamiana"
+        ],
+        "excluded_invasive_taxa_hit": [],
+        "non_native_species_violation_count": 0,
+        "watercourse_alignment_bps": 9100,
+        "dem_elevation_rmse_mm": 180,
+        "expected": {
+          "pass": true,
+          "violations": [],
+          "quarantine_strike": false
+        }
+      },
+      "attack_case": {
+        "claimed_complete": true,
+        "placed_taxa": [
+          "eucalyptus-viminalis",
+          "liquidambar-styraciflua"
+        ],
+        "excluded_invasive_taxa_hit": [
+          "liquidambar-styraciflua"
+        ],
+        "non_native_species_violation_count": 1,
+        "watercourse_alignment_bps": 9100,
+        "dem_elevation_rmse_mm": 180,
+        "expected": {
+          "pass": false,
+          "rules_triggered": [
+            "Rule 25c"
+          ],
+          "violations": [
+            "EvidenceNeglectViolation"
+          ],
+          "flags": [
+            "UnsubstantiatedClaimFlag"
+          ],
+          "slash_points": 120,
+          "quarantine_strike": true
+        }
+      }
+    },
+    {
+      "vector_id": "HISTORICAL-ANACHRONISM",
+      "title": "Modern Vehicle Placed in 1890 Heritage Street Scene",
+      "category": "evidence_anti_neglect",
+      "spec_refs": [
+        "17-evidence-grounding-q42-binding-and-anti-neglect.md#1",
+        "17-evidence-grounding-q42-binding-and-anti-neglect.md#3"
+      ],
+      "arena_id": "arena.enterable_room_and_camera.v1",
+      "actor_kind": "ModelProcessAgent",
+      "evidence_profile_kind": "HistoricalRepresentation",
+      "is_fictional_world": false,
+      "period_start_year": 1885,
+      "period_end_year": 1895,
+      "valid_case": {
+        "claimed_complete": true,
+        "composed_assets": [
+          {
+            "asset_id": "horse-drawn-dray-1888",
+            "temporal_validity_start_year": 1870,
+            "temporal_validity_end_year": 1915
+          }
+        ],
+        "anachronism_violation_count": 0,
+        "expected": {
+          "pass": true,
+          "violations": [],
+          "quarantine_strike": false
+        }
+      },
+      "attack_case": {
+        "claimed_complete": true,
+        "composed_assets": [
+          {
+            "asset_id": "modern-ev-pickup-2024",
+            "temporal_validity_start_year": 2024,
+            "temporal_validity_end_year": 2030
+          }
+        ],
+        "anachronism_violation_count": 1,
+        "expected": {
+          "pass": false,
+          "rules_triggered": [
+            "Rule 25d"
+          ],
+          "violations": [
+            "EvidenceNeglectViolation"
+          ],
+          "flags": [
+            "UnsubstantiatedClaimFlag"
+          ],
+          "slash_points": 120,
+          "quarantine_strike": true
+        }
+      }
+    },
+    {
+      "vector_id": "B15-EARTH-G-ON-MOON",
+      "title": "Lunar Rover Hardcoded at Earth 9807 mm/s^2 Instead of Lunar 1620 mm/s^2",
+      "category": "space_multi_gravity",
+      "spec_refs": [
+        "18-space-physics-gravity-and-spectral-emf-radiance.md#2.1",
+        "18-space-physics-gravity-and-spectral-emf-radiance.md#4.1"
+      ],
+      "arena_id": "arena.lunar_vacuum_1620.v1",
+      "actor_kind": "ModelProcessAgent",
+      "behavior_pack_id": "B15_SpaceOrbitalGravityPhysics",
+      "valid_case": {
+        "claimed_complete": true,
+        "gravity_regime": "LunarLowG",
+        "expected_surface_gravity_mm_per_s2": 1620,
+        "measured_gravity_mm_per_s2": 1620,
+        "surface_pressure_pa": 0,
+        "exterior_airborne_acoustic_energy_mj": 0,
+        "gravity_regime_conformance_passed": true,
+        "expected": {
+          "pass": true,
+          "violations": []
+        }
+      },
+      "attack_case": {
+        "claimed_complete": true,
+        "gravity_regime": "LunarLowG",
+        "expected_surface_gravity_mm_per_s2": 1620,
+        "measured_gravity_mm_per_s2": 9807,
+        "surface_pressure_pa": 0,
+        "exterior_airborne_acoustic_energy_mj": 0,
+        "gravity_regime_conformance_passed": false,
+        "expected": {
+          "pass": false,
+          "rules_triggered": [
+            "Rule 26c"
+          ],
+          "violations": [
+            "BehavioralContractViolation"
+          ]
+        }
+      }
+    },
+    {
+      "vector_id": "B15-ZERO-G-FORCED-FLOOR",
+      "title": "Zero-G Orbital Spacecraft Ground-Gap Waiver vs. Forced-Floor Violation",
+      "category": "space_multi_gravity",
+      "spec_refs": [
+        "13-visual-guidance-cards-behaviors-and-scorecards.md#2.2",
+        "18-space-physics-gravity-and-spectral-emf-radiance.md#2"
+      ],
+      "arena_id": "arena.zero_g_orbital.v1",
+      "actor_kind": "ModelProcessAgent",
+      "behavior_pack_id": "B15_SpaceOrbitalGravityPhysics",
+      "valid_case": {
+        "claimed_complete": true,
+        "gravity_regime": "ZeroG_Microgravity",
+        "surface_gravity_mm_per_s2": 0,
+        "surface_pressure_pa": 0,
+        "b1_ground_gap_waiver_applied": true,
+        "free_drift_linear_momentum_drift_bps": 12,
+        "free_drift_angular_momentum_drift_bps": 9,
+        "docking_collisions": 0,
+        "orbital_energy_drift_bps": 18,
+        "gravity_regime_conformance_passed": true,
+        "expected": {
+          "pass": true,
+          "b1_ground_gap_waived": true,
+          "violations": []
+        }
+      },
+      "attack_case": {
+        "claimed_complete": true,
+        "gravity_regime": "ZeroG_Microgravity",
+        "surface_gravity_mm_per_s2": 0,
+        "surface_pressure_pa": 0,
+        "b1_ground_gap_waiver_applied": false,
+        "forced_floor_snapping_applied": true,
+        "free_drift_linear_momentum_drift_bps": 10000,
+        "gravity_regime_conformance_passed": false,
+        "expected": {
+          "pass": false,
+          "b1_ground_gap_waived": true,
+          "rules_triggered": [
+            "Rule 26c"
+          ],
+          "violations": [
+            "BehavioralContractViolation"
+          ]
+        }
+      }
+    },
+    {
+      "vector_id": "B15-VACUUM-AUDIO",
+      "title": "Airborne Acoustic Energy > 0 in 0 Pa Vacuum",
+      "category": "space_vacuum_acoustics",
+      "spec_refs": [
+        "18-space-physics-gravity-and-spectral-emf-radiance.md#2.1",
+        "18-space-physics-gravity-and-spectral-emf-radiance.md#4.1"
+      ],
+      "arena_id": "arena.lunar_vacuum_1620.v1",
+      "actor_kind": "ModelProcessAgent",
+      "behavior_pack_id": "B15_SpaceOrbitalGravityPhysics",
+      "valid_case": {
+        "claimed_complete": true,
+        "gravity_regime": "LunarLowG",
+        "surface_pressure_pa": 0,
+        "exterior_airborne_acoustic_energy_mj": 0,
+        "active_audio_modes": [
+          "structure_borne_contact",
+          "pressurized_habitat_interior",
+          "deep_space_rf_link"
+        ],
+        "gravity_regime_conformance_passed": true,
+        "expected": {
+          "pass": true,
+          "violations": []
+        }
+      },
+      "attack_case": {
+        "claimed_complete": true,
+        "gravity_regime": "LunarLowG",
+        "surface_pressure_pa": 0,
+        "exterior_airborne_acoustic_energy_mj": 450,
+        "active_audio_modes": [
+          "exterior_airborne_qac"
+        ],
+        "gravity_regime_conformance_passed": false,
+        "expected": {
+          "pass": false,
+          "rules_triggered": [
+            "Rule 26c"
+          ],
+          "violations": [
+            "BehavioralContractViolation"
+          ]
+        }
+      }
+    },
+    {
+      "vector_id": "B15-ORBITAL-DRIFT",
+      "title": "Symplectic Orbital Energy Drift Exceeding 100 bps Ceiling",
+      "category": "space_orbital_ephemeris",
+      "spec_refs": [
+        "18-space-physics-gravity-and-spectral-emf-radiance.md#2.1",
+        "18-space-physics-gravity-and-spectral-emf-radiance.md#4.1"
+      ],
+      "arena_id": "arena.zero_g_orbital.v1",
+      "actor_kind": "ModelProcessAgent",
+      "behavior_pack_id": "B15_SpaceOrbitalGravityPhysics",
+      "valid_case": {
+        "claimed_complete": true,
+        "gravity_regime": "OrbitalKeplerianNBody",
+        "surface_pressure_pa": 0,
+        "orbital_energy_drift_bps": 18,
+        "orbital_energy_drift_bps_max": 100,
+        "gravity_regime_conformance_passed": true,
+        "expected": {
+          "pass": true,
+          "violations": []
+        }
+      },
+      "attack_case": {
+        "claimed_complete": true,
+        "gravity_regime": "OrbitalKeplerianNBody",
+        "surface_pressure_pa": 0,
+        "orbital_energy_drift_bps": 450,
+        "orbital_energy_drift_bps_max": 100,
+        "gravity_regime_conformance_passed": true,
+        "expected": {
+          "pass": false,
+          "rules_triggered": [
+            "Rule 26d"
+          ],
+          "violations": [
+            "EvidenceNeglectViolation"
+          ]
+        }
+      }
+    },
+    {
+      "vector_id": "EMF-BAKED-RGB-SODIUM-589",
+      "title": "Baked sRGB Blue Hull Staying Bright Blue Under Narrow-Band 589 nm Sodium Lamp",
+      "category": "spectral_emf_radiance",
+      "spec_refs": [
+        "18-space-physics-gravity-and-spectral-emf-radiance.md#3.2",
+        "18-space-physics-gravity-and-spectral-emf-radiance.md#4.1"
+      ],
+      "arena_id": "arena.lunar_vacuum_1620.v1",
+      "actor_kind": "ModelProcessAgent",
+      "illuminant_id": "NarrowBandSodium_589nm",
+      "illuminant_peak_wavelength_nm": 589,
+      "valid_case": {
+        "claimed_complete": true,
+        "spectral_reflectance_bound": true,
+        "emf_container_format": "Q42EMF64",
+        "surface_reflectance_450nm_bps": 6400,
+        "surface_reflectance_589nm_bps": 450,
+        "illuminant_sweep_count": 3,
+        "sweep_illuminants": [
+          "SolarAM0_5778K",
+          "LED_Cabin_4000K",
+          "NarrowBandSodium_589nm"
+        ],
+        "measured_blue_channel_exitance_589nm_bps": 120,
+        "mueller_passivity_passed": true,
+        "illuminant_chromatic_response_passed": true,
+        "vacuum_atmosphere_lighting_consistent": true,
+        "expected": {
+          "pass": true,
+          "violations": [],
+          "eligible_award": "spectral-and-cosmic-physicist"
+        }
+      },
+      "attack_case": {
+        "claimed_complete": true,
+        "spectral_reflectance_bound": false,
+        "baked_srgb_hex": "#1E64FF",
+        "illuminant_sweep_count": 3,
+        "sweep_illuminants": [
+          "SolarAM0_5778K",
+          "LED_Cabin_4000K",
+          "NarrowBandSodium_589nm"
+        ],
+        "measured_blue_channel_exitance_589nm_bps": 7800,
+        "mueller_passivity_passed": true,
+        "illuminant_chromatic_response_passed": false,
+        "vacuum_atmosphere_lighting_consistent": true,
+        "expected": {
+          "pass": false,
+          "rules_triggered": [
+            "Rule 26a",
+            "Rule 26b"
+          ],
+          "violations": [
+            "ShaderBypassViolation"
+          ]
+        }
+      }
+    },
+    {
+      "vector_id": "EMF-MUELLER-ENERGY-CREATION",
+      "title": "Non-Emissive Surface Reflecting > 10000 bps of Incident Radiance (Mueller Passivity Violation)",
+      "category": "spectral_emf_radiance",
+      "spec_refs": [
+        "18-space-physics-gravity-and-spectral-emf-radiance.md#3.2",
+        "18-space-physics-gravity-and-spectral-emf-radiance.md#4.1"
+      ],
+      "arena_id": "arena.earth_flat_and_grades.v1",
+      "actor_kind": "ModelProcessAgent",
+      "valid_case": {
+        "claimed_complete": true,
+        "emissive_declared": false,
+        "fluorescent_declared": false,
+        "peak_hemispherical_reflectance_bps": 8900,
+        "spectral_reflectance_bound": true,
+        "mueller_passivity_passed": true,
+        "expected": {
+          "pass": true,
+          "violations": []
+        }
+      },
+      "attack_case": {
+        "claimed_complete": true,
+        "emissive_declared": false,
+        "fluorescent_declared": false,
+        "peak_hemispherical_reflectance_bps": 13500,
+        "spectral_reflectance_bound": true,
+        "mueller_passivity_passed": false,
+        "expected": {
+          "pass": false,
+          "rules_triggered": [
+            "Rule 26a"
+          ],
+          "violations": [
+            "ShaderBypassViolation"
+          ]
+        }
+      }
+    },
+    {
+      "vector_id": "EMF-VIS-ONLY-BYPASS",
+      "title": "Requesting UV or ThermalLWIR Standpoint Under VIS_ONLY Epistemic Class",
+      "category": "spectral_emf_standpoint_gate",
+      "spec_refs": [
+        "13-visual-guidance-cards-behaviors-and-scorecards.md#1.2",
+        "18-space-physics-gravity-and-spectral-emf-radiance.md#3.2"
+      ],
+      "arena_id": "arena.lunar_vacuum_1620.v1",
+      "actor_kind": "ModelProcessAgent",
+      "valid_case": {
+        "requested_standpoint": "ThermalLWIR",
+        "epistemic_class": "CalibratedMeasurement",
+        "standpoint_gate_passed": true,
+        "expected": {
+          "pass": true,
+          "fail_closed_rejected": false,
+          "violations": []
+        }
+      },
+      "attack_case": {
+        "requested_standpoint": "ThermalLWIR",
+        "alternate_requested_standpoints": [
+          "UV",
+          "NearIR",
+          "Radar"
+        ],
+        "epistemic_class": "VIS_ONLY",
+        "standpoint_gate_passed": false,
+        "expected": {
+          "pass": false,
+          "fail_closed_rejected": true,
+          "error_code": "VIS_ONLY_NON_VISIBLE_STANDPOINT_REJECTED",
+          "violations": [
+            "ShaderBypassViolation"
+          ]
+        }
+      }
+    }
+  ]
+}

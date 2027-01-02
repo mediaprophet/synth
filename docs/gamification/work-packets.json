@@ -1,0 +1,598 @@
+{
+  "plan_id": "synth-gamification-v2.10",
+  "spec_version": "2.10",
+  "spec_root": "C:\\github\\synth\\docs\\gamification",
+  "license": "CC-BY-NC-ND-4.0",
+  "copyright": "Copyright (c) 2027 Timothy Charles Holborn (https://www.linkedin.com/in/ubiquitous/ | timothy.holborn@gmail.com)",
+  "cargo_target_dir": "C:\\github\\synth\\target-gamification",
+  "safety_rules": [
+    "Always set CARGO_TARGET_DIR=C:\\github\\synth\\target-gamification before any cargo command.",
+    "Never rebuild target, target-studio, or target-prod, and never kill live MCP child processes.",
+    "Never modify C:\\Users\\Hp\\Downloads\\Synth Gamification Mechanics, Production Benchmarks & Provenance League Ontology.md.",
+    "Strictly use human-rights agreement vocabulary (human rights, human dignity, human agency, natural person, moral and material interests of the author, sanctuary / selfhood, Permissive Commons); zero banned terminology.",
+    "Keep every Rust source file directory-backed and strictly under 500 lines.",
+    "Consensus scoring, SHACL constraints, and N3Logic rules use exact integers/bps (u128 + div_round_bankers_u128); zero floats.",
+    "Slashing, quarantine, and token penalties apply strictly to synthg:ModelProcessAgent (never values:NaturalPerson).",
+    "Maintain unit-conflation firewall: ProductionPointUnit is disjoint from oc:FiduciarySettlementUnit and oc:FiniteRecoveryShare.",
+    "Never introduce Playwright, Node .mjs browser scripts, or JS eval; use synth-audit pure-CDP checks."
+  ],
+  "concurrency_policy": {
+    "min_active_agents": 2,
+    "target_active_agents": 4,
+    "max_active_agents": 6,
+    "pipeline_auditors_with_next_wave": true,
+    "independent_auditor_required_before_done": true,
+    "integration_stub_rule": "GAM-WP0 pre-declares all module stubs in crates/synth-gamification/src/lib.rs and crates/synth-gamification/src/adapters/mod.rs so parallel builders in Waves 1-6 edit strictly disjoint files."
+  },
+  "ratified_defaults": {
+    "crate_placement": "Standalone workspace crate crates/synth-gamification/ (< 500 lines/file).",
+    "survival_window": "72h time-lock + complexity-tiered substantive events (TierS: 10, TierM: 15, TierL: 25, TierXL: 40).",
+    "award_tier_caps_pts": {
+      "Bronze": 40,
+      "Silver": 75,
+      "Gold": 120,
+      "Platinum": 180,
+      "StewardOrCampaign": 250,
+      "CombinedPerBundle": 500,
+      "LeagueBonusMaxPctBase": 50
+    },
+    "silhouette_iou_location": "crates/synth-gamification/src/adapters/target_art.rs (consuming hypermedia.radiance outputs).",
+    "steward_commendation_signing": "QECP-87 (Ed25519 + ML-DSA-87) hybrid verification interface.",
+    "league_min_samples": {
+      "LeaveSpecialistCandidate": 5,
+      "EnterPremierBuilder": 10
+    },
+    "payout_and_non_fraud_cap": "Unified 3-layer EffectiveQualityMultBps payout; per-attempt non-fraud slash cap min(40% BasePoints, 250 pts).",
+    "tool_trace_capture_boundary": "Host-side tamper-evident emitter in src/mcp_full/tool_trace.rs.",
+    "canonical_arena_fixtures": "data/gamification/arenas/ in synth repository."
+  },
+  "summary": {
+    "total_packets": 35,
+    "builder_packets": 25,
+    "fixture_author_packets": 1,
+    "independent_auditor_gate_packets": 9,
+    "waves": 9
+  },
+  "packets": [
+    {
+      "id": "GAM-WP0",
+      "role": "builder",
+      "title": "Workspace Crate Scaffold, Module Stubs & Ontology .q42 Vault Compile",
+      "wave": 0,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": [],
+      "audited_by": "GAM-AUD-W0",
+      "owned_files": [
+        "Cargo.toml",
+        "crates/synth-gamification/Cargo.toml",
+        "crates/synth-gamification/src/lib.rs",
+        "crates/synth-gamification/src/adapters/mod.rs"
+      ],
+      "spec_refs": ["06-ontology-and-rules.md", "07-implementation-roadmap.md"],
+      "verify": "Set CARGO_TARGET_DIR=C:\\github\\synth\\target-gamification; cargo check -p synth-gamification; compile docs/gamification/ontology/synth-gamification.n3 via synth_compile_q42 and confirm 0 errors / zero owl:*."
+    },
+    {
+      "id": "GAM-WP17a",
+      "role": "builder",
+      "title": "Host-Side Tamper-Evident synth.tool-trace/v1 Emitter & Input-Origin Firewall",
+      "wave": 0,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": [],
+      "audited_by": "GAM-AUD-W0",
+      "owned_files": [
+        "src/mcp_full/tool_trace.rs",
+        "src/mcp_full/mod.rs"
+      ],
+      "spec_refs": ["15-capability-utilization-and-tool-mastery.md", "07-implementation-roadmap.md"],
+      "verify": "Unit tests verifying append-only tool-trace/v1 JSONL emission, input-origin SHA-256 sealing, discoveryHitOverlap recording, and zero secret leakage."
+    },
+    {
+      "id": "GAM-ADV-FIXTURES",
+      "role": "adversarial_fixture_author",
+      "title": "Golden Adversarial Cheat Vectors & Canonical B1-B15 Arena Fixtures",
+      "wave": 0,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": [],
+      "audited_by": "GAM-AUD-W0",
+      "owned_files": [
+        "data/gamification/arenas/**",
+        "crates/synth-gamification/tests/fixtures/**"
+      ],
+      "spec_refs": ["12-board-game-mechanics-and-benchmark-theory.md", "13-visual-guidance-cards-behaviors-and-scorecards.md", "15-capability-utilization-and-tool-mastery.md", "16-qualiadb-logic-engines-and-non-monotonic-metrics.md", "17-evidence-grounding-q42-binding-and-anti-neglect.md", "18-space-physics-gravity-and-spectral-emf-radiance.md"],
+      "verify": "Validate fixture manifests cover HACK-01 (glossy oblique spoof), HACK-02 (keyframe puppet & frozen camera), HACK-03 (dead-code spam & noise synth_find), TargetBandFuzzy (1-tri micro-cube), shelfware .q42 neglect, B15 hardcoded Earth gravity on Moon/Mars/Zero-G, vacuum sound trap, and baked RGB failing 589 nm sodium sweep."
+    },
+    {
+      "id": "GAM-AUD-W0",
+      "role": "auditor_adversarial",
+      "title": "Wave 0 Independent Auditor & Adversarial Gate",
+      "wave": 1,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-WP0", "GAM-WP17a", "GAM-ADV-FIXTURES"],
+      "audits_packets": ["GAM-WP0", "GAM-WP17a", "GAM-ADV-FIXTURES"],
+      "owned_files": [
+        "docs/gamification/reviews/wave-0-audit.md"
+      ],
+      "verify": "Inspect Wave 0 diffs independently, re-run cargo check -p synth-gamification with CARGO_TARGET_DIR=C:\\github\\synth\\target-gamification, verify zero owl:* and parse_rdf clean, audit tool_trace tamper resistance and fixture coverage; emit VERDICT: ACCEPT or REJECT."
+    },
+    {
+      "id": "GAM-WP1",
+      "role": "builder",
+      "title": "Mission/Scene/Asset/Objective DAG Loader & Kahn Cycle Detector",
+      "wave": 1,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-WP0"],
+      "audited_by": "GAM-AUD-W1",
+      "owned_files": [
+        "crates/synth-gamification/src/model.rs"
+      ],
+      "spec_refs": ["02-lifecycle-objectives-and-scoring.md", "06-ontology-and-rules.md"],
+      "verify": "cargo test -p synth-gamification model (loads all 4 examples/*.q42.yaml fixtures, catches cycles in O(V+E) Kahn sort, enforces weight sums)."
+    },
+    {
+      "id": "GAM-WP3",
+      "role": "builder",
+      "title": "qprod 9-Stage & Provenance Cost Adapters",
+      "wave": 1,
+      "model_tier": "flash",
+      "status": "done",
+      "depends_on": ["GAM-WP0"],
+      "audited_by": "GAM-AUD-W1",
+      "owned_files": [
+        "crates/synth-gamification/src/adapters/qprod.rs",
+        "crates/synth-gamification/src/adapters/provenance.rs"
+      ],
+      "spec_refs": ["02-lifecycle-objectives-and-scoring.md", "08-benchmark-stats-and-telemetry-catalog.md"],
+      "verify": "cargo test -p synth-gamification adapters::qprod adapters::provenance"
+    },
+    {
+      "id": "GAM-WP4",
+      "role": "builder",
+      "title": "DeterministicProofBundle SHA-256 Sealing & synth-audit Adapter",
+      "wave": 1,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-WP0"],
+      "audited_by": "GAM-AUD-W1",
+      "owned_files": [
+        "crates/synth-gamification/src/proof_bundle.rs",
+        "crates/synth-gamification/src/adapters/synth_audit.rs"
+      ],
+      "spec_refs": ["03-optimisation-and-quality-benchmarks.md", "08-benchmark-stats-and-telemetry-catalog.md"],
+      "verify": "cargo test -p synth-gamification proof_bundle adapters::synth_audit (fail-closed missing mandatory metric rejection)."
+    },
+    {
+      "id": "GAM-AUD-W1",
+      "role": "auditor_adversarial",
+      "title": "Wave 1 Independent Auditor & Adversarial Gate",
+      "wave": 2,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-AUD-W0", "GAM-WP1", "GAM-WP3", "GAM-WP4"],
+      "audits_packets": ["GAM-WP1", "GAM-WP3", "GAM-WP4"],
+      "owned_files": [
+        "docs/gamification/reviews/wave-1-audit.md"
+      ],
+      "verify": "Independently test cyclic DAGs, malformed yaml-ld-q42, missing proof fields, < 500 line limits, zero floats; emit VERDICT: ACCEPT or REJECT."
+    },
+    {
+      "id": "GAM-WP2",
+      "role": "builder",
+      "title": "Integer-bps Scoring Engine, 14-Class AI Slashing & Human/oc: Guards",
+      "wave": 2,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-WP1"],
+      "audited_by": "GAM-AUD-W2",
+      "owned_files": [
+        "crates/synth-gamification/src/scoring.rs",
+        "crates/synth-gamification/src/slashes.rs"
+      ],
+      "spec_refs": ["02-lifecycle-objectives-and-scoring.md", "06-ontology-and-rules.md"],
+      "verify": "cargo test -p synth-gamification scoring slashes (u128 div_round_bankers_u128 exactness, root-cause de-dup, min(40%, 250) cap, zero slashes on NaturalPerson, oc: firewall)."
+    },
+    {
+      "id": "GAM-WP5",
+      "role": "builder",
+      "title": "Target-Art Parity & Diagnostic Tile Triage Adapters",
+      "wave": 2,
+      "model_tier": "flash",
+      "status": "done",
+      "depends_on": ["GAM-WP4"],
+      "audited_by": "GAM-AUD-W2",
+      "owned_files": [
+        "crates/synth-gamification/src/adapters/target_art.rs",
+        "crates/synth-gamification/src/adapters/imaging_triage.rs"
+      ],
+      "spec_refs": ["03-optimisation-and-quality-benchmarks.md", "08-benchmark-stats-and-telemetry-catalog.md", "11-creative-direction-research-artbible-and-dailies.md"],
+      "verify": "cargo test -p synth-gamification adapters::target_art adapters::imaging_triage"
+    },
+    {
+      "id": "GAM-WP6",
+      "role": "builder",
+      "title": "Neuro-Symbolic Tracks 1-5 & ML-DSA-65 Parity / Harding Adapters",
+      "wave": 2,
+      "model_tier": "flash",
+      "status": "done",
+      "depends_on": ["GAM-WP4"],
+      "audited_by": "GAM-AUD-W2",
+      "owned_files": [
+        "crates/synth-gamification/src/adapters/neuro_symbolic.rs",
+        "crates/synth-gamification/src/adapters/parity_harding.rs"
+      ],
+      "spec_refs": ["03-optimisation-and-quality-benchmarks.md", "08-benchmark-stats-and-telemetry-catalog.md"],
+      "verify": "cargo test -p synth-gamification adapters::neuro_symbolic adapters::parity_harding (exact MilliHz Harding < 3000 check)."
+    },
+    {
+      "id": "GAM-WP7",
+      "role": "builder",
+      "title": "Quality/DFM, H6 Master & Codebase Build-RSS Adapters",
+      "wave": 2,
+      "model_tier": "flash",
+      "status": "done",
+      "depends_on": ["GAM-WP4"],
+      "audited_by": "GAM-AUD-W2",
+      "owned_files": [
+        "crates/synth-gamification/src/adapters/quality_dfm.rs",
+        "crates/synth-gamification/src/adapters/h6_master.rs",
+        "crates/synth-gamification/src/adapters/codebase.rs"
+      ],
+      "spec_refs": ["03-optimisation-and-quality-benchmarks.md", "08-benchmark-stats-and-telemetry-catalog.md"],
+      "verify": "cargo test -p synth-gamification adapters::quality_dfm adapters::h6_master adapters::codebase"
+    },
+    {
+      "id": "GAM-WP19",
+      "role": "builder",
+      "title": "Creative Triage Profiles & Extended Ecosystem Telemetry Adapters (Sources 12-14)",
+      "wave": 2,
+      "model_tier": "flash",
+      "status": "done",
+      "depends_on": ["GAM-WP4"],
+      "audited_by": "GAM-AUD-W2",
+      "owned_files": [
+        "crates/synth-gamification/src/triage_profiles.rs",
+        "crates/synth-gamification/src/adapters/colab_burst.rs",
+        "crates/synth-gamification/src/adapters/annotations_dailies.rs",
+        "crates/synth-gamification/src/adapters/story_pipeline.rs",
+        "crates/synth-gamification/src/adapters/multi_driver_audit.rs",
+        "crates/synth-gamification/src/adapters/qap_qar.rs",
+        "crates/synth-gamification/src/adapters/bioportal_gis.rs"
+      ],
+      "spec_refs": ["08-benchmark-stats-and-telemetry-catalog.md", "11-creative-direction-research-artbible-and-dailies.md"],
+      "verify": "cargo test -p synth-gamification triage_profiles adapters::colab_burst adapters::annotations_dailies adapters::story_pipeline adapters::multi_driver_audit adapters::qap_qar adapters::bioportal_gis"
+    },
+    {
+      "id": "GAM-AUD-W2",
+      "role": "auditor_adversarial",
+      "title": "Wave 2 Independent Auditor & Adversarial Gate",
+      "wave": 3,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-AUD-W1", "GAM-WP2", "GAM-WP5", "GAM-WP6", "GAM-WP7", "GAM-WP19"],
+      "audits_packets": ["GAM-WP2", "GAM-WP5", "GAM-WP6", "GAM-WP7", "GAM-WP19"],
+      "owned_files": [
+        "docs/gamification/reviews/wave-2-audit.md"
+      ],
+      "verify": "Probe scoring rounding boundaries, NaturalPerson slash immunity, oc: firewall, slash de-dup & cap, Harding exact 3000 mHz boundary, zero floats; emit VERDICT: ACCEPT or REJECT."
+    },
+    {
+      "id": "GAM-WP8",
+      "role": "builder",
+      "title": "9-Archetype Custom Awards Engine, AwardPacks & QECP-87 Steward Commendations",
+      "wave": 3,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-WP2", "GAM-WP5", "GAM-WP6"],
+      "audited_by": "GAM-AUD-W3",
+      "owned_files": [
+        "crates/synth-gamification/src/awards.rs"
+      ],
+      "spec_refs": ["04-custom-awards-and-achievements.md"],
+      "verify": "cargo test -p synth-gamification awards (tier caps 40/75/120/180/250, ladder high-water-mark, non-self-attestation, revocation)."
+    },
+    {
+      "id": "GAM-WP14",
+      "role": "builder",
+      "title": "VisualGuidanceCard Lock, Oblique Relighting, Jittered Slices & diff_lightbox",
+      "wave": 3,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-WP5", "GAM-WP6"],
+      "audited_by": "GAM-AUD-W3",
+      "owned_files": [
+        "crates/synth-gamification/src/guidance_card.rs"
+      ],
+      "spec_refs": ["13-visual-guidance-cards-behaviors-and-scorecards.md"],
+      "verify": "cargo test -p synth-gamification guidance_card (HACK-01 oblique relight spoof rejected, integer-bps similarity determinism)."
+    },
+    {
+      "id": "GAM-WP15",
+      "role": "builder",
+      "title": "Deterministic Headless B1-B15 Behavioral Simulation Harness & Counterfactual Anti-Cheat",
+      "wave": 3,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-WP4", "GAM-ADV-FIXTURES"],
+      "audited_by": "GAM-AUD-W3",
+      "owned_files": [
+        "crates/synth-gamification/src/behavior_harness.rs"
+      ],
+      "spec_refs": ["13-visual-guidance-cards-behaviors-and-scorecards.md", "18-space-physics-gravity-and-spectral-emf-radiance.md"],
+      "verify": "cargo test -p synth-gamification behavior_harness (B1-B15 packs, ZeroG/Orbital B1 ground-gap waiver, HACK-02 null-input/barrier/frozen-camera rejection)."
+    },
+    {
+      "id": "GAM-WP18",
+      "role": "builder",
+      "title": "8-Track Zero-Decay Human Craft Progression, Clean-Baton & Co-Op Studio Expeditions",
+      "wave": 3,
+      "model_tier": "flash",
+      "status": "done",
+      "depends_on": ["GAM-WP2"],
+      "audited_by": "GAM-AUD-W3",
+      "owned_files": [
+        "crates/synth-gamification/src/progression.rs",
+        "crates/synth-gamification/src/coop.rs"
+      ],
+      "spec_refs": ["10-human-progression-coop-and-studio-ux.md"],
+      "verify": "cargo test -p synth-gamification progression coop (zero-decay curves, randomized PeerReviewPool, Clean-Baton distinct authors)."
+    },
+    {
+      "id": "GAM-AUD-W3",
+      "role": "auditor_adversarial",
+      "title": "Wave 3 Independent Auditor & Adversarial Gate",
+      "wave": 4,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-AUD-W2", "GAM-WP8", "GAM-WP14", "GAM-WP15", "GAM-WP18"],
+      "audits_packets": ["GAM-WP8", "GAM-WP14", "GAM-WP15", "GAM-WP18"],
+      "owned_files": [
+        "docs/gamification/reviews/wave-3-audit.md"
+      ],
+      "verify": "Attack HACK-01, HACK-02, self-awarding Steward bypass, cap overflow, and B15 Zero-G floor forcing; emit VERDICT: ACCEPT or REJECT."
+    },
+    {
+      "id": "GAM-WP9",
+      "role": "builder",
+      "title": "Dual-Condition 40/60 Escrow Vesting & Disjoint Breaker Receipt Gate",
+      "wave": 4,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-WP2", "GAM-WP8"],
+      "audited_by": "GAM-AUD-W4",
+      "owned_files": [
+        "crates/synth-gamification/src/escrow.rs"
+      ],
+      "spec_refs": ["02-lifecycle-objectives-and-scoring.md", "05-provenance-league-and-distillation.md"],
+      "verify": "cargo test -p synth-gamification escrow (72h + 10/15/25/40 events, strict AND Breaker independence, retroactive regression slash)."
+    },
+    {
+      "id": "GAM-WP16",
+      "role": "builder",
+      "title": "Fractal ProjectContract, Post-Done DeliveryScorecard & 11 Cross-Domain Rubrics",
+      "wave": 4,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-WP14", "GAM-WP15"],
+      "audited_by": "GAM-AUD-W4",
+      "owned_files": [
+        "crates/synth-gamification/src/scorecard.rs",
+        "crates/synth-gamification/src/work_rubrics.rs"
+      ],
+      "spec_refs": ["13-visual-guidance-cards-behaviors-and-scorecards.md", "14-cross-domain-work-assessment-rubrics.md"],
+      "verify": "cargo test -p synth-gamification scorecard work_rubrics (unified 3-layer payout parity against examples/asset-project-requirements-and-scorecard.q42.yaml)."
+    },
+    {
+      "id": "GAM-WP17b",
+      "role": "builder",
+      "title": "Capability Utilization Auditor (11 Archetypes, AST Liveness, Ablation & L0-L4)",
+      "wave": 4,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-WP17a", "GAM-WP4", "GAM-ADV-FIXTURES"],
+      "audited_by": "GAM-AUD-W4",
+      "owned_files": [
+        "crates/synth-gamification/src/capability_audit.rs"
+      ],
+      "spec_refs": ["15-capability-utilization-and-tool-mastery.md"],
+      "verify": "cargo test -p synth-gamification capability_audit (HACK-03 dead-code spam scores 0 bps, noise synth_find penalized, non-diluting OptionalMastery uplift, Archetype 11 Space/Spectral)."
+    },
+    {
+      "id": "GAM-AUD-W4",
+      "role": "auditor_adversarial",
+      "title": "Wave 4 Independent Auditor & Adversarial Gate",
+      "wave": 5,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-AUD-W3", "GAM-WP9", "GAM-WP16", "GAM-WP17b"],
+      "audits_packets": ["GAM-WP9", "GAM-WP16", "GAM-WP17b"],
+      "owned_files": [
+        "docs/gamification/reviews/wave-4-audit.md"
+      ],
+      "verify": "Attack escrow early-release, colluding same-provider Breaker, double-counting payout, HACK-03 cargo-cult spam, and EthicsAndRightsCompliance floor bypass; emit VERDICT: ACCEPT or REJECT."
+    },
+    {
+      "id": "GAM-WP10",
+      "role": "builder",
+      "title": "7-Domain / 7-Index Provenance League, Quarantine & DPO/GRPO Distillation Export",
+      "wave": 5,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-WP7", "GAM-WP9", "GAM-WP17b"],
+      "audited_by": "GAM-AUD-W5",
+      "owned_files": [
+        "crates/synth-gamification/src/league.rs",
+        "crates/synth-gamification/src/distillation.rs"
+      ],
+      "spec_refs": ["05-provenance-league-and-distillation.md", "09-benchmarking-methodology-and-calibration.md"],
+      "verify": "cargo test -p synth-gamification league distillation (n=5/10 tier gates, 3-strike Quarantine inheritance, ToolchainEpoch non-punitive rescore)."
+    },
+    {
+      "id": "GAM-WP13",
+      "role": "builder",
+      "title": "Board-Game Arena Mechanics (Glicko-2 + Komi, Sealed-Bid, Stress Deck & Prosperity Pool)",
+      "wave": 5,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-WP9"],
+      "audited_by": "GAM-AUD-W5",
+      "owned_files": [
+        "crates/synth-gamification/src/arena_mechanics.rs"
+      ],
+      "spec_refs": ["12-board-game-mechanics-and-benchmark-theory.md"],
+      "verify": "cargo test -p synth-gamification arena_mechanics ([0.1x, 2x] par Sealed-Bid Rules 18a/18b, anti-poisoning Glicko-2, zero-egress Komi, Prosperity Pool >= 3)."
+    },
+    {
+      "id": "GAM-WP20",
+      "role": "builder",
+      "title": "QualiaDB 12-Engine Formal Logic, TargetBandFuzzy, LTL/CTL, Josang & NSGA-III Analyzer",
+      "wave": 5,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-WP16", "GAM-WP17b"],
+      "audited_by": "GAM-AUD-W5",
+      "owned_files": [
+        "crates/synth-gamification/src/logic_analysis.rs"
+      ],
+      "spec_refs": ["16-qualiadb-logic-engines-and-non-monotonic-metrics.md"],
+      "verify": "cargo test -p synth-gamification logic_analysis (smallest 1-tri micro-cube rejected by TargetBandFuzzy, Josang sum == 10000, SMT sat & LTL pass/fail)."
+    },
+    {
+      "id": "GAM-AUD-W5",
+      "role": "auditor_adversarial",
+      "title": "Wave 5 Independent Auditor & Adversarial Gate",
+      "wave": 6,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-AUD-W4", "GAM-WP10", "GAM-WP13", "GAM-WP20"],
+      "audits_packets": ["GAM-WP10", "GAM-WP13", "GAM-WP20"],
+      "owned_files": [
+        "docs/gamification/reviews/wave-5-audit.md"
+      ],
+      "verify": "Attack Glicko-2 smurfing/poisoning, Sealed-Bid sandbagging, degenerate micro-file optimisation, and Josang sum != 10000; emit VERDICT: ACCEPT or REJECT."
+    },
+    {
+      "id": "GAM-WP21",
+      "role": "builder",
+      "title": ".q42 Evidence Consumption Trace, RCC8 Range, DEM RMSE, Native-Taxon ASP & Anachronism Guard",
+      "wave": 6,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-WP17a", "GAM-WP20"],
+      "audited_by": "GAM-AUD-W6",
+      "owned_files": [
+        "crates/synth-gamification/src/evidence_grounding.rs"
+      ],
+      "spec_refs": ["17-evidence-grounding-q42-binding-and-anti-neglect.md"],
+      "verify": "cargo test -p synth-gamification evidence_grounding (shelfware .q42 triggers Rule 25a/25b, non-native species 25c, anachronism 25d, FictionalWorldCanon exemption, P7 award)."
+    },
+    {
+      "id": "GAM-WP22",
+      "role": "builder",
+      "title": "Space E5, B15 Multi-Gravity/Vacuum & Multi-Illuminant Spectral EMF Radiance Verifier",
+      "wave": 6,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-WP15", "GAM-WP16", "GAM-WP20"],
+      "audited_by": "GAM-AUD-W6",
+      "owned_files": [
+        "crates/synth-gamification/src/space_spectral_audit.rs"
+      ],
+      "spec_refs": ["18-space-physics-gravity-and-spectral-emf-radiance.md"],
+      "verify": "cargo test -p synth-gamification space_spectral_audit (Lunar 1620 mm/s2 / Zero-G waiver / vacuum silence, orbitalEnergyDriftBps <= 100, >= 3 SPD sweep rejecting baked RGB under 589 nm sodium, Mueller passivity, VIS_ONLY gate, Rules 26a-26d & P8)."
+    },
+    {
+      "id": "GAM-WP12a",
+      "role": "builder",
+      "title": "Core Studio UI Views (8-Track Constellation, Trophy Shelf & League Console)",
+      "wave": 6,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-WP10", "GAM-WP18", "GAM-WP19"],
+      "audited_by": "GAM-AUD-W6",
+      "owned_files": [
+        "crates/synth-gamification/src/studio_core/**"
+      ],
+      "spec_refs": ["10-human-progression-coop-and-studio-ux.md", "05-provenance-league-and-distillation.md"],
+      "verify": "cargo check -p synth + WCAG 1.4.1 text/shape redundancy review (no slashes/token shaming in human view; zero JS eval)."
+    },
+    {
+      "id": "GAM-AUD-W6",
+      "role": "auditor_adversarial",
+      "title": "Wave 6 Independent Auditor & Adversarial Gate",
+      "wave": 7,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-AUD-W5", "GAM-WP21", "GAM-WP22", "GAM-WP12a"],
+      "audits_packets": ["GAM-WP21", "GAM-WP22", "GAM-WP12a"],
+      "owned_files": [
+        "docs/gamification/reviews/wave-6-audit.md"
+      ],
+      "verify": "Attack shelfware .q42, Earth gravity hardcoding on Moon/Mars/Zero-G, vacuum airborne audio, baked RGB under 589 nm sodium, VIS_ONLY bypass, and human-view slash leakage; emit VERDICT: ACCEPT or REJECT."
+    },
+    {
+      "id": "GAM-WP11",
+      "role": "builder",
+      "title": "Full CLI & MCP Wiring (mission|score|awards|league|bench|project|referee|audit-evidence|space-spectral)",
+      "wave": 7,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-WP10", "GAM-WP13", "GAM-WP16", "GAM-WP17b", "GAM-WP20", "GAM-WP21", "GAM-WP22"],
+      "audited_by": "GAM-AUD-FINAL",
+      "owned_files": [
+        "src/cli/gamification.rs",
+        "src/mcp_full/gamification.rs",
+        "src/cli/mod.rs",
+        "src/mcp_full/mod.rs"
+      ],
+      "spec_refs": ["07-implementation-roadmap.md"],
+      "verify": "cargo test -p synth gamification cli mcp (smoke-test every planned CLI subcommand and MCP tool end-to-end)."
+    },
+    {
+      "id": "GAM-WP12b",
+      "role": "builder",
+      "title": "Scorecard Studio UI (Board View, 3-Col diff_lightbox, Rubrics, Evidence & Spectral EMF Panels)",
+      "wave": 7,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-WP13", "GAM-WP16", "GAM-WP17b", "GAM-WP21", "GAM-WP22"],
+      "audited_by": "GAM-AUD-FINAL",
+      "owned_files": [
+        "crates/synth-gamification/src/studio_scorecard/**"
+      ],
+      "spec_refs": ["10-human-progression-coop-and-studio-ux.md", "13-visual-guidance-cards-behaviors-and-scorecards.md", "14-cross-domain-work-assessment-rubrics.md", "15-capability-utilization-and-tool-mastery.md", "17-evidence-grounding-q42-binding-and-anti-neglect.md", "18-space-physics-gravity-and-spectral-emf-radiance.md"],
+      "verify": "cargo check -p synth + dual-persona Level0-Level2 progressive disclosure audit (zero Playwright / zero JS eval)."
+    },
+    {
+      "id": "GAM-AUD-FINAL",
+      "role": "auditor_adversarial",
+      "title": "Final Build, Clippy, Ontology, Zero-Float & Licensing Compliance Auditor",
+      "wave": 8,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-AUD-W6", "GAM-WP11", "GAM-WP12b"],
+      "audits_packets": ["GAM-WP11", "GAM-WP12b"],
+      "owned_files": [
+        "docs/gamification/reviews/final-compliance-audit.md"
+      ],
+      "verify": "Set CARGO_TARGET_DIR=C:\\github\\synth\\target-gamification; run cargo test -p synth-gamification, cargo clippy -p synth-gamification --all-targets, < 500 lines/file check, zero-float consensus grep, parse_rdf on all 3 RDF files, synth-audit conform & check (zero JS eval), forbidden-vocabulary and CC BY-NC-ND 4.0 license audit; emit VERDICT: ACCEPT or REJECT."
+    },
+    {
+      "id": "GAM-ADV-REDTEAM",
+      "role": "adversarial_redteam",
+      "title": "Final End-to-End Adversarial Red-Team Verifier (All Cheat & Neglect Vectors)",
+      "wave": 8,
+      "model_tier": "pro",
+      "status": "done",
+      "depends_on": ["GAM-AUD-W6", "GAM-WP11", "GAM-WP12b", "GAM-ADV-FIXTURES"],
+      "audits_packets": ["GAM-WP11", "GAM-WP12b"],
+      "owned_files": [
+        "docs/gamification/reviews/final-redteam-audit.md"
+      ],
+      "verify": "Execute full adversarial vector matrix: HACK-01, HACK-02, HACK-03, Human no-slash, oc: unit firewall, micro-cube TargetBandFuzzy, shelfware .q42 neglect, non-native species, historical anachronism, hardcoded Earth gravity on Moon/Mars/Zero-G, vacuum airborne audio, baked RGB under 589 nm sodium, Mueller energy creation, and VIS_ONLY standpoint bypass; emit VERDICT: ACCEPT or REJECT."
+    }
+  ]
+}

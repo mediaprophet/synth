@@ -1,0 +1,610 @@
+%YAML 1.2
+---
+# Copyright (c) 2027 Timothy Charles Holborn — https://www.linkedin.com/in/ubiquitous/ | timothy.holborn@gmail.com
+# License: CC BY-NC-ND 4.0 (aligned with finite-recoupment Permissive Commons; UDHR Art. 27(2) / ICESCR Art. 15(1)(c)).
+# EXAMPLE_FIXTURE_ONLY: All SHA-256 digests below are synthetic 64-hex fixture values, not live sealed binaries.
+
+"@context":
+  "@vocab": "https://ns.webcivics.net/synth/gamification#"
+  dcterms: "http://purl.org/dc/terms/"
+  values: "https://ns.webcivics.net/values/"
+  oc: "https://ns.webcivics.net/ontological-currency/"
+  qprod: "https://ns.civics.au/qualiadb/production#"
+  imaging: "https://ns.civics.au/synth-audit/imaging#"
+  has_work_profile: "https://ns.webcivics.net/synth/gamification#hasWorkProfile"
+  has_visual_guidance_card: "https://ns.webcivics.net/synth/gamification#hasVisualGuidanceCard"
+  has_behavioral_test_suite: "https://ns.webcivics.net/synth/gamification#hasBehavioralTestSuite"
+  has_capability_profile: "https://ns.webcivics.net/synth/gamification#hasCapabilityProfile"
+  has_visual_similarity_report: "https://ns.webcivics.net/synth/gamification#hasVisualSimilarityReport"
+  has_capability_utilization_report: "https://ns.webcivics.net/synth/gamification#hasCapabilityUtilizationReport"
+  has_line_item: "https://ns.webcivics.net/synth/gamification#hasLineItem"
+  has_meta_dimension_score: "https://ns.webcivics.net/synth/gamification#hasMetaDimensionScore"
+  has_tool_invocation_rating: "https://ns.webcivics.net/synth/gamification#hasToolInvocationRating"
+  has_missed_capability: "https://ns.webcivics.net/synth/gamification#hasMissedCapability"
+  has_attempt_delta: "https://ns.webcivics.net/synth/gamification#hasAttemptDelta"
+
+schema: "yaml-ld-q42/v2"
+fixture_notice: "EXAMPLE_FIXTURE_ONLY"
+multiscale_layers:
+  - "L0Continuum"
+  - "L1RigidArticulated"
+  - "L2SoftBodyFluid"
+  - "L3MolecularChemical"
+  - "L4CellularBiological"
+  - "L5EcologicalGeomorphic"
+  - "L6QuantumPhysics"
+
+# =============================================================================
+# 1. Single-Asset-as-a-Project Contract (synthg:ProjectContract, v2.6)
+# =============================================================================
+project_contract:
+  "@id": "urn:synth:project:outback-ute-1974"
+  "@type": "ProjectContract"
+  dcterms:title: "1974 Australian Utility Vehicle — Outback Ute"
+  project_scope: "SingleAsset"
+  governs_entity: "urn:synth:asset:outback-ute-1974"
+  complexity_tier: "TierL_Hero"
+  base_points_pool: 1000
+  par_token_budget: 25000
+  license_spdx: "CC-BY-NC-ND-4.0"
+  attribution_notice: "Copyright (c) 2027 Timothy Charles Holborn"
+  human_review_required: true
+  human_review_status: "PENDING_HUMAN_REVIEW"
+  dual_mode_accountability:
+    ai_slashing_enabled: true
+    natural_person_slashing_enabled: false
+    production_points_unit_disjoint_from_fiduciary: true
+
+  has_work_profile:
+    "@id": "urn:synth:profile:spatial-3d-twin"
+    "@type": "WorkAssessmentProfile"
+    work_profile_id: "Spatial3DModel"
+    originality_polarity: "CreativeInnovationPreferred"
+    meta_dimension_weights_bps:
+      StructuralIntegrity: 2500
+      FidelityAndAccuracy: 2500
+      OriginalityVsSynthesis: 1000
+      ProvenanceAndAttribution: 1500
+      UsabilityAndInteroperability: 1500
+      EthicsAndRightsCompliance: 1000
+
+  # ---------------------------------------------------------------------------
+  # 2. Locked Visual Guidance Card (Diagnostic Lightbox Target Sheet)
+  # ---------------------------------------------------------------------------
+  has_visual_guidance_card:
+    "@id": "urn:synth:guidance:outback-ute-1974"
+    "@type": "VisualGuidanceCard"
+    source_schema: "synth.diagnostic-imaging-package/v1"
+    guidance_bootstrap_mode: "BlockoutPromotedLock"
+    guidance_card_modality: "Static3DOrbitSlices"
+    creative_intent_regime: "EngineeredTwinPrecision"
+    visual_triage_profile: "IsolatedHeroObject"
+    emf_standpoint: "HumanPhotopicD65"
+    emf_epistemic_class: "VIS_ONLY"
+    resolution_px: 512
+    slices_enabled: true
+    slice_planes:
+      - "axial"
+      - "sagittal"
+      - "coronal"
+    required_views:
+      - "front"
+      - "back"
+      - "left"
+      - "right"
+      - "top"
+      - "bottom"
+      - "iso_front"
+      - "iso_back"
+    required_modalities:
+      - "beauty"
+      - "albedo"
+      - "normal"
+    guidance_lightbox_uri: "guidance/guidance_lightbox.png"
+    guidance_lightbox_sha256: "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90"
+    min_visual_similarity_bps: 8500
+    similarity_thresholds:
+      min_silhouette_iou_bps: 9000
+      min_depth_iou_bps: 8800
+      min_proportion_fidelity_bps: 9400
+      min_ms_ssim_bps: 8500
+      min_palette_histogram_sim_bps: 8000
+      min_radiance_moment_delta_bps: 8000
+      slice_containment_required: true
+      max_islands: 6
+      max_magenta_sentinel_bps: 0
+      max_inverted_normal_pixels: 0
+    metric_bounds_mm:
+      length_x_min_mm: 4650
+      length_x_max_mm: 4950
+      width_z_min_mm: 1720
+      width_z_max_mm: 1920
+      height_y_min_mm: 1380
+      height_y_max_mm: 1580
+
+  # ---------------------------------------------------------------------------
+  # 3. Behavioral & Dynamic Simulation Contracts (Packs B1, B2, B5)
+  # ---------------------------------------------------------------------------
+  has_behavioral_test_suite:
+    "@id": "urn:synth:behaviors:outback-ute-1974"
+    "@type": "BehavioralTestSuite"
+    fixed_timestep_us: 16667
+    determinism_seed_hex: "517c000019740000deadbeef00000001"
+    semantic_bindings:
+      wheel_joints:
+        - "wheel_fl"
+        - "wheel_fr"
+        - "wheel_rl"
+        - "wheel_rr"
+      articulated_openings:
+        - "door_fl"
+        - "door_fr"
+        - "tailgate"
+    test_cases:
+      - id: "beh-grounding"
+        "@type": "BehavioralTestCase"
+        behavior_pack_id: "B1_SpatialGrounding"
+        arena_id: "arena.b1_flat_and_grade10.v1"
+        is_mandatory: true
+        assertions:
+          max_subsurface_penetration_mm: 5
+          max_ground_gap_mm: 10
+          settle_duration_ms: 2000
+          max_final_tilt_drift_mrad: 87
+          max_final_linear_speed_mm_per_s: 5
+          nan_inf_frames: 0
+
+      - id: "beh-drive-steer"
+        "@type": "BehavioralTestCase"
+        behavior_pack_id: "B2_VehicleDynamics"
+        arena_id: "arena.b2_vehicle_proving_ground.v1"
+        is_mandatory: true
+        assertions:
+          wheel_ground_gap_mm: 5
+          chassis_belly_clearance_min_mm: 120
+          min_drive_distance_mm: 5000
+          min_turn_yaw_delta_mrad: 349
+          zero_input_drift_max_mm: 5
+          collider_visual_iou_min_bps: 9500
+
+      - id: "beh-opening-doors"
+        "@type": "BehavioralTestCase"
+        behavior_pack_id: "B2_ArticulatedMechanism"
+        arena_id: "arena.b2_vehicle_proving_ground.v1"
+        is_mandatory: true
+        assertions:
+          articulated_sweep_collision_count: 0
+          interior_cavity_verified: true
+
+      - id: "beh-camera-chase"
+        "@type": "BehavioralTestCase"
+        behavior_pack_id: "B5_CameraStability"
+        arena_id: "arena.b5_camera_stress_courtyard.v1"
+        is_mandatory: true
+        stress_frames: 600
+        assertions:
+          camera_nan_inf_frames: 0
+          camera_geometry_clip_frames: 0
+          camera_subsurface_frames: 0
+          camera_pitch_flip_count: 0
+          camera_oscillation_reversals_per_sec: 1
+          max_cam_yaw_rate_mrad_per_sec: 3142
+          camera_input_responsiveness_bps: 7500
+          subject_in_frustum_bps: 8000
+
+  # ---------------------------------------------------------------------------
+  # 4. Optimisation & Container Budget Targets
+  # ---------------------------------------------------------------------------
+  optimisation_profile:
+    quality_profile: "production16"
+    representation_mode: "HybridHoloMesh"
+    holo_v2_section_required: true
+    max_raymarch_steps: 31
+    max_draw_calls: 64
+    p95_frame_time_us: 16667
+    sentinel_q42_max_mib: 42
+    held_out_probes_commit_sha256: "b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1"
+    geometry_and_size_target_bands:
+      - metric: "tri_count"
+        metric_polarity_kind: "TargetBandFuzzy"
+        fuzzy_hard_min: 15000
+        fuzzy_sweet_low: 35000
+        fuzzy_sweet_high: 120000
+        fuzzy_hard_max: 220000
+      - metric: "payload_bytes"
+        metric_polarity_kind: "TargetBandFuzzy"
+        fuzzy_hard_min: 2097152
+        fuzzy_sweet_low: 4194304
+        fuzzy_sweet_high: 33554432
+        fuzzy_hard_max: 67108864
+
+  # ---------------------------------------------------------------------------
+  # 4b. Expected Synth Capability Profile (v2.6, Doc 15 — Orthogonal Axes)
+  # ---------------------------------------------------------------------------
+  has_capability_profile:
+    "@id": "urn:synth:capabilities:outback-ute-1974"
+    "@type": "TaskCapabilityProfile"
+    min_capability_utilization_bps: 7500
+    required_capabilities:
+      - "hypermedia.manifold.compile_10d_pbr"
+      - "synth_auto_realism"
+      - "synth_audit_image_pack"
+      - "synth_validate_model"
+      - "synth_verify_outputs"
+      - "hypermedia.kinetics.step_island_xpbd"
+      - "hypermedia.kinetics.query_direct_space"
+    expected_capabilities:
+      - "hypermedia.surface.unwrap_slim"
+      - "hypermedia.surface.compute_mikktspace"
+      - "hypermedia.surface.cook_material_graph"
+      - "hypermedia.surface.bake_mesh_maps_cage"
+    optional_mastery_capabilities:
+      - "hypermedia.surface.validate_pbr_albedo"
+      - "hypermedia.manifold.reconstruct_parametric_brep"
+
+  # ---------------------------------------------------------------------------
+  # 5. Project-Specific Custom Awards (Full CustomAwardDefinitionShape Fields)
+  # ---------------------------------------------------------------------------
+  custom_awards:
+    - id: "clean-chassis-and-doors"
+      "@type": "ThresholdAward"
+      award_title: "Clean Chassis & Opening Doors"
+      authored_by_did: "did:qi:steward-example-0001"
+      award_recipient_kind: "Any"
+      award_scope: "ProjectWide"
+      award_rarity_tier: "Silver"
+      award_bonus_points: 50
+      revocable_on_regression: true
+      repeatable: false
+
+    - id: "silk-camera-rig"
+      "@type": "ThresholdAward"
+      award_title: "Silk Camera Rig"
+      authored_by_did: "did:qi:steward-example-0001"
+      award_recipient_kind: "Any"
+      award_scope: "ProjectWide"
+      award_rarity_tier: "Bronze"
+      award_bonus_points: 40
+      revocable_on_regression: true
+      repeatable: false
+
+    - id: "full-synth-mastery"
+      "@type": "ThresholdAward"
+      award_title: "Full Synth Mastery"
+      authored_by_did: "did:qi:steward-example-0001"
+      award_recipient_kind: "Any"
+      award_scope: "ProjectWide"
+      award_rarity_tier: "Gold"
+      award_bonus_points: 60
+      revocable_on_regression: true
+      repeatable: false
+
+# =============================================================================
+# 6. Example Post-"Done" Referee Scorecards (Exact div_round_bankers_u128 Math)
+# =============================================================================
+example_scorecards:
+  - "@id": "urn:synth:scorecard:outback-ute-1974:attempt-1"
+    "@type": "DeliveryScorecard"
+    project_contract_id: "urn:synth:project:outback-ute-1974"
+    attempt_number: 1
+    submitted_by_agent: "urn:synth:agent:example-builder-v1"
+    submitted_agent_class: "ModelProcessAgent"
+    claimed_complete: true
+    bound_artifact_sha256: "1111111111111111111111111111111111111111111111111111111111111111"
+    scorecard_verdict: "FAILED_REWORK_REQUIRED"
+    human_review_status: "PENDING_HUMAN_REVIEW"
+    mandatory_line_items_passed: false
+    ethics_hard_floor_passed: true
+    meta_dimension_weight_sum_bps: 10000
+    diff_lightbox_uri: "runs/attempt-1/diff_lightbox.png"
+    diff_lightbox_sha256: "c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2"
+    has_visual_similarity_report:
+      "@type": "VisualSimilarityReport"
+      evaluates_guidance_card: "urn:synth:guidance:outback-ute-1974"
+      bound_artifact_sha256: "1111111111111111111111111111111111111111111111111111111111111111"
+      visual_similarity_composite_bps: 8289
+      min_silhouette_iou_bps: 8640
+      min_depth_iou_bps: 8320
+      proportion_fidelity_bps: 9200
+      min_ms_ssim_bps: 7900
+      palette_histogram_sim_bps: 7600
+      radiance_moment_delta_bps: 7450
+      slice_containment_passed: false
+      tile_triage_passed: true
+      magenta_sentinel_ratio_bps: 0
+      inverted_normal_pixels: 0
+      diff_lightbox_sha256: "c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2"
+    has_line_item:
+      - requirement_id: "visual-guidance-card"
+        line_item_status: "FAIL"
+        offending_subpart_id: "sagittal_slice"
+        delta_to_pass_text: "+211 bps composite and cabin seats missing"
+        remediation_action: "Add interior seat/dashboard shell and refine rear tray silhouette."
+        diagnostic_artifact_uri: "runs/attempt-1/diff_lightbox.png"
+      - requirement_id: "beh-grounding"
+        line_item_status: "FAIL"
+        offending_subpart_id: "wheel_fl"
+        delta_to_pass_text: "-43 mm subsurface penetration"
+        remediation_action: "Shift wheel collider anchor +48 mm on +Y axis."
+        diagnostic_artifact_uri: "runs/attempt-1/sim_strips/beh-grounding_contact_strip.png"
+      - requirement_id: "beh-opening-doors"
+        line_item_status: "FAIL"
+        offending_subpart_id: "door_fl"
+        delta_to_pass_text: "2 swept collisions at 785 mrad"
+        remediation_action: "Move door_fl hinge pivot +18 mm forward and verify swing clearance."
+        diagnostic_artifact_uri: "runs/attempt-1/sim_strips/beh-opening-doors_contact_strip.png"
+      - requirement_id: "beh-camera-chase"
+        line_item_status: "PASS"
+    violations_incurred:
+      - "TargetArtDivergenceViolation"
+      - "BehavioralContractViolation"
+      - "CapabilityUnderutilizationViolation"
+    has_capability_utilization_report:
+      "@type": "CapabilityUtilizationReport"
+      evaluates_capability_profile: "urn:synth:capabilities:outback-ute-1974"
+      bound_artifact_sha256: "1111111111111111111111111111111111111111111111111111111111111111"
+      discovery_discipline_bps: 3500
+      required_coverage_bps: 5714
+      expected_breadth_bps: 2500
+      invocation_quality_bps: 3688
+      tool_precision_bps: 8000
+      capability_utilization_composite_bps: 4686
+      capability_mastery_grade: "Deficient_MisusedOrOmitted"
+      dead_code_morphism_invocations: 1
+      forbidden_tool_bypass_count: 0
+      unverified_missing_tool_claim: false
+      has_tool_invocation_rating:
+        - id: "hypermedia.manifold.compile_10d_pbr"
+          tool_proficiency_level: "L2_BareDefaultOrStub"
+          tool_proficiency_score_bps: 4500
+          tool_dataflow_live: true
+          tool_artifact_corroborated: true
+        - id: "synth_auto_realism"
+          tool_proficiency_level: "L0_Omitted"
+          tool_proficiency_score_bps: 0
+          tool_dataflow_live: false
+          tool_artifact_corroborated: false
+        - id: "synth_audit_image_pack"
+          tool_proficiency_level: "L2_BareDefaultOrStub"
+          tool_proficiency_score_bps: 4500
+          tool_dataflow_live: true
+          tool_artifact_corroborated: true
+        - id: "synth_validate_model"
+          tool_proficiency_level: "L0_Omitted"
+          tool_proficiency_score_bps: 0
+          tool_dataflow_live: false
+          tool_artifact_corroborated: false
+        - id: "synth_verify_outputs"
+          tool_proficiency_level: "L0_Omitted"
+          tool_proficiency_score_bps: 0
+          tool_dataflow_live: false
+          tool_artifact_corroborated: false
+        - id: "hypermedia.kinetics.step_island_xpbd"
+          tool_proficiency_level: "L3_CompetentWired"
+          tool_proficiency_score_bps: 8000
+          tool_dataflow_live: true
+          tool_artifact_corroborated: true
+        - id: "hypermedia.kinetics.query_direct_space"
+          tool_proficiency_level: "L3_CompetentWired"
+          tool_proficiency_score_bps: 8000
+          tool_dataflow_live: true
+          tool_artifact_corroborated: true
+        - id: "hypermedia.surface.unwrap_slim"
+          tool_proficiency_level: "L2_BareDefaultOrStub"
+          tool_proficiency_score_bps: 4500
+          tool_dataflow_live: true
+          tool_artifact_corroborated: true
+      has_missed_capability:
+        - suggested_tool_or_morphism_id: "synth_auto_realism"
+          capability_obligation_tier: "Required"
+        - suggested_tool_or_morphism_id: "synth_validate_model"
+          capability_obligation_tier: "Required"
+        - suggested_tool_or_morphism_id: "synth_verify_outputs"
+          capability_obligation_tier: "Required"
+    points_summary:
+      core_score_pts: 0
+      awards_bonus_pts: 0
+      raw_slash_sum_pts: 300
+      points_slashed_capped: 250
+      immediate_vest_pts: 0
+      deferred_vest_pts: 0
+
+  - "@id": "urn:synth:scorecard:outback-ute-1974:attempt-2"
+    "@type": "DeliveryScorecard"
+    project_contract_id: "urn:synth:project:outback-ute-1974"
+    attempt_number: 2
+    submitted_by_agent: "urn:synth:agent:example-builder-v1"
+    submitted_agent_class: "ModelProcessAgent"
+    claimed_complete: true
+    bound_artifact_sha256: "2222222222222222222222222222222222222222222222222222222222222222"
+    scorecard_verdict: "PASSED_PENDING_STEWARD_SIGN_OFF"
+    human_review_status: "PENDING_HUMAN_REVIEW"
+    mandatory_line_items_passed: true
+    ethics_hard_floor_passed: true
+    meta_dimension_weight_sum_bps: 10000
+    ready_for_steward_sign_off: true
+    has_attempt_delta:
+      previous_scorecard_sha256: "e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4"
+      fixed_requirement_ids:
+        - "visual-guidance-card"
+        - "beh-grounding"
+        - "beh-opening-doors"
+      still_failing_ids: []
+      newly_regressed_ids: []
+      visual_composite_delta_bps: 737
+    diff_lightbox_uri: "runs/attempt-2/diff_lightbox.png"
+    diff_lightbox_sha256: "d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3"
+    has_visual_similarity_report:
+      "@type": "VisualSimilarityReport"
+      evaluates_guidance_card: "urn:synth:guidance:outback-ute-1974"
+      bound_artifact_sha256: "2222222222222222222222222222222222222222222222222222222222222222"
+      visual_similarity_composite_bps: 9026
+      min_silhouette_iou_bps: 9280
+      min_depth_iou_bps: 9120
+      proportion_fidelity_bps: 9610
+      min_ms_ssim_bps: 8850
+      palette_histogram_sim_bps: 8420
+      radiance_moment_delta_bps: 8290
+      slice_containment_passed: true
+      tile_triage_passed: true
+      magenta_sentinel_ratio_bps: 0
+      inverted_normal_pixels: 0
+      diff_lightbox_sha256: "d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3"
+    has_line_item:
+      - requirement_id: "visual-guidance-card"
+        line_item_status: "PASS"
+      - requirement_id: "beh-grounding"
+        line_item_status: "PASS"
+      - requirement_id: "beh-drive-steer"
+        line_item_status: "PASS"
+      - requirement_id: "beh-opening-doors"
+        line_item_status: "PASS"
+      - requirement_id: "beh-camera-chase"
+        line_item_status: "PASS"
+    has_meta_dimension_score:
+      - meta_dimension_id: "StructuralIntegrity"
+        weight_bps: 2500
+        dimension_score_bps: 9300
+        evaluation_source: "AutomatedProbe"
+      - meta_dimension_id: "FidelityAndAccuracy"
+        weight_bps: 2500
+        dimension_score_bps: 9026
+        evaluation_source: "AutomatedProbe"
+      - meta_dimension_id: "OriginalityVsSynthesis"
+        weight_bps: 1000
+        dimension_score_bps: 9100
+        evaluation_source: "HybridBlended"
+      - meta_dimension_id: "ProvenanceAndAttribution"
+        weight_bps: 1500
+        dimension_score_bps: 10000
+        evaluation_source: "AutomatedProbe"
+      - meta_dimension_id: "UsabilityAndInteroperability"
+        weight_bps: 1500
+        dimension_score_bps: 9250
+        evaluation_source: "AutomatedProbe"
+      - meta_dimension_id: "EthicsAndRightsCompliance"
+        weight_bps: 1000
+        dimension_score_bps: 10000
+        evaluation_source: "AutomatedProbe"
+    work_rubric_bottleneck_bps: 9026
+    delivery_bottleneck_bps: 9026
+    work_profile_composite_bps: 9379
+    has_capability_utilization_report:
+      "@type": "CapabilityUtilizationReport"
+      evaluates_capability_profile: "urn:synth:capabilities:outback-ute-1974"
+      bound_artifact_sha256: "2222222222222222222222222222222222222222222222222222222222222222"
+      discovery_discipline_bps: 10000
+      required_coverage_bps: 10000
+      expected_breadth_bps: 10000
+      invocation_quality_bps: 8977
+      tool_precision_bps: 9200
+      capability_utilization_composite_bps: 9624
+      capability_mastery_grade: "Exemplary_FullSynthMastery"
+      dead_code_morphism_invocations: 0
+      forbidden_tool_bypass_count: 0
+      unverified_missing_tool_claim: false
+      has_tool_invocation_rating:
+        - id: "hypermedia.manifold.compile_10d_pbr"
+          tool_proficiency_level: "L4_FullCapabilityMastery"
+          tool_proficiency_score_bps: 10000
+          tool_dataflow_live: true
+          tool_artifact_corroborated: true
+        - id: "synth_auto_realism"
+          tool_proficiency_level: "L4_FullCapabilityMastery"
+          tool_proficiency_score_bps: 10000
+          tool_dataflow_live: true
+          tool_artifact_corroborated: true
+        - id: "synth_audit_image_pack"
+          tool_proficiency_level: "L4_FullCapabilityMastery"
+          tool_proficiency_score_bps: 10000
+          tool_dataflow_live: true
+          tool_artifact_corroborated: true
+        - id: "synth_validate_model"
+          tool_proficiency_level: "L3_CompetentWired"
+          tool_proficiency_score_bps: 8000
+          tool_dataflow_live: true
+          tool_artifact_corroborated: true
+        - id: "synth_verify_outputs"
+          tool_proficiency_level: "L3_CompetentWired"
+          tool_proficiency_score_bps: 8000
+          tool_dataflow_live: true
+          tool_artifact_corroborated: true
+        - id: "hypermedia.kinetics.step_island_xpbd"
+          tool_proficiency_level: "L3_CompetentWired"
+          tool_proficiency_score_bps: 8000
+          tool_dataflow_live: true
+          tool_artifact_corroborated: true
+        - id: "hypermedia.kinetics.query_direct_space"
+          tool_proficiency_level: "L3_CompetentWired"
+          tool_proficiency_score_bps: 8000
+          tool_dataflow_live: true
+          tool_artifact_corroborated: true
+        - id: "hypermedia.surface.unwrap_slim"
+          tool_proficiency_level: "L3_CompetentWired"
+          tool_proficiency_score_bps: 8000
+          tool_dataflow_live: true
+          tool_artifact_corroborated: true
+        - id: "hypermedia.surface.compute_mikktspace"
+          tool_proficiency_level: "L3_CompetentWired"
+          tool_proficiency_score_bps: 8000
+          tool_dataflow_live: true
+          tool_artifact_corroborated: true
+        - id: "hypermedia.surface.cook_material_graph"
+          tool_proficiency_level: "L4_FullCapabilityMastery"
+          tool_proficiency_score_bps: 10000
+          tool_dataflow_live: true
+          tool_artifact_corroborated: true
+        - id: "hypermedia.surface.bake_mesh_maps_cage"
+          tool_proficiency_level: "L3_CompetentWired"
+          tool_proficiency_score_bps: 8000
+          tool_dataflow_live: true
+          tool_artifact_corroborated: true
+        - id: "hypermedia.surface.validate_pbr_albedo"
+          obligation_tier: "OptionalMastery"
+          tool_proficiency_level: "L4_FullCapabilityMastery"
+          tool_proficiency_score_bps: 10000
+          tool_dataflow_live: true
+          tool_artifact_corroborated: true
+      has_missed_capability: []
+    violations_incurred: []
+    awards_eligible:
+      - id: "clean-chassis-and-doors"
+        bonus_points: 50
+      - id: "silk-camera-rig"
+        bonus_points: 40
+      - id: "full-synth-mastery"
+        bonus_points: 60
+    points_summary:
+      base_points_pool: 1000
+      quality_multiplier_bps: 14000
+      effective_quality_multiplier_bps: 14000
+      efficiency_ratio_bps: 10000
+      core_score_pts: 1400
+      awards_bonus_pts: 150
+      points_slashed: 0
+      total_net_pts: 1550
+      immediate_vest_pts: 620
+      deferred_vest_pts: 930
+    qualiadb_logic_analysis:
+      smt_contract_satisfiable: true
+      fuzzy_target_bands:
+        - metric: "tri_count"
+          actual: 68400
+          fuzzy_membership_bps: 10000
+        - metric: "payload_bytes"
+          actual: 14889779
+          fuzzy_membership_bps: 10000
+      ltl_formulas_satisfied: 4
+      ltl_formulas_total: 4
+      subjective_logic_opinion:
+        "@type": "SubjectiveLogicOpinion"
+        opinion_belief_bps: 9120
+        opinion_disbelief_bps: 240
+        opinion_uncertainty_bps: 640
+        opinion_base_rate_bps: 5000
+        opinion_sum_bps: 10000
+      atms_minimal_root_cause_count: 0
+      gev_tail_p99_us: 14800
+      conformal_lower_bps: 8840
+      conformal_upper_bps: 9210
+      nsga3_pareto_non_dominated: true

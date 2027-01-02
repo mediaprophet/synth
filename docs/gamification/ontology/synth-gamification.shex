@@ -1,0 +1,514 @@
+# synth-gamification.shex (v2.9) — ShEx Shapes for Streaming Mission/Scene/Asset DAGs
+#
+# Copyright (c) 2027 Timothy Charles Holborn
+# https://www.linkedin.com/in/ubiquitous/ | timothy.holborn@gmail.com
+# License: CC BY-NC-ND 4.0 (aligned with finite-recoupment Permissive Commons;
+# UDHR Article 27(2) / ICESCR Article 15(1)(c)).
+
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX oa:      <http://www.w3.org/ns/oa#>
+PREFIX qprod:   <https://ns.civics.au/qualiadb/production#>
+PREFIX values:  <https://ns.webcivics.net/values/>
+PREFIX synthg:  <https://ns.webcivics.net/synth/gamification#>
+
+start = @<MissionShape>
+
+<MissionShape> EXTRA rdf:type {
+  rdf:type [ synthg:Mission synthg:StudioExpedition ] ;
+  dcterms:title xsd:string ;
+  dcterms:creator xsd:string ;
+  dcterms:license IRI ;
+  synthg:hasQuestChain @<QuestChainShape>* ;
+  synthg:hasArtBible @<ArtBibleShape>? ;
+  synthg:hasCreativeIntentProfile @<CreativeIntentProfileShape>? ;
+  synthg:hasScene @<SceneShape>* ;
+  synthg:hasObjective @<ProductionObjectiveShape>* ;
+  synthg:definesCustomAward @<CustomAwardDefinitionShape>* ;
+  synthg:inheritsAwardPack IRI* ;
+  synthg:hasOptimisationProfile @<OptimisationProfileShape>? ;
+  synthg:completionBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ?
+}
+
+<QuestChainShape> {
+  rdf:type [ synthg:QuestChain ] ;
+  dcterms:title xsd:string ;
+  synthg:chapterOrder xsd:integer MININCLUSIVE 1 ;
+  synthg:unlocksQuestChain IRI*
+}
+
+<SceneShape> {
+  rdf:type [ synthg:Scene ] ;
+  dcterms:title xsd:string ;
+  synthg:subjectKind [ "Chronicle" "CharacterizedPlace" "Weave" ] ;
+  synthg:commonsMaturityTier [ "M0" "M1" "M2" "M3" ] ;
+  synthg:weightBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ? ;
+  synthg:hasArtBible @<ArtBibleShape>? ;
+  synthg:hasResearchDossier @<ResearchDossierShape>? ;
+  synthg:hasTargetArtworkPack @<TargetArtworkPackShape>? ;
+  synthg:hasCreativeIntentProfile @<CreativeIntentProfileShape>? ;
+  synthg:hasAsset ( @<AssetShape> OR @<ExternalAssetRefShape> )* ;
+  synthg:hasObjective @<ProductionObjectiveShape>* ;
+  synthg:completionBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ?
+}
+
+<ExternalAssetRefShape> {
+  rdf:type [ synthg:Asset ] ;
+  synthg:evidenceVolumeUri xsd:string ;
+  synthg:weightBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ?
+}
+
+<AssetShape> {
+  rdf:type [ synthg:Asset ] ;
+  dcterms:title xsd:string ;
+  synthg:subjectKind [ "CharacterizedForm" "EngineeredTwin" ] ;
+  synthg:commonsMaturityTier [ "M0" "M1" "M2" "M3" ] ;
+  synthg:complexityTier [ "TierS_Micro" "TierM_Standard" "TierL_Hero" "TierXL_Chronicle" ] ? ;
+  synthg:weightBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ? ;
+  synthg:hasResearchDossier @<ResearchDossierShape>? ;
+  synthg:hasTargetArtworkPack @<TargetArtworkPackShape>? ;
+  synthg:hasCreativeIntentProfile @<CreativeIntentProfileShape>? ;
+  synthg:hasVisualTriageProfile IRI? ;
+  synthg:hasObjective @<ProductionObjectiveShape>+ ;
+  synthg:completionBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ?
+}
+
+<ProductionObjectiveShape> EXTRA rdf:type {
+  rdf:type [ synthg:ProductionObjective synthg:BountyContract ] ;
+  dcterms:title xsd:string ;
+  synthg:targetStage [
+    qprod:Stage1Discover qprod:Stage2Specify qprod:Stage3Plan
+    qprod:Stage4Craft qprod:Stage5Substantiate qprod:Stage6Actuate
+    qprod:Stage7Accept qprod:Stage8Derive qprod:Stage9SealAndStream
+  ] ;
+  synthg:weightBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:basePoints xsd:integer MININCLUSIVE 0 ;
+  synthg:isMandatory xsd:boolean ;
+  synthg:dependsOnObjective IRI* ;
+  synthg:contributesToTrack IRI* ;
+  values:verificationStatus [ values:Unverified values:Verified ] ? ;
+  synthg:completionBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ?
+}
+
+<ResearchDossierShape> {
+  rdf:type [ synthg:ResearchDossier ] ;
+  dcterms:title xsd:string ;
+  synthg:evidenceVolumeUri xsd:string ;
+  synthg:researchDepthBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ?
+}
+
+<ArtBibleShape> {
+  rdf:type [ synthg:ArtBible ] ;
+  dcterms:title xsd:string ;
+  oa:hasTarget IRI*
+}
+
+<CreativeIntentProfileShape> {
+  rdf:type [ synthg:CreativeIntentProfile ] ;
+  synthg:creativeIntentRegime [
+    "PhotorealBiosphere"
+    "StylizedIllustrative"
+    "EngineeredTwinPrecision"
+    "InteractiveQapUi"
+    "DocumentaryArchiveScan"
+  ]
+}
+
+<TargetArtworkPackShape> {
+  rdf:type [ synthg:TargetArtworkPack ] ;
+  dcterms:title xsd:string ;
+  oa:hasTarget IRI* ;
+  synthg:targetArtViewSha256 xsd:string /^[0-9a-f]{64}$/ * ;
+  synthg:evidenceVolumeUri xsd:string ?
+}
+
+<OptimisationProfileShape> {
+  rdf:type [ synthg:OptimisationProfile ] ;
+  dcterms:title xsd:string
+}
+
+<CustomAwardDefinitionShape> EXTRA rdf:type {
+  rdf:type [
+    synthg:CustomAwardDefinition synthg:ThresholdAward synthg:MilestoneAward
+    synthg:StreakAward synthg:LeagueDistinctionAward synthg:StewardCommendationAward
+    synthg:ProgressiveLadderAward synthg:RestorationAward synthg:StewardshipAward
+    synthg:DiscoveryAward
+  ] ;
+  synthg:awardTitle xsd:string ;
+  synthg:authoredByDid xsd:string /^did:qi:/ ;
+  synthg:awardRarityTier [ "Bronze" "Silver" "Gold" "Platinum" "StewardDistinction" ] ;
+  synthg:awardScope [ "MissionLocal" "ProjectWide" "Organization" "EcosystemLeague" ] ;
+  synthg:awardRecipientKind [ "NaturalPerson" "ModelProcessAgent" "TeamOrProject" "Any" ] ;
+  synthg:awardBonusPoints xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 250 ;
+  synthg:repeatable xsd:boolean ? ;
+  synthg:maxGrantsPerRecipient xsd:integer MININCLUSIVE 1 MAXINCLUSIVE 25 ? ;
+  synthg:revocableOnRegression xsd:boolean ;
+  synthg:badgeMediaUri xsd:string ?
+}
+
+<BenchmarkEnvironmentShape> {
+  rdf:type [ synthg:BenchmarkEnvironmentFingerprint ] ;
+  synthg:gpuAdapterName xsd:string ;
+  synthg:gpuBackend xsd:string ;
+  synthg:viewportPx xsd:string ;
+  synthg:buildProfile [ "release" "dev" ] ;
+  synthg:canonicalCohortId xsd:string ;
+  synthg:repoGitShasDigest xsd:string /^[0-9a-f]{64}$/ ;
+  synthg:runnerAttestationSig xsd:string
+}
+
+<GoldenBenchmarkGateShape> {
+  rdf:type [ synthg:GoldenBenchmarkGate ] ;
+  dcterms:title xsd:string ;
+  synthg:gateAsset @<AssetShape>{3,} ;
+  values:verificationStatus [ values:Unverified values:Verified ] ?
+}
+
+<StageHandoffShape> {
+  rdf:type [ synthg:StageHandoff synthg:PeerSpecHandoff ] ;
+  synthg:handoffFromObjective IRI ;
+  synthg:handoffToObjective IRI ;
+  synthg:fromContributor IRI ;
+  synthg:toContributor IRI ;
+  synthg:hasCreativeBriefPacket @<CreativeBriefPacketShape> ;
+  synthg:downstreamAttemptIndex xsd:integer MININCLUSIVE 1 ;
+  synthg:upstreamReopened xsd:boolean ;
+  synthg:cleanBatonVerified xsd:boolean ?
+}
+
+<CreativeBriefPacketShape> {
+  rdf:type [ synthg:CreativeBriefPacket ] ;
+  synthg:packetSha256 xsd:string /^[0-9a-f]{64}$/
+}
+
+<RoleAttributionShape> {
+  rdf:type [ synthg:RoleAttribution ] ;
+  synthg:contributionRole [ "DirectCraft" "CreativeDirection" "ResearchCuration" "StewardReview" "AssistedExecution" "BreakerAudit" ] ;
+  synthg:contributionShareBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000
+}
+
+<AttemptSeriesShape> {
+  rdf:type [ synthg:AttemptSeries ] ;
+  synthg:satisfiesObjective IRI
+}
+
+<VerifiedNegativeFindingShape> {
+  rdf:type [ synthg:VerifiedNegativeFinding ] ;
+  synthg:negativeFindingHypothesisClass xsd:string ;
+  synthg:researchIntegrityCreditPts xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 40 ;
+  values:verificationStatus [ values:Unverified values:Verified ]
+}
+
+<AwardPackShape> {
+  rdf:type [ synthg:AwardPack ] ;
+  dcterms:title xsd:string ;
+  synthg:packContentSha256 xsd:string /^[0-9a-f]{64}$/ ;
+  synthg:overridePolicy [ "strictly_tighter_only" ]
+}
+
+<HumanCraftProfileShape> {
+  rdf:type [ synthg:HumanCraftProfile ] ;
+  synthg:profileHolderDid xsd:string /^did:qi:/ ;
+  synthg:hasDisciplineStanding IRI* ;
+  synthg:holdsAwardGrant IRI*
+}
+
+<AssetFamilyShape> {
+  rdf:type [ synthg:AssetFamily ] ;
+  dcterms:title xsd:string ;
+  synthg:hasResearchDossier @<ResearchDossierShape>?
+}
+
+<LookDevForkShape> {
+  rdf:type [ synthg:LookDevFork ] ;
+  synthg:derivedFromParentAsset IRI ;
+  synthg:parentBaselineSha256 xsd:string /^[0-9a-f]{64}$/
+}
+
+<SharedKitLibraryShape> {
+  rdf:type [ synthg:SharedKitLibrary ] ;
+  dcterms:title xsd:string ;
+  synthg:kitKind [ "ModularMeshPack" "TrimSheet" "BotanicalCardAtlas" "StudioLightRig" "BaseRigTemplate" "FoleyStemPack" "EmfMaterialLibrary" ]
+}
+
+<LocalizationPackShape> {
+  rdf:type [ synthg:LocalizationPack ] ;
+  synthg:localeBcp47 xsd:string
+}
+
+<CraftPortfolioBundleShape> {
+  rdf:type [ synthg:CraftPortfolioBundle ] ;
+  synthg:profileHolderDid xsd:string /^did:qi:/
+}
+
+<HeldOutProbeCommitmentShape> {
+  rdf:type [ synthg:HeldOutProbeCommitment ] ;
+  synthg:heldOutProbesCommitSha256 xsd:string /^[0-9a-f]{64}$/
+}
+
+<SealedBidOfferShape> {
+  rdf:type [ synthg:SealedBidOffer ] ;
+  synthg:bidEstimatedTokens xsd:integer MININCLUSIVE 1 ;
+  synthg:bidConfidenceBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000
+}
+
+<BlindJudgingSessionShape> {
+  rdf:type [ synthg:BlindJudgingSession ] ;
+  synthg:blindJudgingEnabled [ true ]
+}
+
+<OptimisationPushShape> {
+  rdf:type [ synthg:OptimisationPushAttempt ] ;
+  synthg:bankedProofSha256 xsd:string /^[0-9a-f]{64}$/
+}
+
+<CommonsNeighborhoodSetShape> {
+  rdf:type [ synthg:CommonsNeighborhoodSet ] ;
+  dcterms:title xsd:string ;
+  synthg:hasNeighborhoodMember IRI+ ;
+  synthg:neighborhoodComplete xsd:boolean ?
+}
+
+<ProjectContractShape> {
+  rdf:type [ synthg:ProjectContract ] ;
+  dcterms:title xsd:string ;
+  synthg:projectScope [ "SingleAsset" "Scene" "Mission" "Publication" "ApplicationQap" "CorpusDataset" ] ;
+  synthg:governsEntity IRI ? ;
+  synthg:hasWorkProfile @<WorkAssessmentProfileShape> ;
+  synthg:hasVisualGuidanceCard @<VisualGuidanceCardShape> ? ;
+  synthg:hasBehavioralTestSuite @<BehavioralTestSuiteShape> ? ;
+  synthg:hasCapabilityProfile @<TaskCapabilityProfileShape> ? ;
+  synthg:humanReviewStatus [ "PENDING_HUMAN_REVIEW" "APPROVED" "REVISION_REQUESTED" ] ?
+}
+
+<VisualGuidanceCardShape> {
+  rdf:type [ synthg:VisualGuidanceCard ] ;
+  synthg:guidanceLightboxSha256 xsd:string /^[0-9a-f]{64}$/ ;
+  synthg:minVisualSimilarityBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:guidanceBootstrapMode [ "PromptSynthesizedTurnaround" "SingleOrPartialReference" "BlockoutPromotedLock" "Golden3DReference" ] ? ;
+  synthg:guidanceCardModality [ "Static3DOrbitSlices" "MotionKeyframeStrip" "LightingWeatherMoodGrid" "MultiLodDistanceSheet" "ResponsiveUiBreakpoint" "PagedPublicationSpread" ] ? ;
+  synthg:slicesEnabled xsd:boolean ?
+}
+
+<VisualSimilarityReportShape> {
+  rdf:type [ synthg:VisualSimilarityReport ] ;
+  synthg:evaluatesGuidanceCard IRI ;
+  synthg:boundArtifactSha256 xsd:string /^[0-9a-f]{64}$/ ;
+  synthg:visualSimilarityCompositeBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:proportionFidelityBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ? ;
+  synthg:paletteHistogramSimBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ? ;
+  synthg:radianceMomentDeltaBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ? ;
+  synthg:sliceContainmentPassed xsd:boolean ? ;
+  synthg:tileTriagePassed xsd:boolean ;
+  synthg:diffLightboxSha256 xsd:string /^[0-9a-f]{64}$/
+}
+
+<BehavioralTestSuiteShape> {
+  rdf:type [ synthg:BehavioralTestSuite ] ;
+  synthg:hasTestCase @<BehavioralTestCaseShape>+
+}
+
+<BehavioralTestCaseShape> {
+  rdf:type [ synthg:BehavioralTestCase ] ;
+  synthg:behaviorPackId [
+    "B1_SpatialGrounding" "B2_VehicleDynamics" "B2_ArticulatedMechanism"
+    "B3_FaunaLocomotion" "B4_BuildingEnterability" "B5_CameraStability"
+    "B6_CustomInteraction" "B7_FluidBuoyancyWatercraft" "B8_AerodynamicsFlight"
+    "B9_SoftBodyClothFsiFracture" "B10_MultiAgentCrowdAndDialogue"
+    "B11_EnvironmentTransitionAndAudioSync" "B12_InteractiveUiAndA11yNav"
+    "B13_SaveLoadReplayDeterminism" "B14_NetworkedCrdtStateSync"
+    "B15_SpaceOrbitalGravityPhysics"
+  ] ;
+  synthg:isMandatory xsd:boolean
+}
+
+<BehavioralSimulationProofShape> {
+  rdf:type [ synthg:BehavioralSimulationProofBundle ] ;
+  synthg:evaluatesTestCase IRI ;
+  synthg:boundArtifactSha256 xsd:string /^[0-9a-f]{64}$/ ;
+  synthg:behaviorTestPassed xsd:boolean ;
+  synthg:maxSubsurfacePenetrationMm xsd:integer MININCLUSIVE 0 ? ;
+  synthg:cameraNanInfFrames xsd:integer MININCLUSIVE 0 ? ;
+  synthg:cameraGeometryClipFrames xsd:integer MININCLUSIVE 0 ? ;
+  synthg:cameraSubsurfaceFrames xsd:integer MININCLUSIVE 0 ? ;
+  synthg:cameraPitchFlipCount xsd:integer MININCLUSIVE 0 ? ;
+  synthg:cameraOscillationReversalsPerSec xsd:integer MININCLUSIVE 0 ? ;
+  synthg:cameraInputResponsivenessBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ? ;
+  synthg:subjectInFrustumBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ?
+}
+
+<DeliveryScorecardShape> {
+  rdf:type [ synthg:DeliveryScorecard ] ;
+  synthg:scorecardVerdict [ "PENDING_REFEREE_SCORECARD" "FAILED_REWORK_REQUIRED" "PASSED_PENDING_STEWARD_SIGN_OFF" "APPROVED_SEALED" "DISPUTED_REVISION_REQUESTED" ] ;
+  synthg:humanReviewStatus [ "PENDING_HUMAN_REVIEW" "APPROVED" "REVISION_REQUESTED" ] ;
+  synthg:mandatoryLineItemsPassed xsd:boolean ;
+  synthg:ethicsHardFloorPassed xsd:boolean ;
+  synthg:metaDimensionWeightSumBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:hasVisualSimilarityReport @<VisualSimilarityReportShape> ? ;
+  synthg:hasCapabilityUtilizationReport @<CapabilityUtilizationReportShape> ? ;
+  synthg:hasLineItem @<ScorecardLineItemShape>+ ;
+  synthg:hasMetaDimensionScore @<MetaDimensionScoreShape>* ;
+  synthg:workProfileCompositeBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ? ;
+  synthg:readyForStewardSignOff xsd:boolean ?
+}
+
+<ScorecardLineItemShape> {
+  rdf:type [ synthg:ScorecardLineItem ] ;
+  synthg:requirementId xsd:string ;
+  synthg:lineItemStatus [ "PASS" "WARN" "FAIL" "WAIVED" ] ;
+  synthg:behaviorTestPassed xsd:boolean ? ;
+  synthg:deltaToPassText xsd:string ? ;
+  synthg:offendingSubpartId xsd:string ? ;
+  synthg:remediationAction xsd:string ? ;
+  synthg:diagnosticArtifactUri xsd:string ?
+}
+
+<WorkAssessmentProfileShape> {
+  rdf:type [ synthg:WorkAssessmentProfile ] ;
+  synthg:workProfileId [
+    "LiteraryBook" "MonographNonFiction" "VisualFineArt" "Spatial3DModel"
+    "EncyclopediaReference" "ScientificPaper" "InteractiveQapSoftware"
+    "MusicalSpatialAudioWork" "FilmAnimationChronicle" "DatasetOntologyCorpus"
+    "EngineeringCadDfmSimulation"
+  ] ;
+  synthg:originalityPolarity [
+    "OriginalVoicePreferred" "CreativeInnovationPreferred" "FidelityLocked"
+    "SpecificationLocked" "NeutralSynthesisRequired" "NoveltyOrReplicationRequired"
+  ]
+}
+
+<MetaDimensionScoreShape> {
+  rdf:type [ synthg:MetaDimensionScore ] ;
+  synthg:metaDimensionId [ "StructuralIntegrity" "FidelityAndAccuracy" "OriginalityVsSynthesis" "ProvenanceAndAttribution" "UsabilityAndInteroperability" "EthicsAndRightsCompliance" ] ;
+  synthg:weightBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:dimensionScoreBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:evaluationSource [ "AutomatedProbe" "HumanRubric" "HybridBlended" ] ?
+}
+
+<TaskCapabilityProfileShape> {
+  rdf:type [ synthg:TaskCapabilityProfile ] ;
+  synthg:minCapabilityUtilizationBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:hasCapabilityWaiver @<CapabilityWaiverShape>*
+}
+
+<CapabilityWaiverShape> {
+  rdf:type [ synthg:CapabilityWaiver ] ;
+  synthg:waivedCapabilityId xsd:string ;
+  synthg:waivedObligationTier [ "Expected" ] ;
+  synthg:waivedByAttestation IRI ;
+  synthg:waiverReason xsd:string
+}
+
+<CapabilityUtilizationReportShape> {
+  rdf:type [ synthg:CapabilityUtilizationReport ] ;
+  synthg:evaluatesCapabilityProfile IRI ;
+  synthg:boundArtifactSha256 xsd:string /^[0-9a-f]{64}$/ ;
+  synthg:discoveryDisciplineBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:requiredCoverageBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:expectedBreadthBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:invocationQualityBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:toolPrecisionBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:capabilityUtilizationCompositeBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:capabilityMasteryGrade [ "Exemplary_FullSynthMastery" "Proficient_WellUtilized" "Partial_Underutilized" "Deficient_MisusedOrOmitted" "Bypassed_Disqualified" ] ;
+  synthg:deadCodeMorphismInvocations xsd:integer MININCLUSIVE 0 ;
+  synthg:forbiddenToolBypassCount xsd:integer MININCLUSIVE 0 ;
+  synthg:unverifiedMissingToolClaim xsd:boolean ;
+  synthg:hasToolInvocationRating @<ToolInvocationRatingShape>+ ;
+  synthg:hasMissedCapability @<MissedCapabilityFindingShape>*
+}
+
+<ToolInvocationRatingShape> {
+  rdf:type [ synthg:ToolInvocationRating ] ;
+  synthg:toolProficiencyLevel [ "L0_Omitted" "L1_MisusedOrBypassed" "L2_BareDefaultOrStub" "L3_CompetentWired" "L4_FullCapabilityMastery" ] ;
+  synthg:toolProficiencyScoreBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:toolDataflowLive xsd:boolean ;
+  synthg:toolArtifactCorroborated xsd:boolean
+}
+
+<MissedCapabilityFindingShape> {
+  rdf:type [ synthg:MissedCapabilityFinding ] ;
+  synthg:suggestedToolOrMorphismId xsd:string ;
+  synthg:capabilityObligationTier [ "Required" "Expected" ]
+}
+
+<ProbeDefectAppealShape> {
+  rdf:type [ synthg:ProbeDefectAppeal ] ;
+  synthg:boundContractDigest xsd:string /^[0-9a-f]{64}$/ ;
+  synthg:boundArtifactSha256 xsd:string /^[0-9a-f]{64}$/
+}
+
+<AssetDependencyImpactShape> {
+  rdf:type [ synthg:AssetDependencyImpactReport ] ;
+  synthg:boundArtifactSha256 xsd:string /^[0-9a-f]{64}$/
+}
+
+<FuzzyTargetBandShape> {
+  rdf:type [ synthg:FuzzyTargetBand ] ;
+  synthg:metricPolarityKind [ "HigherIsBetter" "LowerIsBetter" "TargetBandFuzzy" "ParetoRatioEfficiency" ] ;
+  synthg:fuzzyHardMin xsd:integer MININCLUSIVE 0 ;
+  synthg:fuzzySweetLow xsd:integer MININCLUSIVE 0 ;
+  synthg:fuzzySweetHigh xsd:integer MININCLUSIVE 0 ;
+  synthg:fuzzyHardMax xsd:integer MININCLUSIVE 1 ;
+  synthg:fuzzyMembershipBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000
+}
+
+<SubjectiveLogicOpinionShape> {
+  rdf:type [ synthg:SubjectiveLogicOpinion ] ;
+  synthg:opinionBeliefBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:opinionDisbeliefBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:opinionUncertaintyBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:opinionBaseRateBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:opinionSumBps [ 10000 ]
+}
+
+<TemporalFormulaCheckShape> {
+  rdf:type [ synthg:TemporalFormulaCheck ] ;
+  synthg:ltlFormulaSatisfied xsd:boolean
+}
+
+<ContractSatisfiabilityProofShape> {
+  rdf:type [ synthg:ContractSatisfiabilityProof ] ;
+  synthg:smtContractSatisfiable [ true ] ;
+  synthg:boundContractDigest xsd:string /^[0-9a-f]{64}$/
+}
+
+<EvidenceVaultProfileShape> {
+  rdf:type [ synthg:EvidenceVaultProfile ] ;
+  synthg:evidenceProfileKind [ "SpeciesTaxon" "EarthTerrainGis" "HistoricalRepresentation" "EngineeredReference" "SpaceAstrophysical" "FictionalWorldCanon" ] ;
+  synthg:minEvidenceConsumptionBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:minEvidenceConformanceBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:isFictionalWorld xsd:boolean ?
+}
+
+<EvidenceUtilizationReportShape> {
+  rdf:type [ synthg:EvidenceUtilizationReport ] ;
+  synthg:evaluatesEvidenceProfile IRI ;
+  synthg:boundEvidenceQ42Sha256 xsd:string /^[0-9a-f]{64}$/ ;
+  synthg:boundArtifactSha256 xsd:string /^[0-9a-f]{64}$/ ;
+  synthg:evidenceCollectionCompletenessBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:evidenceConstraintConsumptionBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:evidenceOutputConformanceBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:evidenceSourceDiversityBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:evidenceUtilizationCompositeBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:nonNativeSpeciesViolationCount xsd:integer MININCLUSIVE 0 ;
+  synthg:anachronismViolationCount xsd:integer MININCLUSIVE 0
+}
+
+<SpectralRadianceProofShape> {
+  rdf:type [ synthg:SpectralRadianceProofBundle ] ;
+  synthg:boundArtifactSha256 xsd:string /^[0-9a-f]{64}$/ ;
+  synthg:gravityRegime [
+    "EarthStandardG" "LunarLowG" "MartianLowG" "HighGPlanetary"
+    "ZeroG_Microgravity" "OrbitalKeplerianNBody" "RelativisticFrame"
+  ] ;
+  synthg:surfaceGravityMmPerS2 xsd:integer MININCLUSIVE 0 ;
+  synthg:surfacePressurePa xsd:integer MININCLUSIVE 0 ;
+  synthg:orbitalEnergyDriftBps xsd:integer MININCLUSIVE 0 MAXINCLUSIVE 10000 ;
+  synthg:illuminantSweepCount xsd:integer MININCLUSIVE 1 ;
+  synthg:gravityRegimeConformancePassed xsd:boolean ;
+  synthg:spectralReflectanceBound xsd:boolean ;
+  synthg:muellerPassivityPassed xsd:boolean ;
+  synthg:illuminantChromaticResponsePassed xsd:boolean ;
+  synthg:vacuumAtmosphereLightingConsistent xsd:boolean
+}

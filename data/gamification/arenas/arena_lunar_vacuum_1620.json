@@ -1,0 +1,148 @@
+{
+  "schema": "synth.gamification.arena/v1",
+  "arena_id": "arena.lunar_vacuum_1620.v1",
+  "aliases": [
+    "arena.b15_lunar_mare_vacuum.v1"
+  ],
+  "version": "1.0.0",
+  "fixture_status": "CANONICAL_ARENA_DEFINITION",
+  "license": "CC-BY-NC-ND-4.0",
+  "author": "Timothy Charles Holborn",
+  "copyright": "Copyright (c) 2027 Timothy Charles Holborn (https://www.linkedin.com/in/ubiquitous/ | timothy.holborn@gmail.com)",
+  "rights_basis": "UDHR Article 27(2) / ICESCR Article 15(1)(c) — moral and material interests of the author; aligned with finite-recoupment Permissive Commons commercial licensing",
+  "title": "Lunar Low-Gravity Vacuum Arena (1620 mm/s^2, 0 Pa, SolarAM0_5778K, Cratered Regolith)",
+  "multiscale_layers": [
+    "L0Continuum",
+    "L1RigidArticulated",
+    "L2SoftBodyFluid",
+    "L3MolecularChemical",
+    "L4CellularBiological",
+    "L5EcologicalGeomorphic",
+    "L6QuantumPhysics"
+  ],
+  "body_reference": {
+    "body_name": "Luna (Earth Moon)",
+    "mean_radius_m": 1737400,
+    "escape_velocity_mm_per_s": 2380000,
+    "synodic_day_s": 2551443
+  },
+  "physics": {
+    "gravity_regime": "LunarLowG",
+    "surface_gravity_mm_per_s2": 1620,
+    "surface_pressure_pa": 0,
+    "vacuum": true,
+    "atmosphere_composition_bps": {},
+    "exosphere_only": true,
+    "airborne_acoustics_allowed": false,
+    "max_exterior_airborne_acoustic_energy_mj": 0,
+    "permitted_acoustic_modes": [
+      "structure_borne_contact",
+      "pressurized_habitat_interior",
+      "deep_space_rf_link"
+    ],
+    "speed_of_sound_mm_per_s": 0,
+    "rayleigh_mie_scattering_enabled": false,
+    "hard_vacuum_shadows_required": true,
+    "earthshine_enabled": true,
+    "earthshine_illuminance_lux": 10,
+    "orbital_energy_drift_bps_max": 100,
+    "fixed_timestep_us": 16667,
+    "determinism_seed_hex": "517c0000000300001620000000000003"
+  },
+  "grounding_policy": {
+    "b1_ground_gap_enforced": true,
+    "b1_ground_gap_waiver_reason": null,
+    "max_subsurface_penetration_mm": 5,
+    "max_ground_gap_mm": 10,
+    "settle_duration_ms": 4000,
+    "max_final_tilt_drift_mrad": 87,
+    "max_final_linear_speed_mm_per_s": 5
+  },
+  "lighting_and_emf": {
+    "default_illuminant": "SolarAM0_5778K",
+    "default_illuminant_cct_k": 5778,
+    "solar_irradiance_w_per_m2": 1361,
+    "secondary_illuminants": [
+      "LED_Cabin_4000K",
+      "NarrowBandSodium_589nm"
+    ],
+    "default_observer_standpoint": "HumanPhotopicD65",
+    "default_epistemic_class": "VIS_ONLY",
+    "min_illuminant_sweep_count": 3,
+    "regolith_reflectance_nm_bps": {
+      "380": 720,
+      "450": 840,
+      "500": 930,
+      "550": 1010,
+      "589": 1070,
+      "650": 1180,
+      "700": 1280
+    }
+  },
+  "bounds_mm": {
+    "min_x_mm": -60000,
+    "max_x_mm": 60000,
+    "min_y_mm": -6000,
+    "max_y_mm": 30000,
+    "min_z_mm": -60000,
+    "max_z_mm": 60000
+  },
+  "terrain_zones": [
+    {
+      "zone_id": "zone_mare_flat_regolith",
+      "kind": "cratered_regolith_pad",
+      "origin_mm": { "x": 0, "y": 0, "z": 0 },
+      "size_mm": { "x": 40000, "y": 0, "z": 40000 },
+      "micro_crater_depth_min_mm": 150,
+      "micro_crater_depth_max_mm": 800,
+      "static_friction_bps": 6200,
+      "dynamic_friction_bps": 4800,
+      "held_out_counterfactual": false
+    },
+    {
+      "zone_id": "zone_crater_rim_slope_15pct",
+      "kind": "crater_rim_ramp",
+      "origin_mm": { "x": -10000, "y": 0, "z": 22000 },
+      "run_mm": 20000,
+      "rise_mm": 3000,
+      "width_mm": 12000,
+      "grade_pct": 15,
+      "grade_bps": 1500,
+      "slope_mrad": 149,
+      "static_friction_bps": 5800,
+      "dynamic_friction_bps": 4300,
+      "held_out_counterfactual": false
+    },
+    {
+      "zone_id": "zone_outer_crater_field",
+      "kind": "crater_field",
+      "origin_mm": { "x": 0, "y": 0, "z": 0 },
+      "size_mm": { "x": 120000, "y": 0, "z": 120000 },
+      "max_rim_elevation_mm": 4500,
+      "static_friction_bps": 6000,
+      "dynamic_friction_bps": 4500,
+      "held_out_counterfactual": false
+    },
+    {
+      "zone_id": "zone_regolith_boulder_barrier",
+      "kind": "rigid_barrier_block",
+      "origin_mm": { "x": 20000, "y": 0, "z": 0 },
+      "size_mm": { "x": 1800, "y": 1400, "z": 2200 },
+      "rigid_immovable": true,
+      "held_out_counterfactual": true
+    }
+  ],
+  "gravity_drop_probe": {
+    "release_height_mm": 5000,
+    "expected_gravity_mm_per_s2": 1620,
+    "tolerance_bps": 500,
+    "rejected_earth_gravity_mm_per_s2": 9807,
+    "expected_free_fall_ms": 2485
+  },
+  "applicable_behavior_packs": [
+    "B1_SpatialGrounding",
+    "B2_VehicleDynamics",
+    "B3_FaunaLocomotion",
+    "B15_SpaceOrbitalGravityPhysics"
+  ]
+}

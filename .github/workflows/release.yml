@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Existing release tag to upload assets to, for example v0.0.41.39"
+        description: "Existing release tag to upload assets to, for example v0.0.41.40"
         required: true
 
 permissions:
@@ -139,6 +139,7 @@ jobs:
             Webizen AI Synth ${{ env.RELEASE_TAG }} — CNSA 2.0 `QECP-87` (`Ed25519 + ML-DSA-87`) signed installer plus portable CLI (Windows, macOS, Debian Bookworm Linux `amd64` & `arm64`).
 
             ### Highlights
+            - **`v0.0.41.40` Gamification, Benchmarking, Evidence-Grounding & Space/Spectral EMF Suite (`synth-gamification` v2.10):** Adds the zero-float, `< 500`-line/file `crates/synth-gamification` workspace crate (274 unit tests, 0 clippy warnings under `-D warnings`), 15 MCP tools (`synth_mission_*`, `synth_awards_*`, `synth_league_standings`, `synth_bench_*`, `synth_compare_guidance_card`, `synth_verify_behaviors`, `synth_project_scorecard`, `synth_audit_capability_use`, `synth_analyze_logic_scorecard`, `synth_audit_evidence_grounding`, `synth_audit_space_spectral`), CLI subcommands (`mission|score|awards|league|bench|project|referee|audit-evidence|space-spectral`), tamper-evident `synth.tool-trace/v1` (`M-02` & `M-R3-01` normalization + plural-token secret redaction), 5 SHA-256-pinned canonical `B1`–`B15` arenas & 18 adversarial vectors, `.q42` anti-neglect (`E1`–`E5`), Space/Multi-Gravity (`B15`) & Spectral EMF multi-illuminant radiance sweep with `VIS_ONLY` fail-closed gating, Dual-Persona JS-free Studio HTML views (`studio_core` + `studio_scorecard`), and pure RDFS/ShEx/SHACL/N3Logic ontologies (`4,726` total quins, `0` `owl:*`).
             - **`v0.0.41.39` Pipeline Hardening & Optical Deduplication:** `auto-realism` optical material dedup (`190->14`), CAS DAG seeding, opt-in open-master PNGs, `--out-hmc`, `SHD-12` UV0 guard, vehicle/botanical classification fixes, MSVC `/STACK:16777216`, Colab strict QECP checking, recursive `output_verify`, and `synth-audit` full-frame `assert_luminance_bounds`.
             - **`0.0.41.8` Stack Upgrade (`NS-WP1`–`NS-WP6`, Wave 3 SCC & `FOLLOWUP-SYNTH`):** Neuro-Symbolic Shader Synthesis with `etalon-wgsl-forge` uniformity taint analysis and arena-IR autodiff (JVP/VJP/Anvil VGPR checkpointing), `O(VertexFormats)` visibility-buffer cohort batching, Anvil-specialized fused `.p64` kernels, `Aether` Two-Speed Live Polish loop, `qualia-poet-host` / Wave 3 SCC crate extractions, hardened `qap-compiler` CBOR/zeroize checks, and `FOLLOWUP-SYNTH` Track 3 aura literal/unit guards.
             - **1,300-Morphism Studio (`84` Categories, `3,900` `NQuin48` Triples):** Holographic 10D v2 (`HOLO` `0x0306`), two-tier `AREF`/`IOVR`/`INST` constituency, 7-layer `L0`–`L6` (`L6QuantumPhysics`) manifests, `ShEx -> N3Logic -> SHACL` anatomical/pathological topology validation, and fail-closed `source-asset-licensing.n3` 3D conversion.

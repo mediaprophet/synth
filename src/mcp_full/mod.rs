@@ -22,12 +22,14 @@ mod catalogue;
 pub mod colab;
 mod contracts;
 mod dispatch;
+pub mod gamification;
 mod production;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod q42;
 mod registry;
 #[cfg(test)]
 mod tests;
+pub mod tool_trace;
 
 pub use catalogue::catalogue_json;
 
@@ -95,13 +97,18 @@ pub fn dispatch_qualia_engine_tool(name: &str, value: &Value) -> Option<Result<V
 pub struct StandaloneSynthMcp {
     output_root: Option<NativeOutputRoot>,
     input_root: Option<production::InputRoot>,
+    tool_trace: tool_trace::ToolTraceRecorder,
 }
 
 impl Default for StandaloneSynthMcp {
     fn default() -> Self {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static TRACE_SESSION_SEQ: AtomicU64 = AtomicU64::new(1);
+        let seq = TRACE_SESSION_SEQ.fetch_add(1, Ordering::Relaxed);
         Self {
             output_root: None,
             input_root: None,
+            tool_trace: tool_trace::ToolTraceRecorder::new(format!("synth-mcp-{seq}")),
         }
     }
 }
@@ -145,6 +152,46 @@ impl StandaloneSynthMcp {
         Ok(mcp)
     }
 
+    pub fn tool_trace_events(&self) -> &[tool_trace::ToolTraceEvent] {
+        self.tool_trace.events()
+    }
+
+    pub fn record_tool_trace_event(
+        &mut self,
+        name: &str,
+        input_origin_sha256: String,
+        is_discovery: bool,
+        discovery_query: Option<String>,
+        result: &Result<Value, ToolError>,
+    ) {
+        let timestamp_unix_ms = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_millis() as u64)
+            .unwrap_or(0);
+        let discovery_hits = if is_discovery {
+            extract_discovery_hits(result)
+        } else {
+            Vec::new()
+        };
+        let output_handle_ids = result
+            .as_ref()
+            .ok()
+            .and_then(|v| v.get("handle_id").and_then(Value::as_str))
+            .map(|h| vec![h.to_owned()])
+            .unwrap_or_default();
+        let _ = self.tool_trace.record(tool_trace::ToolTraceEventInput {
+            timestamp_unix_ms,
+            tool_name: name.trim().to_owned(),
+            host_kind: "synth_mcp".to_owned(),
+            is_diagnostic_call: is_discovery,
+            schema_valid: result.is_ok(),
+            input_origin_sha256,
+            output_handle_ids,
+            discovery_query,
+            discovery_hits,
+        });
+    }
+
     fn confined_destination(&self, name: &str, ext: &str, err_msg: &str) -> Result<PathBuf, ToolError> {
         let root = self.output_root.as_ref().ok_or_else(|| {
             ToolError::new(
@@ -166,6 +213,7 @@ impl AuthoringBackend for StandaloneSynthMcp {
     }
     fn tools(&self) -> Vec<AuthoringTool> {
         let mut all = Self::synth_tools();
+        all.extend(gamification::gamification_authoring_tools());
         #[cfg(not(target_arch = "wasm32"))]
         all.extend(crate::story::story_mcp_tools());
         all.extend(qualia_engine_authoring_tools());
@@ -173,8 +221,19 @@ impl AuthoringBackend for StandaloneSynthMcp {
     }
 
     fn call(&mut self, name: &str, args: Value) -> Result<Value, ToolError> {
+        let input_origin_sha256 = tool_trace::hash_redacted_json(&args);
+        let is_discovery = tool_trace::is_discovery_tool(name);
+        let discovery_query = if is_discovery {
+            args.get("q").and_then(Value::as_str).map(str::to_owned)
+        } else {
+            None
+        };
         let result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            self.call_inner(name, args)
+            if let Some(gam_res) = gamification::dispatch_gamification_tool(name, &args) {
+                gam_res
+            } else {
+                self.call_inner(name, args)
+            }
         })) {
             Ok(res) => res,
             Err(_) => Err(ToolError::new(
@@ -182,6 +241,13 @@ impl AuthoringBackend for StandaloneSynthMcp {
                 format!("Tool `{name}` caught an internal panic; MCP daemon remains online"),
             )),
         };
+        self.record_tool_trace_event(
+            name,
+            input_origin_sha256,
+            is_discovery,
+            discovery_query,
+            &result,
+        );
         #[cfg(not(target_arch = "wasm32"))]
         {
             let detail = result.as_ref().err().map(|e| e.message.as_str());
@@ -189,6 +255,27 @@ impl AuthoringBackend for StandaloneSynthMcp {
         }
         result
     }
+}
+
+fn extract_discovery_hits(result: &Result<Value, ToolError>) -> Vec<String> {
+    let Ok(val) = result else {
+        return Vec::new();
+    };
+    let mut hits = Vec::new();
+    for key in ["morphisms", "operations", "tools"] {
+        if let Some(arr) = val.get(key).and_then(Value::as_array) {
+            for item in arr.iter().take(64) {
+                let id = item
+                    .get("id")
+                    .or_else(|| item.get("name"))
+                    .and_then(Value::as_str);
+                if let Some(s) = id.map(str::trim).filter(|s| !s.is_empty()) {
+                    hits.push(s.to_owned());
+                }
+            }
+        }
+    }
+    hits
 }
 
 /// Bounded standalone transport for the combined tool and full operation catalog.
