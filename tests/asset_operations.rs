@@ -37,3 +37,6 @@ mod xpbd_navigation_vox0_and_diegetic_movie;
 
 #[path = "asset_operations_suites/living_world_anatomy_and_continuum.rs"]
 mod living_world_anatomy_and_continuum;
+
+#[path = "asset_operations_suites/catalog_domain_and_actuation_coverage.rs"]
+mod catalog_domain_and_actuation_coverage;

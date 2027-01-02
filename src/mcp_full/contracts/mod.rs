@@ -4,6 +4,7 @@
 use serde_json::{json, Value};
 
 mod preview;
+mod synthesized;
 mod table_part1;
 mod table_part2;
 mod table_part3;
@@ -47,10 +48,23 @@ pub(super) fn output_recipes() -> Value {
 
 pub(in crate::mcp_full) fn catalogue() -> Value {
     let operations: Vec<Value> = crate::production::assets::ontology::MORPHISMS.iter().map(|operation| {
-        let (kind, fields, encoder) = table_part1::contract_shape(operation.id)
+        let (kind, mut fields, mut encoder) = table_part1::contract_shape(operation.id)
             .or_else(|| table_part2::contract_shape(operation.id))
             .or_else(|| table_part3::contract_shape(operation.id))
-            .unwrap_or(("operation_specific", json!([]), Value::Null));
+            .unwrap_or_else(|| synthesized::synthesize_contract_shape(operation));
+        if kind == "record" && fields.as_array().is_some_and(Vec::is_empty) {
+            let (synth_fields, synth_enc) = synthesized::synthesize_expansion_record_fields(operation);
+            fields = synth_fields;
+            if encoder.is_null() {
+                encoder = synth_enc;
+            }
+        }
+        let param_names: Vec<&str> = operation
+            .abi_descriptor
+            .params
+            .iter()
+            .map(|p| p.name)
+            .collect();
         let attribute_edit = matches!(operation.id,
             "hypermedia.manifold.boolean_3d" | "hypermedia.manifold.simplify" | "hypermedia.manifold.radial_euler"
             | "hypermedia.manifold.bevel" | "hypermedia.manifold.inset" | "hypermedia.manifold.solidify"
@@ -60,8 +74,16 @@ pub(in crate::mcp_full) fn catalogue() -> Value {
         let extensions = if attribute_edit {json!({"attribute_policy":{"type":"string","enum":["preserve","discard"],"default":"preserve",
             "semantics":"Preserve refuses geometry-only edits of attributed meshes unless a supported remap transports them. Discard explicitly creates a geometry revision requiring surface rebind/bake; source remains intact.",
             "unwrap_exception":"Untextured slim/atlas preserves the supported remapped mesh; atlas exposes source_vertices. Textured rebaking is required."}})} else {json!({})};
-        json!({"id": operation.id, "execution_host":"synth.production", "domain": operation.domain,
-            "codomain": operation.codomain, "arguments": operation.arguments,
+        json!({"id": operation.id, "category": operation.category, "morphism": operation.morphism,
+            "morphism_kind": operation.morphism_kind, "execution_host":"synth.production", "domain": operation.domain,
+            "codomain": operation.codomain, "arguments": operation.arguments, "parameters": param_names,
+            "schema_metadata": {
+                "canonical_iri": operation.abi_descriptor.canonical_iri.iri,
+                "schema_hash": format!("{:016x}", operation.abi_descriptor.contract.schema_hash),
+                "determinism": format!("{:?}", operation.abi_descriptor.determinism),
+                "reversibility": format!("{:?}", operation.abi_descriptor.reversibility),
+                "units_and_frames": operation.units_and_frames
+            },
             "input_extensions": extensions,
             "output":{"type":kind,"resource_fields":fields,"encoder":encoder},
             "handle_lifetime":"one source evaluation", "metadata_provider_call":"schema hash only; does not execute production"})

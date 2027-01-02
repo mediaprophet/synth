@@ -226,6 +226,9 @@ fn enrich_10d_file_roundtrips_and_rejects_overlapping_paths() {
     let bundle = qualia_core_db::bundle::BundleReader::parse(&hmc_bytes).expect("parse QBDL bundle");
     assert!(bundle.entry("outputs/eucalypt-leaf.enriched.10d").is_some());
     assert!(bundle.entry("outputs/eucalypt-leaf.mm64").is_some());
+    assert!(bundle.entry("manifest.q42.yaml").is_some());
+    assert!(bundle.entry("ontology/provenance.q42").is_some());
+    assert!(bundle.entries().iter().any(|e| e.key.ends_with(".m64")));
     let svt_entries = bundle.entries().iter().filter(|e| e.key.starts_with("textures/svt/") && e.key.ends_with(".ktx2")).count();
     assert_eq!(svt_entries, 3);
 

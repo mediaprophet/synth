@@ -2,14 +2,15 @@ use super::*;
 
 #[test]
 fn living_world_botanical_vertebrate_anatomy_fauna_rig_ontology_pin_continuum_and_frustum() {
-    assert_eq!(synth::production::assets::OPERATIONS.len(), 150);
-    assert_eq!(synth::production::assets::ontology::MORPHISMS.len(), 150);
+    assert_eq!(synth::production::assets::OPERATIONS.len(), 1300);
+    assert_eq!(synth::production::assets::ontology::MORPHISMS.len(), 1300);
+    assert_eq!(synth::production::assets::ontology::CATEGORIES.len(), 84);
     let catalogue = synth::production::assets::catalogue();
     let catalogue_ops = catalogue["operations"]
         .as_array()
         .expect("catalogue operations array");
-    assert_eq!(catalogue_ops.len(), 150);
-    assert_eq!(catalogue["count"], 150);
+    assert_eq!(catalogue_ops.len(), 1300);
+    assert_eq!(catalogue["count"], 1300);
     for packing in [
         "hypermedia.radiance.pack_sprite_sheet",
         "hypermedia.radiance.pack_nine_slice",
@@ -22,7 +23,7 @@ fn living_world_botanical_vertebrate_anatomy_fauna_rig_ontology_pin_continuum_an
     }
     assert_eq!(
         synth::production::assets::ontology::ONTOLOGY_NQUINS.len(),
-        450
+        3900
     );
     let catalog = synth::production::assets::OPERATIONS
         .iter()
@@ -156,6 +157,9 @@ fn categorical_domain_crates_end_to_end() {
             length: 2.0,
             caps: true
         });
+        let assembly10d = capability.invoke("hypermedia.manifold.compile_10d", {
+            mesh: assembly.mesh
+        });
         let bimIfc = capability.invoke("hypermedia.manifold.compile_bim_ifc4", {
             project_name: "Commons Civic Hall"
         });
@@ -238,7 +242,7 @@ fn categorical_domain_crates_end_to_end() {
             {key: "warped.svg", resource: pathWarp.svg_resource},
             {key: "station.wkb", resource: geoVec.wkb_resource},
             {key: "station.kml", resource: geoVec.kml_resource},
-            {key: "assembly.10d", resource: assembly.container_10d},
+            {key: "assembly.10d", resource: assembly10d},
             {key: "civic-hall.ifc", resource: bimIfc.ifc_resource},
             {key: "eroded-terrain.png", resource: terrainPng},
             {key: "material.mtlx", resource: pbr.materialx_resource},

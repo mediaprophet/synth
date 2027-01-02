@@ -3,7 +3,8 @@ use qualia_cooperative_core::{
     authoring::*,
     projects::{Project, ProjectMembership, ProjectRole},
 };
-use qualia_core_db::{crypto::network::ed25519, poet_host::native_authority::*};
+use qualia_core_db::crypto::network::ed25519;
+use qualia_poet_host::native_authority::*;
 use std::{
     path::PathBuf,
     sync::{atomic::AtomicBool, Arc},
@@ -12,8 +13,8 @@ use std::{
 use synth::{production::*, NativeOutputRoot, SynthHost};
 
 fn root() -> PathBuf {
-    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("target/host-tests")
+    let path = std::env::temp_dir()
+        .join("synth-host-tests")
         .join(format!(
             "{}-{}",
             std::process::id(),

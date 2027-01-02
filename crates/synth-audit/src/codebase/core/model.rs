@@ -51,6 +51,47 @@ impl fmt::Display for FileStatus {
     }
 }
 
+/// Canonical source language indexed by `synth-audit` codebase inventory, scan, docs, and exposure.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum Language {
+    Rust,
+    Python,
+    Wgsl,
+    Vibe,
+}
+
+impl Language {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Language::Rust => "rust",
+            Language::Python => "python",
+            Language::Wgsl => "wgsl",
+            Language::Vibe => "vibe",
+        }
+    }
+
+    pub fn from_extension(ext: &str) -> Option<Self> {
+        match ext {
+            "rs" => Some(Language::Rust),
+            "py" | "pyi" => Some(Language::Python),
+            "wgsl" => Some(Language::Wgsl),
+            "vibe" => Some(Language::Vibe),
+            _ => None,
+        }
+    }
+
+    pub fn from_path(path: &str) -> Option<Self> {
+        let ext = path.rsplit('.').next()?;
+        Self::from_extension(ext)
+    }
+}
+
+impl fmt::Display for Language {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
 /// A directory discovered during inventory.
 #[derive(Debug, Clone)]
 pub struct DirEntry {
@@ -67,7 +108,7 @@ pub struct FileEntry {
     pub iri: String,
     /// Path relative to scan root, `/`-separated.
     pub rel_path: String,
-    /// Detected language id (`rust`, `python`, `wgsl`) or `None`.
+    /// Detected language id (`rust`, `python`, `wgsl`, `vibe`) or `None`.
     pub language: Option<String>,
     /// `sha256:<hex>` of file contents at last inventory.
     pub content_hash: String,
@@ -96,13 +137,7 @@ pub struct Manifest {
 impl Manifest {
     /// Detect source language from a file extension.
     pub fn language_for(path: &str) -> Option<String> {
-        let ext = path.rsplit('.').next()?;
-        match ext {
-            "rs" => Some("rust".to_string()),
-            "py" | "pyi" => Some("python".to_string()),
-            "wgsl" => Some("wgsl".to_string()),
-            _ => None,
-        }
+        Language::from_path(path).map(|l| l.as_str().to_string())
     }
 }
 

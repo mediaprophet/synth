@@ -42,7 +42,7 @@ pub use exposure::{
 };
 pub use inventory::build_inventory;
 pub use manifest::{load_manifest, manifest_to_turtle, write_manifest};
-pub use model::{DirEntry, FileEntry, FileStatus, Manifest};
+pub use model::{DirEntry, FileEntry, FileStatus, Language, Manifest};
 pub use read_source::read_source;
 pub use scan::{canonical_iri, graph_path_for, lib_iri, scan_files, ScanFilter, ScanReport};
 pub use spec_graph::{

@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
 //! Per-language source analysis: extract comments and functions with
-//! tree-sitter, returning a language-agnostic `FileAnalysis`.
+//! tree-sitter (or `vibe::parse_program` for `.vibe`), returning a language-agnostic `FileAnalysis`.
 
 mod common;
 mod python;
@@ -97,7 +97,7 @@ pub struct ExtractedFunction {
     /// Parameter count (includes `self` for methods).
     pub arity: u32,
     /// Publicly visible per the language's rules (`pub` in Rust, no `_`-prefix
-    /// in Python — dunders stay public — always true in WGSL).
+    /// in Python — dunders stay public — always true in WGSL and VibeScript).
     pub public: bool,
     /// Call sites + signature/body data-flow facts (name-resolved).
     pub body: BodyFacts,
@@ -115,12 +115,13 @@ pub trait Analyzer {
     fn analyze(&self, source: &str) -> Result<FileAnalysis>;
 }
 
-/// Get the analyzer for a language id (`rust`, `python`, `wgsl`).
+/// Get the analyzer for a language id (`rust`, `python`, `wgsl`, `vibe`).
 pub fn analyzer_for(language: &str) -> Option<Box<dyn Analyzer>> {
     match language {
         "rust" => Some(Box::new(rust::RustAnalyzer)),
         "python" => Some(Box::new(python::PythonAnalyzer)),
         "wgsl" => Some(Box::new(wgsl::WgslAnalyzer)),
+        "vibe" => Some(Box::new(vibe_lang::VibeAnalyzer)),
         _ => None,
     }
 }

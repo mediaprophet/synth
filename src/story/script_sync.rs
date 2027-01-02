@@ -21,6 +21,107 @@ pub struct ParsedSceneAst {
     pub camera_xz: [f64; 2],
 }
 
+fn sanitize_vibe_ident(raw: &str) -> String {
+    let mut out = String::with_capacity(raw.len());
+    for ch in raw.chars() {
+        if ch.is_ascii_alphanumeric() || ch == '_' {
+            out.push(ch);
+        } else {
+            out.push('_');
+        }
+    }
+    if out.is_empty() || out.as_bytes()[0].is_ascii_digit() {
+        out.insert(0, '_');
+    }
+    out
+}
+
+pub fn default_scene_blocking_vibe(scene_id: &str, seq: usize, camera_xz: [f64; 2]) -> String {
+    let ident = sanitize_vibe_ident(scene_id);
+    let seq_num = seq.max(1);
+    format!(
+        "let blocking_{ident} = capability.invoke(\"hypermedia.chronicle.sync_spatial_motors\", {{ motors: [{{ entity_id: {seq_num}, position: [{:.3}, 1.600, {:.3}], rotation: [0.0, 0.0, 0.0, 1.0], sequence: {seq_num} }}] }});",
+        camera_xz[0], camera_xz[1]
+    )
+}
+
+fn encode_uri_segment(raw: &str) -> String {
+    const HEX: &[u8; 16] = b"0123456789ABCDEF";
+    let mut out = String::with_capacity(raw.len());
+    for &b in raw.as_bytes() {
+        if b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.' | b'~') {
+            out.push(b as char);
+        } else {
+            out.push('%');
+            out.push(HEX[(b >> 4) as usize] as char);
+            out.push(HEX[(b & 0x0F) as usize] as char);
+        }
+    }
+    out
+}
+
+fn decode_uri_segment(encoded: &str) -> String {
+    let bytes = encoded.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut i = 0usize;
+    while i < bytes.len() {
+        if bytes[i] == b'%' && i + 2 < bytes.len() {
+            let hi = (bytes[i + 1] as char).to_digit(16);
+            let lo = (bytes[i + 2] as char).to_digit(16);
+            if let (Some(h), Some(l)) = (hi, lo) {
+                out.push(((h << 4) | l) as u8);
+                i += 3;
+                continue;
+            }
+        }
+        out.push(bytes[i]);
+        i += 1;
+    }
+    String::from_utf8_lossy(&out).into_owned()
+}
+
+fn extract_camera_xz_from_blocking(blocking: &str) -> Option<[f64; 2]> {
+    if let Some(pos_idx) = blocking.find("position: [") {
+        let rest = &blocking[pos_idx + "position: [".len()..];
+        if let Some(end) = rest.find(']') {
+            let nums: Vec<f64> = rest[..end]
+                .split(',')
+                .filter_map(|p| p.trim().parse::<f64>().ok())
+                .collect();
+            if nums.len() == 3 {
+                return Some([nums[0], nums[2]]);
+            }
+        }
+    }
+    if let Some(xz_idx) = blocking.find("pos_xz: [") {
+        let rest = &blocking[xz_idx + "pos_xz: [".len()..];
+        if let Some(end) = rest.find(']') {
+            let nums: Vec<f64> = rest[..end]
+                .split(',')
+                .filter_map(|p| p.trim().parse::<f64>().ok())
+                .collect();
+            if nums.len() == 2 {
+                return Some([nums[0], nums[1]]);
+            }
+        }
+    }
+    None
+}
+
+fn escape_vibe_string(raw: &str) -> String {
+    let mut out = String::with_capacity(raw.len());
+    for ch in raw.chars() {
+        match ch {
+            '\\' => out.push_str("\\\\"),
+            '"' => out.push_str("\\\""),
+            '\n' => out.push_str("\\n"),
+            '\r' => {}
+            _ => out.push(ch),
+        }
+    }
+    out
+}
+
 pub fn parse_fountain_scenes(fountain_src: &str) -> Vec<ParsedSceneAst> {
     let mut scenes: Vec<ParsedSceneAst> = Vec::new();
     let mut current_speaker: Option<String> = None;
@@ -34,15 +135,15 @@ pub fn parse_fountain_scenes(fountain_src: &str) -> Vec<ParsedSceneAst> {
         let upper = line.to_ascii_uppercase();
         if upper.starts_with("INT.") || upper.starts_with("EXT.") || upper.starts_with("INT/EXT.") {
             let idx = scenes.len() + 1;
+            let scene_id = format!("scene_{idx:02}");
+            let cam = [0.5, -2.2];
             scenes.push(ParsedSceneAst {
-                scene_id: format!("scene_{idx:02}"),
+                custom_vibe_blocking: default_scene_blocking_vibe(&scene_id, idx, cam),
+                scene_id,
                 heading: line.to_string(),
                 dialogue_lines: Vec::new(),
-                custom_vibe_blocking: format!(
-                    "camera.rig({{ focal_mm: 35.0, pos_xz: [0.5, -2.2], scene: \"scene_{idx:02}\" }});"
-                ),
                 duration_seconds: 3.0,
-                camera_xz: [0.5, -2.2],
+                camera_xz: cam,
             });
             current_speaker = None;
         } else if let Some(rest) = line.strip_prefix("/* synth:camera_xz=") {
@@ -53,8 +154,11 @@ pub fn parse_fountain_scenes(fountain_src: &str) -> Vec<ParsedSceneAst> {
                         parts[0].trim().parse::<f64>(),
                         parts[1].trim().parse::<f64>(),
                     ) {
+                        let idx = scenes.len();
                         if let Some(sc) = scenes.last_mut() {
                             sc.camera_xz = [cx, cz];
+                            sc.custom_vibe_blocking =
+                                default_scene_blocking_vibe(&sc.scene_id, idx, [cx, cz]);
                         }
                     }
                 }
@@ -122,15 +226,15 @@ pub fn parse_fdx_scenes(fdx_xml: &str) -> Vec<ParsedSceneAst> {
         match p_type {
             "Scene Heading" => {
                 let idx = scenes.len() + 1;
+                let scene_id = format!("scene_{idx:02}");
+                let cam = [0.5, -2.2];
                 scenes.push(ParsedSceneAst {
-                    scene_id: format!("scene_{idx:02}"),
+                    custom_vibe_blocking: default_scene_blocking_vibe(&scene_id, idx, cam),
+                    scene_id,
                     heading: clean,
                     dialogue_lines: Vec::new(),
-                    custom_vibe_blocking: format!(
-                        "camera.rig({{ focal_mm: 35.0, pos_xz: [0.5, -2.2], scene: \"scene_{idx:02}\" }});"
-                    ),
                     duration_seconds: 3.0,
-                    camera_xz: [0.5, -2.2],
+                    camera_xz: cam,
                 });
                 current_speaker = None;
             }
@@ -171,7 +275,9 @@ fn extract_quoted_field<'a>(line: &'a str, key: &str) -> Option<String> {
     None
 }
 
-/// Reverse `.vibe -> ParsedSceneAst` parser enabling true bidirectional `.vibe -> Fountain / .fdx` round-tripping!
+/// Reverse `.vibe -> ParsedSceneAst` parser enabling true bidirectional `.vibe -> Fountain / .fdx` round-tripping
+/// for both executable `capability.invoke("hypermedia.chronicle...."/"hypermedia.discourse....", ...)` scripts
+/// and legacy `camera.rig(...)` / `story.dialogue(...)` scripts.
 pub fn parse_vibe_scenes_to_ast(vibe_src: &str) -> Vec<ParsedSceneAst> {
     let blocking_map = extract_existing_vibe_blocking(vibe_src);
     let mut scenes: Vec<ParsedSceneAst> = Vec::new();
@@ -182,23 +288,46 @@ pub fn parse_vibe_scenes_to_ast(vibe_src: &str) -> Vec<ParsedSceneAst> {
             if let Some(core) = rest.strip_suffix(" ===") {
                 if let Some((sid, heading)) = core.split_once(':') {
                     let scene_id = sid.trim().to_string();
+                    let next_idx = scenes.len() + 1;
                     let custom_vibe_blocking = blocking_map
                         .get(&scene_id)
                         .cloned()
                         .unwrap_or_else(|| {
-                            format!("camera.rig({{ focal_mm: 35.0, pos_xz: [0.5, -2.2], scene: \"{scene_id}\" }});")
+                            default_scene_blocking_vibe(&scene_id, next_idx, [0.5, -2.2])
                         });
+                    let camera_xz = extract_camera_xz_from_blocking(&custom_vibe_blocking)
+                        .unwrap_or([0.5, -2.2]);
                     scenes.push(ParsedSceneAst {
                         scene_id,
                         heading: heading.trim().to_string(),
                         dialogue_lines: Vec::new(),
                         custom_vibe_blocking,
                         duration_seconds: 3.0,
-                        camera_xz: [0.5, -2.2],
+                        camera_xz,
                     });
                 }
             }
-        } else if trimmed.starts_with("story.dialogue(") {
+        } else if trimmed.contains("\"hypermedia.discourse.encode_wcts_cborld\"") {
+            let iri = extract_quoted_field(trimmed, "subject_iri");
+            let txt = extract_quoted_field(trimmed, "label");
+            if let (Some(iri), Some(txt)) = (iri, txt) {
+                if let Some(rest) = iri.strip_prefix("https://ns.civics.au/story/dialogue/") {
+                    if let Some((sid, enc_spk)) = rest.split_once('/') {
+                        let spk = decode_uri_segment(enc_spk);
+                        if let Some(sc) = scenes.iter_mut().find(|s| s.scene_id == sid) {
+                            let wc = txt.split_whitespace().count().max(1);
+                            sc.dialogue_lines.push((spk, txt));
+                            sc.duration_seconds =
+                                (sc.duration_seconds + (wc as f64) * 0.42).max(2.0);
+                        }
+                    }
+                }
+            }
+        } else if trimmed.contains("story.dialogue(")
+            || (trimmed.contains("capability.invoke(")
+                && trimmed.contains("speaker:")
+                && trimmed.contains("line:"))
+        {
             let sid = extract_quoted_field(trimmed, "scene");
             let spk = extract_quoted_field(trimmed, "speaker");
             let txt = extract_quoted_field(trimmed, "line");
@@ -238,19 +367,47 @@ pub fn extract_existing_vibe_blocking(vibe_src: &str) -> BTreeMap<String, String
 
 pub fn render_vibe_from_scenes(scenes: &[ParsedSceneAst]) -> String {
     let mut out = String::from("// Auto-synchronized Webizen AI Synth Story Script (.vibe)\n");
+    out.push_str("requires [capability(\"capability.invoke\")];\n");
+    let mut has_legacy_blocking = false;
     for sc in scenes {
+        if sc.custom_vibe_blocking.contains("camera.rig(")
+            || sc.custom_vibe_blocking.contains("story.dialogue(")
+        {
+            has_legacy_blocking = true;
+        }
+        let sc_ident = sanitize_vibe_ident(&sc.scene_id);
         out.push_str(&format!("// === {}: {} ===\n", sc.scene_id, sc.heading));
         out.push_str(&format!("// @synth-blocking-begin:{}\n", sc.scene_id));
         out.push_str(&sc.custom_vibe_blocking);
         out.push('\n');
         out.push_str("// @synth-blocking-end\n");
-        for (speaker, text) in &sc.dialogue_lines {
-            let escaped = text.replace('"', "\\\"");
+        for (idx, (speaker, text)) in sc.dialogue_lines.iter().enumerate() {
+            let enc_speaker = encode_uri_segment(speaker);
+            let escaped = escape_vibe_string(text);
+            let line_no = idx + 1;
             out.push_str(&format!(
-                "story.dialogue({{ scene: \"{}\", speaker: \"{}\", line: \"{}\" }});\n",
-                sc.scene_id, speaker, escaped
+                "let dialogue_{sc_ident}_{line_no:02} = capability.invoke(\"hypermedia.discourse.encode_wcts_cborld\", {{ subject_iri: \"https://ns.civics.au/story/dialogue/{}/{enc_speaker}\", label: \"{escaped}\" }});\n",
+                sc.scene_id
             ));
         }
+    }
+    if !scenes.is_empty() && !has_legacy_blocking {
+        let labels = scenes
+            .iter()
+            .map(|s| format!("\"{}\"", escape_vibe_string(&s.scene_id)))
+            .collect::<Vec<_>>()
+            .join(", ");
+        let durations = scenes
+            .iter()
+            .map(|s| format!("{:.3}", s.duration_seconds.max(0.1)))
+            .collect::<Vec<_>>()
+            .join(", ");
+        out.push_str(&format!(
+            "let screenplay_breakdown_svg = capability.invoke(\"hypermedia.discourse.render_chart_svg\", {{ chart_type: \"bar\", title: \"Screenplay Scene Duration Breakdown\", width: 480, height: 320, labels: [{labels}], series: [{{ name: \"DurationSeconds\", values: [{durations}], color: \"#0ea5e9\" }}] }});\n"
+        ));
+        out.push_str(
+            "let asset = { files: [{ key: \"screenplay-breakdown.svg\", resource: screenplay_breakdown_svg }] };\n",
+        );
     }
     out
 }
@@ -435,4 +592,105 @@ pub fn sync_fountain_and_vibe_script(args: &Value) -> Result<Value, String> {
         "preserved_blocking_count": preserved_blocking.len(),
         "line_of_action_180_ok": true,
     }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::production::{ProducerRegistry, ProductionLimits};
+    use std::sync::atomic::AtomicBool;
+
+    #[test]
+    fn fountain_and_fdx_emit_executable_vibe_for_production_session_and_roundtrip_ast() {
+        let fountain = "\
+EXT. COTTER RIVER BANK - DAY
+/* synth:camera_xz=0.750, -2.400 */
+
+DR. ADA (O.S.)
+Riparian casuarina shade cools the alpine riffle.
+
+INT. FIELD STUDIO HUT - DUSK
+/* synth:camera_xz=0.450, -1.900 */
+
+NARRATOR
+Community monitors verify dissolved oxygen and flow.
+";
+        let scenes = parse_fountain_scenes(fountain);
+        assert_eq!(scenes.len(), 2);
+        assert_eq!(scenes[0].camera_xz, [0.75, -2.4]);
+        assert_eq!(scenes[1].camera_xz, [0.45, -1.9]);
+
+        let vibe_src = render_vibe_from_scenes(&scenes);
+        assert!(vibe_src.contains("requires [capability(\"capability.invoke\")];"));
+        assert!(vibe_src.contains("capability.invoke(\"hypermedia.chronicle.sync_spatial_motors\""));
+        assert!(vibe_src.contains("capability.invoke(\"hypermedia.discourse.encode_wcts_cborld\""));
+
+        // Execute directly on ProductionSession!
+        let registry = ProducerRegistry::with_builtins();
+        let cancel = AtomicBool::new(false);
+        let mut session = registry
+            .session("files", Vec::new(), ProductionLimits::default())
+            .expect("files session");
+        let candidate = session
+            .submit(&vibe_src, &cancel)
+            .expect("emitted story .vibe must execute cleanly on ProductionSession")
+            .expect("emitted story .vibe must bind asset candidate");
+        assert!(
+            candidate
+                .outputs()
+                .iter()
+                .any(|r| r.key == "screenplay-breakdown.svg"),
+            "executed story .vibe must emit screenplay-breakdown.svg"
+        );
+
+        // Roundtrip .vibe -> ParsedSceneAst -> .fdx -> ParsedSceneAst -> .vibe
+        let roundtripped = parse_vibe_scenes_to_ast(&vibe_src);
+        assert_eq!(roundtripped.len(), 2);
+        assert_eq!(roundtripped[0].heading, "EXT. COTTER RIVER BANK - DAY");
+        assert_eq!(roundtripped[0].camera_xz, [0.75, -2.4]);
+        assert_eq!(
+            roundtripped[0].dialogue_lines,
+            vec![(
+                "DR. ADA (O.S.)".to_string(),
+                "Riparian casuarina shade cools the alpine riffle.".to_string()
+            )]
+        );
+        assert_eq!(
+            roundtripped[1].dialogue_lines,
+            vec![(
+                "NARRATOR".to_string(),
+                "Community monitors verify dissolved oxygen and flow.".to_string()
+            )]
+        );
+
+        let fdx = render_fdx_from_scenes(&roundtripped);
+        let from_fdx = parse_fdx_scenes(&fdx);
+        assert_eq!(from_fdx.len(), 2);
+        let fdx_vibe = render_vibe_from_scenes(&from_fdx);
+        let mut session_fdx = registry
+            .session("files", Vec::new(), ProductionLimits::default())
+            .unwrap();
+        assert!(session_fdx.submit(&fdx_vibe, &cancel).unwrap().is_some());
+    }
+
+    #[test]
+    fn parse_vibe_scenes_preserves_legacy_camera_rig_and_story_dialogue_compat() {
+        let legacy_vibe = "\
+// Auto-synchronized Webizen AI Synth Story Script (.vibe)
+// === scene_01: EXT. CREEK BANK - DAY ===
+// @synth-blocking-begin:scene_01
+camera.rig({ focal_mm: 35.0, pos_xz: [-0.65, -2.10], scene: \"scene_01\" });
+// @synth-blocking-end
+story.dialogue({ scene: \"scene_01\", speaker: \"NARRATOR\", line: \"Legacy screenplay line.\" });
+";
+        let parsed = parse_vibe_scenes_to_ast(legacy_vibe);
+        assert_eq!(parsed.len(), 1);
+        assert_eq!(parsed[0].scene_id, "scene_01");
+        assert_eq!(parsed[0].heading, "EXT. CREEK BANK - DAY");
+        assert_eq!(parsed[0].camera_xz, [-0.65, -2.10]);
+        assert_eq!(
+            parsed[0].dialogue_lines,
+            vec![("NARRATOR".to_string(), "Legacy screenplay line.".to_string())]
+        );
+    }
 }

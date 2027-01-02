@@ -406,6 +406,7 @@ fn sanitize_did_segment(raw: &str) -> String {
 fn build_enriched_hmc(
     stem: &str,
     canonical_uri: &str,
+    primary_archetype: RealismArchetype,
     final_10d: &[u8],
     mm64_bytes: &[u8],
     svt_ktx2_blobs: &BTreeMap<String, Vec<u8>>,
@@ -424,6 +425,77 @@ fn build_enriched_hmc(
             .add_file(format!("textures/svt/{ktx_hex}.ktx2"), "image/ktx2", ktx_bytes.clone(), None)
             .map_err(|e| format!("HMC add ktx2 {ktx_hex}: {e}"))?;
     }
+
+    // Embed compact ShEx/SHACL conformance entries: manifest.q42.yaml, ontology/provenance.q42,
+    // and a domain-authentic matter/{stem}.m64 (never invoking DEM-requiring terrain emitters).
+    let manifest_yaml = format!(
+        "schema: yaml-ld-q42/v2\n\"@id\": {canonical_uri}\nslug: {stem}\nentity_uri: {canonical_uri}\nlicense_policy: PC-PAYDOWN-1.0\nmaturity_tier: M1\ndct:license: CC-BY-NC-ND-4.0\nmulti_scale_layers:\n  - L0Continuum\n  - L1RigidArticulatedPgaXpbd\n  - L2SoftBodyFluid\n  - L3MolecularChemical\n  - L4CellularBiological\n  - L5EcologicalGeomorphic\n  - L6QuantumPhysics\n"
+    );
+    writer
+        .add_file("manifest.q42.yaml", "manifest", manifest_yaml.into_bytes(), None)
+        .map_err(|e| format!("HMC add manifest.q42.yaml: {e}"))?;
+
+    let q42_bytes = {
+        use qualia_core_db::q42::q42_volume::write_sorted_quins_volume;
+        use qualia_core_db::NQuin;
+        let h64 = |tag: &str| -> u64 {
+            let d = Sha256::digest(tag.as_bytes());
+            u64::from_le_bytes([d[0], d[1], d[2], d[3], d[4], d[5], d[6], d[7]])
+        };
+        let (s, p, o, c, m) = (
+            h64(canonical_uri),
+            h64("http://www.w3.org/ns/prov#wasGeneratedBy"),
+            h64("urn:synth:auto-realism:v1"),
+            h64(&format!("{canonical_uri}#provenance")),
+            1u64,
+        );
+        let q = NQuin {
+            subject: s,
+            predicate: p,
+            object: o,
+            context: c,
+            metadata: m,
+            parity: NQuin::calculate_parity(s, p, o, c, m),
+        };
+        let tmp_q42 = std::env::temp_dir().join(format!(
+            "synth_ar_prov_{}_{}.q42",
+            std::process::id(),
+            sanitize_did_segment(stem)
+        ));
+        let res = write_sorted_quins_volume(&tmp_q42, &[q])
+            .and_then(|_| std::fs::read(&tmp_q42));
+        let _ = std::fs::remove_file(&tmp_q42);
+        res.map_err(|e| format!("HMC build ontology/provenance.q42: {e}"))?
+    };
+    writer
+        .add_file("ontology/provenance.q42", "q42", q42_bytes, None)
+        .map_err(|e| format!("HMC add ontology/provenance.q42: {e}"))?;
+
+    let m64_domain = {
+        use asset_production_vibe::m64_domain_emitters::M64EntityDomain;
+        match primary_archetype {
+            RealismArchetype::FoliageBotanical | RealismArchetype::BarkTimber => M64EntityDomain::Flora,
+            _ => M64EntityDomain::MadeWorldShell,
+        }
+    };
+    let m64_org = match m64_domain {
+        asset_production_vibe::m64_domain_emitters::M64EntityDomain::Flora => "intenteco",
+        _ => "qualia-poiesis",
+    };
+    let (aabb_min, aabb_max) = qualia_core_db::render::compile_10d::decode_10d_mesh(final_10d)
+        .map(|m| (m.min, m.max))
+        .unwrap_or(([-0.5, 0.0, -0.5], [0.5, 1.0, 0.5]));
+    let m64_bytes = asset_production_vibe::m64_domain_emitters::regenerate_domain_m64_bytes(
+        m64_domain,
+        stem,
+        Some(m64_org),
+        aabb_min,
+        aabb_max,
+    )
+    .map_err(|e| format!("HMC build matter/{stem}.m64: {e}"))?;
+    writer
+        .add_file(format!("matter/{stem}.m64"), "m64", m64_bytes, None)
+        .map_err(|e| format!("HMC add matter/{stem}.m64: {e}"))?;
     let planned = writer.planned_entries().map_err(|e| format!("HMC planned entries: {e}"))?;
     let mut index = OntologicalIndex::new(
         format!("did:q42:synth:auto-realism:{}", sanitize_did_segment(stem)),
@@ -694,7 +766,14 @@ pub fn enrich_10d_file(opts: &AutoRealismOptions) -> Result<AutoRealismReport, S
     write_create_only(&mm64_path, &mm64_bytes)?;
 
     let out_hmc_path = if let Some(ref hmc_path) = opts.out_hmc {
-        let hmc_bytes = build_enriched_hmc(stem, &canonical_uri, &final_10d, &mm64_bytes, &svt_ktx2_blobs)?;
+        let hmc_bytes = build_enriched_hmc(
+            stem,
+            &canonical_uri,
+            primary_archetype,
+            &final_10d,
+            &mm64_bytes,
+            &svt_ktx2_blobs,
+        )?;
         write_create_only(hmc_path, &hmc_bytes)?;
         Some(hmc_path.clone())
     } else {

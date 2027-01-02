@@ -21,7 +21,7 @@ checksum = "366ffbaa4442f4684d91e2cd7c5ea7c4ed8add41959a31447066e279e432b618"
 [[package]]
 name = "acoustics-daw-session"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
  "serde_json",
@@ -81,7 +81,7 @@ dependencies = [
 [[package]]
 name = "aether"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "aether-config-macro",
  "aether-config-macros",
@@ -99,7 +99,7 @@ dependencies = [
 [[package]]
 name = "aether-asset-resolver"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "aether-cli-config",
  "http",
@@ -117,27 +117,27 @@ dependencies = [
 [[package]]
 name = "aether-cli-config"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 
 [[package]]
 name = "aether-config-macro"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 
 [[package]]
 name = "aether-config-macros"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 
 [[package]]
 name = "aether-const-vec"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 
 [[package]]
 name = "aether-core"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "aether-const-vec",
  "aether-core-macro",
@@ -162,7 +162,7 @@ dependencies = [
 [[package]]
 name = "aether-core-macro"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "aether-rsx",
  "convert_case 0.8.0",
@@ -174,7 +174,7 @@ dependencies = [
 [[package]]
 name = "aether-core-template"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "aether-const-vec",
  "serde",
@@ -184,12 +184,12 @@ dependencies = [
 [[package]]
 name = "aether-core-types"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 
 [[package]]
 name = "aether-desktop"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "aether-asset-resolver",
  "aether-cli-config",
@@ -247,7 +247,7 @@ dependencies = [
 [[package]]
 name = "aether-devtools"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "aether-cli-config",
  "aether-core",
@@ -264,7 +264,7 @@ dependencies = [
 [[package]]
 name = "aether-devtools-types"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "aether-core",
  "serde",
@@ -274,7 +274,7 @@ dependencies = [
 [[package]]
 name = "aether-document"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "aether-core",
  "aether-core-macro",
@@ -292,7 +292,7 @@ dependencies = [
 [[package]]
 name = "aether-history"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "aether-core",
  "tracing",
@@ -301,7 +301,7 @@ dependencies = [
 [[package]]
 name = "aether-hooks"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "aether-core",
  "aether-signals",
@@ -316,7 +316,7 @@ dependencies = [
 [[package]]
 name = "aether-html"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "aether-core",
  "aether-core-macro",
@@ -342,7 +342,7 @@ dependencies = [
 [[package]]
 name = "aether-html-internal-macro"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "convert_case 0.8.0",
  "proc-macro2",
@@ -353,7 +353,7 @@ dependencies = [
 [[package]]
 name = "aether-interpreter-js"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "aether-core",
  "aether-core-types",
@@ -368,7 +368,7 @@ dependencies = [
 [[package]]
 name = "aether-native"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "aether-asset-resolver",
  "aether-cli-config",
@@ -405,7 +405,7 @@ dependencies = [
 [[package]]
 name = "aether-native-dom"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "aether-core",
  "aether-html",
@@ -426,7 +426,7 @@ dependencies = [
 [[package]]
 name = "aether-rsx"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "aether-core-template",
  "proc-macro2",
@@ -439,7 +439,7 @@ dependencies = [
 [[package]]
 name = "aether-signals"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "aether-core",
  "futures-channel",
@@ -454,7 +454,7 @@ dependencies = [
 [[package]]
 name = "aether-stores"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "aether-core",
  "aether-signals",
@@ -465,7 +465,7 @@ dependencies = [
 [[package]]
 name = "aether-stores-macro"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "convert_case 0.8.0",
  "proc-macro2",
@@ -976,7 +976,7 @@ dependencies = [
 [[package]]
 name = "asset-production-vibe"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "acoustics-daw-session",
  "anyrender",
@@ -1046,7 +1046,7 @@ dependencies = [
  "terrain-erosion-solvers",
  "timeline-editing",
  "ttf-parser",
- "vector-cpu-render-adapter 0.18.0 (git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c)",
+ "vector-cpu-render-adapter 0.18.0 (git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce)",
  "vector-glyph-shaping",
  "vector-locus-geometry",
  "vector-locus-pathops",
@@ -1240,7 +1240,7 @@ checksum = "21e4227379beff4205943696e6c3e0cd809bacdf3f0edd6e3dd153e2269571a4"
 [[package]]
 name = "audio-aac-codec"
 version = "0.5.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "bitstream-codec",
  "thiserror 2.0.21",
@@ -1249,12 +1249,12 @@ dependencies = [
 [[package]]
 name = "audio-opus-codec"
 version = "0.5.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 
 [[package]]
 name = "audio-timebase"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
  "thiserror 2.0.21",
@@ -1418,7 +1418,7 @@ dependencies = [
 [[package]]
 name = "biosphere-authoring-forge"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
  "serde_json",
@@ -1488,7 +1488,7 @@ dependencies = [
 [[package]]
 name = "bitstream-codec"
 version = "0.5.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 
 [[package]]
 name = "bitstream-io"
@@ -1524,7 +1524,7 @@ dependencies = [
 [[package]]
 name = "blitz-traits"
 version = "0.3.0-beta.4"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "atomic_refcell",
  "bitflags 2.13.2",
@@ -1635,7 +1635,7 @@ dependencies = [
 [[package]]
 name = "browser-abi"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "bitflags 2.13.2",
  "serde",
@@ -1866,7 +1866,7 @@ dependencies = [
 [[package]]
 name = "chronicle-broadcast-containers"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
 ]
@@ -1874,7 +1874,7 @@ dependencies = [
 [[package]]
 name = "chronicle-fiduciary-ledger"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
  "serde_json",
@@ -1883,7 +1883,7 @@ dependencies = [
 [[package]]
 name = "chronicle-office-codecs"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "chronicle-tabular-engine",
  "layout-paged-typesetter",
@@ -1894,7 +1894,7 @@ dependencies = [
 [[package]]
 name = "chronicle-tabular-engine"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
 ]
@@ -1902,7 +1902,7 @@ dependencies = [
 [[package]]
 name = "chronicle-timeline-interchange"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
  "serde_json",
@@ -2049,7 +2049,7 @@ dependencies = [
 [[package]]
 name = "color-transforms"
 version = "0.5.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
 ]
@@ -2110,7 +2110,7 @@ checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
 [[package]]
 name = "const-serialize"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "aether-const-vec",
  "const-serialize-macro",
@@ -2120,7 +2120,7 @@ dependencies = [
 [[package]]
 name = "const-serialize-macro"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2345,7 +2345,7 @@ dependencies = [
 [[package]]
 name = "css-cascade"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "browser-abi",
  "css-selectors",
@@ -2355,7 +2355,7 @@ dependencies = [
 [[package]]
 name = "css-layout-bridge"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "browser-abi",
  "css-cascade",
@@ -2368,7 +2368,7 @@ dependencies = [
 [[package]]
 name = "css-selectors"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "browser-abi",
  "css-syntax",
@@ -2377,7 +2377,7 @@ dependencies = [
 [[package]]
 name = "css-syntax"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 
 [[package]]
 name = "cssparser"
@@ -2697,7 +2697,7 @@ dependencies = [
 [[package]]
 name = "discourse-academic-tex"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
  "serde_json",
@@ -2706,7 +2706,7 @@ dependencies = [
 [[package]]
 name = "discourse-pdf-compliance"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
 ]
@@ -2714,7 +2714,7 @@ dependencies = [
 [[package]]
 name = "discourse-scientific-matlang"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
 ]
@@ -2792,7 +2792,7 @@ dependencies = [
 [[package]]
 name = "dom-core"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "browser-abi",
  "css-cascade",
@@ -2831,7 +2831,7 @@ checksum = "d8b14ccef22fc6f5a8f4d7d768562a182c04ce9a3b3157b91390b52ddfdf1a76"
 [[package]]
 name = "drafting-geometry"
 version = "0.4.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
 ]
@@ -2957,7 +2957,7 @@ checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
 [[package]]
 name = "electromagnetics-rf-sensing"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
 ]
@@ -4289,7 +4289,7 @@ dependencies = [
 [[package]]
 name = "generational-box"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "parking_lot",
  "tracing",
@@ -4309,7 +4309,7 @@ dependencies = [
 [[package]]
 name = "geodesy-spatial-analysis"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
 ]
@@ -4792,7 +4792,7 @@ dependencies = [
 [[package]]
 name = "hmc-kit"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "blake3",
  "ml-dsa",
@@ -5543,7 +5543,7 @@ checksum = "e2db585e1d738fc771bf08a151420d3ed193d9d895a36df7f6f8a9456b911ddc"
 [[package]]
 name = "kinetics-block-simulation"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
  "serde_json",
@@ -5552,7 +5552,7 @@ dependencies = [
 [[package]]
 name = "kinetics-continuum-multiphysics"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
  "serde_json",
@@ -5561,7 +5561,7 @@ dependencies = [
 [[package]]
 name = "kinetics-garment-draping"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
 ]
@@ -5569,7 +5569,7 @@ dependencies = [
 [[package]]
 name = "kinetics-motion-compositor"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
  "serde_json",
@@ -5578,7 +5578,7 @@ dependencies = [
 [[package]]
 name = "kinetics-schedule-cpm"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
  "serde_json",
@@ -5646,7 +5646,7 @@ dependencies = [
 [[package]]
 name = "layout-box-autolayout"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
 ]
@@ -5654,7 +5654,7 @@ dependencies = [
 [[package]]
 name = "layout-fc"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "browser-abi",
  "parley 0.13.0",
@@ -5664,7 +5664,7 @@ dependencies = [
 [[package]]
 name = "layout-nodegraph-compiler"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
 ]
@@ -5672,7 +5672,7 @@ dependencies = [
 [[package]]
 name = "layout-paged-typesetter"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
 ]
@@ -5680,7 +5680,7 @@ dependencies = [
 [[package]]
 name = "layout-presentation-deck"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
 ]
@@ -5698,7 +5698,7 @@ dependencies = [
 [[package]]
 name = "lazy-js-bundle"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 
 [[package]]
 name = "lazy_static"
@@ -5923,7 +5923,7 @@ dependencies = [
 [[package]]
 name = "locus-geospatial-codecs"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "brotli-decompressor",
  "crc32fast",
@@ -5936,7 +5936,7 @@ dependencies = [
 [[package]]
 name = "locus-parametric-solver"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "drafting-geometry",
  "serde",
@@ -6040,7 +6040,7 @@ checksum = "fc04a4c58212d57930a24bf47d3fa87485264a3a054e9c10e042eb373573ad3c"
 [[package]]
 name = "manganis"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "const-serialize",
  "jni 0.21.1",
@@ -6054,7 +6054,7 @@ dependencies = [
 [[package]]
 name = "manganis-core"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "const-serialize",
  "serde",
@@ -6064,7 +6064,7 @@ dependencies = [
 [[package]]
 name = "manganis-macro"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "dunce",
  "macro-string",
@@ -6077,7 +6077,7 @@ dependencies = [
 [[package]]
 name = "manifold-bim-csg"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
  "serde_json",
@@ -6123,7 +6123,7 @@ dependencies = [
 [[package]]
 name = "media-isobmff"
 version = "0.5.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "bitstream-codec",
  "thiserror 2.0.21",
@@ -6132,7 +6132,7 @@ dependencies = [
 [[package]]
 name = "media-ogg"
 version = "0.5.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 
 [[package]]
 name = "memchr"
@@ -6338,7 +6338,7 @@ dependencies = [
 [[package]]
 name = "multimodal-synthesis-schema"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
  "serde_json",
@@ -7648,7 +7648,7 @@ dependencies = [
 [[package]]
 name = "profile-authoring"
 version = "0.4.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "drafting-geometry",
  "qualia-core-db",
@@ -7699,7 +7699,7 @@ dependencies = [
 [[package]]
 name = "provenance-stego-physical"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 
 [[package]]
 name = "pulp"
@@ -7756,7 +7756,7 @@ dependencies = [
 [[package]]
 name = "qualia-acoustic-ble-mesh"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "qualia-core-types",
  "serde",
@@ -7765,7 +7765,7 @@ dependencies = [
 [[package]]
 name = "qualia-anatomy-pack"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "qualia-core-db",
  "reqwest",
@@ -7777,7 +7777,7 @@ dependencies = [
 [[package]]
 name = "qualia-app-contract"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "ciborium",
  "serde",
@@ -7788,7 +7788,7 @@ dependencies = [
 [[package]]
 name = "qualia-audio"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "etalon-signal",
 ]
@@ -7796,7 +7796,7 @@ dependencies = [
 [[package]]
 name = "qualia-audio-dsp"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "bytemuck",
  "etalon-signal",
@@ -7809,7 +7809,7 @@ dependencies = [
 [[package]]
 name = "qualia-computer-vision"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "etalon-signal",
  "jpeg-decoder",
@@ -7820,7 +7820,7 @@ dependencies = [
 [[package]]
 name = "qualia-cooperative-core"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "chrono",
  "hex",
@@ -7834,7 +7834,7 @@ dependencies = [
 [[package]]
 name = "qualia-core-db"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "aead 0.6.1",
  "aes-gcm",
@@ -7988,7 +7988,7 @@ dependencies = [
 [[package]]
 name = "qualia-core-types"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "bytemuck",
  "serde",
@@ -7998,7 +7998,7 @@ dependencies = [
 [[package]]
 name = "qualia-crypto"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "aead 0.6.1",
  "aes-gcm",
@@ -8039,7 +8039,7 @@ dependencies = [
 [[package]]
 name = "qualia-crypto-library"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "aead 0.6.1",
  "aes-gcm",
@@ -8066,7 +8066,7 @@ dependencies = [
 [[package]]
 name = "qualia-domain-licence"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "ed25519-dalek",
  "hex",
@@ -8078,7 +8078,7 @@ dependencies = [
 [[package]]
 name = "qualia-geometry"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "bytemuck",
  "etalon-sim",
@@ -8092,7 +8092,7 @@ dependencies = [
 [[package]]
 name = "qualia-geospatial"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "bytemuck",
  "qualia-core-db",
@@ -8103,12 +8103,12 @@ dependencies = [
 [[package]]
 name = "qualia-hypermedia-authoring"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 
 [[package]]
 name = "qualia-inference-kernel"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "etalon-inference-kernel",
 ]
@@ -8116,7 +8116,7 @@ dependencies = [
 [[package]]
 name = "qualia-juris"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "blake3",
  "ml-dsa",
@@ -8126,7 +8126,7 @@ dependencies = [
 [[package]]
 name = "qualia-license"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "blake3",
  "k256",
@@ -8139,7 +8139,7 @@ dependencies = [
 [[package]]
 name = "qualia-mcp"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "bytemuck",
  "chrono",
@@ -8162,7 +8162,7 @@ dependencies = [
 [[package]]
 name = "qualia-medical"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "blake3",
  "crossbeam-channel",
@@ -8180,7 +8180,7 @@ dependencies = [
 [[package]]
 name = "qualia-nlp"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "qualia-core-types",
 ]
@@ -8188,7 +8188,7 @@ dependencies = [
 [[package]]
 name = "qualia-p64-remuneration"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "blake3",
  "ml-dsa",
@@ -8201,7 +8201,7 @@ dependencies = [
 [[package]]
 name = "qualia-p64-runtime"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "blake3",
  "hmc-kit",
@@ -8212,7 +8212,7 @@ dependencies = [
 [[package]]
 name = "qualia-p64-scorer"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "blake3",
  "qualia-p64-runtime",
@@ -8222,7 +8222,7 @@ dependencies = [
 [[package]]
 name = "qualia-poet-host"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "aes-gcm",
  "base64 0.23.1",
@@ -8275,17 +8275,17 @@ dependencies = [
 [[package]]
 name = "qualia-qdnf-types"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 
 [[package]]
 name = "qualia-research"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 
 [[package]]
 name = "qualia-sci-libs"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "blake3",
  "bytemuck",
@@ -8311,12 +8311,12 @@ dependencies = [
 [[package]]
 name = "qualia-science-validation"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 
 [[package]]
 name = "qualia-seal-10d"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "bytemuck",
  "qualia-core-db",
@@ -8325,7 +8325,7 @@ dependencies = [
 [[package]]
 name = "qualia-sim"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "etalon-render",
  "etalon-sim",
@@ -8334,7 +8334,7 @@ dependencies = [
 [[package]]
 name = "qualia-snow"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "blake3",
  "ml-dsa",
@@ -8344,7 +8344,7 @@ dependencies = [
 [[package]]
 name = "qualia-solvers"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "blake3",
  "etalon-wgsl-forge",
@@ -8356,7 +8356,7 @@ dependencies = [
 [[package]]
 name = "qualia-specialized-libs"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "qualia-core-types",
  "serde",
@@ -8366,7 +8366,7 @@ dependencies = [
 [[package]]
 name = "qualia-storage-primitives"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "bytemuck",
  "qualia-core-types",
@@ -8376,7 +8376,7 @@ dependencies = [
 [[package]]
 name = "qualia-tax"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "blake3",
  "ml-dsa",
@@ -8386,7 +8386,7 @@ dependencies = [
 [[package]]
 name = "qualia-tensor"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "bytemuck",
  "etalon-render",
@@ -8399,7 +8399,7 @@ dependencies = [
 [[package]]
 name = "qualia-thermodynamics"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "anvil-core",
  "blake3",
@@ -8409,7 +8409,7 @@ dependencies = [
 [[package]]
 name = "qualia-vault"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "blake3",
  "ctutils",
@@ -8423,7 +8423,7 @@ dependencies = [
 [[package]]
 name = "qualia-vision"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "etalon-signal",
  "qualia-core-db",
@@ -8534,7 +8534,7 @@ checksum = "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4"
 [[package]]
 name = "radiance-camera-raw"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
  "serde_json",
@@ -8543,7 +8543,7 @@ dependencies = [
 [[package]]
 name = "radiance-color-grading"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
 ]
@@ -8651,12 +8651,12 @@ checksum = "ca45419789ae5a7899559e9512e58ca889e41f04f1f2445e9f4b290ceccd1d08"
 [[package]]
 name = "raster-blend-operators"
 version = "0.2.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 
 [[package]]
 name = "raster-layer-mask-adapter"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "raster-selection-morphology",
  "serde",
@@ -8665,12 +8665,12 @@ dependencies = [
 [[package]]
 name = "raster-selection-morphology"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 
 [[package]]
 name = "raster-spatial-operators"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
 ]
@@ -9886,7 +9886,7 @@ checksum = "7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f"
 [[package]]
 name = "subsecond"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "js-sys",
  "libc",
@@ -9904,7 +9904,7 @@ dependencies = [
 [[package]]
 name = "subsecond-types"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"
 dependencies = [
  "serde",
 ]
@@ -9918,7 +9918,7 @@ checksum = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
 [[package]]
 name = "surface-layered-codecs"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
 ]
@@ -9926,7 +9926,7 @@ dependencies = [
 [[package]]
 name = "surface-pbr-studio"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "serde",
  "serde_json",
@@ -10090,7 +10090,7 @@ dependencies = [
 [[package]]
 name = "synth-transpile"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "blake3",
  "qualia-vault",
@@ -10245,12 +10245,12 @@ dependencies = [
 [[package]]
 name = "terrain-brushes"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 
 [[package]]
 name = "terrain-erosion-solvers"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "thiserror 2.0.21",
 ]
@@ -10353,7 +10353,7 @@ dependencies = [
 [[package]]
 name = "timeline-editing"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 
 [[package]]
 name = "tiny-skia"
@@ -10985,7 +10985,7 @@ dependencies = [
 [[package]]
 name = "vector-cpu-render-adapter"
 version = "0.18.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "anyrender",
  "bytemuck",
@@ -11001,7 +11001,7 @@ dependencies = [
 [[package]]
 name = "vector-glyph-shaping"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "kurbo",
  "serde",
@@ -11058,7 +11058,7 @@ dependencies = [
 [[package]]
 name = "vector-locus-geometry"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "kurbo",
  "serde",
@@ -11069,7 +11069,7 @@ dependencies = [
 [[package]]
 name = "vector-locus-pathops"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "kurbo",
  "serde",
@@ -11081,7 +11081,7 @@ dependencies = [
 [[package]]
 name = "vector-radiance-trace"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "kurbo",
  "serde",
@@ -11092,7 +11092,7 @@ dependencies = [
 [[package]]
 name = "vector-surface-brush"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "kurbo",
  "serde",
@@ -11143,7 +11143,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 [[package]]
 name = "vibe"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "bytemuck",
  "etalon-vibe",
@@ -11154,12 +11154,12 @@ dependencies = [
 [[package]]
 name = "vibescript-abi"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 
 [[package]]
 name = "video-h264-codec"
 version = "0.5.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "bitstream-codec",
  "thiserror 2.0.21",
@@ -11168,7 +11168,7 @@ dependencies = [
 [[package]]
 name = "video-h264-preview"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "bitstream-codec",
  "color-transforms",
@@ -11183,7 +11183,7 @@ dependencies = [
 [[package]]
 name = "video-prores-codec"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=a3d29e6996812eb25552031be52a53902075718c#a3d29e6996812eb25552031be52a53902075718c"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
 dependencies = [
  "bitstream-codec",
  "media-isobmff",
@@ -11487,7 +11487,7 @@ dependencies = [
 [[package]]
 name = "webizen-render"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "base64 0.23.1",
  "bytemuck",
@@ -11621,7 +11621,7 @@ checksum = "a28ac98ddc8b9274cb41bb4d9d4d5c425b6020c50c46f25559911905610b4a88"
 [[package]]
 name = "wellfare-core"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 dependencies = [
  "blake3",
  "chrono",
@@ -12319,7 +12319,7 @@ checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
 [[package]]
 name = "work-graph"
 version = "0.0.41"
-source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=712a84163c6a37300db3d36f950a2c967a69bb88#712a84163c6a37300db3d36f950a2c967a69bb88"
+source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958ae25bd79163629c18b76ad9#66c59ab5a21dc4958ae25bd79163629c18b76ad9"
 
 [[package]]
 name = "writeable"
@@ -12824,4 +12824,4 @@ dependencies = [
 [[patch.unused]]
 name = "blitz-dom"
 version = "0.3.0-beta.4"
-source = "git+https://github.com/mediaprophet/Aether.git?rev=8c5f9d43b52eac4e8e93dbf1623155399185261b#8c5f9d43b52eac4e8e93dbf1623155399185261b"
+source = "git+https://github.com/mediaprophet/Aether.git?rev=ce199aea0f01890b479610f8897306950c3d2001#ce199aea0f01890b479610f8897306950c3d2001"

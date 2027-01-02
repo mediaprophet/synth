@@ -71,6 +71,11 @@ let _rf_ws = capability.invoke("audit.browser.wait_attribute", { page: pg.page, 
 let _wt = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 2000 });
 let _shot = capability.invoke("audit.browser.screenshot", { page: pg.page, id: "w5a_boot", path: "artifacts/overnight-review/wave-5a/cp5a-boot.png" });
 let _sc = capability.invoke("audit.browser.assert_scene", { id: "w5a_boot" });
+let _ws_tel = capability.invoke("audit.browser.wait_selector", { page: pg.page, selector: "#webizen-audit-telemetry", state: "attached", timeout_ms: 30000 });
+let tel = capability.invoke("audit.browser.read_telemetry_contract", { page: pg.page });
+let _a_tel_schema = capability.invoke("audit.assert.eq", { label: "w5a_telemetry_contract_schema", left: tel.schema, right: "webizen.audit-telemetry/v1" });
+let _a_tel_coi = capability.invoke("audit.assert.eq", { label: "w5a_cross_origin_isolated", left: tel.gpu.cross_origin_isolated, right: true });
+let _a_tel_meshes = capability.invoke("audit.assert.gt", { label: "w5a_meshes_uploaded", left: tel.scene.meshes_uploaded, right: 0 });
 let _ze = capability.invoke("audit.browser.assert_zero_errors", { page: pg.page, min_http_status: 400 });
 let _zg = capability.invoke("audit.browser.assert_zero_egress", { page: pg.page, base_origin: srv.base_url });
 

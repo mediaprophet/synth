@@ -1,0 +1,85 @@
+// Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+// Ported from webizen-website/tests/integration/fallbacks.cjs
+// Gates: (1) 390x844 mobile viewport boot on /lab/?backend=webgl2 with live uploaded
+// assets via webizen.audit-telemetry/v1, zero overflow, reading-view link, zero errors;
+// (2) No-GPU (backend="nogpu") graceful fallback on /lab/ + /publication/reading.html
+// HTTP 200 with >= 5 readable sections, zero page/HTTP errors, and zero external egress.
+module ewm_v2_verify_fallbacks;
+requires [capability("capability.invoke")];
+
+let _snap = capability.invoke("audit.preflight.snapshot", { path: "site/pkg/native-world/webizen_world_bg.wasm", id: "wasm_fallbacks" });
+
+let srv = capability.invoke("audit.server.start_static", {
+    root: "site",
+    coep: true,
+    mounts: {
+        data: "data",
+        plans: "plans",
+        evidence: "evidence",
+        artifacts: "artifacts",
+        recipes: "recipes",
+        publication: "publication/generated",
+        migration: "migration",
+        schemas: "schemas",
+        intenteco: "../eco-intent",
+        poiesis: "../poiesis",
+        humancentrichealth: "../HumanCentricHealth"
+    }
+});
+
+// 1. Mobile 390x844 viewport qualification on live Rust/WASM /lab/
+let br_gl = capability.invoke("audit.browser.launch", { backend: "webgl2", headless: true, persistent_gpu_cache: true });
+let pg_mob = capability.invoke("audit.browser.new_page", { browser: br_gl.browser, mobile: true, width: 390, height: 844 });
+let _ff_mob = capability.invoke("audit.browser.set_fail_fast", { page: pg_mob.page, enabled: true, origin: srv.base_url });
+let _go_mob = capability.invoke("audit.browser.goto", { page: pg_mob.page, url: f"{srv.base_url}/lab/?backend=webgl2", wait_until: "domcontentloaded", timeout_ms: 45000 });
+let _ws_mob = capability.invoke("audit.browser.wait_selector", { page: pg_mob.page, selector: "canvas", state: "visible", timeout_ms: 60000 });
+let _rf_mob = capability.invoke("audit.browser.wait_attribute", { page: pg_mob.page, selector: "canvas", attr: "data-rendered-frames", timeout_ms: 60000 });
+let _tel_ws = capability.invoke("audit.browser.wait_selector", { page: pg_mob.page, selector: "#webizen-audit-telemetry", state: "attached", timeout_ms: 30000 });
+let _wt_mob = capability.invoke("audit.browser.wait_ms", { page: pg_mob.page, ms: 1500 });
+
+let tel_mob = capability.invoke("audit.browser.read_telemetry_contract", { page: pg_mob.page });
+let _a_schema = capability.invoke("audit.assert.eq", { label: "mobile_lab_telemetry_schema", left: tel_mob.schema, right: "webizen.audit-telemetry/v1" });
+let _a_meshes = capability.invoke("audit.assert.gt", { label: "mobile_lab_assets_uploaded", left: tel_mob.scene.meshes_uploaded, right: 0 });
+
+let mob_read_links = capability.invoke("audit.browser.count", { page: pg_mob.page, selector: "a[href='/publication/reading.html']" });
+let _a_read_mob = capability.invoke("audit.assert.gt", { label: "mobile_lab_reading_link_present", left: mob_read_links, right: 0 });
+
+let mob_html_box = capability.invoke("audit.browser.bounding_box", { page: pg_mob.page, selector: "header" });
+let _a_mob_fit = capability.invoke("audit.assert.lt", { label: "mobile_lab_header_fits_390", left: mob_html_box.width, right: 391.0 });
+
+let _ze_mob = capability.invoke("audit.browser.assert_zero_errors", { page: pg_mob.page, min_http_status: 400 });
+let _zg_mob = capability.invoke("audit.browser.assert_zero_egress", { page: pg_mob.page, base_origin: srv.base_url });
+let _cp_mob = capability.invoke("audit.browser.close_page", { page: pg_mob.page });
+let _cb_gl = capability.invoke("audit.browser.close", { browser: br_gl.browser });
+
+// 2. No-GPU (--disable-webgl --disable-webgl2 --disable-features=WebGPU) reading fallback check
+let br_nogpu = capability.invoke("audit.browser.launch", { backend: "nogpu", headless: true, persistent_gpu_cache: false });
+let pg_nogpu = capability.invoke("audit.browser.new_page", { browser: br_nogpu.browser, width: 1280, height: 800 });
+let _ff_off = capability.invoke("audit.browser.set_fail_fast", { page: pg_nogpu.page, enabled: false });
+let _go_nogpu = capability.invoke("audit.browser.goto", { page: pg_nogpu.page, url: f"{srv.base_url}/lab/", wait_until: "domcontentloaded", timeout_ms: 30000 });
+let _wt_nogpu = capability.invoke("audit.browser.wait_ms", { page: pg_nogpu.page, ms: 2500 });
+
+let nogpu_read_links = capability.invoke("audit.browser.count", { page: pg_nogpu.page, selector: "a[href='/publication/reading.html']" });
+let _a_nogpu_link = capability.invoke("audit.assert.gt", { label: "nogpu_reading_link_exposed", left: nogpu_read_links, right: 0 });
+
+let status_txt = capability.invoke("audit.browser.text", { page: pg_nogpu.page, selector: "#native-world-status" });
+let _a_status_nonempty = capability.invoke("audit.assert.ne", { label: "nogpu_status_notice_present", left: status_txt, right: "" });
+
+let _reading_http = capability.invoke("audit.http.request", {
+    method: "GET",
+    url: f"{srv.base_url}/publication/reading.html",
+    expected_status: 200
+});
+let _go_reading = capability.invoke("audit.browser.goto", { page: pg_nogpu.page, url: f"{srv.base_url}/publication/reading.html", wait_until: "domcontentloaded", timeout_ms: 30000 });
+let reading_sections = capability.invoke("audit.browser.count", { page: pg_nogpu.page, selector: "section" });
+let _a_sections = capability.invoke("audit.assert.gt", { label: "reading_route_min_5_sections", left: reading_sections, right: 4 });
+
+let nogpu_tel = capability.invoke("audit.browser.telemetry", { page: pg_nogpu.page });
+let _a_no_pageerr = capability.invoke("audit.assert.eq", { label: "nogpu_zero_page_errors", left: nogpu_tel.page_errors, right: [] });
+let _a_no_httperr = capability.invoke("audit.assert.eq", { label: "nogpu_zero_http_errors", left: nogpu_tel.network_summary.http_error_count, right: 0 });
+let _zg_nogpu = capability.invoke("audit.browser.assert_zero_egress", { page: pg_nogpu.page, base_origin: srv.base_url });
+
+let _cp_nogpu = capability.invoke("audit.browser.close_page", { page: pg_nogpu.page });
+let _cb_nogpu = capability.invoke("audit.browser.close", { browser: br_nogpu.browser });
+let _zr = capability.invoke("audit.preflight.verify_unchanged", { id: "wasm_fallbacks" });
+let _cs = capability.invoke("audit.server.stop", { server: srv.server });

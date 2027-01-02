@@ -125,3 +125,68 @@ fn wp10_morphisms_have_explicit_contracts_and_exhibit_profile_is_registered() {
         assert_eq!(op["output"]["type"], "record", "contract output type for {id}");
     }
 }
+
+#[test]
+fn all_1300_morphisms_have_explicit_typed_contracts_and_zero_operation_specific_fallbacks() {
+    let cat = catalogue();
+    assert_eq!(cat["count"], 1300);
+    let ops = cat["operations"].as_array().expect("operations array");
+    assert_eq!(ops.len(), 1300);
+
+    let admitted_output_types = [
+        "record",
+        "encoded_resource",
+        "mesh_handle",
+        "locus_handle",
+        "rgba_handle",
+        "rgb_handle",
+        "audio_handle",
+        "typed_handle",
+        "list",
+        "profile_dependent",
+    ];
+
+    for op in ops {
+        let id = op["id"].as_str().expect("id string");
+        let out_type = op["output"]["type"].as_str().expect("output.type string");
+        assert_ne!(
+            out_type, "operation_specific",
+            "{id} must not fall back to generic operation_specific"
+        );
+        assert!(
+            admitted_output_types.contains(&out_type),
+            "{id} returned unexpected output.type '{out_type}'"
+        );
+        assert!(
+            op["category"].as_str().is_some_and(|c| !c.is_empty()),
+            "{id} missing category metadata"
+        );
+        assert!(
+            op["parameters"].as_array().is_some_and(|p| !p.is_empty()),
+            "{id} missing explicit parameter names"
+        );
+        assert!(
+            op["schema_metadata"]["schema_hash"]
+                .as_str()
+                .is_some_and(|h| h.len() == 16),
+            "{id} missing deterministic 16-hex schema_hash"
+        );
+        if out_type == "record" {
+            assert!(
+                op["output"]["resource_fields"]
+                    .as_array()
+                    .is_some_and(|f| !f.is_empty()),
+                "{id} record contract must declare explicit resource_fields"
+            );
+        }
+        if matches!(
+            out_type,
+            "mesh_handle" | "locus_handle" | "rgba_handle" | "rgb_handle" | "audio_handle"
+        ) {
+            assert!(
+                op["output"]["encoder"]["operation"].as_str().is_some(),
+                "{id} handle output '{out_type}' must provide an explicit encoder operation pointer"
+            );
+        }
+    }
+}

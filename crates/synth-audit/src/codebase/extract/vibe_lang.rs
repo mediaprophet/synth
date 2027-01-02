@@ -3,8 +3,14 @@
 //! RDF/N3/ShEx/SHACL (`.ttl`, `.n3`, `.shex`), YAML-LD (`.yaml`, `.yml`),
 //! TypeScript/JavaScript (`.ts`, `.tsx`, `.js`, `.mjs`), and GLSL (`.glsl`, `.vert`, `.frag`).
 
+use anyhow::Result;
 use serde::{Deserialize, Serialize};
 use vibe::{Arg, ArmBody, Block, Expr, ExprKind, Item, Literal, Stmt};
+
+use super::{
+    Analyzer, BodyFacts, CallKind, ExtractedCall, ExtractedComment, ExtractedFunction,
+    FileAnalysis, FunctionKind,
+};
 
 /// Unified extracted symbol record across non-tree-sitter DSL/asset languages.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -31,10 +37,24 @@ fn clean_module_name(debug_name: &str) -> String {
     debug_name.to_string()
 }
 
-/// Extract modules, `requires` capabilities, functions, hooks, laws, cells, and
-/// `capability.invoke(...)` calls from a VibeScript program using `vibe::load_program`.
+fn flatten_member_path(expr: &Expr) -> Option<(String, String)> {
+    let ExprKind::Member { recv, name } = &expr.kind else {
+        return None;
+    };
+    match &recv.kind {
+        ExprKind::Ident(base) => Some((base.clone(), name.clone())),
+        ExprKind::Member { .. } => {
+            let (outer, mid) = flatten_member_path(recv)?;
+            Some((format!("{outer}.{mid}"), name.clone()))
+        }
+        _ => None,
+    }
+}
+
+/// Extract modules, `using` leases, `requires` capabilities, functions, hooks, laws, cells,
+/// `Family.method(...)` workshop calls, and `capability.invoke(...)` calls from a VibeScript program.
 pub fn extract_vibe(source: &str) -> Vec<ExtractedSymbol> {
-    let program = match vibe::load_program(source) {
+    let program = match vibe::parse_program(source) {
         Ok(p) => p,
         Err(e) => {
             return vec![ExtractedSymbol {
@@ -56,13 +76,37 @@ pub fn extract_vibe(source: &str) -> Vec<ExtractedSymbol> {
         });
     }
 
-    for cap in &program.requires {
+    for imp in &program.imports {
         out.push(ExtractedSymbol {
-            kind: "requires".to_string(),
-            name: cap.id.clone(),
-            line: byte_offset_to_line(source, cap.span.start as usize),
-            detail: format!("requires ({} args)", cap.args.len()),
+            kind: "import".to_string(),
+            name: imp.path.clone(),
+            line: byte_offset_to_line(source, imp.span.start as usize),
+            detail: imp
+                .alias
+                .as_ref()
+                .map(|a| format!("as {a}"))
+                .unwrap_or_else(|| "import declaration".to_string()),
         });
+    }
+
+    for cap in &program.requires {
+        let start = (cap.span.start as usize).min(source.len());
+        let is_using = source[start..].starts_with("using");
+        if is_using {
+            out.push(ExtractedSymbol {
+                kind: "using".to_string(),
+                name: cap.id.clone(),
+                line: byte_offset_to_line(source, start),
+                detail: "using family lease".to_string(),
+            });
+        } else {
+            out.push(ExtractedSymbol {
+                kind: "requires".to_string(),
+                name: cap.id.clone(),
+                line: byte_offset_to_line(source, start),
+                detail: format!("requires ({} args)", cap.args.len()),
+            });
+        }
     }
 
     for item in &program.items {
@@ -246,10 +290,8 @@ fn walk_stmt(stmt: &Stmt, source: &str, out: &mut Vec<ExtractedSymbol>) {
 fn walk_expr(expr: &Expr, source: &str, out: &mut Vec<ExtractedSymbol>) {
     match &expr.kind {
         ExprKind::Call { callee, args } => {
-            if let ExprKind::Member { recv, name } = &callee.kind {
-                if matches!(&recv.kind, ExprKind::Ident(id) if id == "capability")
-                    && name == "invoke"
-                {
+            if let Some((qual, method)) = flatten_member_path(callee) {
+                if qual == "capability" && method == "invoke" {
                     if let Some(Arg::Pos(first)) = args.first() {
                         if let ExprKind::Literal(Literal::String(cap_id)) = &first.kind {
                             out.push(ExtractedSymbol {
@@ -260,6 +302,13 @@ fn walk_expr(expr: &Expr, source: &str, out: &mut Vec<ExtractedSymbol>) {
                             });
                         }
                     }
+                } else {
+                    out.push(ExtractedSymbol {
+                        kind: "workshop_call".to_string(),
+                        name: format!("{qual}.{method}"),
+                        line: byte_offset_to_line(source, expr.span.start as usize),
+                        detail: format!("args={}", args.len()),
+                    });
                 }
             }
             walk_expr(callee, source, out);
@@ -608,16 +657,393 @@ pub fn extract_glsl(source: &str) -> Vec<ExtractedSymbol> {
     out
 }
 
+/// `Analyzer` adapter routing `.vibe` files through `extract_vibe` and `vibe::parse_program`
+/// so `synth-audit codebase inventory`, `scan`, `docs`, `compare`, and `exposure` index `.vibe` files.
+pub struct VibeAnalyzer;
+
+fn extract_vibe_comments(src: &str) -> Vec<ExtractedComment> {
+    let bytes = src.as_bytes();
+    let n = bytes.len();
+    let (mut i, mut line) = (0usize, 1u32);
+    let mut comments = Vec::new();
+    while i < n {
+        let b = bytes[i];
+        if b == b'\n' {
+            line += 1;
+            i += 1;
+            continue;
+        }
+        if b == b'"' {
+            i += 1;
+            while i < n && bytes[i] != b'"' {
+                if bytes[i] == b'\n' {
+                    line += 1;
+                    break;
+                }
+                if bytes[i] == b'\\' {
+                    i = (i + 2).min(n);
+                    continue;
+                }
+                i += 1;
+            }
+            i = (i + 1).min(n);
+            continue;
+        }
+        if i + 1 < n && b == b'/' && bytes[i + 1] == b'/' {
+            let start = i;
+            i += 2;
+            while i < n && bytes[i] != b'\n' {
+                i += 1;
+            }
+            let raw = &src[start..i];
+            let (is_doc, outer, body) = if let Some(r) = raw.strip_prefix("///") {
+                (true, true, r.trim())
+            } else if let Some(r) = raw.strip_prefix("//!") {
+                (true, false, r.trim())
+            } else {
+                (false, false, raw[2..].trim())
+            };
+            comments.push(ExtractedComment {
+                text: body.to_string(),
+                line,
+                end_line: line,
+                is_doc,
+                outer,
+            });
+            continue;
+        }
+        if i + 1 < n && b == b'/' && bytes[i + 1] == b'*' {
+            let start_line = line;
+            let start = i;
+            i += 2;
+            while i + 1 < n && !(bytes[i] == b'*' && bytes[i + 1] == b'/') {
+                if bytes[i] == b'\n' {
+                    line += 1;
+                }
+                i += 1;
+            }
+            let end_idx = (i + 2).min(n);
+            let raw = &src[start..end_idx];
+            i = end_idx;
+            let inner = raw
+                .strip_prefix("/*")
+                .unwrap_or(raw)
+                .strip_suffix("*/")
+                .unwrap_or(raw);
+            let (is_doc, outer, body) = if let Some(r) = inner.strip_prefix('*') {
+                if r.starts_with('*') {
+                    (false, false, inner.trim())
+                } else {
+                    (true, true, r.trim())
+                }
+            } else if let Some(r) = inner.strip_prefix('!') {
+                (true, false, r.trim())
+            } else {
+                (false, false, inner.trim())
+            };
+            comments.push(ExtractedComment {
+                text: body.to_string(),
+                line: start_line,
+                end_line: line,
+                is_doc,
+                outer,
+            });
+            continue;
+        }
+        i += 1;
+    }
+    comments
+}
+
+fn collect_calls_in_expr(expr: &Expr, src: &str, calls: &mut Vec<ExtractedCall>) {
+    match &expr.kind {
+        ExprKind::Call { callee, args } => {
+            let line = byte_offset_to_line(src, expr.span.start as usize) as u32;
+            let arity = args.len() as u32;
+            if let Some((qual, method)) = flatten_member_path(callee) {
+                if qual == "capability" && method == "invoke" {
+                    if let Some(Arg::Pos(first)) = args.first() {
+                        if let ExprKind::Literal(Literal::String(cap_id)) = &first.kind {
+                            calls.push(ExtractedCall {
+                                name: cap_id.clone(),
+                                qualifier: Some("capability.invoke".to_string()),
+                                kind: CallKind::Method,
+                                arity,
+                                line,
+                            });
+                        }
+                    }
+                } else {
+                    calls.push(ExtractedCall {
+                        name: method,
+                        qualifier: Some(qual),
+                        kind: CallKind::Method,
+                        arity,
+                        line,
+                    });
+                }
+            } else if let ExprKind::Ident(fn_name) = &callee.kind {
+                calls.push(ExtractedCall {
+                    name: fn_name.clone(),
+                    qualifier: None,
+                    kind: CallKind::Function,
+                    arity,
+                    line,
+                });
+            }
+            collect_calls_in_expr(callee, src, calls);
+            for arg in args {
+                match arg {
+                    Arg::Pos(e) => collect_calls_in_expr(e, src, calls),
+                    Arg::Named(na) => collect_calls_in_expr(&na.value, src, calls),
+                }
+            }
+        }
+        ExprKind::Binary { left, right, .. } | ExprKind::Pipe { left, right } => {
+            collect_calls_in_expr(left, src, calls);
+            collect_calls_in_expr(right, src, calls);
+        }
+        ExprKind::Unary { expr: inner, .. }
+        | ExprKind::Await(inner)
+        | ExprKind::Try(inner)
+        | ExprKind::Member { recv: inner, .. }
+        | ExprKind::Lambda { body: inner, .. } => collect_calls_in_expr(inner, src, calls),
+        ExprKind::Index { recv, index } => {
+            collect_calls_in_expr(recv, src, calls);
+            collect_calls_in_expr(index, src, calls);
+        }
+        ExprKind::List(xs) | ExprKind::Interpolate(xs) => {
+            for x in xs {
+                collect_calls_in_expr(x, src, calls);
+            }
+        }
+        ExprKind::Record(fields) => {
+            for f in fields {
+                collect_calls_in_expr(&f.value, src, calls);
+            }
+        }
+        ExprKind::IfElse {
+            cond,
+            then_value,
+            else_value,
+        } => {
+            collect_calls_in_expr(cond, src, calls);
+            collect_calls_in_expr(then_value, src, calls);
+            collect_calls_in_expr(else_value, src, calls);
+        }
+        _ => {}
+    }
+}
+
+fn collect_calls_in_stmt(stmt: &Stmt, src: &str, calls: &mut Vec<ExtractedCall>) {
+    match stmt {
+        Stmt::Let { value: Some(e), .. }
+        | Stmt::LetPat { value: e, .. }
+        | Stmt::Return { value: Some(e), .. }
+        | Stmt::Yield { value: Some(e), .. }
+        | Stmt::Effect { expr: e, .. }
+        | Stmt::Expr { expr: e, .. } => collect_calls_in_expr(e, src, calls),
+        Stmt::Assign { target, value, .. } => {
+            collect_calls_in_expr(target, src, calls);
+            collect_calls_in_expr(value, src, calls);
+        }
+        Stmt::If {
+            cond,
+            then_block,
+            else_block,
+            ..
+        } => {
+            collect_calls_in_expr(cond, src, calls);
+            for s in &then_block.stmts {
+                collect_calls_in_stmt(s, src, calls);
+            }
+            if let Some(eb) = else_block {
+                collect_calls_in_stmt(eb, src, calls);
+            }
+        }
+        Stmt::For { iter, body, .. } | Stmt::While { cond: iter, body, .. } => {
+            collect_calls_in_expr(iter, src, calls);
+            for s in &body.stmts {
+                collect_calls_in_stmt(s, src, calls);
+            }
+        }
+        Stmt::Match { scrutinee, arms, .. } => {
+            collect_calls_in_expr(scrutinee, src, calls);
+            for arm in arms {
+                match &arm.body {
+                    ArmBody::Block(b) => {
+                        for s in &b.stmts {
+                            collect_calls_in_stmt(s, src, calls);
+                        }
+                    }
+                    ArmBody::Expr(e) => collect_calls_in_expr(e, src, calls),
+                }
+            }
+        }
+        Stmt::Transaction { args, body, .. } => {
+            for a in args {
+                collect_calls_in_expr(&a.value, src, calls);
+            }
+            for s in &body.stmts {
+                collect_calls_in_stmt(s, src, calls);
+            }
+        }
+        Stmt::Block(b) => {
+            for s in &b.stmts {
+                collect_calls_in_stmt(s, src, calls);
+            }
+        }
+        _ => {}
+    }
+}
+
+fn attach_outer_doc(comments: &[ExtractedComment], fn_line: u32) -> Option<String> {
+    let mut lines = Vec::new();
+    let mut cursor = fn_line;
+    while let Some(c) = comments.iter().find(|c| c.outer && c.end_line + 1 == cursor) {
+        lines.push(c.text.as_str());
+        cursor = c.line;
+    }
+    if lines.is_empty() {
+        None
+    } else {
+        lines.reverse();
+        Some(lines.join("\n"))
+    }
+}
+
+impl Analyzer for VibeAnalyzer {
+    fn analyze(&self, source: &str) -> Result<FileAnalysis> {
+        let symbols = extract_vibe(source);
+        if let Some(err) = symbols.iter().find(|s| s.kind == "parse_error") {
+            anyhow::bail!("VibeScript parse error on line {}: {}", err.line, err.detail);
+        }
+        let comments = extract_vibe_comments(source);
+        let program = vibe::parse_program(source)
+            .map_err(|e| anyhow::anyhow!("VibeScript parse error: {e:?}"))?;
+
+        let mut functions = Vec::new();
+        let mut top_level_calls = Vec::new();
+
+        for item in &program.items {
+            match item {
+                Item::Function(f) => {
+                    let line = byte_offset_to_line(source, f.span.start as usize) as u32;
+                    let end_line = byte_offset_to_line(source, f.span.end as usize) as u32;
+                    let head_end = (f.body.span.start as usize).min(source.len());
+                    let head_start = (f.span.start as usize).min(head_end);
+                    let sig = source[head_start..head_end]
+                        .split_whitespace()
+                        .collect::<Vec<_>>()
+                        .join(" ");
+                    let mut calls = Vec::new();
+                    for s in &f.body.stmts {
+                        collect_calls_in_stmt(s, source, &mut calls);
+                    }
+                    let param_types: Vec<String> = f
+                        .params
+                        .iter()
+                        .map(|p| format!("{}: {}", p.name, p.ty.name))
+                        .collect();
+                    let return_type = f.ret.as_ref().map(|t| t.name.clone());
+                    functions.push(ExtractedFunction {
+                        name: f.name.clone(),
+                        signature: sig,
+                        line,
+                        end_line: end_line.max(line),
+                        kind: FunctionKind::Function,
+                        scope: None,
+                        doc: attach_outer_doc(&comments, line),
+                        arity: f.params.len() as u32,
+                        public: true,
+                        body: BodyFacts {
+                            calls,
+                            param_types,
+                            return_type,
+                            ..Default::default()
+                        },
+                    });
+                }
+                Item::Hook(h) => {
+                    let line = byte_offset_to_line(source, h.span.start as usize) as u32;
+                    let end_line = byte_offset_to_line(source, h.span.end as usize) as u32;
+                    let name = h.path.join(":");
+                    let mut calls = Vec::new();
+                    for s in &h.body.stmts {
+                        collect_calls_in_stmt(s, source, &mut calls);
+                    }
+                    functions.push(ExtractedFunction {
+                        name: format!("on_{}", name.replace(':', "_")),
+                        signature: format!("on {name}({} params)", h.params.len()),
+                        line,
+                        end_line: end_line.max(line),
+                        kind: FunctionKind::Function,
+                        scope: None,
+                        doc: attach_outer_doc(&comments, line),
+                        arity: h.params.len() as u32,
+                        public: true,
+                        body: BodyFacts {
+                            calls,
+                            ..Default::default()
+                        },
+                    });
+                }
+                Item::Cell(c) => {
+                    collect_calls_in_expr(&c.expr, source, &mut top_level_calls);
+                    if let Some(w) = &c.when {
+                        collect_calls_in_expr(w, source, &mut top_level_calls);
+                    }
+                }
+                Item::Const(c) => collect_calls_in_expr(&c.value, source, &mut top_level_calls),
+                Item::Law(l) => {
+                    collect_calls_in_expr(&l.condition, source, &mut top_level_calls);
+                    collect_calls_in_expr(&l.consequence, source, &mut top_level_calls);
+                }
+                Item::Present(p) => {
+                    for prop in &p.properties {
+                        collect_calls_in_expr(&prop.value, source, &mut top_level_calls);
+                    }
+                }
+                Item::Statement(s) => collect_calls_in_stmt(s, source, &mut top_level_calls),
+                _ => {}
+            }
+        }
+
+        if !top_level_calls.is_empty() {
+            let total_lines = source.lines().count().max(1) as u32;
+            functions.push(ExtractedFunction {
+                name: "module_top_level".to_string(),
+                signature: "module top-level script".to_string(),
+                line: 1,
+                end_line: total_lines,
+                kind: FunctionKind::Function,
+                scope: None,
+                doc: None,
+                arity: 0,
+                public: true,
+                body: BodyFacts {
+                    calls: top_level_calls,
+                    ..Default::default()
+                },
+            });
+        }
+
+        Ok(FileAnalysis { comments, functions })
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
-    fn extract_vibe_finds_module_requires_fn_and_capability_invoke() {
+    fn extract_vibe_finds_module_using_requires_fn_workshop_calls_and_capability_invoke() {
         let src = r#"module demo_suite;
+using Animation;
 requires [capability("capability.invoke")];
 
-effect fn run_check() {
+effect fn run_check(t: f64) {
+    let spin = Animation.orbit_spin(t);
     let r = capability.invoke("audit.assert.true", { label: "ok", value: true });
     return r;
 }
@@ -627,8 +1053,10 @@ effect fn run_check() {
             syms.iter().any(|s| s.kind == "module" && s.name == "demo_suite"),
             "actual syms: {syms:#?}"
         );
+        assert!(syms.iter().any(|s| s.kind == "using" && s.name == "Animation"));
         assert!(syms.iter().any(|s| s.kind == "requires" && s.name == "capability.invoke"));
         assert!(syms.iter().any(|s| s.kind == "function" && s.name == "run_check"));
+        assert!(syms.iter().any(|s| s.kind == "workshop_call" && s.name == "Animation.orbit_spin"));
         assert!(syms.iter().any(|s| s.kind == "capability_invoke" && s.name == "audit.assert.true"));
     }
 

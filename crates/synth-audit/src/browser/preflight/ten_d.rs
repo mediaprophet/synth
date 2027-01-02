@@ -187,10 +187,11 @@ fn inspect_sidecar_txvr(sidecar: &[u8]) -> Result<usize, String> {
     if crc32c(payload) != stored_crc {
         return Err("invalid_sidecar_TXVR_crc32c".into());
     }
-    // Check finite positive uv_tpm scaling if stored in first f32 of each 32B record.
+    // Check finite positive uv_tpm scaling at TextureVariantHintRecord offset +8
+    // (bytes 0..8 are `logical_id_prefix_u64`, bytes 8..12 are `uv_texels_per_meter: f32`).
     for i in 0..count {
         let off = i * TXVR_RECORD_BYTES;
-        let uv_tpm = read_f32_le(payload, off);
+        let uv_tpm = read_f32_le(payload, off + 8);
         if uv_tpm.is_nan() || uv_tpm.is_infinite() {
             return Err(format!("non_finite_TXVR_uv_tpm:{i}"));
         }
@@ -561,5 +562,39 @@ mod tests {
         mat5[24 + 64] = 0xab;
         let (has_m5_tex, textured_yes, errs_tex) = inspect_materials_section(&mat5);
         assert!(has_m5_tex && textured_yes && errs_tex.is_empty());
+    }
+
+    #[test]
+    fn sidecar_txvr_reads_uv_tpm_at_offset_8_not_hash_prefix() {
+        let mut payload = vec![0u8; TXVR_RECORD_BYTES];
+        // Put a NaN bit pattern in logical_id_prefix_u64 [0..4] (random hash prefix collision).
+        payload[0..4].copy_from_slice(&0x7FC0_0000u32.to_le_bytes());
+        // Valid finite uv_texels_per_meter at offset +8.
+        payload[8..12].copy_from_slice(&256.0f32.to_le_bytes());
+
+        let build_sidecar = |pl: &[u8]| -> Vec<u8> {
+            let mut s = Vec::new();
+            s.extend_from_slice(b"TXVR");
+            s.extend_from_slice(&FIELD_KIND_TXVR.to_le_bytes());
+            s.extend_from_slice(&1u16.to_le_bytes());
+            s.extend_from_slice(&1u32.to_le_bytes());
+            s.extend_from_slice(&crc32c(pl).to_le_bytes());
+            s.extend_from_slice(pl);
+            s.extend_from_slice(b"TXVE");
+            s.extend_from_slice(&FIELD_KIND_TXVR.to_le_bytes());
+            s.extend_from_slice(&1u16.to_le_bytes());
+            s.extend_from_slice(&0u32.to_le_bytes());
+            s.extend_from_slice(&1u32.to_le_bytes());
+            s
+        };
+
+        assert_eq!(inspect_sidecar_txvr(&build_sidecar(&payload)).unwrap(), 1);
+
+        // Actual NaN in uv_texels_per_meter at offset +8 must fail closed.
+        payload[8..12].copy_from_slice(&f32::NAN.to_le_bytes());
+        assert_eq!(
+            inspect_sidecar_txvr(&build_sidecar(&payload)).unwrap_err(),
+            "non_finite_TXVR_uv_tpm:0"
+        );
     }
 }

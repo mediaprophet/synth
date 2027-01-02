@@ -111,6 +111,10 @@ fn morphism_haystack(m: &AgenticMorphismSpec) -> String {
         s.push_str(alias);
         s.push(' ');
     }
+    for alias in crate::production::assets::actuation::aliases_for_canonical(m.id) {
+        s.push_str(alias);
+        s.push(' ');
+    }
     for other in m.composable_with {
         s.push_str(other);
         s.push(' ');

@@ -12,7 +12,8 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result};
-use crate::codebase::extract::{analyzer_for, ExtractedFunction};
+use crate::codebase::extract::{analyzer_for, vibe_lang::extract_vibe, ExtractedFunction};
+use crate::codebase::model::Language;
 use ignore::WalkBuilder;
 use serde::Serialize;
 
@@ -266,8 +267,8 @@ fn find_test_mod_start_line(src: &str) -> Option<u32> {
     None
 }
 
-/// Walk a root directory and collect all `.rs` source files quickly without hashing non-source files.
-fn collect_rust_files(root: &Path) -> Result<Vec<(String, PathBuf)>> {
+/// Walk a root directory and collect all `.rs` and `.vibe` source files quickly.
+fn collect_auditable_files(root: &Path) -> Result<Vec<(String, PathBuf, Language)>> {
     let root = root
         .canonicalize()
         .with_context(|| format!("canonicalizing {}", root.display()))?;
@@ -289,18 +290,19 @@ fn collect_rust_files(root: &Path) -> Result<Vec<(String, PathBuf)>> {
             continue;
         }
         let path = entry.path();
-        if path.extension().and_then(|e| e.to_str()) != Some("rs") {
-            continue;
-        }
+        let lang = match path.extension().and_then(|e| e.to_str()).and_then(Language::from_extension) {
+            Some(l @ (Language::Rust | Language::Vibe)) => l,
+            _ => continue,
+        };
         let rel = path
             .strip_prefix(&root)
             .unwrap_or(path)
             .to_string_lossy()
             .replace('\\', "/");
-        if is_test_rel_path(&rel) {
+        if lang == Language::Rust && is_test_rel_path(&rel) {
             continue;
         }
-        out.push((rel, path.to_path_buf()));
+        out.push((rel, path.to_path_buf(), lang));
     }
     out.sort_by(|a, b| a.0.cmp(&b.0));
     Ok(out)
@@ -332,12 +334,24 @@ fn extract_tokens_from_text(text: &str, ident_set: &mut HashSet<String>, path_su
     }
 }
 
-/// Scan a surface directory (`asset-production-vibe`, `synth`, `poet_host/invoke`, `vibe`)
-/// for all called function names and referenced module/path tokens.
+fn ingest_vibe_symbols(
+    src: &str,
+    called_idents: &mut HashSet<String>,
+    path_refs: &mut Vec<String>,
+) {
+    for sym in extract_vibe(src) {
+        extract_tokens_from_text(&sym.name, called_idents, path_refs);
+        called_idents.insert(sym.name);
+    }
+}
+
+/// Scan a surface directory (`asset-production-vibe`, `synth`, `poet_host/invoke`, `vibe`, `.vibe` suites)
+/// for all called function names, workshop calls, invoked capabilities, and referenced module/path tokens.
 fn collect_surface_references(roots: &[PathBuf]) -> Result<(HashSet<String>, Vec<String>)> {
     let mut called_idents = HashSet::new();
     let mut path_refs = Vec::new();
-    let analyzer = analyzer_for("rust").expect("rust analyzer");
+    let rust_analyzer = analyzer_for("rust").expect("rust analyzer");
+    let vibe_analyzer = analyzer_for("vibe").expect("vibe analyzer");
 
     for root in roots {
         if !root.exists() {
@@ -346,14 +360,24 @@ fn collect_surface_references(roots: &[PathBuf]) -> Result<(HashSet<String>, Vec
         if root.is_file() {
             if let Ok(src) = read_source(root) {
                 extract_tokens_from_text(&src, &mut called_idents, &mut path_refs);
+                if root.extension().and_then(|e| e.to_str()) == Some("vibe") {
+                    ingest_vibe_symbols(&src, &mut called_idents, &mut path_refs);
+                }
             }
             continue;
         }
-        let files = collect_rust_files(root)?;
-        for (_rel, abs) in files {
+        let files = collect_auditable_files(root)?;
+        for (_rel, abs, lang) in files {
             let Ok(src) = read_source(&abs) else { continue };
             extract_tokens_from_text(&src, &mut called_idents, &mut path_refs);
-            if let Ok(analysis) = analyzer.analyze(&src) {
+            let analysis_res = match lang {
+                Language::Vibe => {
+                    ingest_vibe_symbols(&src, &mut called_idents, &mut path_refs);
+                    vibe_analyzer.analyze(&src)
+                }
+                _ => rust_analyzer.analyze(&src),
+            };
+            if let Ok(analysis) = analysis_res {
                 for f in analysis.functions {
                     for c in f.body.calls {
                         if let Some(q) = c.qualifier {
@@ -363,6 +387,7 @@ fn collect_surface_references(roots: &[PathBuf]) -> Result<(HashSet<String>, Vec
                             }
                             extract_tokens_from_text(&q, &mut called_idents, &mut path_refs);
                         }
+                        extract_tokens_from_text(&c.name, &mut called_idents, &mut path_refs);
                         called_idents.insert(c.name);
                     }
                 }
@@ -442,7 +467,8 @@ pub fn run_exposure_audit(cfg: &ExposureConfig) -> Result<ExposureReport> {
     study_paths.sort();
     study_paths.dedup();
 
-    let analyzer = analyzer_for("rust").expect("rust analyzer");
+    let rust_analyzer = analyzer_for("rust").expect("rust analyzer");
+    let vibe_analyzer = analyzer_for("vibe").expect("vibe analyzer");
 
     struct ParsedFile {
         provider_repo: String,
@@ -466,15 +492,23 @@ pub fn run_exposure_audit(cfg: &ExposureConfig) -> Result<ExposureReport> {
             .file_name()
             .map(|s| s.to_string_lossy().into_owned())
             .unwrap_or_else(|| "repo".to_string());
-        let files = collect_rust_files(provider)?;
-        for (rel_path, abs_path) in files {
+        let files = collect_auditable_files(provider)?;
+        for (rel_path, abs_path, lang) in files {
             // Skip poet_host/invoke itself when auditing qualiaDB provider capabilities
             if rel_path.contains("poet_host/invoke") {
                 continue;
             }
             let Ok(src) = read_source(&abs_path) else { continue };
-            let test_start = find_test_mod_start_line(&src).unwrap_or(u32::MAX);
-            let Ok(analysis) = analyzer.analyze(&src) else { continue };
+            let test_start = if lang == Language::Rust {
+                find_test_mod_start_line(&src).unwrap_or(u32::MAX)
+            } else {
+                u32::MAX
+            };
+            let analysis_res = match lang {
+                Language::Vibe => vibe_analyzer.analyze(&src),
+                _ => rust_analyzer.analyze(&src),
+            };
+            let Ok(analysis) = analysis_res else { continue };
 
             let module_doc = analysis
                 .comments

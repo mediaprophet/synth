@@ -1,0 +1,133 @@
+// Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+// Multi-category domain expansion & runtime actuation alias coverage fixture (25 categories + actuation aliases).
+requires [capability("capability.invoke")];
+
+let r_zoology = capability.invoke("qualia.zoology.compile_comparative_bauplan_and_ontogenetic_allometry", { body_mass_kg: 38.0, clade: "marsupial" });
+let r_microbiology = capability.invoke("qualia.microbiology.grow_multispecies_biofilm_eps_and_quorum_sensing", { cell_density_cm3: 1000000.0 });
+let r_genomics = capability.invoke("qualia.genomics.curate_indigenous_biocultural_genomic_data_custody", { custodian_consent: true, benefit_sharing_bps: 1500 });
+let r_meteorology = capability.invoke("qualia.meteorology.step_mesoscale_compressible_weather_fronts", { pressure_hpa: 1011.5, temp_k: 289.0 });
+let r_geology = capability.invoke("qualia.geology.build_implicit_3d_stratigraphic_fault_fold_model", { dip_deg: 26.0, fault_throw_m: 32.0 });
+let r_agronomy = capability.invoke("qualia.agronomy.simulate_syntropic_agroforestry_and_crop_rotation", { strata_count: 4, years: 6 });
+let r_evolution = capability.invoke("qualia.evolution.infer_dated_phylogeny_and_ancestral_character_states", { p_distance: 0.08 });
+let r_robotics = capability.invoke("hypermedia.robotics.solve_centroidal_whole_body_legged_locomotion_mpc", { robot_mass_kg: 42.0, com_height_m: 0.85 });
+let r_materials = capability.invoke("qualia.materials.solve_crystal_plasticity_fft_and_anisotropic_yield", { applied_stress_mpa: 240.0 });
+let r_ergonomics = capability.invoke("qualia.ergonomics.audit_rula_reba_niosh_cumulative_biomechanical_load", { load_mass_kg: 11.5 });
+let r_urbanism = capability.invoke("qualia.urbanism.subdivide_cadastral_parcels_and_street_blocks", { block_width_m: 140.0, block_depth_m: 80.0 });
+let r_relativity = capability.invoke("qualia.relativity.transform_observer_worldline_aberration_and_doppler_emf", { beta_v_over_c: 0.12, rest_wavelength_nm: 550.0 });
+let r_chemosensory = capability.invoke("qualia.chemosensory.advect_turbulent_voc_odor_plume_and_hazard_dispersion", { release_rate_g_s: 0.5, wind_speed_m_s: 3.2 });
+let r_quantum = capability.invoke("qualia.quantum.simulate_stabilizer_clifford_and_surface_code_qec", { code_distance_d: 5 });
+let r_physics = capability.invoke("qualia.physics.solve_compressible_euler_navier_stokes_shock_waves", { mach_1: 1.8 });
+let r_chemistry = capability.invoke("qualia.chemistry.generate_microkinetic_mechanism_and_catalytic_turnover", { activation_kj_mol: 68.0, temp_k: 450.0 });
+let r_medical = capability.invoke("qualia.medical.solve_12lead_ecg_and_noninvasive_ecgi_inverse", { hr_bpm: 68.0 });
+let r_governance = capability.invoke("qualia.governance.compile_rdfs_shacl_shex_and_n3logic_statute_graph", { sentinel_budget_mib: 32.0 });
+let r_rights = capability.invoke("qualia.rights.step_commercial_recoupment_to_permissive_commons_state_machine", {
+    obligation_pool_target_units: 1000.0,
+    prior_recouped_units: 600.0,
+    verified_commercial_inflow_units: 400.0
+});
+let r_provenance = capability.invoke("qualia.provenance.compile_transitive_sbom_hbom_and_supply_custody_tree", {
+    software_crate_count: 42,
+    hardware_component_count: 12
+});
+let r_q42 = capability.invoke("qualia.q42.query_bitemporal_valid_and_transaction_time_slice", { vault_records: 64 });
+let r_statistics = capability.invoke("qualia.statistics.sample_bayesian_hmc_nuts_and_smc_tempering", { draws: 128 });
+let r_economics = capability.invoke("qualia.economics.solve_multiregional_leontief_exergy_material_footprint", { tech_coeff_a: 0.35, final_demand_y: 120.0 });
+let r_solvers = capability.invoke("qualia.solvers.solve_sparse_amg_krylov_and_shift_invert_eigen", { grid_n: 32 });
+let r_logic = capability.invoke("qualia.logic.resolve_defeasible_deontic_obligation_permission_norms", { human_rights_override: true });
+
+// Representative poiesis & eco-intent runtime actuation aliases
+let act_facility = capability.invoke("civics.architecture.facility_state", {
+    entity_iri: "https://ns.civics.au/poiesis/entities/aboriginal-tent-embassy-precinct",
+    ontology_ns: "https://ns.civics.au/poiesis/ontology#",
+    domain: "made_world",
+    asset_class: "static_architectural_twin",
+    footprint_m: [367.5, 21.28, 367.5],
+    mass_kg: 25000.0,
+    grounded_datum_y_m: 0.0,
+    operational_state: "open_static",
+    epoch_year: 2026.0,
+    non_violent: true
+});
+let act_vehicle = capability.invoke("poiesis.vehicle.evaluate_ackermann_drive", {
+    entity_iri: "https://ns.civics.au/entities/awd-estate-wagon-1996-white",
+    wheel_spin_rad: 1.82,
+    steer_ackermann_rad: 0.14,
+    suspension_jounce_m: 0.012,
+    brake_heat_01: 0.08
+});
+let act_orbital = capability.invoke("poiesis.orbital.evaluate_attitude_solar", {
+    entity_iri: "https://ns.civics.au/entities/ocs-star-taxi",
+    solar_alpha_angle_rad: 0.58,
+    radiator_louver_01: 0.45,
+    rcs_pulse_duty_01: 0.2,
+    reaction_wheel_rpm: 1400.0
+});
+let act_showground = capability.invoke("qualia.civics.evaluate_showground_precinct", {
+    entity_iri: "https://ns.civics.au/poiesis/entities/showground-albury",
+    width_m: 160.0,
+    height_m: 15.1,
+    length_m: 116.0,
+    stewardship: "community_trust"
+});
+let act_fauna = capability.invoke("biosphere.fauna.step_kinematics", {
+    entity_iri: "https://ns.civics.au/entity/taxa/alectura-lathami",
+    asset_class: "avian_fauna",
+    state: { grounded_datum_y_m: 0.0, mechanism_state: "rest_alert", non_violent: true }
+});
+let act_macropod = capability.invoke("fauna.macropod_gait_step", {
+    entity: "https://ns.civics.au/entity/taxa/macropus-giganteus",
+    schema: "https://ns.civics.au/schema/q42#ActuationDispatch",
+    state: { hop_pitch_rad: 0.18, tail_counter_rad: -0.14, ear_swivel_rad: 0.1 }
+});
+let act_dem = capability.invoke("geomorphic.sample_dem_and_soil", {
+    entity_iri: "https://ns.civics.au/eco-intent/entity/landscape/canberra-basin-terrain",
+    domain: "landscape",
+    u: 0.5,
+    v: 0.5,
+    elevation_min_m: 25.2,
+    elevation_max_m: 88.0,
+    soil_moisture_01: 0.24,
+    erosion_susceptibility_01: 0.11,
+    human_review_status: "PENDING_HUMAN_REVIEW"
+});
+let act_hydrology = capability.invoke("hydrology.shallow_water_step", {
+    entity_iri: "https://ns.civics.au/eco-intent/entity/hydrology/alpine-boulder-river",
+    domain: "hydrology",
+    discharge_m3s: 12.5,
+    wave_amplitude_m: 0.03,
+    surface_offset_m: 0.01,
+    turbidity_ntu: 2.5,
+    water_ior: 1.333,
+    human_review_status: "PENDING_HUMAN_REVIEW"
+});
+let act_spaceweather = capability.invoke("spaceweather.field_state", {
+    entity_iri: "https://ns.civics.au/eco-intent/entity/cosmos/celestial-sun-activity",
+    domain: "cosmos",
+    reference_radius_m: 695700000.0,
+    axial_obliquity_deg: 7.25,
+    sidereal_phase_rad: 0.01,
+    solar_wind_pdyn_npa: 2.4,
+    non_skeletal_rigid_frame: true,
+    human_review_status: "PENDING_HUMAN_REVIEW"
+});
+
+let coverage_svg = capability.invoke("hypermedia.discourse.render_chart_svg", {
+    chart_type: "bar",
+    title: "Multi-Category Domain & Actuation Coverage",
+    width: 640,
+    height: 360,
+    labels: ["LifeSci", "EarthCosmos", "PhysChem", "GovRights", "MathQ42", "Actuation"],
+    series: [{
+        name: "ExercisedCapabilities",
+        values: [6.0, 5.0, 6.0, 3.0, 5.0, 9.0],
+        color: "#10b981"
+    }]
+});
+
+let asset = {
+    files: [
+        { key: "catalog-domain-coverage.svg", resource: coverage_svg },
+        { key: "actuation-facility.cborld", resource: act_facility.result_handle },
+        { key: "actuation-terrain.cborld", resource: act_dem.result_handle }
+    ]
+};

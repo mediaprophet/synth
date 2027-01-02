@@ -1,0 +1,76 @@
+// Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
+// Ported from webizen-website/tests/lab/verify-runners.cjs
+// Gates: Native Rust/WASM Infosphere Laboratory checks runner (0 failures, >0 passed),
+// native Q42 query benchmark ("webizen.native-query-benchmark/v1", state="succeeded"),
+// genuine in-flight repeat=200 cancellation (state="cancelled"), read-only telemetry
+// contract, zero console/page/HTTP>=400 errors, and zero external egress.
+module ewm_v2_verify_lab_runners;
+requires [capability("capability.invoke")];
+
+let _snap = capability.invoke("audit.preflight.snapshot", { path: "site/pkg/native-world/webizen_world_bg.wasm", id: "wasm_lab_runners" });
+
+let srv = capability.invoke("audit.server.start_static", {
+    root: "site",
+    coep: true,
+    mounts: {
+        data: "data",
+        plans: "plans",
+        evidence: "evidence",
+        artifacts: "artifacts",
+        recipes: "recipes",
+        publication: "publication/generated",
+        migration: "migration",
+        schemas: "schemas",
+        intenteco: "../eco-intent",
+        poiesis: "../poiesis",
+        humancentrichealth: "../HumanCentricHealth"
+    }
+});
+
+let br = capability.invoke("audit.browser.launch", { backend: "webgl2", headless: true, persistent_gpu_cache: true });
+let pg = capability.invoke("audit.browser.new_page", { browser: br.browser, width: 1440, height: 900 });
+let _ff = capability.invoke("audit.browser.set_fail_fast", { page: pg.page, enabled: true, origin: srv.base_url });
+let _go = capability.invoke("audit.browser.goto", { page: pg.page, url: f"{srv.base_url}/lab/?backend=webgl2", wait_until: "domcontentloaded", timeout_ms: 45000 });
+let _ws_lab = capability.invoke("audit.browser.wait_selector", { page: pg.page, selector: "#native-proof-lab", state: "attached", timeout_ms: 60000 });
+let _ws_ready = capability.invoke("audit.browser.wait_text", { page: pg.page, selector: "#native-lab-status", text: "Data verified", timeout_ms: 60000 });
+
+// Open native Proof Laboratory drawer & run WASM checks tab
+let _open = capability.invoke("audit.browser.click", { page: pg.page, selector: "#native-proof-lab > summary" });
+let _tab_chk = capability.invoke("audit.browser.click", { page: pg.page, selector: "#native-lab-tab-checks" });
+let _run_chk = capability.invoke("audit.browser.click", { page: pg.page, selector: "#native-checks-run" });
+let _wt_chk = capability.invoke("audit.browser.wait_text", { page: pg.page, selector: "#native-lab-status", text: "Checks completed", timeout_ms: 30000 });
+
+let chk_json = capability.invoke("audit.browser.text", { page: pg.page, selector: "#native-lab-results pre" });
+let _a_chk_zero_fail = capability.invoke("audit.assert.contains", { label: "lab_checks_zero_failed", haystack: chk_json, needle: "\"failed\": 0" });
+let chk_heading = capability.invoke("audit.browser.text", { page: pg.page, selector: "#native-lab-results h3" });
+let _a_chk_pass = capability.invoke("audit.assert.contains", { label: "lab_checks_passed_summary", haystack: chk_heading, needle: "checks passed" });
+
+// Run native Q42 query benchmark
+let _run_bench = capability.invoke("audit.browser.click", { page: pg.page, selector: "#native-benchmark-run" });
+let _wt_bench = capability.invoke("audit.browser.wait_text", { page: pg.page, selector: "#native-lab-status", text: "Measurement completed", timeout_ms: 60000 });
+
+let bench_json = capability.invoke("audit.browser.text", { page: pg.page, selector: "#native-lab-results pre" });
+let _a_bench_schema = capability.invoke("audit.assert.contains", { label: "lab_benchmark_schema", haystack: bench_json, needle: "\"schema\": \"webizen.native-query-benchmark/v1\"" });
+let _a_bench_ok = capability.invoke("audit.assert.contains", { label: "lab_benchmark_succeeded", haystack: bench_json, needle: "\"state\": \"succeeded\"" });
+
+// Verify genuine cancellation of an in-flight repeat=200 benchmark
+let _fill_200 = capability.invoke("audit.browser.fill", { page: pg.page, selector: "#native-benchmark-repeats", value: "200" });
+let _run_200 = capability.invoke("audit.browser.click", { page: pg.page, selector: "#native-benchmark-run" });
+let _wt_short = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 15 });
+let _cancel = capability.invoke("audit.browser.click", { page: pg.page, selector: "#native-benchmark-cancel" });
+let _wt_cancel = capability.invoke("audit.browser.wait_text", { page: pg.page, selector: "#native-lab-status", text: "Measurement cancelled", timeout_ms: 60000 });
+
+let cancel_json = capability.invoke("audit.browser.text", { page: pg.page, selector: "#native-lab-results pre" });
+let _a_cancel_state = capability.invoke("audit.assert.contains", { label: "lab_benchmark_cancelled", haystack: cancel_json, needle: "\"state\": \"cancelled\"" });
+
+let _ws_tel = capability.invoke("audit.browser.wait_selector", { page: pg.page, selector: "#webizen-audit-telemetry", state: "attached", timeout_ms: 30000 });
+let tel = capability.invoke("audit.browser.read_telemetry_contract", { page: pg.page });
+let _a_tel = capability.invoke("audit.assert.eq", { label: "lab_telemetry_contract_schema", left: tel.schema, right: "webizen.audit-telemetry/v1" });
+
+let _ze = capability.invoke("audit.browser.assert_zero_errors", { page: pg.page, min_http_status: 400 });
+let _zg = capability.invoke("audit.browser.assert_zero_egress", { page: pg.page, base_origin: srv.base_url });
+
+let _cp = capability.invoke("audit.browser.close_page", { page: pg.page });
+let _cb = capability.invoke("audit.browser.close", { browser: br.browser });
+let _zr = capability.invoke("audit.preflight.verify_unchanged", { id: "wasm_lab_runners" });
+let _cs = capability.invoke("audit.server.stop", { server: srv.server });

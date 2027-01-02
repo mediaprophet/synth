@@ -223,6 +223,10 @@ impl Host for assets::AssetHost<'_> {
         if id == "qualia.anatomy.pack_reference_body" {
             return super::atlas::pack_reference_body(self, args).map_err(diagnostic);
         }
+        if let Some(canonical_id) = assets::actuation::resolve_actuation_alias(id) {
+            return assets::actuation::invoke_actuation_alias(&mut self.0, id, canonical_id, args)
+                .map_err(diagnostic);
+        }
         self.0
             .invoke(&assets::canonical(id), args)
             .map_err(diagnostic)

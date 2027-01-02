@@ -174,7 +174,7 @@ pub(super) fn contract_shape(id: &str) -> Option<(&'static str, Value, Value)> {
             {"field":"field","type":"typed_handle","kind":"field_lattice","when":"op=decode_zarr_v3_zip"},
             {"field":"asset","type":"encoded_resource","kind":"10d","when":"sealing a datacube raster"}
         ]), Value::Null),
-        "hypermedia.acoustics.bridge_qac_ultrasound_haptic_and_bioacoustics" => ("operation_specific", json!([
+        "hypermedia.acoustics.bridge_qac_ultrasound_haptic_and_bioacoustics" => ("record", json!([
             {"field":"qac","type":"encoded_resource","kind":"qac","when":"writing ultrasound or haptic measurements"},
             {"field":"q42","type":"encoded_resource","kind":"q42","when":"detecting vocalizations"},
             {"field":"pcm_f32le","type":"encoded_resource","kind":"f32le","when":"rendering a tensor voice"}
@@ -203,7 +203,7 @@ pub(super) fn contract_shape(id: &str) -> Option<(&'static str, Value, Value)> {
             {"field":"asset","type":"encoded_resource","kind":"10d","when":"sealing a GeoTIFF"},
             {"field":"receipt","type":"encoded_resource","kind":"q42","when":"sealing a GeoTIFF"}
         ]), Value::Null),
-        "qualia.vibe.decompile_merge_and_legislate_cof" => ("operation_specific", json!([
+        "qualia.vibe.decompile_merge_and_legislate_cof" => ("record", json!([
             {"field":"source","type":"encoded_resource","kind":"vibe","when":"merging without conflicts"},
             {"field":"rgba8","type":"encoded_resource","kind":"rgba8","when":"transcoding KTX2"}
         ]), Value::Null),
@@ -215,18 +215,18 @@ pub(super) fn contract_shape(id: &str) -> Option<(&'static str, Value, Value)> {
         | "hypermedia.kinetics.solve_explicit_dynamic_fem_and_buckling" => ("record", json!([
             {"field":"receipt","type":"encoded_resource","kind":"q42"}
         ]), Value::Null),
-        "qualia.geospatial.erode_multires_rivers_and_ce_droplets" => ("operation_specific", json!([
+        "qualia.geospatial.erode_multires_rivers_and_ce_droplets" => ("record", json!([
             {"field":"maps","type":"typed_handle","kind":"field_lattice","when":"processing a river or droplet raster"},
             {"field":"asset","type":"encoded_resource","kind":"10d","when":"sealing an authored raster plane"}
         ]), Value::Null),
-        "qualia.cooperative.reconcile_landed_cost_retainage_and_web_gis" => ("operation_specific", json!([
+        "qualia.cooperative.reconcile_landed_cost_retainage_and_web_gis" => ("record", json!([
             {"field":"journal_draft","type":"encoded_resource","kind":"json","when":"allocating landed costs"},
             {"field":"receipt","type":"encoded_resource","kind":"q42","when":"allocating landed costs"}
         ]), Value::Null),
-        "hypermedia.vector.compute_rolling_ball_concave_hull_and_offset" => ("operation_specific", json!([
+        "hypermedia.vector.compute_rolling_ball_concave_hull_and_offset" => ("record", json!([
             {"field":"receipt","type":"encoded_resource","kind":"q42","when":"evaluating signed Bézier metrics"}
         ]), Value::Null),
-        "qualia.discourse.ingest_office_smartart_xlsb_ods_and_formcalc" => ("operation_specific", json!([
+        "qualia.discourse.ingest_office_smartart_xlsb_ods_and_formcalc" => ("record", json!([
             {"field":"cube","type":"typed_handle","kind":"tabular_cube","when":"importing a worksheet"}
         ]), Value::Null),
         "hypermedia.image.segment_slic_grabcut_sky_and_roto_matte" => ("record", json!([

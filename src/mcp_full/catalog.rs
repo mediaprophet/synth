@@ -97,10 +97,11 @@ fn query_tokens(parsed: &CatalogArg) -> Vec<String> {
         .unwrap_or_default()
 }
 
-fn requested_catalogue_id(parsed: &CatalogArg) -> Option<&str> {
-    parsed.id.as_deref().map(|id| {
-        crate::production::assets::ontology::canonical_morphism_id(id).map_or(id, |canonical| canonical)
-    })
+fn requested_catalogue_id(parsed: &CatalogArg) -> Option<std::borrow::Cow<'_, str>> {
+    parsed
+        .id
+        .as_deref()
+        .map(crate::production::assets::canonical)
 }
 
 pub(super) fn operations(args: Value) -> Result<Value, ToolError> {
@@ -123,7 +124,7 @@ pub(super) fn operations(args: Value) -> Result<Value, ToolError> {
             .category
             .as_deref()
             .is_none_or(|cat| m.category == cat)
-            && requested_id.is_none_or(|id| m.id == id)
+            && requested_id.as_deref().is_none_or(|id| m.id == id)
             && crate::agent_index::morphism_matches(m, &tokens)
         {
             morphisms.push(m);
@@ -174,7 +175,7 @@ pub(super) fn morphisms(args: Value) -> Result<Value, ToolError> {
                 .category
                 .as_deref()
                 .is_none_or(|cat| m.category == cat)
-                && requested_id.is_none_or(|id| m.id == id)
+                && requested_id.as_deref().is_none_or(|id| m.id == id)
                 && crate::agent_index::morphism_matches(m, &tokens)
         })
         .collect();
@@ -249,7 +250,7 @@ pub(super) fn contracts(args: Value) -> Result<Value, ToolError> {
         .iter()
         .filter(|op| {
             let id = op["id"].as_str().unwrap_or("");
-            if requested_id.is_some_and(|want| id != want) {
+            if requested_id.as_deref().is_some_and(|want| id != want) {
                 return false;
             }
             let Some(m) = index.get(id) else {
