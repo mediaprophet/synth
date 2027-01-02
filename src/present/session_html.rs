@@ -121,21 +121,36 @@ pub fn render_session_html(session: &ProductionSession) -> Result<String, String
     ))
 }
 
-/// Render an interactive 9-angle `.10d` turntable HTML presentation for `synth preview`.
+/// Render an interactive `.10d` turntable HTML presentation for `synth preview`
+/// linking sibling PNG files by default so `index.html` stays compact (< 32 KiB).
 pub fn render_10d_preview_html(receipt: &Value, views: &[(String, Vec<u8>)]) -> Result<String, String> {
+    render_10d_preview_html_with_options(receipt, views, false)
+}
+
+/// Render an interactive `.10d` turntable HTML presentation for `synth preview`.
+/// Pass `embed_images = true` to inline base64 PNG data URIs into `index.html`.
+pub fn render_10d_preview_html_with_options(
+    receipt: &Value,
+    views: &[(String, Vec<u8>)],
+    embed_images: bool,
+) -> Result<String, String> {
     let source_path = receipt["source"]["path"].as_str().unwrap_or(".10d");
     let source_sha = receipt["source"]["sha256"].as_str().unwrap_or("");
     let source_bytes = receipt["source"]["bytes"].as_u64().unwrap_or(0);
     let mut buttons = String::new();
     let mut panels = String::new();
     for (idx, (name, png)) in views.iter().enumerate() {
-        let data_uri = format!("data:image/png;base64,{}", base64_encode(png));
         let safe_name = escape_html(name);
+        let img_src = if embed_images {
+            format!("data:image/png;base64,{}", base64_encode(png))
+        } else {
+            format!("{safe_name}.png")
+        };
         let active_style = if idx == 0 { "" } else { "display:none;" };
         let _ = write!(&mut buttons, r#"<button onclick="selectView({idx})" class="px-3 py-1 rounded-md text-xs font-mono border border-[var(--border)] bg-[var(--background)]">{safe_name}</button>"#);
         let _ = write!(
             &mut panels,
-            r#"<div id="view-{idx}" class="view-panel space-y-2" style="{active_style}"><div class="text-xs font-mono text-[var(--muted-foreground)]">Camera Angle: <span class="text-[var(--foreground)]">{safe_name}</span> ({bytes} B)</div><div class="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] p-3"><img src="{data_uri}" alt="{safe_name}" class="max-h-[420px] w-auto object-contain rounded" /></div></div>"#,
+            r#"<div id="view-{idx}" class="view-panel space-y-2" style="{active_style}"><div class="text-xs font-mono text-[var(--muted-foreground)]">Camera Angle: <span class="text-[var(--foreground)]">{safe_name}</span> ({bytes} B)</div><div class="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] p-3"><img src="{img_src}" alt="{safe_name}" class="max-h-[420px] w-auto object-contain rounded" /></div></div>"#,
             bytes = png.len()
         );
     }

@@ -13,7 +13,9 @@ mod session_html;
 mod tests;
 
 pub use cards::{render_resource_card, render_resource_card_in_set};
-pub use session_html::{render_10d_preview_html, render_session_html};
+pub use session_html::{
+    render_10d_preview_html, render_10d_preview_html_with_options, render_session_html,
+};
 
 pub const PRESENTATION_SCHEMA: &str = "synth.presentation-html/v1";
 /// Above 4 MiB, leave `.10d` / `.emf` / `.qac` as sibling URLs so Present HTML stays compact

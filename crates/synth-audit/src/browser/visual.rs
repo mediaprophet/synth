@@ -325,6 +325,150 @@ pub fn assert_real_rendered_scene(
     Ok(())
 }
 
+/// Thresholds for fail-closed luminance-clipping assertions (`audit.browser.assert_luminance_bounds`).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct LuminanceBoundsThresholds {
+    pub max_blown_white_ratio: f64,
+    pub max_crushed_black_ratio: f64,
+    pub min_luma_p50: Option<f64>,
+}
+
+impl Default for LuminanceBoundsThresholds {
+    fn default() -> Self {
+        Self {
+            max_blown_white_ratio: 0.08,
+            max_crushed_black_ratio: 0.25,
+            min_luma_p50: None,
+        }
+    }
+}
+
+/// Pure-Rust PNG histogram report for blown-white, crushed-black, and median luma checks.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct LuminanceBoundsReport {
+    pub width: u32,
+    pub height: u32,
+    pub total_pixels: u64,
+    pub blown_white_pixels: u64,
+    pub blown_white_ratio: f64,
+    pub crushed_black_pixels: u64,
+    pub crushed_black_ratio: f64,
+    pub luma_p50: f64,
+    pub passed: bool,
+    pub violations: Vec<String>,
+}
+
+/// Compute blown-white (`R>=250 & G>=250 & B>=250`), crushed-black (`luma <= 5.0`),
+/// and median luminance (`luma_p50`) histogram metrics over a PNG buffer.
+pub fn analyze_luminance_bounds(
+    png_bytes: &[u8],
+    thresholds: &LuminanceBoundsThresholds,
+) -> Result<LuminanceBoundsReport> {
+    let (width, height, rgba) = decode_png_rgba(png_bytes)?;
+    if width == 0 || height == 0 {
+        bail!("empty PNG for luminance bounds check");
+    }
+    let total_pixels = (width as u64) * (height as u64);
+    let mut blown_white_pixels = 0u64;
+    let mut crushed_black_pixels = 0u64;
+    let mut hist = [0u64; 256];
+
+    for px in rgba.chunks_exact(4) {
+        let (r, g, b) = (px[0], px[1], px[2]);
+        if r >= 250 && g >= 250 && b >= 250 {
+            blown_white_pixels += 1;
+        }
+        let luma = 0.2126 * (r as f64) + 0.7152 * (g as f64) + 0.0722 * (b as f64);
+        if luma <= 5.0 {
+            crushed_black_pixels += 1;
+        }
+        let bin = luma.round().clamp(0.0, 255.0) as usize;
+        hist[bin] += 1;
+    }
+
+    let target = total_pixels.div_ceil(2);
+    let mut cum = 0u64;
+    let mut luma_p50 = 0.0f64;
+    for (bin, &count) in hist.iter().enumerate() {
+        cum += count;
+        if cum >= target {
+            luma_p50 = bin as f64;
+            break;
+        }
+    }
+
+    let tf = total_pixels as f64;
+    let blown_white_ratio = round_to((blown_white_pixels as f64) / tf, 5);
+    let crushed_black_ratio = round_to((crushed_black_pixels as f64) / tf, 5);
+    let mut violations = Vec::new();
+    if blown_white_ratio > thresholds.max_blown_white_ratio {
+        violations.push(format!(
+            "blown_white_ratio {blown_white_ratio} > max_blown_white_ratio {}",
+            thresholds.max_blown_white_ratio
+        ));
+    }
+    if crushed_black_ratio > thresholds.max_crushed_black_ratio {
+        violations.push(format!(
+            "crushed_black_ratio {crushed_black_ratio} > max_crushed_black_ratio {}",
+            thresholds.max_crushed_black_ratio
+        ));
+    }
+    if let Some(min_p50) = thresholds.min_luma_p50 {
+        if luma_p50 < min_p50 {
+            violations.push(format!("luma_p50 {luma_p50} < min_luma_p50 {min_p50}"));
+        }
+    }
+
+    Ok(LuminanceBoundsReport {
+        width,
+        height,
+        total_pixels,
+        blown_white_pixels,
+        blown_white_ratio,
+        crushed_black_pixels,
+        crushed_black_ratio,
+        luma_p50,
+        passed: violations.is_empty(),
+        violations,
+    })
+}
+
+/// Fail-closed assertion preventing white-clipped shorelines and black-crushed renders.
+pub fn assert_luminance_bounds(
+    label: &str,
+    png_bytes: &[u8],
+    thresholds: &LuminanceBoundsThresholds,
+) -> Result<LuminanceBoundsReport> {
+    if !thresholds.max_blown_white_ratio.is_finite()
+        || !(0.0..=1.0).contains(&thresholds.max_blown_white_ratio)
+    {
+        bail!(
+            "[{label}] invalid max_blown_white_ratio ({}); expected finite value in [0.0, 1.0]",
+            thresholds.max_blown_white_ratio
+        );
+    }
+    if !thresholds.max_crushed_black_ratio.is_finite()
+        || !(0.0..=1.0).contains(&thresholds.max_crushed_black_ratio)
+    {
+        bail!(
+            "[{label}] invalid max_crushed_black_ratio ({}); expected finite value in [0.0, 1.0]",
+            thresholds.max_crushed_black_ratio
+        );
+    }
+    if let Some(min_p50) = thresholds.min_luma_p50 {
+        if !min_p50.is_finite() || !(0.0..=255.0).contains(&min_p50) {
+            bail!(
+                "[{label}] invalid min_luma_p50 ({min_p50}); expected finite value in [0.0, 255.0]"
+            );
+        }
+    }
+    let report = analyze_luminance_bounds(png_bytes, thresholds)?;
+    if !report.passed {
+        bail!("[{label}] luminance bounds failed: {}", report.violations.join("; "));
+    }
+    Ok(report)
+}
+
 /// Rectangular exclusion mask for `perceptual_diff_png`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct IgnoreRect {
@@ -1112,5 +1256,83 @@ mod tests {
         // Single frame or zero/NaN fps handling
         assert!(check_harding_flash_safety(&[&black], 30.0).unwrap().passed);
         assert!(check_harding_flash_safety(&[&black, &white], 0.0).is_err());
+    }
+
+    #[test]
+    fn luminance_bounds_rejects_blown_white_and_crushed_black() {
+        let th = LuminanceBoundsThresholds {
+            max_blown_white_ratio: 0.08,
+            max_crushed_black_ratio: 0.25,
+            min_luma_p50: Some(40.0),
+        };
+        let white = solid_png(16, 16, 252, 252, 252, 255);
+        let white_err = assert_luminance_bounds("blown", &white, &th).unwrap_err().to_string();
+        assert!(white_err.contains("blown_white_ratio"), "err={white_err}");
+
+        let black = solid_png(16, 16, 2, 2, 2, 255);
+        let black_err = assert_luminance_bounds("crushed", &black, &th).unwrap_err().to_string();
+        assert!(black_err.contains("crushed_black_ratio"), "err={black_err}");
+        assert!(black_err.contains("luma_p50"), "err={black_err}");
+
+        let mid = solid_png(16, 16, 110, 120, 100, 255);
+        let ok_rep = assert_luminance_bounds("mid", &mid, &th).expect("balanced frame passes");
+        assert!(ok_rep.passed);
+        assert_eq!(ok_rep.blown_white_ratio, 0.0);
+        assert_eq!(ok_rep.crushed_black_ratio, 0.0);
+        assert!(ok_rep.luma_p50 >= 100.0);
+    }
+
+    #[test]
+    fn assert_luminance_bounds_rejects_nan_and_out_of_range_thresholds() {
+        let mid = solid_png(8, 8, 120, 120, 120, 255);
+        let bad_cases = [
+            LuminanceBoundsThresholds {
+                max_blown_white_ratio: f64::NAN,
+                ..Default::default()
+            },
+            LuminanceBoundsThresholds {
+                max_blown_white_ratio: -0.01,
+                ..Default::default()
+            },
+            LuminanceBoundsThresholds {
+                max_blown_white_ratio: 1.01,
+                ..Default::default()
+            },
+            LuminanceBoundsThresholds {
+                max_crushed_black_ratio: f64::INFINITY,
+                ..Default::default()
+            },
+            LuminanceBoundsThresholds {
+                max_crushed_black_ratio: -0.5,
+                ..Default::default()
+            },
+            LuminanceBoundsThresholds {
+                max_crushed_black_ratio: 1.5,
+                ..Default::default()
+            },
+            LuminanceBoundsThresholds {
+                min_luma_p50: Some(f64::NAN),
+                ..Default::default()
+            },
+            LuminanceBoundsThresholds {
+                min_luma_p50: Some(-1.0),
+                ..Default::default()
+            },
+            LuminanceBoundsThresholds {
+                min_luma_p50: Some(256.0),
+                ..Default::default()
+            },
+        ];
+        for (idx, th) in bad_cases.iter().enumerate() {
+            let err = assert_luminance_bounds("bad-th", &mid, th)
+                .unwrap_err()
+                .to_string();
+            assert!(
+                err.contains("invalid max_blown_white_ratio")
+                    || err.contains("invalid max_crushed_black_ratio")
+                    || err.contains("invalid min_luma_p50"),
+                "case {idx} unexpected err={err}"
+            );
+        }
     }
 }

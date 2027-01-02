@@ -125,7 +125,7 @@ pub fn render_resource_card_in_set(index: usize, resource: &Resource, all: &[Res
                 crate::present_3d::render_m64_or_emf_card_body(&safe_key, &safe_kind, &resource.bytes, &dump)
             } else {
                 format!(
-                    r#"<div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2"><div class="flex items-center justify-between text-xs"><span class="font-medium text-[var(--foreground)]">Native Spatial / Manifold Container (`.{safe_kind}`)</span><span class="text-[var(--muted-foreground)]">Use `synth preview --asset {safe_key} --out DIR` for 9-angle 2048px render</span></div><pre class="overflow-x-auto font-mono text-xs text-[var(--muted-foreground)] leading-relaxed">{dump}</pre></div>"#
+                    r#"<div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2"><div class="flex items-center justify-between text-xs"><span class="font-medium text-[var(--foreground)]">Native Spatial / Manifold Container (`.{safe_kind}`)</span><span class="text-[var(--muted-foreground)]">Use `synth preview --asset {safe_key} --out DIR` for native multi-angle render</span></div><pre class="overflow-x-auto font-mono text-xs text-[var(--muted-foreground)] leading-relaxed">{dump}</pre></div>"#
                 )
             }
         }

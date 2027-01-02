@@ -7,7 +7,7 @@
 use asset_production_vibe::svt_dag_recipe::{
     DagNodeSpec, HardwareDensityTier, MaterialDagRecipe, MATERIAL_DAG_SCHEMA_V1,
 };
-use qualia_core_db::container_10d::MaterialRecord;
+use qualia_core_db::container_10d::{MaterialRecord, OpacityMode};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value as JsonValue};
 use std::collections::BTreeMap;
@@ -66,14 +66,73 @@ impl RealismArchetype {
     }
 }
 
+const MADE_WORLD_TOKENS: &[&str] = &[
+    "truck", "cab", "chassis", "wagon", "ute", "tram", "bus", "4x4", "6x4", "bev",
+    "trailer", "van", "tray", "tyre", "tire", "windscreen", "glazing", "solar",
+    "car", "vehicle", "sedan", "hull", "enamel", "paint",
+];
+
+const GLASS_TOKENS: &[&str] = &["glass", "glazing", "windscreen", "lens", "crystal", "ice"];
+const METAL_TOKENS: &[&str] = &["metal", "steel", "brass", "copper", "aluminum", "iron"];
+
 fn has_any_token(tokens: &[&str], words: &[&str]) -> bool {
     tokens.iter().any(|tok| {
         words.iter().any(|w| {
-            *tok == *w
-                || tok.strip_suffix('s') == Some(*w)
-                || (w.len() >= 4 && tok.starts_with(w) && tok.len() <= w.len() + 3)
+            *tok == *w || (w.len() >= 3 && tok.strip_suffix('s') == Some(*w))
         })
     })
+}
+
+/// True when a material's optical RGB/roughness matches opaque bark/timber (not foliage).
+pub(crate) fn is_bark_rgb(mat: &MaterialRecord) -> bool {
+    let [r, g, b, _] = mat.base_color;
+    let is_legacy_white = mat.base_color.iter().take(3).all(|&c| (c - 1.0).abs() < 1e-4);
+    let is_neutral = !is_legacy_white && (r - g).abs() < 0.03 && (g - b).abs() < 0.03;
+    mat.opacity_mode == OpacityMode::Opaque
+        && (r > g * 1.15 || is_neutral)
+        && !is_green_foliage_rgb(mat)
+        && mat.roughness >= 0.72
+        && mat.metallic < 0.25
+}
+
+/// True when a material has a clear green-dominant botanical tint.
+pub(crate) fn is_green_foliage_rgb(mat: &MaterialRecord) -> bool {
+    let [r, g, b, _] = mat.base_color;
+    g > r * 1.08 && g > b * 1.08
+}
+
+/// True when a material looks like dark-blue glossy automotive/architectural glazing.
+fn is_dark_glossy_glass(mat: &MaterialRecord) -> bool {
+    let [r, g, b, _] = mat.base_color;
+    mat.roughness < 0.25 && mat.metallic < 0.25 && r < 0.08 && g < 0.14 && b < 0.20 && b > r * 1.20 && b > g * 1.05
+}
+
+/// Deterministic 64-bit seed derived from archetype + quantized optical parameters (1/4096 step),
+/// independent of `mat.id` so identical materials produce identical procedural DAGs and hit CAS.
+pub fn canonical_dag_seed(arch: RealismArchetype, mat: &MaterialRecord) -> u64 {
+    #[inline]
+    fn q(v: f32) -> i64 {
+        if v.is_finite() { (v.clamp(-1e6, 1e6) * 4096.0).round() as i64 } else { i64::MIN }
+    }
+    let mut h: u64 = 0xcbf2_9ce4_8422_2325;
+    let mut feed = |bytes: &[u8]| {
+        for &b in bytes {
+            h ^= u64::from(b);
+            h = h.wrapping_mul(0x0100_0000_01b3);
+        }
+    };
+    feed(arch.as_str().as_bytes());
+    feed(&[mat.shading_model as u8, mat.opacity_mode as u8, u8::from(mat.thin_walled)]);
+    for f in [
+        mat.base_color[0], mat.base_color[1], mat.base_color[2], mat.base_color[3],
+        mat.metallic, mat.roughness, mat.specular, mat.alpha_cutoff,
+        mat.clearcoat_weight, mat.clearcoat_roughness, mat.subsurface_weight,
+        mat.anisotropy_strength, mat.transmission_weight, mat.ior,
+        mat.thin_film_nm, mat.height_scale,
+    ] {
+        feed(&q(f).to_le_bytes());
+    }
+    h
 }
 
 /// Deterministically infer a [`RealismArchetype`] from explicit hint, URI/slug tokens, and PBR properties.
@@ -83,36 +142,65 @@ pub fn infer_archetype(hint: RealismArchetype, entity_uri_or_slug: &str, mat: &M
     }
     let lower = entity_uri_or_slug.to_ascii_lowercase();
     let tokens: Vec<&str> = lower.split(|c: char| !c.is_ascii_alphanumeric()).filter(|s| !s.is_empty()).collect();
+
+    let is_made_world = has_any_token(&tokens, MADE_WORLD_TOKENS);
+    let is_metal_slug = has_any_token(&tokens, METAL_TOKENS);
+
+    if is_made_world {
+        if mat.transmission_weight > 0.25 { return RealismArchetype::GlassDielectric; }
+        if mat.emissive.iter().any(|&c| c > 0.5) { return RealismArchetype::NightEmissive; }
+        if mat.metallic > 0.55 { return RealismArchetype::BrushedMetal; }
+        if has_any_token(&tokens, GLASS_TOKENS) || is_dark_glossy_glass(mat) {
+            return RealismArchetype::GlassDielectric;
+        }
+        return RealismArchetype::ManufacturedPainted;
+    }
+
+    const FUNGI_TOKENS: &[&str] = &[
+        "fungi", "fungus", "mushroom", "mycelium", "sporocarp", "toadstool", "polypore", "conk",
+        "agaricus", "amanita", "armillaria", "boletus", "cantharellus", "clathrus", "coprinus",
+        "cordyceps", "cortinarius", "fomes", "ganoderma", "geastrum", "hericium", "hygrocybe",
+        "lactarius", "laetiporus", "lepiota", "lycoperdon", "macrolepiota", "marasmius", "morchella",
+        "mycena", "omphalotus", "panellus", "peziza", "phallus", "piptoporus", "pleurotus",
+        "polyporus", "psilocybe", "ramaria", "russula", "schizophyllum", "scleroderma", "suillus",
+        "trametes", "tremella", "tricholoma", "tuber", "xylaria",
+    ];
+    if has_any_token(&tokens, FUNGI_TOKENS)
+        || (!is_metal_slug && has_any_token(&tokens, &["bracket"]))
+    {
+        return RealismArchetype::FungiMycelium;
+    }
+
     const RULES: &[(&[&str], RealismArchetype)] = &[
-        (&[
-            "fungi", "fungus", "mushroom", "mycelium", "sporocarp", "toadstool", "polypore", "conk", "bracket",
-            "agaricus", "amanita", "armillaria", "boletus", "cantharellus", "clathrus", "coprinus",
-            "cordyceps", "cortinarius", "fomes", "ganoderma", "geastrum", "hericium", "hygrocybe",
-            "lactarius", "laetiporus", "lepiota", "lycoperdon", "macrolepiota", "marasmius", "morchella",
-            "mycena", "omphalotus", "panellus", "peziza", "phallus", "piptoporus", "pleurotus",
-            "polyporus", "psilocybe", "ramaria", "russula", "schizophyllum", "scleroderma", "suillus",
-            "trametes", "tremella", "tricholoma", "tuber", "xylaria",
-        ], RealismArchetype::FungiMycelium),
         (&["lamp", "neon", "emissive", "lantern", "fire"], RealismArchetype::NightEmissive),
-        (&["glass", "lens", "crystal", "ice"], RealismArchetype::GlassDielectric),
-        (&["water", "river", "lake", "ocean", "stream", "pond", "kelp", "seaweed", "macrocystis"], RealismArchetype::WaterRiparian),
+        (GLASS_TOKENS, RealismArchetype::GlassDielectric),
         (&["beetle", "wing", "feather", "plumage", "chitin", "opal"], RealismArchetype::IridescentChitinPlumage),
-        (&["bark", "wood", "timber", "trunk", "log"], RealismArchetype::BarkTimber),
-        (&["leaf", "leaves", "foliage", "eucalypt", "flora", "grass", "moss", "fern", "lichen", "bryophyte", "sphagnum", "usnea"], RealismArchetype::FoliageBotanical),
+        // Botanical and bark/wood tokens precede water/river so e.g. "river-red-gum" never classifies as WaterRiparian.
+        (&["bark", "wood", "timber", "trunk", "log", "firewood"], RealismArchetype::BarkTimber),
+        (&[
+            "leaf", "leaves", "foliage", "eucalypt", "eucalyptus", "gum", "gumtree", "corymbia",
+            "flora", "grass", "moss", "fern", "lichen", "bryophyte", "sphagnum", "usnea",
+            "oak", "acacia", "banksia", "pine", "tree",
+        ], RealismArchetype::FoliageBotanical),
+        (&["water", "river", "lake", "ocean", "stream", "pond", "kelp", "seaweed", "macrocystis"], RealismArchetype::WaterRiparian),
         (&["skin", "dermis", "organ", "fauna", "muscle", "petal"], RealismArchetype::SkinOrganic),
         (&["rock", "cliff", "granite", "terrain", "soil", "stone", "sand"], RealismArchetype::RockTerrain),
-        (&["metal", "steel", "brass", "copper", "aluminum", "iron"], RealismArchetype::BrushedMetal),
+        (METAL_TOKENS, RealismArchetype::BrushedMetal),
         (&["interior", "room", "hall", "plaster", "brick"], RealismArchetype::ArchitecturalInterior),
-        (&["car", "vehicle", "hull", "enamel", "paint"], RealismArchetype::ManufacturedPainted),
+        (MADE_WORLD_TOKENS, RealismArchetype::ManufacturedPainted),
     ];
     for &(words, arch) in RULES {
         if has_any_token(&tokens, words) {
+            if arch == RealismArchetype::FoliageBotanical && is_bark_rgb(mat) {
+                return RealismArchetype::BarkTimber;
+            }
             return arch;
         }
     }
     if mat.transmission_weight > 0.25 { return RealismArchetype::GlassDielectric; }
     if mat.emissive.iter().any(|&c| c > 0.5) { return RealismArchetype::NightEmissive; }
     if mat.metallic > 0.55 { return RealismArchetype::BrushedMetal; }
+    if is_dark_glossy_glass(mat) { return RealismArchetype::GlassDielectric; }
     let [r, g, b, _] = mat.base_color;
     let is_neutral = (r - g).abs() < 0.03 && (g - b).abs() < 0.03;
     if !is_neutral {

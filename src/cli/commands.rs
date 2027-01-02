@@ -65,6 +65,10 @@ pub(super) fn run_gpu_cli(args: &[String]) -> Result<(), String> {
 }
 
 pub(super) fn run_validate_model_cli(args: &[String]) -> Result<(), String> {
+    if args.get(1..).is_some_and(|rest| rest.iter().any(|a| a == "--help" || a == "-h")) {
+        println!("Usage: synth validate-model [--class <CLASS>] [--asset <FILE.10d>]\n  Run computational model form validation (REQ-8.1).");
+        return Ok(());
+    }
     let mut subject = "VascularPlant".to_string();
     let mut asset_path = None;
     let mut i = 1;
@@ -89,6 +93,10 @@ pub(super) fn run_validate_model_cli(args: &[String]) -> Result<(), String> {
 }
 
 pub(super) fn run_convert_3d_cli(args: &[String]) -> Result<(), String> {
+    if args.get(1..).is_some_and(|rest| rest.iter().any(|a| a == "--help" || a == "-h")) {
+        println!("Usage: synth convert-3d --source <FILE> --out <DIR> --license <SPDX> --attribution <NOTICE> [--creator <NAME>] [--uri <URI>] [--quality-profile <PROFILE>] [--emit-open-master]");
+        return Ok(());
+    }
     let mut src = None;
     let mut out = None;
     let mut license = None;

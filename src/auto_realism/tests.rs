@@ -4,10 +4,11 @@
 use super::biosphere_guilds::{
     apply_biosphere_guild_mat5, resolve_biosphere_guild_strict, BiosphereGuild,
 };
-use super::enrich::{enrich_10d_file, AutoRealismOptions};
+use super::enrich::{dedup_optical_materials, enrich_10d_file, AutoRealismOptions};
 use super::presets::{
-    apply_archetype_mat5_defaults, build_procedural_dag_recipe, infer_archetype,
-    recommend_scene_rig, technique_catalog, wave_matter_preset_name, RealismArchetype,
+    apply_archetype_mat5_defaults, build_procedural_dag_recipe, canonical_dag_seed,
+    infer_archetype, is_bark_rgb, is_green_foliage_rgb, recommend_scene_rig, technique_catalog,
+    wave_matter_preset_name, RealismArchetype,
 };
 use super::sclerophyll::{
     apply_foliage_cutout_and_sclerophyll_mat5, compute_spherical_blended_cluster_normals,
@@ -164,10 +165,13 @@ fn enrich_10d_file_roundtrips_and_rejects_overlapping_paths() {
         tier: HardwareDensityTier::H1,
         entity_uri: None,
         emit_exr_16bit: false,
+        emit_open_master_pngs: false,
+        out_hmc: None,
         sclerophyll_guild: None,
     });
     assert!(overlap_err.is_err());
 
+    let out_hmc = tmp.join("eucalypt-leaf.hmc");
     let report = enrich_10d_file(&AutoRealismOptions {
         input_path: src.clone(),
         out_dir: out_dir.clone(),
@@ -175,6 +179,8 @@ fn enrich_10d_file_roundtrips_and_rejects_overlapping_paths() {
         tier: HardwareDensityTier::H1,
         entity_uri: Some("urn:qualia:test:eucalypt-leaf".into()),
         emit_exr_16bit: false,
+        emit_open_master_pngs: false,
+        out_hmc: Some(out_hmc.clone()),
         sclerophyll_guild: Some("ghost_gum".into()),
     })
     .expect("enrich minimal .10d");
@@ -187,24 +193,51 @@ fn enrich_10d_file_roundtrips_and_rejects_overlapping_paths() {
     assert!(report.sclerophyll_profile.as_ref().is_some_and(|p| p.blocks_liquidambar_default));
     assert!(report.foliage_card_stats.as_ref().is_some_and(|s| s.zero_rgb_transparent_pixels == 0));
     assert_eq!(report.materials_processed, 1);
+    assert_eq!(report.materials_before_dedup, 1);
+    assert_eq!(report.materials_deduplicated, 0);
     assert_eq!(report.archetypes_applied, vec!["foliage_botanical"]);
     assert_eq!(report.cooked_ktx2_files.len(), 3);
-    assert_eq!(report.cooked_png_files.len(), 3);
+    assert!(report.cooked_png_files.is_empty(), "open-master PNG emission must be opt-in (default false)");
     assert_eq!(report.cooked_dag_recipes.len(), 1);
     assert!(report.cooked_ktx2_files.iter().all(|p| p.exists()));
-    assert!(report.cooked_png_files.iter().all(|p| p.exists()));
     assert!(report.cooked_dag_recipes.iter().all(|p| p.exists() && p.to_string_lossy().ends_with(".q42.yaml")));
     assert!(report.realism_rig_path.to_string_lossy().ends_with("realism_rig.q42.yaml"));
     assert!(report.realism_rig_vibe_path.to_string_lossy().ends_with("realism_rig.vibe"));
     assert!(report.realism_rig_path.exists());
     assert!(report.realism_rig_vibe_path.exists());
 
-    // Validate that cooked KTX2 texture for foliage cards has >= 1024x1024 resolution
-    let ktx_info = asset_production_vibe::svt_ktx2::decode_and_validate_svt_ktx2(
-        &fs::read(&report.cooked_ktx2_files[0]).expect("read cooked ktx2"),
-    ).expect("validate cooked ktx2");
-    assert!(ktx_info.pixel_width >= 1024);
-    assert!(ktx_info.pixel_height >= 1024);
+    // SHD-12 must be skipped cleanly when UV01 (SectionType::TextureCoordinates) is absent.
+    assert!(
+        report.diagnostics.iter().any(|d| d.contains("shd12_skipped_missing_uv0")),
+        "expected shd12_skipped_missing_uv0 diagnostic, got {:?}", report.diagnostics
+    );
+
+    // --out-hmc produces a valid 4 KB-aligned QBDL bundle with OntologicalIndex + enriched .10d + SVT KTX2.
+    assert_eq!(report.out_hmc_path.as_ref(), Some(&out_hmc));
+    assert!(out_hmc.exists());
+    let onto_rep = crate::production::verify_hmc_ontological_index_file(
+        &out_hmc,
+        crate::production::DEFAULT_ONTOLOGICAL_INDEX_MAX_BYTES,
+    )
+    .expect("verify out_hmc OntologicalIndex");
+    assert!(onto_rep.page_aligned_4096);
+    assert!(onto_rep.tier_chunk_count >= 4, "expected .10d + 3 ktx2 entries in tier_chunk_table");
+    let hmc_bytes = fs::read(&out_hmc).expect("read out_hmc");
+    let bundle = qualia_core_db::bundle::BundleReader::parse(&hmc_bytes).expect("parse QBDL bundle");
+    assert!(bundle.entry("outputs/eucalypt-leaf.enriched.10d").is_some());
+    assert!(bundle.entry("outputs/eucalypt-leaf.mm64").is_some());
+    let svt_entries = bundle.entries().iter().filter(|e| e.key.starts_with("textures/svt/") && e.key.ends_with(".ktx2")).count();
+    assert_eq!(svt_entries, 3);
+
+    // Validate that cooked KTX2 texture for foliage cards respects tier H1 base_res (512x512)
+    // and satisfies strict Khronos KTX2 §3.10 parsing in etalon-render::Ktx2Document.
+    let ktx_bytes = fs::read(&report.cooked_ktx2_files[0]).expect("read cooked ktx2");
+    let ktx_info = asset_production_vibe::svt_ktx2::decode_and_validate_svt_ktx2(&ktx_bytes)
+        .expect("validate cooked ktx2");
+    etalon_render::texture_codec::ktx2::Ktx2Document::parse(&ktx_bytes)
+        .expect("cooked SVT KTX2 must parse in etalon-render Ktx2Document");
+    assert_eq!(ktx_info.pixel_width, 512);
+    assert_eq!(ktx_info.pixel_height, 512);
 
     let enriched_bytes = fs::read(&report.enriched_10d_path).expect("read enriched .10d");
     let hdr = Container10dHeader::parse(&enriched_bytes).expect("valid 10d header");
@@ -227,9 +260,8 @@ fn enrich_10d_file_roundtrips_and_rejects_overlapping_paths() {
             assert!(m.double_sided);
             assert!(m.wind_animated);
             assert!(m.thin_walled);
-            // Unit-factor material lock: base_color = [1, 1, 1, 1], roughness = 1.0 (SHD-12)
-            assert_eq!(m.base_color, [1.0, 1.0, 1.0, 1.0]);
-            assert_eq!(m.roughness, 1.0);
+            // SHD-12 skipped when UV01 absent, so sclerophyll roughness (0.72) is preserved (not locked to 1.0).
+            assert!((m.roughness - 1.0).abs() > 1e-3, "roughness must not be locked to 1.0 without UV01, got {}", m.roughness);
         } else if d.typ() == Some(SectionType::ManifoldIdentityV2) {
             let mut fields = [TypedFieldRecord::default(); MANIFOLD_IDENTITY_V2_MAX_FIELDS];
             let (_, cnt) = decode_manifold_identity_v2(slice, &[], &mut fields).expect("decode MID2");
@@ -322,7 +354,7 @@ fn biosphere_11_guilds_fungi_biolum_and_mm64_roundtrip() {
     let rep = enrich_10d_file(&AutoRealismOptions {
         input_path: src, out_dir, preset: RealismArchetype::Auto,
         tier: HardwareDensityTier::H1, entity_uri: Some("urn:qualia:test:omphalotus-nidiformis".into()),
-        emit_exr_16bit: false, sclerophyll_guild: None,
+        emit_exr_16bit: false, emit_open_master_pngs: false, out_hmc: None, sclerophyll_guild: None,
     }).expect("enrich fungi .10d");
     assert_eq!(rep.biosphere_profile.as_ref().unwrap().guild, BiosphereGuild::FungiMyceliumSporocarp);
     assert_eq!(rep.techniques_active, 36);
@@ -423,4 +455,256 @@ fn cli_and_mcp_entry_points_validate_inputs() {
 
     assert!(dispatch_auto_realism_mcp(json!({"action": "invalid_op"})).is_err());
     assert!(dispatch_auto_realism_mcp(json!({"action": "list_techniques", "extra": 1})).is_err());
+}
+
+#[test]
+fn cab_chassis_material_dedup_collapses_190_to_14_and_preserves_semantic_ids() {
+    let mut mats = Vec::with_capacity(190);
+    let mut ranges = Vec::with_capacity(190);
+    for i in 0..190u64 {
+        let bucket = i % 14;
+        let mut m = MaterialRecord::legacy_default();
+        m.id = 1000 + i;
+        // Tiny sub-1/4096 float jitter must collapse into the same canonical optical record.
+        let jitter = ((i / 14) as f32) * 1e-6;
+        m.base_color = [(bucket as f32) / 16.0 + jitter, 0.25, 0.40, 1.0];
+        m.roughness = 0.1 + (bucket as f32) * 0.05;
+        mats.push(m);
+        ranges.push(SubmeshRange {
+            first_index: (i as u32) * 3,
+            index_count: 3,
+            material_id: m.id,
+            semantic_id: 500 + i,
+        });
+    }
+
+    let (deduped, removed) = dedup_optical_materials(mats.clone(), &mut ranges);
+    assert_eq!(deduped.len(), 14);
+    assert_eq!(removed, 176);
+
+    let valid_ids: BTreeSet<u64> = deduped.iter().map(|m| m.id).collect();
+    for (i, r) in ranges.iter().enumerate() {
+        assert_eq!(r.semantic_id, 500 + i as u64, "semantic_id must be preserved");
+        assert!(valid_ids.contains(&r.material_id), "material_id must remap to canonical entry");
+        let expected_id = 1000 + (i as u64 % 14);
+        assert_eq!(r.material_id, expected_id);
+    }
+
+    // Canonical DAG seed must ignore mat.id and sub-1/4096 jitter so identical materials hit written_cas.
+    let s1 = canonical_dag_seed(RealismArchetype::ManufacturedPainted, &mats[0]);
+    let s2 = canonical_dag_seed(RealismArchetype::ManufacturedPainted, &mats[14]);
+    assert_eq!(s1, s2);
+    let mut clone_diff_id = mats[0];
+    clone_diff_id.id = 999_999;
+    let sc = canonical_dag_seed(RealismArchetype::ManufacturedPainted, &clone_diff_id);
+    assert_eq!(s1, sc);
+    let r1 = build_procedural_dag_recipe(RealismArchetype::ManufacturedPainted, &mats[0], s1).unwrap();
+    let r2 = build_procedural_dag_recipe(RealismArchetype::ManufacturedPainted, &clone_diff_id, sc).unwrap();
+    assert_eq!(r1.to_canonical_json_bytes().unwrap(), r2.to_canonical_json_bytes().unwrap());
+}
+
+#[test]
+fn presets_classify_automotive_glass_river_red_gum_and_tight_tokens_accurately() {
+    let mut dark_blue_glass = MaterialRecord::legacy_default();
+    dark_blue_glass.base_color = [0.032, 0.068, 0.11, 1.0];
+    dark_blue_glass.roughness = 0.05;
+    dark_blue_glass.metallic = 0.0;
+    dark_blue_glass.transmission_weight = 0.0;
+
+    assert_eq!(
+        infer_archetype(RealismArchetype::Auto, "cab-chassis-n80-4x4-crew", &dark_blue_glass),
+        RealismArchetype::GlassDielectric
+    );
+    assert_ne!(
+        infer_archetype(RealismArchetype::Auto, "cab-chassis-n80-4x4-crew", &dark_blue_glass),
+        RealismArchetype::WaterRiparian
+    );
+    assert_eq!(
+        infer_archetype(RealismArchetype::Auto, "part-999", &dark_blue_glass),
+        RealismArchetype::GlassDielectric
+    );
+
+    let def = MaterialRecord::legacy_default();
+    let gum_arch = infer_archetype(RealismArchetype::Auto, "river-red-gum", &def);
+    assert_ne!(gum_arch, RealismArchetype::WaterRiparian);
+    assert!(gum_arch == RealismArchetype::FoliageBotanical || gum_arch == RealismArchetype::BarkTimber);
+
+    let mut bark_mat = def;
+    bark_mat.base_color = [0.42, 0.28, 0.18, 1.0];
+    bark_mat.roughness = 0.85;
+    assert_eq!(
+        infer_archetype(RealismArchetype::Auto, "river-red-gum", &bark_mat),
+        RealismArchetype::BarkTimber
+    );
+
+    // Tightened token matching avoids false-positive prefix collisions.
+    assert_ne!(infer_archetype(RealismArchetype::Auto, "firewood", &def), RealismArchetype::NightEmissive);
+    assert_eq!(infer_archetype(RealismArchetype::Auto, "firewood", &def), RealismArchetype::BarkTimber);
+    assert_ne!(infer_archetype(RealismArchetype::Auto, "rocket", &def), RealismArchetype::RockTerrain);
+    assert_ne!(infer_archetype(RealismArchetype::Auto, "steel-bracket", &def), RealismArchetype::FungiMycelium);
+    assert_eq!(infer_archetype(RealismArchetype::Auto, "steel-bracket", &def), RealismArchetype::BrushedMetal);
+    assert_ne!(infer_archetype(RealismArchetype::Auto, "chassis-oak-tray", &def), RealismArchetype::FoliageBotanical);
+}
+
+#[test]
+fn enrich_shd12_skips_without_uv0_and_png_emission_is_opt_in() {
+    let tmp = make_temp_dir("opt-in-png-and-uv0");
+    let src = tmp.join("cab-chassis-n80-4x4-crew.10d");
+    let out_no_png = tmp.join("out_no_png");
+    let out_with_png = tmp.join("out_with_png");
+    fs::write(&src, minimal_10d_bytes()).expect("write minimal .10d");
+
+    let rep_default = enrich_10d_file(&AutoRealismOptions {
+        input_path: src.clone(),
+        out_dir: out_no_png,
+        preset: RealismArchetype::Auto,
+        tier: HardwareDensityTier::H1,
+        entity_uri: None,
+        emit_exr_16bit: false,
+        emit_open_master_pngs: false,
+        out_hmc: None,
+        sclerophyll_guild: None,
+    })
+    .expect("enrich without open masters");
+    assert!(rep_default.cooked_png_files.is_empty());
+    assert!(rep_default.diagnostics.iter().any(|d| d.contains("shd12_skipped_missing_uv0")));
+
+    let rep_png = enrich_10d_file(&AutoRealismOptions {
+        input_path: src,
+        out_dir: out_with_png,
+        preset: RealismArchetype::Auto,
+        tier: HardwareDensityTier::H1,
+        entity_uri: None,
+        emit_exr_16bit: false,
+        emit_open_master_pngs: true,
+        out_hmc: None,
+        sclerophyll_guild: None,
+    })
+    .expect("enrich with open masters");
+    assert_eq!(rep_png.cooked_png_files.len(), 3);
+    assert!(rep_png.cooked_png_files.iter().all(|p| p.exists()));
+
+    let _ = fs::remove_dir_all(&tmp);
+}
+
+#[test]
+fn neutral_silver_grey_bark_stays_opaque_bark_not_foliage() {
+    let mut silver_bark = MaterialRecord::legacy_default();
+    silver_bark.opacity_mode = OpacityMode::Opaque;
+    silver_bark.base_color = [0.56, 0.55, 0.54, 1.0];
+    silver_bark.roughness = 0.86;
+    silver_bark.metallic = 0.0;
+    assert!(is_bark_rgb(&silver_bark));
+    assert!(!is_green_foliage_rgb(&silver_bark));
+    assert_eq!(
+        infer_archetype(RealismArchetype::Auto, "corymbia-aparrerinja", &silver_bark),
+        RealismArchetype::BarkTimber
+    );
+
+    let mut green_leaf = MaterialRecord::legacy_default();
+    green_leaf.opacity_mode = OpacityMode::Opaque;
+    green_leaf.base_color = [0.18, 0.42, 0.14, 1.0];
+    green_leaf.roughness = 0.78;
+    green_leaf.metallic = 0.0;
+    assert!(is_green_foliage_rgb(&green_leaf));
+    assert!(!is_bark_rgb(&green_leaf));
+
+    // Legacy unauthored white default must NOT be misclassified as bark.
+    let legacy = MaterialRecord::legacy_default();
+    assert!(!is_bark_rgb(&legacy));
+
+    // High-metallic grey must NOT be misclassified as bark.
+    let mut metal_grey = silver_bark;
+    metal_grey.metallic = 0.50;
+    assert!(!is_bark_rgb(&metal_grey));
+
+    // Single-material enrichment preserves Opaque mode on neutral silver-grey bark.
+    let tmp = make_temp_dir("silver-bark");
+    let src = tmp.join("ghost-gum-trunk.10d");
+    let out_dir = tmp.join("out");
+    let base_bytes = minimal_10d_bytes();
+    let base_hdr = Container10dHeader::parse(&base_bytes).expect("base hdr");
+    let base_descs = parse_section_table(&base_bytes, &base_hdr).expect("base table");
+    let ranges = vec![SubmeshRange {
+        first_index: 0,
+        index_count: 3,
+        material_id: silver_bark.id,
+        semantic_id: 1,
+    }];
+    let mat5_len = qualia_core_db::container_10d::encoded_len_mat5(1, ranges.len()).expect("len");
+    let mut mat5_bytes = vec![0u8; mat5_len];
+    let written = qualia_core_db::container_10d::encode_mat5_section(
+        &[silver_bark],
+        &ranges,
+        3,
+        &mut mat5_bytes,
+    )
+    .expect("encode MAT5");
+    mat5_bytes.truncate(written);
+    let mut inputs: Vec<qualia_core_db::container_10d::SectionInput<'_>> =
+        Vec::with_capacity(base_descs.len() + 1);
+    for d in base_descs {
+        let st = d.typ().expect("sec type");
+        if st == SectionType::Materials {
+            continue;
+        }
+        let s = d.byte_offset as usize;
+        let e = s + d.byte_length as usize;
+        inputs.push(qualia_core_db::container_10d::SectionInput {
+            section_type: st,
+            alignment_tier: d.tier().expect("tier"),
+            stride: d.stride,
+            element_count: d.element_count,
+            payload: &base_bytes[s..e],
+        });
+    }
+    inputs.push(qualia_core_db::container_10d::SectionInput {
+        section_type: SectionType::Materials,
+        alignment_tier: qualia_core_db::container_10d::AlignmentTier::CacheLine,
+        stride: 0,
+        element_count: 0,
+        payload: &mat5_bytes,
+    });
+    let needed = match qualia_core_db::container_10d::encode_container(&base_hdr, &inputs, &mut []) {
+        Err(qualia_core_db::container_10d::SectionTableError::OutputBufferTooSmall {
+            needed, ..
+        }) => needed,
+        Ok(n) => n,
+        Err(e) => panic!("size probe failed: {e:?}"),
+    };
+    let mut with_mat = vec![0u8; needed];
+    let total = qualia_core_db::container_10d::encode_container(&base_hdr, &inputs, &mut with_mat)
+        .expect("encode container");
+    with_mat.truncate(total);
+    qualia_core_db::container_10d::seal_whole_file_crc32c(&mut with_mat);
+    fs::write(&src, with_mat).expect("write silver bark .10d");
+
+    let rep = enrich_10d_file(&AutoRealismOptions {
+        input_path: src,
+        out_dir,
+        preset: RealismArchetype::Auto,
+        tier: HardwareDensityTier::H1,
+        entity_uri: Some("urn:qualia:test:corymbia-aparrerinja".into()),
+        emit_exr_16bit: false,
+        emit_open_master_pngs: false,
+        out_hmc: None,
+        sclerophyll_guild: None,
+    })
+    .expect("enrich silver bark .10d");
+    assert_eq!(rep.archetypes_applied, vec!["bark_timber"]);
+    let enriched = fs::read(&rep.enriched_10d_path).expect("read enriched");
+    let hdr = Container10dHeader::parse(&enriched).expect("hdr");
+    let mut checked_mat = false;
+    for d in parse_section_table(&enriched, &hdr).expect("sections") {
+        if d.typ() == Some(SectionType::Materials) {
+            let slice = &enriched[d.byte_offset as usize..(d.byte_offset + d.byte_length) as usize];
+            let mut mats = vec![MaterialRecord::legacy_default(); 1];
+            let mut rgs = vec![SubmeshRange { first_index: 0, index_count: 0, material_id: 0, semantic_id: 0 }; 1];
+            decode_material_section_into(slice, 3, &mut mats, &mut rgs).expect("decode MAT5");
+            assert_eq!(mats[0].opacity_mode, OpacityMode::Opaque);
+            checked_mat = true;
+        }
+    }
+    assert!(checked_mat, "expected MAT5 Materials section in enriched .10d");
+    let _ = fs::remove_dir_all(&tmp);
 }

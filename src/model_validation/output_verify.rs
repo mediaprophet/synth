@@ -4,7 +4,32 @@ use super::types::OUTPUT_VERIFICATION_SCHEMA;
 use qualia_core_db::container_10d::integrity::verify_whole_file_crc32c;
 use serde_json::{json, Value};
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
+
+const MAX_OUTPUT_VERIFY_DEPTH: usize = 4;
+
+fn collect_files_recursive(dir: &Path, depth: usize, out: &mut Vec<PathBuf>) {
+    if depth > MAX_OUTPUT_VERIFY_DEPTH {
+        return;
+    }
+    let Ok(rd) = fs::read_dir(dir) else {
+        return;
+    };
+    for entry in rd.flatten() {
+        let p = entry.path();
+        let Ok(meta) = fs::symlink_metadata(&p) else {
+            continue;
+        };
+        if meta.file_type().is_symlink() {
+            continue;
+        }
+        if meta.is_file() {
+            out.push(p);
+        } else if meta.is_dir() && p.file_name().and_then(|s| s.to_str()) != Some(".synth") {
+            collect_files_recursive(&p, depth + 1, out);
+        }
+    }
+}
 
 /// REQ-9.1 & REQ-9.2: Automated Multi-Format Render & Playback Verification Harness.
 pub fn verify_multi_format_outputs(args: Value) -> Result<Value, String> {
@@ -22,21 +47,8 @@ pub fn verify_multi_format_outputs(args: Value) -> Result<Value, String> {
     let mut files_to_check = Vec::new();
     if target_dir.is_file() {
         files_to_check.push(target_dir.clone());
-    } else if let Ok(rd) = fs::read_dir(&target_dir) {
-        for entry in rd.flatten() {
-            let p = entry.path();
-            if p.is_file() {
-                files_to_check.push(p);
-            } else if p.is_dir() && p.file_name().and_then(|s| s.to_str()) != Some(".synth") {
-                if let Ok(sub) = fs::read_dir(&p) {
-                    for se in sub.flatten() {
-                        if se.path().is_file() {
-                            files_to_check.push(se.path());
-                        }
-                    }
-                }
-            }
-        }
+    } else {
+        collect_files_recursive(&target_dir, 0, &mut files_to_check);
     }
     files_to_check.sort();
 
@@ -333,4 +345,81 @@ pub fn verify_multi_format_outputs(args: Value) -> Result<Value, String> {
         "checked_count": format_checks.len(),
         "format_checks": format_checks,
     }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use qualia_core_db::render::assets::Mesh;
+    use qualia_core_db::render::compile_10d::compile_mesh_to_10d;
+    use std::sync::atomic::{AtomicU64, Ordering};
+
+    static SEQ: AtomicU64 = AtomicU64::new(1);
+
+    fn make_valid_10d() -> Vec<u8> {
+        let mesh = Mesh {
+            positions: vec![[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]],
+            triangles: vec![[0, 1, 2]],
+            min: [0.0, 0.0, 0.0],
+            max: [1.0, 1.0, 0.0],
+        };
+        compile_mesh_to_10d(&mesh).expect("compile minimal valid 10d")
+    }
+
+    #[test]
+    fn verify_outputs_scans_recursively_up_to_depth_4() {
+        let id = SEQ.fetch_add(1, Ordering::Relaxed);
+        let root = std::env::temp_dir().join(format!("synth-out-verify-{}-{id}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        let lods = root.join("dist").join("lods");
+        let deriv = root.join("dist").join("derivatives");
+        let depth4 = root.join("a").join("b").join("c").join("d");
+        let depth5 = depth4.join("e");
+        fs::create_dir_all(&lods).unwrap();
+        fs::create_dir_all(&deriv).unwrap();
+        fs::create_dir_all(&depth5).unwrap();
+        fs::create_dir_all(root.join(".synth")).unwrap();
+
+        let ten_d = make_valid_10d();
+        fs::write(lods.join("lod0.10d"), &ten_d).unwrap();
+        fs::write(deriv.join("hero.10d"), &ten_d).unwrap();
+        fs::write(depth4.join("d4.10d"), &ten_d).unwrap();
+        fs::write(depth5.join("d5.10d"), b"should-not-be-scanned").unwrap();
+        fs::write(root.join(".synth").join("ignored.10d"), b"ignored").unwrap();
+
+        let rep = verify_multi_format_outputs(json!({ "export_dir": root.to_string_lossy() }))
+            .expect("verify_outputs should succeed");
+        assert_eq!(rep["overall_technical_status"], "pass");
+        assert_eq!(rep["checked_count"], 3);
+        let targets: Vec<&str> = rep["format_checks"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|c| c["target"].as_str())
+            .collect();
+        assert!(targets.contains(&"dist/lods/lod0.10d"));
+        assert!(targets.contains(&"dist/derivatives/hero.10d"));
+        assert!(targets.contains(&"a/b/c/d/d4.10d"));
+        assert!(!targets.iter().any(|t| t.contains("d5.10d")));
+
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn verify_outputs_reports_corrupt_nested_10d_as_fail() {
+        let id = SEQ.fetch_add(1, Ordering::Relaxed);
+        let root = std::env::temp_dir().join(format!("synth-out-verify-bad-{}-{id}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        let deriv = root.join("dist").join("derivatives");
+        fs::create_dir_all(&deriv).unwrap();
+        fs::write(deriv.join("corrupt.10d"), b"not-a-valid-10d").unwrap();
+
+        let rep = verify_multi_format_outputs(json!({ "export_dir": root.to_string_lossy() }))
+            .expect("verify_outputs should return structured report");
+        assert_eq!(rep["overall_technical_status"], "fail");
+        assert_eq!(rep["checked_count"], 1);
+        assert_eq!(rep["format_checks"][0]["status"], "fail");
+
+        let _ = fs::remove_dir_all(&root);
+    }
 }

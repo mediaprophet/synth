@@ -24,7 +24,7 @@
   "workspace_pins": {
     "synth": {
       "version": "0.1.0",
-      "release_version": "0.0.41.21",
+      "release_version": "0.0.41.39",
       "branch": "0.0.41.3",
       "commit": "ae94248d4ef46db72e82a8361c3314574bffe363"
     },
@@ -47,7 +47,7 @@
       "version": "0.1.0",
       "branch": "0.0.41.3",
       "commit": "56cf649759e10efd5b4926e737b1946512b3979b",
-      "morphisms_count": 432
+      "morphisms_count": 1300
     },
     "qapc": {
       "package": "qapc-cli",

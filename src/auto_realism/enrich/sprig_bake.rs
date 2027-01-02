@@ -18,7 +18,7 @@ use qualia_core_db::container_10d::MaterialRecord;
 
 pub(super) struct BakedChannelPair {
     pub ktx2_bytes: Vec<u8>,
-    pub png_bytes: Vec<u8>,
+    pub png_bytes: Option<Vec<u8>>,
 }
 
 pub(super) struct BakedMaterialTextures {
@@ -186,9 +186,14 @@ fn encode_channel_ktx2_and_png(
     channel: SvtPbrChannel,
     base_px: &[[u8; 4]],
     alpha_mask_cutoff: Option<f32>,
+    emit_png: bool,
 ) -> Result<BakedChannelPair, String> {
     let base_flat = flatten_rgba8(base_px);
-    let png_bytes = encode_rgba8_png(res, res, &base_flat)?;
+    let png_bytes = if emit_png {
+        Some(encode_rgba8_png(res, res, &base_flat)?)
+    } else {
+        None
+    };
     let cov = alpha_mask_cutoff.map(|cutoff| {
         let passed = base_px.iter().filter(|p| f32::from(p[3]) / 255.0 >= cutoff).count();
         (cutoff, passed as f64 / (base_px.len().max(1) as f64))
@@ -234,9 +239,11 @@ pub(super) fn bake_foliage_sprig_material_maps(
     tile_size: u32,
     tier_profile: &str,
     recipe_sha: &str,
+    dag_seed: u64,
+    emit_png: bool,
     emit_exr_16bit: bool,
 ) -> Result<BakedMaterialTextures, String> {
-    let sprig_res = base_res.max(1024);
+    let sprig_res = base_res;
     let habit = resolve_foliage_leaf_habit(bp);
     let is_legacy_white = mat.base_color.iter().take(3).all(|&c| (c - 1.0).abs() < 1e-4);
     let linear_rgb = if is_legacy_white {
@@ -246,21 +253,21 @@ pub(super) fn bake_foliage_sprig_material_maps(
         [mat.base_color[0], mat.base_color[1], mat.base_color[2]]
     };
 
-    let maps = rasterize_falcate_sprig_pbr_maps(sprig_res, sprig_res, habit, linear_rgb, mat.roughness, mat.id);
+    let maps = rasterize_falcate_sprig_pbr_maps(sprig_res, sprig_res, habit, linear_rgb, mat.roughness, dag_seed);
     let stats = foliage_card_coverage_stats(sprig_res, sprig_res, habit, &maps.albedo_rgba8);
     let cutoff = mat.alpha_cutoff.clamp(0.10, 0.90);
 
     let albedo = encode_channel_ktx2_and_png(
         sprig_res, target_res, tile_size, tier_profile, recipe_sha,
-        SvtPbrChannel::Albedo, &maps.albedo_rgba8, Some(cutoff),
+        SvtPbrChannel::Albedo, &maps.albedo_rgba8, Some(cutoff), emit_png,
     )?;
     let normal = encode_channel_ktx2_and_png(
         sprig_res, target_res, tile_size, tier_profile, recipe_sha,
-        SvtPbrChannel::NormalHeight, &maps.normal_height_rgba8, None,
+        SvtPbrChannel::NormalHeight, &maps.normal_height_rgba8, None, emit_png,
     )?;
     let orm = encode_channel_ktx2_and_png(
         sprig_res, target_res, tile_size, tier_profile, recipe_sha,
-        SvtPbrChannel::Orm, &maps.orm_sss_rgba8, None,
+        SvtPbrChannel::Orm, &maps.orm_sss_rgba8, None, emit_png,
     )?;
     let exr_16bit = if emit_exr_16bit {
         let linear: Vec<[f32; 4]> = maps.albedo_rgba8.iter().zip(maps.normal_height_rgba8.iter())
@@ -288,6 +295,7 @@ pub(super) fn bake_solid_dag_material_maps(
     target_res: u32,
     tile_size: u32,
     tier_profile: &str,
+    emit_png: bool,
     emit_exr_16bit: bool,
 ) -> Result<BakedMaterialTextures, String> {
     let n_px = (base_res * base_res) as usize;
@@ -330,13 +338,13 @@ pub(super) fn bake_solid_dag_material_maps(
     }
 
     let albedo = encode_channel_ktx2_and_png(
-        base_res, target_res, tile_size, tier_profile, recipe_sha, SvtPbrChannel::Albedo, &albedo_px, None,
+        base_res, target_res, tile_size, tier_profile, recipe_sha, SvtPbrChannel::Albedo, &albedo_px, None, emit_png,
     )?;
     let normal = encode_channel_ktx2_and_png(
-        base_res, target_res, tile_size, tier_profile, recipe_sha, SvtPbrChannel::NormalHeight, &normal_px, None,
+        base_res, target_res, tile_size, tier_profile, recipe_sha, SvtPbrChannel::NormalHeight, &normal_px, None, emit_png,
     )?;
     let orm = encode_channel_ktx2_and_png(
-        base_res, target_res, tile_size, tier_profile, recipe_sha, SvtPbrChannel::Orm, &orm_px, None,
+        base_res, target_res, tile_size, tier_profile, recipe_sha, SvtPbrChannel::Orm, &orm_px, None, emit_png,
     )?;
     let exr_16bit = if emit_exr_16bit {
         Some(encode_openexr2_rgba16f(base_res, base_res, &exr_px)?)

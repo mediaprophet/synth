@@ -65,18 +65,28 @@ pub fn run() {
         println!("{}", serde_json::to_string_pretty(&report).unwrap());
         Ok(())
     } else if args.first().is_some_and(|arg| arg == "verify-outputs") {
-        let dir = args.get(1).cloned().unwrap_or_else(|| ".".into());
-        crate::model_validation::verify_multi_format_outputs(serde_json::json!({ "export_dir": dir }))
-            .map(|rep| println!("{}", serde_json::to_string_pretty(&rep).unwrap()))
+        if args.get(1..).is_some_and(|rest| rest.iter().any(|a| a == "--help" || a == "-h")) {
+            println!("Usage: synth verify-outputs [EXPORT_DIR]\n  Recursively verifies .10d, .hmc, .q42, .m64, .emf, .png, .svg, and media outputs up to depth 4.");
+            Ok(())
+        } else {
+            let dir = args.get(1).cloned().unwrap_or_else(|| ".".into());
+            crate::model_validation::verify_multi_format_outputs(serde_json::json!({ "export_dir": dir }))
+                .map(|rep| println!("{}", serde_json::to_string_pretty(&rep).unwrap()))
+        }
     } else if args.first().is_some_and(|arg| arg == "validate-model") {
         run_validate_model_cli(&args)
     } else if args.first().is_some_and(|arg| arg == "changelog") {
-        let dir = args.get(1).cloned();
-        crate::changelog_licensing::dispatch_changelog_license_mcp(serde_json::json!({
-            "action": "inspect",
-            "project_dir": dir
-        }))
-        .map(|rep| println!("{}", serde_json::to_string_pretty(&rep).unwrap()))
+        if args.get(1..).is_some_and(|rest| rest.iter().any(|a| a == "--help" || a == "-h")) {
+            println!("Usage: synth changelog [PROJECT_DIR]\n  Inspect signed SVN-style changelog and dual-regime license contract.");
+            Ok(())
+        } else {
+            let dir = args.get(1).cloned();
+            crate::changelog_licensing::dispatch_changelog_license_mcp(serde_json::json!({
+                "action": "inspect",
+                "project_dir": dir
+            }))
+            .map(|rep| println!("{}", serde_json::to_string_pretty(&rep).unwrap()))
+        }
     } else if args.first().is_some_and(|arg| arg == "convert-3d") {
         run_convert_3d_cli(&args)
     } else if args.first().is_some_and(|arg| arg == "find") {

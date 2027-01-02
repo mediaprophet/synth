@@ -37,6 +37,7 @@ let _wt = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 5000 }
 // Spawn Observe view capture and scene check
 let _s_spawn = capability.invoke("audit.browser.screenshot", { page: pg.page, id: "ux_spawn", path: "evidence/ewm-v2/ux-01-spawn-observe.png" });
 let _sc_spawn = capability.invoke("audit.browser.assert_scene", { id: "ux_spawn" });
+let _lum_spawn = capability.invoke("audit.browser.assert_luminance_bounds", { id: "ux_spawn", max_blown_white_ratio: 0.08, max_crushed_black_ratio: 0.25 });
 
 // Confirm radial orb starts hidden
 let orb_init = capability.invoke("audit.browser.is_visible", { page: pg.page, selector: "#native-radial-orb" });
@@ -58,15 +59,21 @@ let _kd = capability.invoke("audit.browser.key_press", { page: pg.page, key: "d"
 let _wh = capability.invoke("audit.browser.mouse_wheel", { page: pg.page, dx: 0.0, dy: -360.0 });
 let _w_nav = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 800 });
 let _s_nav = capability.invoke("audit.browser.screenshot", { page: pg.page, id: "ux_nav", path: "evidence/ewm-v2/ux-02-observe-nav.png" });
+let _sc_nav = capability.invoke("audit.browser.assert_scene", { id: "ux_nav" });
+let _lum_nav = capability.invoke("audit.browser.assert_luminance_bounds", { id: "ux_nav", max_blown_white_ratio: 0.08, max_crushed_black_ratio: 0.25 });
 let _diff_nav = capability.invoke("audit.browser.diff_screenshots", { before: "ux_spawn", after: "ux_nav", threshold: 6, min_diff: 0.005 });
 
 // Switch to Walk and Drive modes
 let _c_walk = capability.invoke("audit.browser.click", { page: pg.page, selector: "#native-mode-walk" });
 let _w_walk = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 800 });
 let _s_walk = capability.invoke("audit.browser.screenshot", { page: pg.page, id: "ux_walk", path: "evidence/ewm-v2/ux-03-walk.png" });
+let _sc_walk = capability.invoke("audit.browser.assert_scene", { id: "ux_walk" });
+let _lum_walk = capability.invoke("audit.browser.assert_luminance_bounds", { id: "ux_walk", max_blown_white_ratio: 0.08, max_crushed_black_ratio: 0.25 });
 let _c_drive = capability.invoke("audit.browser.click", { page: pg.page, selector: "#native-mode-drive" });
 let _w_drive = capability.invoke("audit.browser.wait_ms", { page: pg.page, ms: 800 });
 let _s_drive = capability.invoke("audit.browser.screenshot", { page: pg.page, id: "ux_drive", path: "evidence/ewm-v2/ux-04-drive.png" });
+let _sc_drive = capability.invoke("audit.browser.assert_scene", { id: "ux_drive" });
+let _lum_drive = capability.invoke("audit.browser.assert_luminance_bounds", { id: "ux_drive", max_blown_white_ratio: 0.08, max_crushed_black_ratio: 0.25 });
 
 let _ze = capability.invoke("audit.browser.assert_zero_errors", { page: pg.page, min_http_status: 400 });
 let _zg = capability.invoke("audit.browser.assert_zero_egress", { page: pg.page, base_origin: srv.base_url });

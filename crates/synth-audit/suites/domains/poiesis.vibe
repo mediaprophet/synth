@@ -1,5 +1,10 @@
 // Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0.
 // Domain audit suite for Poiesis (made-world architectural/cultural assets, HMC/.10d v2, licensing).
+// Capabilities verified against crates/synth-audit/src/vibe_host.rs:
+//   - audit.preflight.hygiene
+//   - audit.conform.validate (packs: licensing-provenance, hmc-production, vibe-runtime)
+//   - audit.assert.soft
+// Output/hygiene contract: zero JS eval, read-only container/shape validation, CC BY-NC-ND 4.0.
 module domain_audit_poiesis;
 requires [capability("capability.invoke")];
 

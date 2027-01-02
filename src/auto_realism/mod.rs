@@ -30,7 +30,7 @@ pub const AUTO_REALISM_USAGE: &str = "\
 Usage:
   synth auto-realism --help
   synth auto-realism --list-techniques
-  synth auto-realism --in <FILE.10d> --out-dir <NEW_DIR> [--preset <auto|...>] [--tier <H0..H6>] [--entity-uri <URI>] [--guild <SLUG>] [--emit-exr]";
+  synth auto-realism --in <FILE.10d> --out-dir <NEW_DIR> [--preset <auto|...>] [--tier <H0..H6>] [--entity-uri <URI>] [--guild <SLUG>] [--out-hmc <FILE.hmc>] [--emit-open-masters] [--emit-exr]";
 
 fn next_flag_val<'a>(args: &'a [String], i: usize, flag: &str) -> Result<&'a str, String> {
     args.get(i + 1)
@@ -66,6 +66,8 @@ pub fn run_auto_realism_cli(args: &[String]) -> Result<(), String> {
     let mut entity_uri: Option<String> = None;
     let mut sclerophyll_guild: Option<String> = None;
     let mut emit_exr_16bit = false;
+    let mut emit_open_master_pngs = false;
+    let mut out_hmc: Option<PathBuf> = None;
 
     let mut i = 0usize;
     while i < args.len() {
@@ -101,6 +103,14 @@ pub fn run_auto_realism_cli(args: &[String]) -> Result<(), String> {
                 emit_exr_16bit = true;
                 i += 1;
             }
+            "--emit-open-masters" => {
+                emit_open_master_pngs = true;
+                i += 1;
+            }
+            "--out-hmc" => {
+                out_hmc = Some(PathBuf::from(next_flag_val(args, i, "--out-hmc")?));
+                i += 2;
+            }
             other => {
                 return Err(format!(
                     "Unknown `synth auto-realism` flag '{other}'.\n{AUTO_REALISM_USAGE}"
@@ -116,6 +126,8 @@ pub fn run_auto_realism_cli(args: &[String]) -> Result<(), String> {
         tier,
         entity_uri,
         emit_exr_16bit,
+        emit_open_master_pngs,
+        out_hmc,
         sclerophyll_guild,
     })?;
     println!(
@@ -162,7 +174,9 @@ pub fn auto_realism_tool() -> AuthoringTool {
                 "entity_uri": {"type": "string", "maxLength": 2048},
                 "biosphere_guild": {"type": "string", "maxLength": 128},
                 "sclerophyll_guild": {"type": "string", "maxLength": 128},
-                "emit_exr_16bit": {"type": "boolean"}
+                "emit_exr_16bit": {"type": "boolean"},
+                "emit_open_master_pngs": {"type": "boolean"},
+                "out_hmc": {"type": "string", "maxLength": 4096}
             }
         }),
     }
@@ -179,6 +193,8 @@ fn reject_unknown_keys(obj: &serde_json::Map<String, Value>) -> Result<(), Strin
         "biosphere_guild",
         "sclerophyll_guild",
         "emit_exr_16bit",
+        "emit_open_master_pngs",
+        "out_hmc",
     ];
     for key in obj.keys() {
         if !ALLOWED.contains(&key.as_str()) {
@@ -269,6 +285,12 @@ pub fn dispatch_auto_realism_mcp(args: Value) -> Result<Value, String> {
                 Some(Value::Bool(b)) => *b,
                 Some(_) => return Err("Field 'emit_exr_16bit' must be a boolean".into()),
             };
+            let emit_open_master_pngs = match obj.get("emit_open_master_pngs") {
+                None | Some(Value::Null) => false,
+                Some(Value::Bool(b)) => *b,
+                Some(_) => return Err("Field 'emit_open_master_pngs' must be a boolean".into()),
+            };
+            let out_hmc = opt_str(obj, "out_hmc")?.map(PathBuf::from);
             let report = enrich_10d_file(&AutoRealismOptions {
                 input_path,
                 out_dir,
@@ -276,6 +298,8 @@ pub fn dispatch_auto_realism_mcp(args: Value) -> Result<Value, String> {
                 tier,
                 entity_uri,
                 emit_exr_16bit,
+                emit_open_master_pngs,
+                out_hmc,
                 sclerophyll_guild,
             })?;
             Ok(json!({

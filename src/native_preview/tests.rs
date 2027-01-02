@@ -109,3 +109,24 @@ fn preview_auto_discovers_sibling_hmc_by_exact_entry_and_digest_and_enforces_str
 
     let _ = fs::remove_dir_all(&tmp);
 }
+
+#[test]
+fn strip_side_arg_validates_bounds_and_defaults_to_768() {
+    let to_vec = |xs: &[&str]| xs.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+    let (rest, side) = super::strip_side_arg(&to_vec(&["--asset", "a.10d"])).unwrap();
+    assert_eq!(side, 768);
+    assert_eq!(rest, to_vec(&["--asset", "a.10d"]));
+
+    for valid in ["256", "768", "1024", "2048"] {
+        let (rest, side) = super::strip_side_arg(&to_vec(&["--side", valid, "--asset", "a.10d"])).unwrap();
+        assert_eq!(side, valid.parse::<u32>().unwrap());
+        assert_eq!(rest, to_vec(&["--asset", "a.10d"]));
+    }
+    for invalid in ["128", "4096", "abc", "-1"] {
+        assert!(
+            super::strip_side_arg(&to_vec(&["--side", invalid])).is_err(),
+            "expected --side {invalid} to be rejected"
+        );
+    }
+    assert!(super::strip_side_arg(&to_vec(&["--side"])).is_err());
+}

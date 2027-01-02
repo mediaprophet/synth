@@ -79,6 +79,7 @@ pub const AUDIT_CAPABILITIES: &[(&str, &str)] = &[
     ("audit.browser.element_screenshot", "Capture element-clipped PNG screenshot"),
     ("audit.screenshot.drop", "Evict a stored screenshot from the bounded in-memory LRU cache"),
     ("audit.browser.assert_scene", "Assert non-blank shaded scene thresholds on a PNG"),
+    ("audit.browser.assert_luminance_bounds", "Assert blown-white, crushed-black, and optional luma_p50 histogram bounds on a PNG"),
     ("audit.browser.diff_screenshots", "Compute pixel-diff ratio between two stored screenshots"),
     ("audit.browser.metrics", "Read Chromium metrics via CDP Performance.getMetrics"),
     ("audit.browser.layout_overlap", "Measure bounding-box overlap among visible selectors"),
@@ -899,6 +900,49 @@ impl AuditVibeHost {
                 assert_real_rendered_scene(&shot_id, &stats, &SceneThresholds::default()).map_err(|e| e.to_string())?;
                 self.assertions_passed += 1;
                 serde_json::to_value(stats).map_err(|e| e.to_string())
+            }
+            "audit.browser.assert_luminance_bounds" => {
+                let disk_bytes: Vec<u8>;
+                let (label, bytes): (String, &[u8]) = match (args.get("id"), args.get("path")) {
+                    (Some(_), Some(_)) => {
+                        return Err("audit.browser.assert_luminance_bounds accepts either 'id' or 'path', not both".into());
+                    }
+                    (None, None) => {
+                        return Err("audit.browser.assert_luminance_bounds requires either 'id' or 'path'".into());
+                    }
+                    (Some(v), None) => {
+                        let shot_id = v
+                            .as_str()
+                            .ok_or_else(|| "field 'id' must be a string".to_string())?;
+                        let b = self
+                            .screenshots
+                            .get(shot_id)
+                            .map(Vec::as_slice)
+                            .ok_or_else(|| format!("unknown screenshot '{shot_id}'"))?;
+                        (shot_id.to_string(), b)
+                    }
+                    (None, Some(v)) => {
+                        let raw_path = v
+                            .as_str()
+                            .ok_or_else(|| "field 'path' must be a string".to_string())?;
+                        let resolved = self.resolve_path(raw_path)?;
+                        disk_bytes = std::fs::read(&resolved)
+                            .map_err(|e| format!("failed to read '{}': {e}", resolved.display()))?;
+                        (resolved.display().to_string(), disk_bytes.as_slice())
+                    }
+                };
+                let defaults = crate::browser::visual::LuminanceBoundsThresholds::default();
+                let thresholds = crate::browser::visual::LuminanceBoundsThresholds {
+                    max_blown_white_ratio: opt_finite_f64(args, "max_blown_white_ratio")?
+                        .unwrap_or(defaults.max_blown_white_ratio),
+                    max_crushed_black_ratio: opt_finite_f64(args, "max_crushed_black_ratio")?
+                        .unwrap_or(defaults.max_crushed_black_ratio),
+                    min_luma_p50: opt_finite_f64(args, "min_luma_p50")?,
+                };
+                let report = crate::browser::visual::assert_luminance_bounds(&label, bytes, &thresholds)
+                    .map_err(|e| e.to_string())?;
+                self.assertions_passed += 1;
+                serde_json::to_value(report).map_err(|e| e.to_string())
             }
             "audit.browser.diff_screenshots" => {
                 let before_id = req_str(args, "before")?;
@@ -1763,6 +1807,21 @@ fn opt_f64(v: &JsonValue, key: &str) -> Option<f64> {
     v.get(key).and_then(JsonValue::as_f64)
 }
 
+fn opt_finite_f64(v: &JsonValue, key: &str) -> Result<Option<f64>, String> {
+    match v.get(key) {
+        None => Ok(None),
+        Some(val) => {
+            let n = val
+                .as_f64()
+                .ok_or_else(|| format!("field '{key}' must be a finite number"))?;
+            if !n.is_finite() {
+                return Err(format!("field '{key}' must be a finite number, got {n}"));
+            }
+            Ok(Some(n))
+        }
+    }
+}
+
 fn req_f64(v: &JsonValue, key: &str) -> Result<f64, String> {
     opt_f64(v, key).ok_or_else(|| format!("missing numeric field '{key}'"))
 }
@@ -1913,6 +1972,125 @@ mod tests {
             )
             .unwrap_err();
         assert!(err_spoof.contains("spawn_allowlist"), "unexpected spoof error: {err_spoof}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn assert_luminance_bounds_capability_enforces_thresholds() {
+        let mut encoder_buf = Vec::new();
+        {
+            let mut enc = png::Encoder::new(&mut encoder_buf, 8, 8);
+            enc.set_color(png::ColorType::Rgba);
+            enc.set_depth(png::BitDepth::Eight);
+            let mut w = enc.write_header().unwrap();
+            let mut px = vec![0u8; 8 * 8 * 4];
+            for chunk in px.chunks_exact_mut(4) {
+                chunk.copy_from_slice(&[253, 253, 253, 255]);
+            }
+            w.write_image_data(&px).unwrap();
+        }
+        let mut host = AuditVibeHost::new(std::env::temp_dir());
+        host.store_screenshot("clip".into(), encoder_buf);
+        let err = host
+            .invoke_inner(
+                "audit.browser.assert_luminance_bounds",
+                &json!({ "id": "clip", "max_blown_white_ratio": 0.08, "max_crushed_black_ratio": 0.25 }),
+            )
+            .unwrap_err();
+        assert!(err.contains("blown_white_ratio"), "unexpected err: {err}");
+    }
+
+    #[test]
+    fn assert_luminance_bounds_supports_path_mode_and_rejects_nan_and_ambiguous_args() {
+        let encode_solid = |rgb: [u8; 3]| -> Vec<u8> {
+            let mut buf = Vec::new();
+            {
+                let mut enc = png::Encoder::new(&mut buf, 8, 8);
+                enc.set_color(png::ColorType::Rgba);
+                enc.set_depth(png::BitDepth::Eight);
+                let mut w = enc.write_header().unwrap();
+                let mut px = vec![0u8; 8 * 8 * 4];
+                for chunk in px.chunks_exact_mut(4) {
+                    chunk.copy_from_slice(&[rgb[0], rgb[1], rgb[2], 255]);
+                }
+                w.write_image_data(&px).unwrap();
+            }
+            buf
+        };
+
+        let dir = std::env::temp_dir().join(format!("synth-audit-luma-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let ok_path = dir.join("balanced.png");
+        let blown_path = dir.join("blown.png");
+        std::fs::write(&ok_path, encode_solid([120, 125, 115])).unwrap();
+        std::fs::write(&blown_path, encode_solid([253, 253, 253])).unwrap();
+
+        let mut host = AuditVibeHost::with_config(
+            &dir,
+            AuditHostConfig {
+                allowed_roots: vec![dir.clone()],
+                ..Default::default()
+            },
+        );
+        host.store_screenshot("mem".into(), encode_solid([120, 125, 115]));
+
+        // Path mode passes on balanced PNG and fails on blown-white PNG.
+        let ok = host
+            .invoke_inner(
+                "audit.browser.assert_luminance_bounds",
+                &json!({ "path": "balanced.png", "min_luma_p50": 40.0 }),
+            )
+            .expect("balanced PNG via path should pass");
+        assert_eq!(ok["passed"], true);
+
+        let err = host
+            .invoke_inner(
+                "audit.browser.assert_luminance_bounds",
+                &json!({ "path": "blown.png", "max_blown_white_ratio": 0.08 }),
+            )
+            .unwrap_err();
+        assert!(err.contains("blown_white_ratio"), "unexpected err: {err}");
+
+        // Reject neither, both, traversal escape, non-numeric, and NaN via capability_invoke.
+        assert!(host
+            .invoke_inner("audit.browser.assert_luminance_bounds", &json!({}))
+            .is_err());
+        assert!(host
+            .invoke_inner(
+                "audit.browser.assert_luminance_bounds",
+                &json!({ "id": "mem", "path": "balanced.png" })
+            )
+            .is_err());
+        assert!(host
+            .invoke_inner(
+                "audit.browser.assert_luminance_bounds",
+                &json!({ "path": "../../escape.png" })
+            )
+            .is_err());
+        assert!(host
+            .invoke_inner(
+                "audit.browser.assert_luminance_bounds",
+                &json!({ "path": "balanced.png", "max_blown_white_ratio": "bad" })
+            )
+            .is_err());
+
+        let mut nan_args = BTreeMap::new();
+        nan_args.insert("path".into(), Value::String("balanced.png".into()));
+        nan_args.insert("max_blown_white_ratio".into(), Value::F64(f64::NAN));
+        let nan_diag = host
+            .capability_invoke(
+                "audit.browser.assert_luminance_bounds",
+                &Value::Record(nan_args),
+                Span::point(0),
+            )
+            .unwrap_err();
+        assert!(
+            nan_diag.message.contains("finite number"),
+            "unexpected nan diag: {}",
+            nan_diag.message
+        );
+
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

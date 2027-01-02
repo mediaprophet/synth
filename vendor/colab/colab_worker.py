@@ -238,15 +238,74 @@ def load_manifest_pins(explicit_path: Optional[Path] = None, drive_root: Optiona
     return None, None
 
 
+def _try_synth_qecp_verify(
+    artifact_path: Path,
+    sig_bytes: bytes,
+    cache_bin_dir: Path,
+    sig_path: Optional[Path] = None,
+) -> Tuple[bool, str]:
+    synth_cand = cache_bin_dir / "synth"
+    synth_bin: Optional[str] = None
+    if synth_cand.is_file():
+        synth_bin = str(synth_cand)
+    else:
+        found = shutil.which("synth")
+        if found:
+            synth_bin = found
+    if not synth_bin:
+        return False, "synth QECP verifier binary unavailable (format-only check; NOT cryptographically verified)"
+
+    tmp_sig: Optional[Path] = None
+    try:
+        target_sig = sig_path
+        if target_sig is None or not target_sig.is_file():
+            raw = sig_bytes
+            try:
+                text = sig_bytes.decode("utf-8", errors="ignore").strip()
+                hex_clean = "".join(ch for ch in text if not ch.isspace())
+                if len(hex_clean) == QECP_BUNDLE87_WIRE_LEN * 2:
+                    raw = bytes.fromhex(hex_clean)
+            except Exception:
+                pass
+            tmp_sig = artifact_path.with_name(f".{artifact_path.name}.qecp.verify.tmp")
+            tmp_sig.write_bytes(raw)
+            target_sig = tmp_sig
+
+        res = subprocess.run(
+            [synth_bin, "update", "verify", "--artifact", str(artifact_path), "--sig", str(target_sig)],
+            capture_output=True,
+            text=True,
+            timeout=15,
+            check=False,
+        )
+        if res.returncode == 0:
+            return True, "verified cryptographically via `synth update verify` (QECP Ed25519 + ML-DSA-87)"
+        detail = (res.stderr or res.stdout or "").strip().splitlines()
+        msg = detail[-1] if detail else f"exit {res.returncode}"
+        return False, f"synth QECP verification failed: {msg}"
+    except Exception as exc:
+        return False, f"synth QECP verification error: {exc}"
+    finally:
+        if tmp_sig is not None:
+            try:
+                tmp_sig.unlink(missing_ok=True)
+            except Exception:
+                pass
+
+
 def verify_toolchain_bundle(
     pins: Optional[Dict[str, Any]],
     cache_bin_dir: Path,
-    strict: bool = False,
+    strict: bool = True,
 ) -> Dict[str, Any]:
     """
     Verify cached Linux x86_64 binaries (`synth`, `etalon-gate-validator`, `qualia-core-db`,
     `vibescript-abi`, `qapc`) against `manifest-pins.json` at worker boot without ever
     running an unresolvable sibling `[patch]` `cargo build` on Colab.
+
+    Defaults to `strict=True` (fail-closed) when `manifest-pins.json` or required
+    `sha256_hex` / `qecp_signature_hex` fields are missing/null. Never reports
+    `cryptographic_verified=True` on magic-bytes format validation alone.
     """
     report: Dict[str, Any] = {
         "schema": TOOLCHAIN_PINS_SCHEMA,
@@ -256,23 +315,26 @@ def verify_toolchain_bundle(
         "qecp_algorithm": (pins or {}).get("qecp_verification", {}).get("algorithm", "Ed25519 + ML-DSA-87"),
         "cargo_patch_build_disabled": True,
         "all_required_standalone_verified": False,
+        "cryptographic_verified": False,
         "binaries": {},
         "warnings": [],
         "errors": [],
     }
     if not pins:
         msg = "manifest-pins.json not found; unable to verify pinned Linux x86_64 toolchain bundle."
-        report["warnings"].append(msg)
+        report["errors"].append(msg)
         if strict:
             raise RuntimeError(msg)
         return report
 
     all_ok = True
+    all_crypto_ok = True
     for entry in pins.get("binaries", []):
         bin_id = str(entry.get("id", "unknown"))
         bin_name = str(entry.get("binary_name", bin_id))
         packaging_mode = str(entry.get("packaging_mode", "standalone_executable"))
         required = bool(entry.get("required", True))
+        is_standalone_required = required and packaging_mode == "standalone_executable"
         expected_sha = entry.get("sha256_hex")
         expected_qecp_hex = entry.get("qecp_signature_hex")
 
@@ -293,9 +355,24 @@ def verify_toolchain_bundle(
             "elf_x86_64": False,
             "sha256_actual": None,
             "sha256_verified": False,
+            "qecp_format_valid": False,
             "qecp_verified": False,
+            "cryptographic_verified": False,
             "verified": False,
         }
+
+        if is_standalone_required and (expected_sha is None or not str(expected_sha).strip()):
+            all_ok = False
+            all_crypto_ok = False
+            report["errors"].append(
+                f"{bin_id}: required sha256_hex is missing/null in manifest-pins.json"
+            )
+        if is_standalone_required and (expected_qecp_hex is None or not str(expected_qecp_hex).strip()):
+            all_ok = False
+            all_crypto_ok = False
+            report["errors"].append(
+                f"{bin_id}: required qecp_signature_hex is missing/null in manifest-pins.json"
+            )
 
         if bin_path.is_file():
             try:
@@ -308,8 +385,8 @@ def verify_toolchain_bundle(
             actual_sha = sha256_file(bin_path)
             b_info["sha256_actual"] = actual_sha
 
-            sha_ok = True
-            if expected_sha:
+            sha_ok = False
+            if expected_sha and str(expected_sha).strip():
                 sha_ok = actual_sha.lower() == str(expected_sha).strip().lower()
                 if not sha_ok:
                     report["errors"].append(
@@ -319,7 +396,7 @@ def verify_toolchain_bundle(
                 sidecar_sha_path = Path(str(entry.get("sha256_sidecar_path", f"{bin_path}.sha256")))
                 if not sidecar_sha_path.is_file():
                     sidecar_sha_path = bin_path.with_name(f"{bin_path.name}.sha256")
-                if sidecar_sha_path.is_file():
+                if sidecar_sha_path.is_file() and not is_standalone_required:
                     sidecar_val = sidecar_sha_path.read_text(encoding="utf-8").strip().split()[0].lower()
                     sha_ok = actual_sha.lower() == sidecar_val
                     if not sha_ok:
@@ -328,25 +405,44 @@ def verify_toolchain_bundle(
                         )
             b_info["sha256_verified"] = sha_ok
 
-            qecp_ok = False
-            if expected_qecp_hex:
-                qecp_ok, qecp_msg = verify_qecp_signature_bytes(str(expected_qecp_hex).encode("utf-8"))
+            qecp_format_ok = False
+            crypto_ok = False
+            sig_bytes_for_verify: Optional[bytes] = None
+            sig_path_for_verify: Optional[Path] = None
+            if expected_qecp_hex and str(expected_qecp_hex).strip():
+                sig_bytes_for_verify = str(expected_qecp_hex).encode("utf-8")
+                qecp_format_ok, qecp_msg = verify_qecp_signature_bytes(sig_bytes_for_verify)
                 b_info["qecp_note"] = qecp_msg
             else:
                 sig_path = Path(str(entry.get("qecp_signature_path", f"{bin_path}.qecp.sig")))
                 if not sig_path.is_file():
                     sig_path = bin_path.with_name(f"{bin_path.name}.qecp.sig")
-                if sig_path.is_file():
-                    qecp_ok, qecp_msg = verify_qecp_signature_bytes(sig_path.read_bytes())
+                if sig_path.is_file() and not is_standalone_required:
+                    sig_bytes_for_verify = sig_path.read_bytes()
+                    sig_path_for_verify = sig_path
+                    qecp_format_ok, qecp_msg = verify_qecp_signature_bytes(sig_bytes_for_verify)
                     b_info["qecp_note"] = qecp_msg
                 else:
-                    b_info["qecp_note"] = "no .qecp.sig sidecar deployed yet"
-            b_info["qecp_verified"] = qecp_ok
-            b_info["verified"] = elf_ok and sha_ok
+                    b_info["qecp_note"] = "missing required QECP signature in manifest-pins.json"
+
+            b_info["qecp_format_valid"] = qecp_format_ok
+            if qecp_format_ok and sig_bytes_for_verify is not None:
+                crypto_ok, crypto_msg = _try_synth_qecp_verify(
+                    bin_path, sig_bytes_for_verify, cache_bin_dir, sig_path=sig_path_for_verify
+                )
+                b_info["qecp_note"] = f"{b_info['qecp_note']}; {crypto_msg}"
+                if not crypto_ok:
+                    report["warnings"].append(f"{bin_id}: {crypto_msg}")
+            b_info["qecp_verified"] = crypto_ok
+            b_info["cryptographic_verified"] = crypto_ok
+            b_info["verified"] = elf_ok and sha_ok and crypto_ok
+            if is_standalone_required and not crypto_ok:
+                all_crypto_ok = False
         else:
-            if packaging_mode == "standalone_executable" and required:
+            if is_standalone_required:
                 all_ok = False
-                report["warnings"].append(
+                all_crypto_ok = False
+                report["errors"].append(
                     f"Missing pinned Linux x86_64 binary `{bin_name}` at `{bin_path}`. "
                     "Deploy the prebuilt signed release bundle to Drive cache/bin/ (sibling [patch] cargo build is disabled on Colab)."
                 )
@@ -358,7 +454,8 @@ def verify_toolchain_bundle(
 
         report["binaries"][bin_id] = b_info
 
-    report["all_required_standalone_verified"] = all_ok and not report["errors"]
+    report["all_required_standalone_verified"] = all_ok and all_crypto_ok and not report["errors"]
+    report["cryptographic_verified"] = report["all_required_standalone_verified"] and all_crypto_ok
     if strict and (report["errors"] or not report["all_required_standalone_verified"]):
         raise RuntimeError(
             "Toolchain bundle verification failed against manifest-pins.json: "

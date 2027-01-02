@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Existing release tag to upload assets to, for example v0.0.41.3"
+        description: "Existing release tag to upload assets to, for example v0.0.41.39"
         required: true
 
 permissions:
@@ -54,7 +54,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/qualiaDB
-          ref: 805bfeb14e6596d285f5510aae7f7ec80a9d0bd9
+          ref: 712a84163c6a37300db3d36f950a2c967a69bb88
           path: qualiaDB
 
       - uses: actions/checkout@v5
@@ -66,7 +66,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/hypermedia-production
-          ref: 6d888253d823dc40adce82ebbd370547f637cef2
+          ref: f08dd4d0471ba5fc0bce4769a1ee2910487a55aa
           path: hypermedia-production
 
       - uses: actions/checkout@v5
@@ -78,7 +78,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/etalon
-          ref: f447757b933c9195d2c746b03aa63672f8a0c433
+          ref: f0a6261c6426e4f44b947f836bbf8c3e38b28b11
           path: etalon
 
       - name: Install Rust toolchain
@@ -139,6 +139,7 @@ jobs:
             Webizen AI Synth ${{ env.RELEASE_TAG }} — CNSA 2.0 `QECP-87` (`Ed25519 + ML-DSA-87`) signed installer plus portable CLI (Windows, macOS, Debian Bookworm Linux `amd64` & `arm64`).
 
             ### Highlights
+            - **`v0.0.41.39` Pipeline Hardening & Optical Deduplication:** `auto-realism` optical material dedup (`190->14`), CAS DAG seeding, opt-in open-master PNGs, `--out-hmc`, `SHD-12` UV0 guard, vehicle/botanical classification fixes, MSVC `/STACK:16777216`, Colab strict QECP checking, recursive `output_verify`, and `synth-audit` full-frame `assert_luminance_bounds`.
             - **`0.0.41.8` Stack Upgrade (`NS-WP1`–`NS-WP6`, Wave 3 SCC & `FOLLOWUP-SYNTH`):** Neuro-Symbolic Shader Synthesis with `etalon-wgsl-forge` uniformity taint analysis and arena-IR autodiff (JVP/VJP/Anvil VGPR checkpointing), `O(VertexFormats)` visibility-buffer cohort batching, Anvil-specialized fused `.p64` kernels, `Aether` Two-Speed Live Polish loop, `qualia-poet-host` / Wave 3 SCC crate extractions, hardened `qap-compiler` CBOR/zeroize checks, and `FOLLOWUP-SYNTH` Track 3 aura literal/unit guards.
             - **1,300-Morphism Studio (`84` Categories, `3,900` `NQuin48` Triples):** Holographic 10D v2 (`HOLO` `0x0306`), two-tier `AREF`/`IOVR`/`INST` constituency, 7-layer `L0`–`L6` (`L6QuantumPhysics`) manifests, `ShEx -> N3Logic -> SHACL` anatomical/pathological topology validation, and fail-closed `source-asset-licensing.n3` 3D conversion.
             - **4-Layer `.emf` Spectral Wave-Optics WESL Pipeline (`Q42EMF64` v4):** 4-wavelength Hero Wavelength Spectral Sampling, Cauchy/Sellmeier dispersion & polarized complex Fresnel Stokes transport, 3-tier boundary collapse (`Rgba16Float` `CIE 1931 XYZ -> Rec.2020 -> AgX`, `[UV, PAR, NIR, Thermal_LWIR]` ecological irradiance, offline `OpenEXR 2.0` / `.emf`), 256 WESL archetypes (`H0`–`H5` + Mobile WebGL2 ES 3.00).
@@ -211,7 +212,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/qualiaDB
-          ref: 805bfeb14e6596d285f5510aae7f7ec80a9d0bd9
+          ref: 712a84163c6a37300db3d36f950a2c967a69bb88
           path: qualiaDB
 
       - uses: actions/checkout@v5
@@ -223,7 +224,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/hypermedia-production
-          ref: 6d888253d823dc40adce82ebbd370547f637cef2
+          ref: f08dd4d0471ba5fc0bce4769a1ee2910487a55aa
           path: hypermedia-production
 
       - uses: actions/checkout@v5
@@ -241,7 +242,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/etalon
-          ref: f447757b933c9195d2c746b03aa63672f8a0c433
+          ref: f0a6261c6426e4f44b947f836bbf8c3e38b28b11
           path: etalon
 
       - name: Install Rust toolchain
@@ -249,6 +250,16 @@ jobs:
           curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
           "$HOME/.cargo/bin/rustup" target add ${{ matrix.rust_target }}
+
+      - name: Cache Cargo
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            synth/target-debian-profiles
+          key: debian-${{ matrix.arch }}-cargo-synth-${{ hashFiles('synth/Cargo.lock') }}
+          restore-keys: debian-${{ matrix.arch }}-cargo-synth-
 
       - name: Build synth (aether-native, isolated target dir)
         working-directory: synth

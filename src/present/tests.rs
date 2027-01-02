@@ -124,3 +124,21 @@ fn oversized_emf_skips_inline_base64_and_keeps_sibling_url() {
     assert!(html.contains("data-emf-b64=\"\""));
     assert!(html.len() < 1024 * 1024, "HTML should stay compact without 4+ MiB base64");
 }
+
+#[test]
+fn preview_html_links_external_pngs_by_default_and_embeds_on_opt_in() {
+    let receipt = serde_json::json!({
+        "source": {"path": "model.10d", "sha256": "abc123", "bytes": 42}
+    });
+    let big_png = vec![0x89u8; 2 * 1024 * 1024];
+    let views = vec![("front".to_string(), big_png)];
+
+    let default_html = super::render_10d_preview_html(&receipt, &views).expect("default preview html");
+    assert!(default_html.contains(r#"src="front.png""#));
+    assert!(!default_html.contains("data:image/png;base64,"));
+    assert!(default_html.len() < 32 * 1024, "default preview HTML must stay < 32 KiB, got {}", default_html.len());
+
+    let embedded_html = super::render_10d_preview_html_with_options(&receipt, &views, true)
+        .expect("embedded preview html");
+    assert!(embedded_html.contains("data:image/png;base64,"));
+}

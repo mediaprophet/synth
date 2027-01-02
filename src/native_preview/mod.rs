@@ -19,7 +19,9 @@ use textures::{resolve_preview_textures, strict_no_fallback_enabled};
 /// Packed `.10d` graphics asset ring (128 MiB). Distinct from the 42 MiB Q42 Sentinel
 /// and from the p64/LLM VRAM ledger (6 GiB default).
 pub(super) const MAX_ASSET_BYTES: usize = 128 * 1024 * 1024;
-const PREVIEW_SIDE: u32 = 2048;
+pub(super) const DEFAULT_PREVIEW_SIDE: u32 = 768;
+pub(super) const MIN_PREVIEW_SIDE: u32 = 256;
+pub(super) const MAX_PREVIEW_SIDE: u32 = 2048;
 const MAX_TOTAL_OUTPUT_BYTES: usize = 64 * 1024 * 1024;
 
 pub(super) fn read_asset(path: &Path) -> Result<Vec<u8>, String> {
@@ -49,14 +51,80 @@ pub(super) fn hex(bytes: &[u8]) -> String {
     out
 }
 
-fn write_new(path: &Path, bytes: &[u8]) -> Result<(), String> {
-    let mut file = OpenOptions::new()
-        .write(true)
-        .create_new(true)
+const PREVIEW_USAGE: &str = "Usage: synth preview --asset FILE.10d --out DIR [--replace-out] [--side N] [--embed-html] [--aov MODE] [--motion [--clip ID] [--fps N] [--duration S]] [--hmc FILE.hmc --asset-key KEY] [or --shot SHOT.json]";
+
+fn write_output_file(path: &Path, bytes: &[u8], replace_out: bool) -> Result<(), String> {
+    let mut opts = OpenOptions::new();
+    opts.write(true);
+    if replace_out {
+        opts.create(true).truncate(true);
+    } else {
+        opts.create_new(true);
+    }
+    let mut file = opts
         .open(path)
-        .map_err(|e| format!("create-only output {}: {e}", path.display()))?;
+        .map_err(|e| format!("output {}: {e}", path.display()))?;
     file.write_all(bytes).map_err(|e| e.to_string())?;
     file.sync_all().map_err(|e| e.to_string())
+}
+
+fn detect_material_section_label(bytes: &[u8]) -> Option<&'static str> {
+    use qualia_core_db::container_10d::{parse_section_table, Container10dHeader, SectionType};
+    let header = Container10dHeader::parse(bytes).ok()?;
+    let descs = parse_section_table(bytes, &header).ok()?;
+    let mat_desc = descs.iter().find(|d| d.typ() == Some(SectionType::Materials))?;
+    let start = mat_desc.byte_offset as usize;
+    let end = start.checked_add(4)?;
+    let magic = bytes.get(start..end)?;
+    match magic {
+        b"MAT6" => Some("canonical-MAT6"),
+        b"MAT5" => Some("canonical-MAT5"),
+        b"MAT4" => Some("canonical-MAT4"),
+        b"MAT3" => Some("canonical-MAT3"),
+        b"MAT2" => Some("canonical-MAT2"),
+        b"MAT1" => Some("canonical-MAT1"),
+        _ => None,
+    }
+}
+
+fn projection_json_with_actual_mat_label<T: serde::Serialize>(
+    geometry: &T,
+    bytes: &[u8],
+) -> Result<serde_json::Value, String> {
+    let mut val = serde_json::to_value(geometry).map_err(|e| e.to_string())?;
+    if let (Some(obj), Some(label)) = (val.as_object_mut(), detect_material_section_label(bytes)) {
+        obj.insert("materials".into(), json!(label));
+    }
+    Ok(val)
+}
+
+fn strip_replace_out_arg(args: &[String]) -> (Vec<String>, bool) {
+    let mut out = Vec::with_capacity(args.len());
+    let mut replace = false;
+    for a in args {
+        if a == "--replace-out" {
+            replace = true;
+        } else {
+            out.push(a.clone());
+        }
+    }
+    (out, replace)
+}
+
+fn resolve_preview_output_dir(raw_out: &str, replace_out: bool) -> Result<PathBuf, String> {
+    let output_dir = PathBuf::from(raw_out);
+    if !replace_out && fs::symlink_metadata(&output_dir).is_ok() {
+        return Err("--out must name a new directory (pass --replace-out to overwrite)".into());
+    }
+    if replace_out {
+        if let Ok(meta) = fs::symlink_metadata(&output_dir) {
+            if meta.file_type().is_symlink() || !meta.is_dir() {
+                return Err("--out exists and is not a regular directory".into());
+            }
+        }
+    }
+    fs::create_dir_all(&output_dir).map_err(|e| format!("create preview directory {}: {e}", output_dir.display()))?;
+    output_dir.canonicalize().map_err(|e| format!("preview directory canonicalize: {e}"))
 }
 
 fn parse_aov_mode(raw: &str) -> Result<etalon_render::AovOutputMode, String> {
@@ -116,15 +184,62 @@ fn create_offscreen_renderer(
     }
 }
 
+fn strip_embed_html_arg(args: &[String]) -> (Vec<String>, bool) {
+    let mut out = Vec::with_capacity(args.len());
+    let mut embed = false;
+    for a in args {
+        if a == "--embed-html" {
+            embed = true;
+        } else {
+            out.push(a.clone());
+        }
+    }
+    (out, embed)
+}
+
+pub(super) fn strip_side_arg(args: &[String]) -> Result<(Vec<String>, u32), String> {
+    let mut out = Vec::with_capacity(args.len());
+    let mut side = DEFAULT_PREVIEW_SIDE;
+    let mut i = 0;
+    while i < args.len() {
+        if args[i] == "--side" {
+            let raw = args
+                .get(i + 1)
+                .ok_or("--side requires an integer in 256..=2048")?;
+            let parsed: u32 = raw
+                .parse()
+                .map_err(|_| format!("invalid --side '{raw}'; expected integer in 256..=2048"))?;
+            if !(MIN_PREVIEW_SIDE..=MAX_PREVIEW_SIDE).contains(&parsed) {
+                return Err(format!(
+                    "--side {parsed} out of range; expected {MIN_PREVIEW_SIDE}..={MAX_PREVIEW_SIDE}"
+                ));
+            }
+            side = parsed;
+            i += 2;
+        } else {
+            out.push(args[i].clone());
+            i += 1;
+        }
+    }
+    Ok((out, side))
+}
+
 pub fn run(args: &[String]) -> Result<(), String> {
-    let (args, aov_mode) = strip_aov_arg(args)?;
+    if args.is_empty() || args.iter().any(|a| a == "--help" || a == "-h") {
+        println!("{PREVIEW_USAGE}");
+        return Ok(());
+    }
+    let (args, replace_out) = strip_replace_out_arg(args);
+    let (args, embed_html) = strip_embed_html_arg(&args);
+    let (args, preview_side) = strip_side_arg(&args)?;
+    let (args, aov_mode) = strip_aov_arg(&args)?;
     let args = args.as_slice();
     if args.iter().any(|a| a == "--motion") {
-        return run_auto_motion(args, aov_mode);
+        return run_auto_motion(args, aov_mode, replace_out, embed_html);
     }
-    if args.len() == 6 || args.len() == 10 { return run_shot(args, aov_mode); }
+    if args.len() == 6 || args.len() == 10 { return run_shot(args, aov_mode, replace_out, embed_html); }
     if (args.len() != 4 && args.len() != 8) || args[0] != "--asset" || args[2] != "--out" || (args.len() == 8 && (args[4] != "--hmc" || args[6] != "--asset-key")) {
-        return Err("Usage: synth preview --asset FILE.10d --out NEW_DIR [--aov MODE] [--motion [--clip ID] [--fps N] [--duration S]] [--hmc FILE.hmc --asset-key KEY] [or --shot SHOT.json]".into());
+        return Err(PREVIEW_USAGE.into());
     }
     let requested_asset_path = PathBuf::from(&args[1]);
     if requested_asset_path.extension().and_then(|s| s.to_str()) != Some("10d") {
@@ -135,7 +250,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
         .canonicalize()
         .map_err(|e| format!("asset path: {e}"))?;
     let source_sha256 = hex(&Sha256::digest(&bytes));
-    let mut renderer = create_offscreen_renderer(PREVIEW_SIDE, aov_mode)
+    let mut renderer = create_offscreen_renderer(preview_side, aov_mode)
         .map_err(|e| format!("native offscreen renderer: {e}"))?;
     let explicit_hmc = if args.len() == 8 {
         Some((args[5].as_str(), args[7].as_str()))
@@ -150,7 +265,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
         strict_no_fallback_enabled(),
     )?;
     let (geometry, views) = renderer
-        .render_10d_review_pngs(&bytes, PREVIEW_SIDE)
+        .render_10d_review_pngs(&bytes, preview_side)
         .map_err(|e| format!("native `.10d` review render: {e}"))?;
     let total = views
         .iter()
@@ -159,20 +274,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
     if total > MAX_TOTAL_OUTPUT_BYTES {
         return Err("preview PNG set exceeds 64 MiB".into());
     }
-    let output_dir = PathBuf::from(&args[3]);
-    if fs::symlink_metadata(&output_dir).is_ok() {
-        return Err("--out must name a new directory".into());
-    }
-    let parent = output_dir
-        .parent()
-        .filter(|p| !p.as_os_str().is_empty())
-        .unwrap_or(Path::new("."))
-        .canonicalize()
-        .map_err(|_| "--out parent must already exist")?;
-    let name = output_dir
-        .file_name()
-        .ok_or("--out needs a directory name")?;
-    let destination = parent.join(name);
+    let destination = resolve_preview_output_dir(&args[3], replace_out)?;
     let mut records = Vec::with_capacity(views.len());
     for (view, png) in &views {
         records.push(json!({
@@ -184,16 +286,17 @@ pub fn run(args: &[String]) -> Result<(), String> {
             "camera_distance_applied": geometry.camera_distance,
             "sha256": hex(&Sha256::digest(png)),
             "bytes": png.len(),
-            "width": PREVIEW_SIDE,
-            "height": PREVIEW_SIDE,
+            "width": preview_side,
+            "height": preview_side,
         }));
     }
+    let projection_json = projection_json_with_actual_mat_label(&geometry, &bytes)?;
     let receipt = json!({
         "schema": "synth.native-10d-preview/v1",
         "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
         "source": {"path": asset_path, "sha256": source_sha256, "bytes": bytes.len()},
         "renderer": "QualiaDB webizen-render::VolumetricRenderer / PortalGpu native offscreen path",
-        "projection": geometry,
+        "projection": projection_json,
         "textures": texture_receipt,
         "views": records,
     });
@@ -202,8 +305,12 @@ pub fn run(args: &[String]) -> Result<(), String> {
         .iter()
         .map(|(v, png)| (v.name.to_string(), png.clone()))
         .collect();
-    let html_bytes = crate::present::render_10d_preview_html(&receipt, &named_views)?
-        .into_bytes();
+    let html_bytes = crate::present::render_10d_preview_html_with_options(
+        &receipt,
+        &named_views,
+        embed_html,
+    )?
+    .into_bytes();
     if total
         .checked_add(receipt_bytes.len())
         .and_then(|sum| sum.checked_add(html_bytes.len()))
@@ -212,18 +319,22 @@ pub fn run(args: &[String]) -> Result<(), String> {
     {
         return Err("preview package exceeds 64 MiB".into());
     }
-    fs::create_dir(&destination).map_err(|e| format!("create-only preview directory: {e}"))?;
     for (view, png) in views {
-        write_new(&destination.join(format!("{}.png", view.name)), &png)?;
+        write_output_file(&destination.join(format!("{}.png", view.name)), &png, replace_out)?;
     }
-    write_new(&destination.join("review-receipt.json"), &receipt_bytes)?;
-    write_new(&destination.join("index.html"), &html_bytes)?;
+    write_output_file(&destination.join("review-receipt.json"), &receipt_bytes, replace_out)?;
+    write_output_file(&destination.join("index.html"), &html_bytes, replace_out)?;
     println!("Native review preview written: {}", destination.display());
     Ok(())
 }
 
 /// REQ-2.2: Auto-generate a motion preview shot (`--motion [--clip ID] [--fps N] [--duration S]`).
-fn run_auto_motion(args: &[String], aov_mode: Option<etalon_render::AovOutputMode>) -> Result<(), String> {
+fn run_auto_motion(
+    args: &[String],
+    aov_mode: Option<etalon_render::AovOutputMode>,
+    replace_out: bool,
+    embed_html: bool,
+) -> Result<(), String> {
     let mut asset = None;
     let mut out = None;
     let mut hmc = None;
@@ -273,15 +384,20 @@ fn run_auto_motion(args: &[String], aov_mode: Option<etalon_render::AovOutputMod
     if let (Some(h), Some(k)) = (hmc, asset_key) {
         synthetic_args.extend(["--hmc".into(), h, "--asset-key".into(), k]);
     }
-    let res = run_shot(&synthetic_args, aov_mode);
+    let res = run_shot(&synthetic_args, aov_mode, replace_out, embed_html);
     let _ = fs::remove_file(tmp_shot);
     res
 }
 
 /// Render a caller-authored shot and optional digest-verified HMC textures.
-fn run_shot(args: &[String], aov_mode: Option<etalon_render::AovOutputMode>) -> Result<(), String> {
+fn run_shot(
+    args: &[String],
+    aov_mode: Option<etalon_render::AovOutputMode>,
+    replace_out: bool,
+    embed_html: bool,
+) -> Result<(), String> {
     if args[0] != "--asset" || args[2] != "--out" || args[4] != "--shot" || (args.len() == 10 && (args[6] != "--hmc" || args[8] != "--asset-key")) {
-        return Err("Usage: synth preview --asset FILE.10d --out NEW_DIR --shot SHOT.json [--aov MODE] [--hmc FILE.hmc --asset-key KEY]".into());
+        return Err(PREVIEW_USAGE.into());
     }
     let requested_asset_path = PathBuf::from(&args[1]);
     if requested_asset_path.extension().and_then(|s| s.to_str()) != Some("10d") { return Err("--asset must use .10d".into()); }
@@ -296,10 +412,7 @@ fn run_shot(args: &[String], aov_mode: Option<etalon_render::AovOutputMode>) -> 
     shot.validate()?;
     let work = (shot.side as usize).checked_mul(shot.side as usize).and_then(|n| n.checked_mul(4)).and_then(|n| n.checked_mul(shot.times.len())).ok_or("shot output size overflow")?;
     if work > MAX_TOTAL_OUTPUT_BYTES { return Err("shot frames exceed 64 MiB uncompressed budget".into()); }
-    let output_dir = PathBuf::from(&args[3]);
-    if fs::symlink_metadata(&output_dir).is_ok() { return Err("--out must name a new directory".into()); }
-    let parent = output_dir.parent().filter(|p| !p.as_os_str().is_empty()).unwrap_or(Path::new(".")).canonicalize().map_err(|_| "--out parent must already exist")?;
-    let destination = parent.join(output_dir.file_name().ok_or("--out needs a directory name")?);
+    let destination = resolve_preview_output_dir(&args[3], replace_out)?;
     let mut renderer = create_offscreen_renderer(shot.side, aov_mode).map_err(|e| format!("native renderer: {e}"))?;
     let explicit_hmc = if args.len() == 10 {
         Some((args[7].as_str(), args[9].as_str()))
@@ -324,17 +437,19 @@ fn run_shot(args: &[String], aov_mode: Option<etalon_render::AovOutputMode>) -> 
         records.push(json!({"file":format!("{name}.png"), "time_seconds":shot.times[i], "sha256":hex(&Sha256::digest(&png)), "bytes":png.len(), "width":shot.side, "height":shot.side}));
         named.push((name, png));
     }
-    let receipt = json!({"schema":"synth.native-shot/v1", "source":{"path":asset_path, "sha256":hex(&Sha256::digest(&bytes)), "bytes":bytes.len()}, "shot":shot, "projection":geometry, "textures":texture_receipt, "views":records});
+    let projection_json = projection_json_with_actual_mat_label(&geometry, &bytes)?;
+    let receipt = json!({"schema":"synth.native-shot/v1", "source":{"path":asset_path, "sha256":hex(&Sha256::digest(&bytes)), "bytes":bytes.len()}, "shot":shot, "projection":projection_json, "textures":texture_receipt, "views":records});
     let receipt_bytes = serde_json::to_vec_pretty(&receipt).map_err(|e| e.to_string())?;
-    // HTML embeds all PNGs as base64; admit their maximum combined size before allocation.
-    let embedded = total.checked_add(2).and_then(|n| n.checked_div(3)).and_then(|n| n.checked_mul(4)).ok_or("shot HTML size overflow")?;
-    if total.checked_add(embedded).and_then(|n| n.checked_add(receipt_bytes.len() * 8)).and_then(|n| n.checked_add(1024 * 1024)).ok_or("shot package overflow")? > MAX_TOTAL_OUTPUT_BYTES { return Err("shot package exceeds embedded HTML budget".into()); }
-    let html = crate::present::render_10d_preview_html(&receipt, &named)?.into_bytes();
+    if embed_html {
+        // HTML embeds all PNGs as base64; admit their maximum combined size before allocation.
+        let embedded = total.checked_add(2).and_then(|n| n.checked_div(3)).and_then(|n| n.checked_mul(4)).ok_or("shot HTML size overflow")?;
+        if total.checked_add(embedded).and_then(|n| n.checked_add(receipt_bytes.len() * 8)).and_then(|n| n.checked_add(1024 * 1024)).ok_or("shot package overflow")? > MAX_TOTAL_OUTPUT_BYTES { return Err("shot package exceeds embedded HTML budget".into()); }
+    }
+    let html = crate::present::render_10d_preview_html_with_options(&receipt, &named, embed_html)?.into_bytes();
     if total.checked_add(receipt_bytes.len()).and_then(|n| n.checked_add(html.len())).ok_or("shot package overflow")? > MAX_TOTAL_OUTPUT_BYTES { return Err("shot package exceeds output budget".into()); }
-    fs::create_dir(&destination).map_err(|e| format!("create-only preview directory: {e}"))?;
-    for (name, png) in named { write_new(&destination.join(format!("{name}.png")), &png)?; }
-    write_new(&destination.join("review-receipt.json"), &receipt_bytes)?;
-    write_new(&destination.join("index.html"), &html)?;
+    for (name, png) in named { write_output_file(&destination.join(format!("{name}.png")), &png, replace_out)?; }
+    write_output_file(&destination.join("review-receipt.json"), &receipt_bytes, replace_out)?;
+    write_output_file(&destination.join("index.html"), &html, replace_out)?;
     println!("Native shot written: {}", destination.display());
     Ok(())
 }
