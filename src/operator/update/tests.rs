@@ -181,3 +181,63 @@ fn upgrade_install_dest_is_sibling_new_not_running_exe() {
         .contains(".new"));
     assert!(!would_overwrite_running_exe(&dest));
 }
+
+#[test]
+fn cleanup_stale_updater_leftovers_prunes_only_unlocked_prev_new_and_updates() {
+    let dir = std::env::temp_dir().join(format!(
+        "synth-leftover-cleanup-{}-{}",
+        std::process::id(),
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    ));
+    let updates = dir.join("updates");
+    fs::create_dir_all(&updates).unwrap();
+
+    for name in [
+        "synth.exe",
+        "synth-mcp.exe",
+        "synth-audit.exe",
+        "icon.ico",
+        "Uninstall.exe",
+        "synth.prev.exe",
+        "synth.new.exe",
+        "synth.exe.prev-20261230210523.exe",
+        "synth-mcp.exe.prev-20261230210523.exe",
+        "synth-audit.exe.prev-20261230210523.exe",
+        "synth.exe.prev-keep.exe",
+        "unrelated.prev.exe",
+    ] {
+        fs::write(dir.join(name), b"x").unwrap();
+    }
+    fs::write(updates.join("synth-windows-x86_64.exe"), b"x").unwrap();
+    fs::write(updates.join("synth-windows-x86_64.exe.sig"), b"x").unwrap();
+
+    let keep = dir.join("synth.exe.prev-keep.exe");
+    let removed = github::cleanup_stale_updater_leftovers(&dir, &[&keep]);
+    for expected in [
+        "synth.prev.exe",
+        "synth.new.exe",
+        "synth.exe.prev-20261230210523.exe",
+        "synth-mcp.exe.prev-20261230210523.exe",
+        "synth-audit.exe.prev-20261230210523.exe",
+        "updates/synth-windows-x86_64.exe",
+        "updates/synth-windows-x86_64.exe.sig",
+    ] {
+        assert!(removed.iter().any(|r| r == expected), "expected removal of {expected}, got {removed:?}");
+    }
+    for kept in [
+        "synth.exe",
+        "synth-mcp.exe",
+        "synth-audit.exe",
+        "icon.ico",
+        "Uninstall.exe",
+        "synth.exe.prev-keep.exe",
+        "unrelated.prev.exe",
+    ] {
+        assert!(dir.join(kept).is_file(), "expected {kept} to be preserved");
+    }
+    assert!(!updates.exists(), "empty updates dir should be removed");
+    let _ = fs::remove_dir_all(&dir);
+}

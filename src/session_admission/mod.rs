@@ -114,16 +114,36 @@ pub fn build_identity_and_drift_report() -> Value {
         .and_then(|p| p.parent())
         .map(Path::to_path_buf);
 
+    let exe_ext = if cfg!(windows) { ".exe" } else { "" };
     let sibling_synth_sha = parent_dir
         .as_deref()
-        .and_then(|d| file_sha256(&d.join("synth.exe")));
+        .and_then(|d| file_sha256(&d.join(format!("synth{exe_ext}"))));
     let sibling_mcp_sha = parent_dir
         .as_deref()
-        .and_then(|d| file_sha256(&d.join("synth-mcp.exe")));
+        .and_then(|d| file_sha256(&d.join(format!("synth-mcp{exe_ext}"))));
+    let sibling_audit_sha = parent_dir
+        .as_deref()
+        .and_then(|d| file_sha256(&d.join(format!("synth-audit{exe_ext}"))));
 
-    let binary_drift_detected = match (&sibling_synth_sha, &sibling_mcp_sha) {
-        (Some(a), Some(b)) => a != b,
-        _ => false,
+    let mut drifted = Vec::new();
+    if let (Some(synth_sha), Some(mcp_sha)) = (&sibling_synth_sha, &sibling_mcp_sha) {
+        if synth_sha != mcp_sha {
+            drifted.push(format!("synth-mcp{exe_ext}"));
+        }
+    }
+    if let (Some(synth_sha), Some(audit_sha)) = (&sibling_synth_sha, &sibling_audit_sha) {
+        if synth_sha != audit_sha {
+            drifted.push(format!("synth-audit{exe_ext}"));
+        }
+    }
+    let binary_drift_detected = !drifted.is_empty();
+    let drift_advice = if binary_drift_detected {
+        Some(format!(
+            "synth{exe_ext} differs in SHA-256 from {}; copy synth{exe_ext} over drifted sibling(s) and reload MCP.",
+            drifted.join(", ")
+        ))
+    } else {
+        None
     };
 
     let mut features = vec!["holographic-10d-v2", "cc-by-nc-nd-4.0"];
@@ -146,12 +166,9 @@ pub fn build_identity_and_drift_report() -> Value {
         "current_exe_sha256": current_sha,
         "sibling_synth_exe_sha256": sibling_synth_sha,
         "sibling_synth_mcp_exe_sha256": sibling_mcp_sha,
+        "sibling_synth_audit_exe_sha256": sibling_audit_sha,
         "binary_drift_detected": binary_drift_detected,
-        "drift_advice": if binary_drift_detected {
-            Some("synth.exe and synth-mcp.exe SHA-256 digests differ; copy synth.exe over synth-mcp.exe and reload MCP.")
-        } else {
-            None
-        },
+        "drift_advice": drift_advice,
         "enabled_features": features,
     })
 }

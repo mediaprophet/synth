@@ -317,10 +317,82 @@ fn try_live_rename_swap_target(verified_artifact: &Path, target: &Path) -> Value
     })
 }
 
+/// Return `true` when `name` is a stale updater leftover (`synth*.prev*` or `synth*.new*`).
+pub(crate) fn is_stale_updater_leftover_name(name: &str) -> bool {
+    let lower = name.to_ascii_lowercase();
+    lower.starts_with("synth") && (lower.contains(".prev") || lower.contains(".new"))
+}
+
+/// Best-effort cleanup of stale unlocked updater leftovers (`synth*.prev*`, `synth*.new*`)
+/// inside `dir` and stale cached downloads inside `dir/updates/`.
+pub(crate) fn cleanup_stale_updater_leftovers(dir: &Path, keep_paths: &[&Path]) -> Vec<String> {
+    let keep_norm: Vec<PathBuf> = keep_paths
+        .iter()
+        .map(|p| fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf()))
+        .collect();
+    let is_kept = |p: &Path| {
+        let norm = fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf());
+        keep_norm.iter().any(|k| k == &norm)
+    };
+    let mut removed = Vec::new();
+    if let Ok(entries) = fs::read_dir(dir) {
+        for entry in entries.flatten() {
+            let path = entry.path();
+            let Ok(meta) = fs::symlink_metadata(&path) else {
+                continue;
+            };
+            if !meta.is_file() || meta.file_type().is_symlink() {
+                continue;
+            }
+            let Some(name) = path.file_name().and_then(|s| s.to_str()) else {
+                continue;
+            };
+            if !is_stale_updater_leftover_name(name)
+                || is_kept(&path)
+                || would_overwrite_running_exe(&path)
+            {
+                continue;
+            }
+            if fs::remove_file(&path).is_ok() {
+                removed.push(name.to_string());
+            }
+        }
+    }
+    let updates_dir = dir.join("updates");
+    if updates_dir.is_dir() {
+        let mut remaining = 0usize;
+        if let Ok(entries) = fs::read_dir(&updates_dir) {
+            for entry in entries.flatten() {
+                let path = entry.path();
+                let Ok(meta) = fs::symlink_metadata(&path) else {
+                    remaining += 1;
+                    continue;
+                };
+                if !meta.is_file() || meta.file_type().is_symlink() || is_kept(&path) {
+                    remaining += 1;
+                    continue;
+                }
+                if fs::remove_file(&path).is_ok() {
+                    if let Some(name) = path.file_name().and_then(|s| s.to_str()) {
+                        removed.push(format!("updates/{name}"));
+                    }
+                } else {
+                    remaining += 1;
+                }
+            }
+        }
+        if remaining == 0 {
+            let _ = fs::remove_dir(&updates_dir);
+        }
+    }
+    removed.sort();
+    removed
+}
+
 /// Download the latest signed portable, verify Ed25519, copy to a sibling
-/// `synth.new.exe` (or platform equivalent), and live-rename-swap canonical
-/// `synth` / `synth-mcp` binaries in `dest_dir` (moving any running locked binary
-/// aside to `.prev.exe` without overwriting its mapped image in-place).
+/// `synth.new.exe` (or platform equivalent), live-rename-swap canonical
+/// `synth` / `synth-mcp` / `synth-audit` binaries in `dest_dir` (moving any running locked binary
+/// aside to `.prev.exe` without overwriting its mapped image in-place), and prune stale leftovers.
 pub fn upgrade_latest() -> Result<Value, String> {
     upgrade_latest_in(None)
 }
@@ -360,6 +432,11 @@ pub fn upgrade_latest_in(dest_dir: Option<&Path>) -> Result<Value, String> {
         .and_then(|p| sha256_file(&p).ok())
         .map(|d| to_hex(&d));
     if dest_dir.is_none() && current_sha.as_deref() == Some(new_sha.as_str()) {
+        let cleaned = std::env::current_exe()
+            .ok()
+            .and_then(|p| p.parent().map(Path::to_path_buf))
+            .map(|dir| cleanup_stale_updater_leftovers(&dir, &[]))
+            .unwrap_or_default();
         return Ok(json!({
             "schema": "synth.update-upgrade/v1",
             "ok": true,
@@ -367,9 +444,10 @@ pub fn upgrade_latest_in(dest_dir: Option<&Path>) -> Result<Value, String> {
             "tag": release.get("tag"),
             "sha256": new_sha,
             "artifact": artifact.display().to_string(),
+            "cleaned_leftovers": cleaned,
             "auto_replace": false,
             "releases_url": release.get("html_url").cloned().unwrap_or_else(|| json!(RELEASES_URL)),
-            "policy": "Running binary already matches the latest signed portable. The exe was not replaced."
+            "policy": "Running binary already matches the latest signed portable. Stale unlocked updater leftovers were pruned."
         }));
     }
     let dest = if let Some(dir) = dest_dir {
@@ -387,7 +465,7 @@ pub fn upgrade_latest_in(dest_dir: Option<&Path>) -> Result<Value, String> {
     }
     fs::copy(&artifact, &dest).map_err(|e| format!("copy to {}: {e}", dest.display()))?;
 
-    // Also attempt safe live-rename swap onto canonical `synth` and `synth-mcp` in the target directory
+    // Also attempt safe live-rename swap onto canonical `synth`, `synth-mcp`, and `synth-audit`
     let target_dir = dest
         .parent()
         .map(Path::to_path_buf)
@@ -395,11 +473,32 @@ pub fn upgrade_latest_in(dest_dir: Option<&Path>) -> Result<Value, String> {
     let ext = if cfg!(windows) { ".exe" } else { "" };
     let synth_bin = target_dir.join(format!("synth{ext}"));
     let synth_mcp_bin = target_dir.join(format!("synth-mcp{ext}"));
+    let synth_audit_bin = target_dir.join(format!("synth-audit{ext}"));
     let mut swapped = Vec::new();
-    swapped.push(try_live_rename_swap_target(&artifact, &synth_bin));
-    if synth_mcp_bin.exists() || target_dir.join("synth-mcp.exe").exists() {
+    let synth_swap = try_live_rename_swap_target(&artifact, &synth_bin);
+    let synth_swapped_ok = synth_swap
+        .get("status")
+        .and_then(Value::as_str)
+        .is_some_and(|s| s != "staged_only");
+    swapped.push(synth_swap);
+    if cfg!(windows) || synth_mcp_bin.exists() || target_dir.join("synth-mcp.exe").exists() {
         swapped.push(try_live_rename_swap_target(&artifact, &synth_mcp_bin));
     }
+    swapped.push(try_live_rename_swap_target(&artifact, &synth_audit_bin));
+
+    let mut keep_owned: Vec<PathBuf> = Vec::new();
+    if synth_swapped_ok {
+        let _ = fs::remove_file(&dest);
+    } else {
+        keep_owned.push(dest.clone());
+    }
+    for item in &swapped {
+        if let Some(moved) = item.get("moved_running_to").and_then(Value::as_str) {
+            keep_owned.push(PathBuf::from(moved));
+        }
+    }
+    let keep_refs: Vec<&Path> = keep_owned.iter().map(PathBuf::as_path).collect();
+    let cleaned_leftovers = cleanup_stale_updater_leftovers(&target_dir, &keep_refs);
 
     Ok(json!({
         "schema": "synth.update-upgrade/v1",
@@ -409,13 +508,14 @@ pub fn upgrade_latest_in(dest_dir: Option<&Path>) -> Result<Value, String> {
         "artifact": artifact.display().to_string(),
         "installed": dest.display().to_string(),
         "live_swapped_targets": swapped,
+        "cleaned_leftovers": cleaned_leftovers,
         "sha256": new_sha,
         "bytes": downloaded,
         "installer": release.get("installer"),
         "installer_url": release.get("installer_url"),
         "auto_replace": false,
         "releases_url": release.get("html_url").cloned().unwrap_or_else(|| json!(RELEASES_URL)),
-        "policy": "Verified sibling written (.new) and canonical synth/synth-mcp live-rename-swapped (.prev). Reload MCP (/mcps reload) to spawn the updated binary."
+        "policy": "Canonical synth, synth-mcp, and synth-audit refreshed (live-rename-swapping locked images to .prev) and stale unlocked leftovers pruned. Reload MCP (/mcps reload) to spawn the updated binary."
     }))
 }
 

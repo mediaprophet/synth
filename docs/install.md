@@ -34,4 +34,6 @@ synth update apply --artifact synth-windows-x86_64.exe
 
 Apply / Upgrade copy to a sibling path and never overwrite a locked `synth.exe` (such as a live MCP stdio child). Exit Webizen AI Synth, replace the locked executable with the `.new` file (or run the signed installer), then point MCP at the updated sidecar and `/mcps` reload.
 
+Installers (Windows NSIS, macOS `.dmg`, Debian `.deb`) and both updaters (`synth update upgrade` and `scripts/agent-update-synth.py`) automatically keep `synth`, `synth-mcp`, and `synth-audit` in sync (`synth-audit` dispatches via multicall `argv[0]`) and prune stale unlocked `.prev*` / `.new*` updater leftovers and `updates/` cache files. `synth --version` reports SHA-256 drift for both `synth-mcp` and `synth-audit`.
+
 Signatures use QualiaDB `QECP-87` (`Ed25519 + ML-DSA-87`, `7,321`-byte `QECP\x01\x87` wire bundle) over the SHA-256 of the artifact under domain-separation context `synth.release.sha256.v1`. The Ed25519 public key (`.synth/update-public.hex`) and 32-byte QECP hybrid fingerprint (`.synth/update-qecp-fingerprint.hex`) are compiled into the binary; the private seed resides solely in GitHub Actions secret `SYNTH_UPDATE_SEED` or local gitignored `.synth/update-seed.hex`.

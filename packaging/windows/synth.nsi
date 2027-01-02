@@ -60,11 +60,19 @@ VIAddVersionKey "ProductVersion" "${SYNTH_VERSION}"
 Section "Install"
   nsExec::ExecToLog 'taskkill /F /IM synth.exe'
   nsExec::ExecToLog 'taskkill /F /IM synth-mcp.exe'
+  nsExec::ExecToLog 'taskkill /F /IM synth-audit.exe'
   Sleep 400
   SetOutPath "$INSTDIR"
+  Delete "$INSTDIR\*.prev.exe"
+  Delete "$INSTDIR\*.prev-*.exe"
+  Delete "$INSTDIR\*.new.exe"
+  Delete "$INSTDIR\*.new-*.exe"
+  RMDir /r "$INSTDIR\updates"
   File "/oname=synth.exe" "${SYNTH_BIN}"
   Delete "$INSTDIR\synth-mcp.exe"
   CopyFiles /SILENT /FILESONLY "$INSTDIR\synth.exe" "$INSTDIR\synth-mcp.exe"
+  Delete "$INSTDIR\synth-audit.exe"
+  CopyFiles /SILENT /FILESONLY "$INSTDIR\synth.exe" "$INSTDIR\synth-audit.exe"
   File "/oname=icon.ico" "${SYNTH_ICON}"
   CreateDirectory "$SMPROGRAMS\Webizen AI Synth"
   CreateShortCut "$SMPROGRAMS\Webizen AI Synth\Webizen AI Synth.lnk" "$INSTDIR\synth.exe" "operator" "$INSTDIR\icon.ico"
@@ -98,6 +106,7 @@ SectionEnd
 Section "Uninstall"
   nsExec::ExecToLog 'taskkill /F /IM synth.exe'
   nsExec::ExecToLog 'taskkill /F /IM synth-mcp.exe'
+  nsExec::ExecToLog 'taskkill /F /IM synth-audit.exe'
   Sleep 400
   Delete "$DESKTOP\Webizen AI Synth.lnk"
   Delete "$SMPROGRAMS\Webizen AI Synth\Webizen AI Synth.lnk"
@@ -105,6 +114,12 @@ Section "Uninstall"
   RMDir "$SMPROGRAMS\Webizen AI Synth"
   Delete "$INSTDIR\synth.exe"
   Delete "$INSTDIR\synth-mcp.exe"
+  Delete "$INSTDIR\synth-audit.exe"
+  Delete "$INSTDIR\*.prev.exe"
+  Delete "$INSTDIR\*.prev-*.exe"
+  Delete "$INSTDIR\*.new.exe"
+  Delete "$INSTDIR\*.new-*.exe"
+  RMDir /r "$INSTDIR\updates"
   Delete "$INSTDIR\icon.ico"
   Delete "$INSTDIR\Uninstall.exe"
   RMDir "$INSTDIR"

@@ -941,11 +941,23 @@ pub fn execute_cli(cli: Cli) -> Result<(Value, Vec<PathBuf>)> {
     }
 }
 
-/// Entrypoint invoked by `synth audit <args...>`.
+/// Entrypoint invoked by `synth audit <args...>` and multicall `synth-audit`.
 pub fn run_cli_args(args: &[String]) -> Result<(), String> {
     let mut full = vec!["synth-audit".to_string()];
     full.extend(args.iter().cloned());
-    let cli = Cli::try_parse_from(full).map_err(|e| e.to_string())?;
+    let cli = match Cli::try_parse_from(full) {
+        Ok(cli) => cli,
+        Err(err)
+            if matches!(
+                err.kind(),
+                clap::error::ErrorKind::DisplayHelp | clap::error::ErrorKind::DisplayVersion
+            ) =>
+        {
+            err.print().map_err(|e| e.to_string())?;
+            return Ok(());
+        }
+        Err(err) => return Err(err.to_string()),
+    };
     run(cli).map_err(|e| e.to_string())
 }
 

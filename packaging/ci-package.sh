@@ -68,6 +68,8 @@ case "$OS" in
     mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
     cp "$BIN" "$app/Contents/MacOS/synth"
     chmod +x "$app/Contents/MacOS/synth"
+    ln -sf synth "$app/Contents/MacOS/synth-mcp"
+    ln -sf synth "$app/Contents/MacOS/synth-audit"
     sed "s/SYNTH_VERSION/$VERSION/g" "$ROOT/packaging/macos/Info.plist" > "$app/Contents/Info.plist"
     iconset="$DIST/AppIcon.iconset"
     rm -rf "$iconset"
@@ -101,6 +103,8 @@ case "$OS" in
       "$stage/usr/share/icons/hicolor/256x256/apps"
     cp "$BIN" "$stage/usr/bin/synth"
     chmod 755 "$stage/usr/bin/synth"
+    ln -sf synth "$stage/usr/bin/synth-mcp"
+    ln -sf synth "$stage/usr/bin/synth-audit"
     cp "$ROOT/packaging/linux/synth.desktop" "$stage/usr/share/applications/webizen-ai-synth.desktop"
     cp "$PNG256" "$stage/usr/share/icons/hicolor/256x256/apps/webizen-ai-synth.png"
     # Installed-Size must stay in the first control stanza. Appending after the

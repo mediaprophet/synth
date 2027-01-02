@@ -177,6 +177,43 @@ def live_rename_swap(src_verified: Path, target: Path) -> Dict[str, Any]:
         }
 
 
+def cleanup_stale_leftovers(dest_dir: Path, keep_paths: set[Path]) -> List[str]:
+    keep_resolved = {p.resolve() for p in keep_paths}
+    removed: List[str] = []
+    for entry in list(dest_dir.iterdir()):
+        if not entry.is_file() or entry.is_symlink():
+            continue
+        low = entry.name.lower()
+        if not (low.startswith("synth") and (".prev" in low or ".new" in low)):
+            continue
+        if entry.resolve() in keep_resolved:
+            continue
+        try:
+            entry.unlink()
+            removed.append(entry.name)
+        except OSError:
+            pass
+    updates_dir = dest_dir / "updates"
+    if updates_dir.is_dir():
+        remaining = 0
+        for entry in list(updates_dir.iterdir()):
+            if not entry.is_file() or entry.is_symlink() or entry.resolve() in keep_resolved:
+                remaining += 1
+                continue
+            try:
+                entry.unlink()
+                removed.append(f"updates/{entry.name}")
+            except OSError:
+                remaining += 1
+        if remaining == 0:
+            try:
+                updates_dir.rmdir()
+            except OSError:
+                pass
+    removed.sort()
+    return removed
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Download, verify (SHA-256 + Ed25519), and live-rename-swap Webizen AI Synth binaries for AI agents."
@@ -218,10 +255,12 @@ def main() -> int:
     ext = ".exe" if is_win else ""
     synth_target = dest_dir / f"synth{ext}"
     synth_mcp_target = dest_dir / f"synth-mcp{ext}"
+    synth_audit_target = dest_dir / f"synth-audit{ext}"
 
     if args.action == "check":
         current_sha = sha256_file(synth_target) if synth_target.is_file() else None
         mcp_sha = sha256_file(synth_mcp_target) if synth_mcp_target.is_file() else None
+        audit_sha = sha256_file(synth_audit_target) if synth_audit_target.is_file() else None
         print(
             json.dumps(
                 {
@@ -236,6 +275,7 @@ def main() -> int:
                     "dest_dir": str(dest_dir),
                     "current_synth_sha256": current_sha,
                     "current_synth_mcp_sha256": mcp_sha,
+                    "current_synth_audit_sha256": audit_sha,
                 },
                 indent=2,
             )
@@ -280,14 +320,30 @@ def main() -> int:
         )
     verify_receipt = json.loads(proc.stdout)
 
-    # Stage `synth.new.exe` and perform live-rename swap onto `synth` and `synth-mcp`
+    # Stage `synth.new.exe` and perform live-rename swap onto `synth`, `synth-mcp`, and `synth-audit`
     new_sibling = dest_dir / f"synth.new{ext}"
     shutil.copy2(artifact_path, new_sibling)
 
+    synth_swap = live_rename_swap(artifact_path, synth_target)
     swap_results = [
-        live_rename_swap(artifact_path, synth_target),
+        synth_swap,
         live_rename_swap(artifact_path, synth_mcp_target),
+        live_rename_swap(artifact_path, synth_audit_target),
     ]
+
+    keep_paths: set[Path] = set()
+    if synth_swap.get("status") != "staged_only":
+        try:
+            new_sibling.unlink()
+        except OSError:
+            pass
+    else:
+        keep_paths.add(new_sibling)
+    for item in swap_results:
+        moved = item.get("moved_running_to")
+        if moved:
+            keep_paths.add(Path(moved))
+    cleaned_leftovers = cleanup_stale_leftovers(dest_dir, keep_paths)
 
     result = {
         "schema": "synth.agent-updater/v1",
@@ -299,6 +355,7 @@ def main() -> int:
         "public_key_hex": verify_receipt.get("public_key_hex", EMBEDDED_PUBLIC_KEY_HEX),
         "staged_new": str(new_sibling),
         "swapped_targets": swap_results,
+        "cleaned_leftovers": cleaned_leftovers,
         "next_step": "Reload MCP (/mcps reload) if an MCP session was already open so it spawns the updated synth-mcp binary.",
     }
     print(json.dumps(result, indent=2))
