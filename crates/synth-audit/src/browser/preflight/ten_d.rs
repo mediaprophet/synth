@@ -208,16 +208,29 @@ fn inspect_materials_section(slice: &[u8]) -> (bool, bool, Vec<String>) {
     let known = matches!(magic, b"MAT1" | b"MAT2" | b"MAT3" | b"MAT4" | b"MAT5" | b"MAT6");
     if !known {
         errs.push(format!("unknown_material_magic:{}", String::from_utf8_lossy(magic)));
+        return (has_mat5, false, errs);
     }
-    // Heuristic non-zero texture digest probe for MAT5/MAT6: if payload after header has substantial non-zero bytes
-    // containing texture digest slots, flag as textured when caller inspects TXVR parity.
-    let textured = if slice.len() >= 128 && (magic == b"MAT5" || magic == b"MAT6") {
-        // Check header flag byte or non-zero digest band [32..96].
-        let has_digest_band = slice[32..96].iter().any(|&b| b != 0);
-        has_digest_band
-    } else {
-        false
-    };
+    // Exact MAT1..MAT6 record texture digest inspection matching qualiaDB `encode_material`:
+    // 24-byte section header, `mat_count` at [8..12], `record_size` at [16..20],
+    // six 32-byte texture SHA-256 digests at record[64..256].
+    let mut textured = false;
+    if slice.len() >= 24 {
+        let mat_count = read_u32_le(slice, 8) as usize;
+        let record_size = read_u32_le(slice, 16) as usize;
+        if record_size >= 256 {
+            if let Some(records_end) = mat_count
+                .checked_mul(record_size)
+                .and_then(|n| 24usize.checked_add(n))
+            {
+                if records_end <= slice.len() {
+                    textured = (0..mat_count).any(|i| {
+                        let base = 24 + i * record_size;
+                        slice[base + 64..base + 256].iter().any(|&b| b != 0)
+                    });
+                }
+            }
+        }
+    }
     (has_mat5, textured, errs)
 }
 
@@ -528,5 +541,25 @@ mod tests {
         let r = inspect_10d_bytes(&buf, "zero-md.10d");
         assert!(r.zeroed_metric_descriptor);
         assert!(r.violations.iter().any(|v| v.contains("zeroed_metric_descriptor")));
+    }
+
+    #[test]
+    fn mat5_textured_detection_ignores_pbr_scalars_and_checks_digest_slots() {
+        let mut mat5 = vec![0u8; 24 + 576];
+        mat5[..4].copy_from_slice(b"MAT5");
+        mat5[4..6].copy_from_slice(&5u16.to_le_bytes());
+        mat5[8..12].copy_from_slice(&1u32.to_le_bytes());
+        mat5[12..16].copy_from_slice(&1u32.to_le_bytes());
+        mat5[16..20].copy_from_slice(&576u32.to_le_bytes());
+        mat5[20..24].copy_from_slice(&24u32.to_le_bytes());
+        // Non-zero base_color_factor + roughness in record[12..64], all-zero texture digests in [64..256].
+        mat5[24 + 12..24 + 64].fill(0x3f);
+        let (has_m5, textured, errs) = inspect_materials_section(&mat5);
+        assert!(has_m5 && !textured && errs.is_empty());
+
+        // Populate base_color_texture digest slot at record[64..96].
+        mat5[24 + 64] = 0xab;
+        let (has_m5_tex, textured_yes, errs_tex) = inspect_materials_section(&mat5);
+        assert!(has_m5_tex && textured_yes && errs_tex.is_empty());
     }
 }

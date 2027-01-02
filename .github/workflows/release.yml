@@ -66,7 +66,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/hypermedia-production
-          ref: f08dd4d0471ba5fc0bce4769a1ee2910487a55aa
+          ref: a3d29e6996812eb25552031be52a53902075718c
           path: hypermedia-production
 
       - uses: actions/checkout@v5
@@ -225,7 +225,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: mediaprophet/hypermedia-production
-          ref: f08dd4d0471ba5fc0bce4769a1ee2910487a55aa
+          ref: a3d29e6996812eb25552031be52a53902075718c
           path: hypermedia-production
 
       - uses: actions/checkout@v5

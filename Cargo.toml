@@ -38,7 +38,7 @@ etalon-render = { workspace = true }
 ureq = { version = "2.12", default-features = false, features = ["tls", "gzip"] }
 rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "prefer-post-quantum", "std", "tls12"] }
 webpki-roots = "0.26"
-asset-production-vibe = { git = "https://github.com/mediaprophet/hypermedia-production.git", rev = "f08dd4d0471ba5fc0bce4769a1ee2910487a55aa" }
+asset-production-vibe = { git = "https://github.com/mediaprophet/hypermedia-production.git", rev = "a3d29e6996812eb25552031be52a53902075718c" }
 qualia-anatomy-pack = { git = "https://github.com/mediaprophet/qualiaDB.git", rev = "712a84163c6a37300db3d36f950a2c967a69bb88", optional = true }
 synth-p64-forge = { path = "crates/synth-p64-forge", optional = true }
 

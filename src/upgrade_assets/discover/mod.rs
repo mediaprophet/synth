@@ -214,8 +214,11 @@ pub fn discover_and_classify_repo(
     } else {
         None
     };
-    let strip_static_skeleton = repo_m64_dom
-        == Some(asset_production_vibe::m64_domain_emitters::M64EntityDomain::GeologicalTerrain);
+    let strip_static_skeleton =
+        asset_production_vibe::m64_domain_emitters::is_static_skeleton_free_domain_or_slug(
+            repo_m64_dom,
+            Some(&repo_slug),
+        );
     let mut out = Vec::new();
     for abs_path in files {
         let Some(kind) = classify_artifact_kind(&abs_path) else {

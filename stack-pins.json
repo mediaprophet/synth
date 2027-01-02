@@ -7,7 +7,7 @@
   "repos": {
     "etalon": "f0a6261c6426e4f44b947f836bbf8c3e38b28b11",
     "qualiaDB": "712a84163c6a37300db3d36f950a2c967a69bb88",
-    "hypermedia-production": "f08dd4d0471ba5fc0bce4769a1ee2910487a55aa",
+    "hypermedia-production": "a3d29e6996812eb25552031be52a53902075718c",
     "Aether": "8c5f9d43b52eac4e8e93dbf1623155399185261b",
     "anvil": "821d20ff1488c4f57267ead34d43538389fd009c",
     "qap-compiler": "dbb1ff55e49aa3b4beece7d11164ef5c198fc85e"

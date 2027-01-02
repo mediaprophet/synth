@@ -46,8 +46,18 @@ fn build_canonical_hmc_bytes(include_svt_entry: bool) -> Vec<u8> {
         ("textures/albedo.ktx2", b"decoy-not-an-svt-key textures/svt/fake.ktx2".to_vec())
     };
     writer.add_file(key, "image/ktx2", bytes.clone(), None).unwrap();
+    if include_svt_entry {
+        writer
+            .add_file(
+                "manifest.q42.yaml",
+                "manifest",
+                b"schema: yaml-ld-q42/v2\nlicense_policy: PC-PAYDOWN-1.0\nmaturity_tier: M0\n".to_vec(),
+                None,
+            )
+            .unwrap();
+    }
     let planned = writer.planned_entries().unwrap();
-    let chunk = &planned[0];
+    let chunk = planned.iter().find(|e| e.key == key).unwrap();
     let mut index = OntologicalIndex::new(
         "did:q42:test:upgrade-assets-canonical",
         CommonsMaturityTier::M0AgentSeededProvisionalSketch,

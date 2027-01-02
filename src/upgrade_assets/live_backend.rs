@@ -107,8 +107,11 @@ impl AssetUpgradeBackend for LiveAssetUpgradeBackend {
             .ok();
         let is_flora_repo = repo_m64_dom
             == Some(asset_production_vibe::m64_domain_emitters::M64EntityDomain::Flora);
-        let strip_static_skeleton = repo_m64_dom
-            == Some(asset_production_vibe::m64_domain_emitters::M64EntityDomain::GeologicalTerrain);
+        let strip_static_skeleton =
+            asset_production_vibe::m64_domain_emitters::is_static_skeleton_free_domain_or_slug(
+                repo_m64_dom,
+                Some(&repo_slug),
+            );
 
         match asset.kind {
             AssetArtifactKind::Container10d => {
@@ -127,6 +130,7 @@ impl AssetUpgradeBackend for LiveAssetUpgradeBackend {
                     donor_flora_textures,
                     seal_txvr_hints: true,
                     strip_skeletal_animation: strip_static_skeleton,
+                    strip_offline_authoring_sections: true,
                     ..Upgrade10dOptions::default()
                 };
                 let res = upgrade_10d_bytes(raw_bytes, &opts)
@@ -144,6 +148,16 @@ impl AssetUpgradeBackend for LiveAssetUpgradeBackend {
                 })
             }
             AssetArtifactKind::BundleHmc => {
+                let fallback_manifest_q42_yaml =
+                    std::fs::read(repo_root.join("manifest.q42.yaml")).ok().or_else(|| {
+                        let domain_str = match self.subject_domain {
+                            ManifestSubjectDomain::LivingTaxon => "biosphere",
+                            ManifestSubjectDomain::ManufacturedProperty => "made_world",
+                        };
+                        Some(format!(
+                            "schema: yaml-ld-q42/v2\nid: {repo_slug}\nslug: {repo_slug}\ntitle: {repo_slug}\ndomain: {domain_str}\nlicense_policy: PC-PAYDOWN-1.0\nmaturity_tier: M1\ndct:license: CC-BY-NC-ND-4.0\nmulti_scale_layers:\n  - L0Continuum\n  - L1RigidArticulatedPgaXpbd\n  - L2SoftBodyFluid\n  - L3MolecularChemical\n  - L4CellularBiological\n  - L5EcologicalGeomorphic\n  - L6QuantumPhysics\n"
+                        ).into_bytes())
+                    });
                 let opts = UpgradeHmcOptions {
                     chronicle_did: canonical_did_for(&asset.rel_path),
                     entity_uri,
@@ -152,6 +166,7 @@ impl AssetUpgradeBackend for LiveAssetUpgradeBackend {
                     attach_uncalibrated_mm64_sidecar: self.attach_uncalibrated_mm64_sidecar,
                     org_hint: org_effective,
                     repo_slug: Some(repo_slug),
+                    fallback_manifest_q42_yaml,
                     ..UpgradeHmcOptions::default()
                 };
                 let res = upgrade_hmc_bytes(raw_bytes, &opts)

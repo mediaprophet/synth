@@ -107,17 +107,29 @@ fn inspect_10d_state_with_context(
         mut has_materials,
         mut mat_is_mat5,
         mut has_skeletal_animation,
-    ) = (false, false, false, false, false, false);
+        mut has_offline_authoring,
+        mut non_render_bytes,
+    ) = (false, false, false, false, false, false, false, 0usize);
     for desc in sections {
         let Some(sec_end) = desc.byte_offset.checked_add(desc.byte_length) else { continue; };
         let Some(sec) = bytes.get(desc.byte_offset as usize..sec_end as usize) else { continue; };
         match SectionType::from_u8(desc.section_type) {
+            Some(SectionType::Topology | SectionType::SpatialIndex) => {
+                has_offline_authoring = true;
+                non_render_bytes = non_render_bytes.saturating_add(sec.len());
+            }
+            Some(SectionType::EntityOntology) => {
+                non_render_bytes = non_render_bytes.saturating_add(sec.len());
+            }
             Some(SectionType::Materials) => {
                 has_materials = true;
                 mat_is_mat5 = sec.starts_with(&MAGIC_MAT5) && !has_swapped_mat5_flags(sec);
             }
             Some(SectionType::ProceduralSynthesis) => has_proc = true,
-            Some(SectionType::ProvenanceSidecar) => has_prov = true,
+            Some(SectionType::ProvenanceSidecar) => {
+                has_prov = true;
+                non_render_bytes = non_render_bytes.saturating_add(sec.len());
+            }
             Some(SectionType::SkeletalAnimation) => has_skeletal_animation = true,
             Some(SectionType::ManifoldIdentityV2) => {
                 let mut fields = [TypedFieldRecord::default(); MANIFOLD_IDENTITY_V2_MAX_FIELDS];
@@ -141,6 +153,9 @@ fn inspect_10d_state_with_context(
     if has_materials && !mat_is_mat5 { missing.push("missing_MAT5".into()); }
     if strip_static_skeleton && has_skeletal_animation {
         missing.push("unexpected_static_terrain_or_water_skeleton".into());
+    }
+    if has_offline_authoring && (non_render_bytes as f64 / bytes.len().max(1) as f64) > 0.15 {
+        missing.push("non_render_ratio_exceeded".into());
     }
 
     let untextured =
@@ -246,8 +261,11 @@ fn inspect_hmc_state(
 
     let is_flora_hmc = expected_m64_dom
         == Some(asset_production_vibe::m64_domain_emitters::M64EntityDomain::Flora);
-    let strip_static_skeleton = expected_m64_dom
-        == Some(asset_production_vibe::m64_domain_emitters::M64EntityDomain::GeologicalTerrain);
+    let strip_static_skeleton =
+        asset_production_vibe::m64_domain_emitters::is_static_skeleton_free_domain_or_slug(
+            expected_m64_dom,
+            Some(&repo_slug),
+        );
 
     let mut hmc_donor_flora = FloraPbrTextureDigests::default();
     let mut referenced_mat_digests = std::collections::BTreeMap::new();
@@ -272,9 +290,13 @@ fn inspect_hmc_state(
     let mut missing_emf_envelope = false;
     let mut invalid_embedded_m64 = false;
     let mut legacy_embedded_10d = false;
+    let mut has_manifest_q42_yaml = false;
 
     for entry in bundle.entries() {
         let lower = entry.key.to_ascii_lowercase();
+        if lower.ends_with(".q42.yaml") || lower.ends_with(".q42.yml") {
+            has_manifest_q42_yaml = true;
+        }
         if lower.ends_with(".ktx2") || entry.kind == "image/ktx2" {
             if !is_canonical_hmc_ktx2_key(&entry.key) {
                 missing_unkeyed_tex = true;
@@ -351,6 +373,7 @@ fn inspect_hmc_state(
     if missing_emf_envelope { missing.push("missing_emf_toc_inline_envelope".into()); }
     if invalid_embedded_m64 { missing.push("invalid_embedded_domain_m64".into()); }
     if legacy_embedded_10d { missing.push("legacy_embedded_10d".into()); }
+    if !has_manifest_q42_yaml { missing.push("missing_manifest_q42_yaml".into()); }
 
     if missing.is_empty() {
         (AssetAuditState::UpToDate, missing)
