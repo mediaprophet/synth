@@ -711,3 +711,202 @@ fn neutral_silver_grey_bark_stays_opaque_bark_not_foliage() {
     assert!(checked_mat, "expected MAT5 Materials section in enriched .10d");
     let _ = fs::remove_dir_all(&tmp);
 }
+
+#[test]
+fn pteridophyte_fern_preserves_solid_opaque_caudex_while_masking_fronds() {
+    let mut caudex = MaterialRecord::legacy_default();
+    caudex.id = 1;
+    caudex.opacity_mode = OpacityMode::Opaque;
+    caudex.base_color = [0.34, 0.22, 0.14, 1.0];
+    caudex.roughness = 0.88;
+    caudex.metallic = 0.0;
+
+    let mut frond = MaterialRecord::legacy_default();
+    frond.id = 2;
+    frond.opacity_mode = OpacityMode::Opaque;
+    frond.base_color = [0.16, 0.42, 0.14, 1.0];
+    frond.roughness = 0.62;
+    frond.metallic = 0.0;
+
+    let mesh = Mesh {
+        positions: vec![
+            [0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0],
+            [0.0, 1.0, 0.0], [1.0, 1.0, 0.0], [0.5, 2.0, 0.0],
+        ],
+        triangles: vec![[0, 1, 2], [3, 4, 5]],
+        min: [0.0, 0.0, 0.0],
+        max: [1.0, 2.0, 0.0],
+    };
+    let base_bytes = compile_mesh_to_10d(&mesh).expect("compile 2-tri .10d");
+    let base_hdr = Container10dHeader::parse(&base_bytes).expect("hdr");
+    let base_descs = parse_section_table(&base_bytes, &base_hdr).expect("table");
+    let ranges = vec![
+        SubmeshRange { first_index: 0, index_count: 3, material_id: 1, semantic_id: 1 },
+        SubmeshRange { first_index: 3, index_count: 3, material_id: 2, semantic_id: 2 },
+    ];
+    let mat5_len = qualia_core_db::container_10d::encoded_len_mat5(2, 2).expect("len");
+    let mut mat5_bytes = vec![0u8; mat5_len];
+    let written = qualia_core_db::container_10d::encode_mat5_section(&[caudex, frond], &ranges, 6, &mut mat5_bytes)
+        .expect("encode MAT5");
+    mat5_bytes.truncate(written);
+    let mut inputs: Vec<qualia_core_db::container_10d::SectionInput<'_>> = Vec::with_capacity(base_descs.len() + 1);
+    for d in base_descs {
+        let st = d.typ().expect("sec type");
+        if st == SectionType::Materials { continue; }
+        let s = d.byte_offset as usize;
+        let e = s + d.byte_length as usize;
+        inputs.push(qualia_core_db::container_10d::SectionInput {
+            section_type: st,
+            alignment_tier: d.tier().expect("tier"),
+            stride: d.stride,
+            element_count: d.element_count,
+            payload: &base_bytes[s..e],
+        });
+    }
+    inputs.push(qualia_core_db::container_10d::SectionInput {
+        section_type: SectionType::Materials,
+        alignment_tier: qualia_core_db::container_10d::AlignmentTier::CacheLine,
+        stride: 0,
+        element_count: 0,
+        payload: &mat5_bytes,
+    });
+    let needed = match qualia_core_db::container_10d::encode_container(&base_hdr, &inputs, &mut []) {
+        Err(qualia_core_db::container_10d::SectionTableError::OutputBufferTooSmall { needed, .. }) => needed,
+        Ok(n) => n,
+        Err(e) => panic!("probe: {e:?}"),
+    };
+    let mut raw = vec![0u8; needed];
+    let total = qualia_core_db::container_10d::encode_container(&base_hdr, &inputs, &mut raw).expect("encode");
+    raw.truncate(total);
+    qualia_core_db::container_10d::seal_whole_file_crc32c(&mut raw);
+
+    let tmp = make_temp_dir("fern-caudex");
+    let src = tmp.join("dicksonia-antarctica.10d");
+    let out_dir = tmp.join("out");
+    fs::write(&src, raw).expect("write fern .10d");
+    let rep = enrich_10d_file(&AutoRealismOptions {
+        input_path: src,
+        out_dir,
+        preset: RealismArchetype::Auto,
+        tier: HardwareDensityTier::H1,
+        entity_uri: Some("https://ns.civics.au/entity/taxa/dicksonia-antarctica".into()),
+        emit_exr_16bit: false,
+        emit_open_master_pngs: false,
+        out_hmc: None,
+        sclerophyll_guild: None,
+    }).expect("enrich fern");
+    assert_eq!(rep.biosphere_profile.as_ref().unwrap().guild, BiosphereGuild::PteridophyteFern);
+    assert_eq!(rep.archetypes_applied, vec!["bark_timber", "foliage_botanical"]);
+    let enriched = fs::read(&rep.enriched_10d_path).expect("read enriched");
+    let hdr = Container10dHeader::parse(&enriched).expect("hdr");
+    let mut mats = vec![MaterialRecord::legacy_default(); 2];
+    let mut rgs = vec![SubmeshRange { first_index: 0, index_count: 0, material_id: 0, semantic_id: 0 }; 2];
+    for d in parse_section_table(&enriched, &hdr).expect("sections") {
+        if d.typ() == Some(SectionType::Materials) {
+            let slice = &enriched[d.byte_offset as usize..(d.byte_offset + d.byte_length) as usize];
+            decode_material_section_into(slice, 6, &mut mats, &mut rgs).expect("decode MAT5");
+        }
+    }
+    assert_eq!(mats[0].opacity_mode, OpacityMode::Opaque);
+    assert!(!mats[0].double_sided);
+    assert!(!mats[0].thin_walled);
+    assert_eq!(mats[1].opacity_mode, OpacityMode::Mask);
+    assert!(mats[1].double_sided && mats[1].thin_walled);
+    let _ = fs::remove_dir_all(&tmp);
+}
+
+#[test]
+fn auto_realism_out_hmc_preserves_sibling_ktx2_and_emf_on_already_textured_10d() {
+    use qualia_core_db::bundle::{BundleReadLimits, BundleReader, BundleWriter};
+    use sha2::{Digest, Sha256};
+
+    let tmp = make_temp_dir("preserve-ktx2-emf");
+    let in_dir = tmp.join("asset");
+    let out_dir = tmp.join("out");
+    fs::create_dir_all(&in_dir).expect("mkdir");
+    let src = in_dir.join("hero-pbr.10d");
+    let hmc_out = out_dir.join("hero.hmc");
+
+    let ktx2_bytes = b"\xABKTX 20\xBB\r\n\x1a\nsibling-ktx2-fixture".to_vec();
+    let ktx2_digest: [u8; 32] = Sha256::digest(&ktx2_bytes).into();
+    let ktx2_hex = sha256_hex(&ktx2_bytes);
+    let emf_bytes = b"EMF\0fake-wavefield-payload-for-test".to_vec();
+
+    let mut mat = MaterialRecord::legacy_default();
+    mat.id = 7;
+    mat.base_color_texture = ktx2_digest;
+    mat.normal_texture = ktx2_digest;
+    mat.metallic_roughness_texture = ktx2_digest;
+    let base_bytes = minimal_10d_bytes();
+    let base_hdr = Container10dHeader::parse(&base_bytes).expect("hdr");
+    let base_descs = parse_section_table(&base_bytes, &base_hdr).expect("table");
+    let ranges = vec![SubmeshRange { first_index: 0, index_count: 3, material_id: 7, semantic_id: 1 }];
+    let mat5_len = qualia_core_db::container_10d::encoded_len_mat5(1, 1).expect("len");
+    let mut mat5_bytes = vec![0u8; mat5_len];
+    let written = qualia_core_db::container_10d::encode_mat5_section(&[mat], &ranges, 3, &mut mat5_bytes).expect("mat5");
+    mat5_bytes.truncate(written);
+    let mut inputs: Vec<qualia_core_db::container_10d::SectionInput<'_>> = Vec::with_capacity(base_descs.len() + 1);
+    for d in base_descs {
+        let st = d.typ().expect("sec");
+        if st == SectionType::Materials { continue; }
+        let s = d.byte_offset as usize;
+        let e = s + d.byte_length as usize;
+        inputs.push(qualia_core_db::container_10d::SectionInput {
+            section_type: st, alignment_tier: d.tier().expect("tier"),
+            stride: d.stride, element_count: d.element_count, payload: &base_bytes[s..e],
+        });
+    }
+    inputs.push(qualia_core_db::container_10d::SectionInput {
+        section_type: SectionType::Materials,
+        alignment_tier: qualia_core_db::container_10d::AlignmentTier::CacheLine,
+        stride: 0, element_count: 0, payload: &mat5_bytes,
+    });
+    let needed = match qualia_core_db::container_10d::encode_container(&base_hdr, &inputs, &mut []) {
+        Err(qualia_core_db::container_10d::SectionTableError::OutputBufferTooSmall { needed, .. }) => needed,
+        Ok(n) => n,
+        Err(e) => panic!("probe: {e:?}"),
+    };
+    let mut raw = vec![0u8; needed];
+    let total = qualia_core_db::container_10d::encode_container(&base_hdr, &inputs, &mut raw).expect("encode");
+    raw.truncate(total);
+    qualia_core_db::container_10d::seal_whole_file_crc32c(&mut raw);
+    fs::write(&src, raw).expect("write src 10d");
+
+    // Sibling hero.hmc carries both the KTX2 and an embedded .emf.
+    let ktx2_key = format!("textures/ktx2/{ktx2_hex}/zstd.ktx2");
+    let mut bw = BundleWriter::new().with_page_align_4096(true);
+    bw.add_file(&ktx2_key, "image/ktx2", ktx2_bytes.clone(), None).unwrap();
+    bw.add_file("outputs/hero-field.emf", "emf", emf_bytes.clone(), None).unwrap();
+    fs::write(in_dir.join("hero.hmc"), bw.build().unwrap()).expect("write sibling hmc");
+
+    enrich_10d_file(&AutoRealismOptions {
+        input_path: src,
+        out_dir,
+        preset: RealismArchetype::Auto,
+        tier: HardwareDensityTier::H1,
+        entity_uri: Some("https://ns.civics.au/entities/hero".into()),
+        emit_exr_16bit: false,
+        emit_open_master_pngs: false,
+        out_hmc: Some(hmc_out.clone()),
+        sclerophyll_guild: None,
+    }).expect("enrich with sibling hmc");
+
+    let out_bytes = fs::read(&hmc_out).expect("read out hmc");
+    let reader = BundleReader::parse_with_limits(&out_bytes, BundleReadLimits::default()).expect("parse out hmc");
+    assert_eq!(reader.get(&ktx2_key).expect("preserved ktx2"), ktx2_bytes.as_slice());
+    assert_eq!(reader.get("outputs/hero-field.emf").expect("preserved emf"), emf_bytes.as_slice());
+    assert!(reader.get("manifest.q42.yaml").is_some());
+    assert!(reader.get("ontology/provenance.q42").is_some());
+    let _ = fs::remove_dir_all(&tmp);
+}
+
+#[test]
+fn dag_recipe_yaml_ld_uses_canonical_civics_namespace() {
+    let bytes = super::ecosystem_emit::encode_dag_recipe_yaml_ld(
+        br#"{"schema":"qualia.material_dag/v1","nodes":[]}"#,
+        "deadbeef",
+    ).expect("encode dag yaml");
+    let text = String::from_utf8(bytes).expect("utf8");
+    assert!(text.contains("https://ns.civics.au/qualiadb/core#"));
+    assert!(text.contains("https://ns.civics.au/qualiadb/synth#"));
+}

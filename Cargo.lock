@@ -21,7 +21,7 @@ checksum = "366ffbaa4442f4684d91e2cd7c5ea7c4ed8add41959a31447066e279e432b618"
 [[package]]
 name = "acoustics-daw-session"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
  "serde_json",
@@ -976,7 +976,7 @@ dependencies = [
 [[package]]
 name = "asset-production-vibe"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "acoustics-daw-session",
  "anyrender",
@@ -1046,7 +1046,7 @@ dependencies = [
  "terrain-erosion-solvers",
  "timeline-editing",
  "ttf-parser",
- "vector-cpu-render-adapter 0.18.0 (git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce)",
+ "vector-cpu-render-adapter 0.18.0 (git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6)",
  "vector-glyph-shaping",
  "vector-locus-geometry",
  "vector-locus-pathops",
@@ -1240,7 +1240,7 @@ checksum = "21e4227379beff4205943696e6c3e0cd809bacdf3f0edd6e3dd153e2269571a4"
 [[package]]
 name = "audio-aac-codec"
 version = "0.5.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "bitstream-codec",
  "thiserror 2.0.21",
@@ -1249,12 +1249,12 @@ dependencies = [
 [[package]]
 name = "audio-opus-codec"
 version = "0.5.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 
 [[package]]
 name = "audio-timebase"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
  "thiserror 2.0.21",
@@ -1418,7 +1418,7 @@ dependencies = [
 [[package]]
 name = "biosphere-authoring-forge"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
  "serde_json",
@@ -1488,7 +1488,7 @@ dependencies = [
 [[package]]
 name = "bitstream-codec"
 version = "0.5.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 
 [[package]]
 name = "bitstream-io"
@@ -1866,7 +1866,7 @@ dependencies = [
 [[package]]
 name = "chronicle-broadcast-containers"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
 ]
@@ -1874,7 +1874,7 @@ dependencies = [
 [[package]]
 name = "chronicle-fiduciary-ledger"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
  "serde_json",
@@ -1883,7 +1883,7 @@ dependencies = [
 [[package]]
 name = "chronicle-office-codecs"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "chronicle-tabular-engine",
  "layout-paged-typesetter",
@@ -1894,7 +1894,7 @@ dependencies = [
 [[package]]
 name = "chronicle-tabular-engine"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
 ]
@@ -1902,7 +1902,7 @@ dependencies = [
 [[package]]
 name = "chronicle-timeline-interchange"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
  "serde_json",
@@ -2049,7 +2049,7 @@ dependencies = [
 [[package]]
 name = "color-transforms"
 version = "0.5.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
 ]
@@ -2697,7 +2697,7 @@ dependencies = [
 [[package]]
 name = "discourse-academic-tex"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
  "serde_json",
@@ -2706,7 +2706,7 @@ dependencies = [
 [[package]]
 name = "discourse-pdf-compliance"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
 ]
@@ -2714,7 +2714,7 @@ dependencies = [
 [[package]]
 name = "discourse-scientific-matlang"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
 ]
@@ -2831,7 +2831,7 @@ checksum = "d8b14ccef22fc6f5a8f4d7d768562a182c04ce9a3b3157b91390b52ddfdf1a76"
 [[package]]
 name = "drafting-geometry"
 version = "0.4.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
 ]
@@ -2957,7 +2957,7 @@ checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
 [[package]]
 name = "electromagnetics-rf-sensing"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
 ]
@@ -4309,7 +4309,7 @@ dependencies = [
 [[package]]
 name = "geodesy-spatial-analysis"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
 ]
@@ -5543,7 +5543,7 @@ checksum = "e2db585e1d738fc771bf08a151420d3ed193d9d895a36df7f6f8a9456b911ddc"
 [[package]]
 name = "kinetics-block-simulation"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
  "serde_json",
@@ -5552,7 +5552,7 @@ dependencies = [
 [[package]]
 name = "kinetics-continuum-multiphysics"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
  "serde_json",
@@ -5561,7 +5561,7 @@ dependencies = [
 [[package]]
 name = "kinetics-garment-draping"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
 ]
@@ -5569,7 +5569,7 @@ dependencies = [
 [[package]]
 name = "kinetics-motion-compositor"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
  "serde_json",
@@ -5578,7 +5578,7 @@ dependencies = [
 [[package]]
 name = "kinetics-schedule-cpm"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
  "serde_json",
@@ -5646,7 +5646,7 @@ dependencies = [
 [[package]]
 name = "layout-box-autolayout"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
 ]
@@ -5664,7 +5664,7 @@ dependencies = [
 [[package]]
 name = "layout-nodegraph-compiler"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
 ]
@@ -5672,7 +5672,7 @@ dependencies = [
 [[package]]
 name = "layout-paged-typesetter"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
 ]
@@ -5680,7 +5680,7 @@ dependencies = [
 [[package]]
 name = "layout-presentation-deck"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
 ]
@@ -5923,7 +5923,7 @@ dependencies = [
 [[package]]
 name = "locus-geospatial-codecs"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "brotli-decompressor",
  "crc32fast",
@@ -5936,7 +5936,7 @@ dependencies = [
 [[package]]
 name = "locus-parametric-solver"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "drafting-geometry",
  "serde",
@@ -6077,7 +6077,7 @@ dependencies = [
 [[package]]
 name = "manifold-bim-csg"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
  "serde_json",
@@ -6123,7 +6123,7 @@ dependencies = [
 [[package]]
 name = "media-isobmff"
 version = "0.5.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "bitstream-codec",
  "thiserror 2.0.21",
@@ -6132,7 +6132,7 @@ dependencies = [
 [[package]]
 name = "media-ogg"
 version = "0.5.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 
 [[package]]
 name = "memchr"
@@ -6338,7 +6338,7 @@ dependencies = [
 [[package]]
 name = "multimodal-synthesis-schema"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
  "serde_json",
@@ -7648,7 +7648,7 @@ dependencies = [
 [[package]]
 name = "profile-authoring"
 version = "0.4.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "drafting-geometry",
  "qualia-core-db",
@@ -7699,7 +7699,7 @@ dependencies = [
 [[package]]
 name = "provenance-stego-physical"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 
 [[package]]
 name = "pulp"
@@ -8534,7 +8534,7 @@ checksum = "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4"
 [[package]]
 name = "radiance-camera-raw"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
  "serde_json",
@@ -8543,7 +8543,7 @@ dependencies = [
 [[package]]
 name = "radiance-color-grading"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
 ]
@@ -8651,12 +8651,12 @@ checksum = "ca45419789ae5a7899559e9512e58ca889e41f04f1f2445e9f4b290ceccd1d08"
 [[package]]
 name = "raster-blend-operators"
 version = "0.2.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 
 [[package]]
 name = "raster-layer-mask-adapter"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "raster-selection-morphology",
  "serde",
@@ -8665,12 +8665,12 @@ dependencies = [
 [[package]]
 name = "raster-selection-morphology"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 
 [[package]]
 name = "raster-spatial-operators"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
 ]
@@ -9918,7 +9918,7 @@ checksum = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
 [[package]]
 name = "surface-layered-codecs"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
 ]
@@ -9926,7 +9926,7 @@ dependencies = [
 [[package]]
 name = "surface-pbr-studio"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "serde",
  "serde_json",
@@ -10245,12 +10245,12 @@ dependencies = [
 [[package]]
 name = "terrain-brushes"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 
 [[package]]
 name = "terrain-erosion-solvers"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "thiserror 2.0.21",
 ]
@@ -10353,7 +10353,7 @@ dependencies = [
 [[package]]
 name = "timeline-editing"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 
 [[package]]
 name = "tiny-skia"
@@ -10985,7 +10985,7 @@ dependencies = [
 [[package]]
 name = "vector-cpu-render-adapter"
 version = "0.18.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "anyrender",
  "bytemuck",
@@ -11001,7 +11001,7 @@ dependencies = [
 [[package]]
 name = "vector-glyph-shaping"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "kurbo",
  "serde",
@@ -11058,7 +11058,7 @@ dependencies = [
 [[package]]
 name = "vector-locus-geometry"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "kurbo",
  "serde",
@@ -11069,7 +11069,7 @@ dependencies = [
 [[package]]
 name = "vector-locus-pathops"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "kurbo",
  "serde",
@@ -11081,7 +11081,7 @@ dependencies = [
 [[package]]
 name = "vector-radiance-trace"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "kurbo",
  "serde",
@@ -11092,7 +11092,7 @@ dependencies = [
 [[package]]
 name = "vector-surface-brush"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "kurbo",
  "serde",
@@ -11159,7 +11159,7 @@ source = "git+https://github.com/mediaprophet/qualiaDB.git?rev=66c59ab5a21dc4958
 [[package]]
 name = "video-h264-codec"
 version = "0.5.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "bitstream-codec",
  "thiserror 2.0.21",
@@ -11168,7 +11168,7 @@ dependencies = [
 [[package]]
 name = "video-h264-preview"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "bitstream-codec",
  "color-transforms",
@@ -11183,7 +11183,7 @@ dependencies = [
 [[package]]
 name = "video-prores-codec"
 version = "0.1.0"
-source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=c9ff39d87408b0f860c786a22e0a9877170b0dce#c9ff39d87408b0f860c786a22e0a9877170b0dce"
+source = "git+https://github.com/mediaprophet/hypermedia-production.git?rev=5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6#5ccaf5bc3407e3dcabd79f2e8bd26e2fff6671e6"
 dependencies = [
  "bitstream-codec",
  "media-isobmff",

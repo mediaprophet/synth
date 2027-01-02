@@ -59,8 +59,8 @@ struct DagRecipeYamlLdEnvelope<'a> {
 
 fn default_context() -> YamlLdContext<'static> {
     YamlLdContext {
-        q42: "https://qualia.io/ontology/q42#",
-        synth: "https://qualia.io/ontology/synth#",
+        q42: "https://ns.civics.au/qualiadb/core#",
+        synth: "https://ns.civics.au/qualiadb/synth#",
         values: "https://ns.webcivics.net/values/",
         spc: "https://ns.webcivics.net/social-permissive-commons/",
     }

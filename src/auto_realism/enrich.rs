@@ -410,6 +410,7 @@ fn build_enriched_hmc(
     final_10d: &[u8],
     mm64_bytes: &[u8],
     svt_ktx2_blobs: &BTreeMap<String, Vec<u8>>,
+    preserved_emf: Option<(&str, &[u8])>,
 ) -> Result<Vec<u8>, String> {
     let mut writer = BundleWriter::new().with_page_align_4096(true);
     let ten_d_key = format!("outputs/{stem}.enriched.10d");
@@ -420,10 +421,20 @@ fn build_enriched_hmc(
     writer
         .add_file(&mm64_key, "application/octet-stream", mm64_bytes.to_vec(), None)
         .map_err(|e| format!("HMC add .mm64: {e}"))?;
-    for (ktx_hex, ktx_bytes) in svt_ktx2_blobs {
+    for (ktx_key, ktx_bytes) in svt_ktx2_blobs {
+        let entry_key = if ktx_key.starts_with("textures/") {
+            ktx_key.clone()
+        } else {
+            format!("textures/svt/{ktx_key}.ktx2")
+        };
         writer
-            .add_file(format!("textures/svt/{ktx_hex}.ktx2"), "image/ktx2", ktx_bytes.clone(), None)
-            .map_err(|e| format!("HMC add ktx2 {ktx_hex}: {e}"))?;
+            .add_file(entry_key, "image/ktx2", ktx_bytes.clone(), None)
+            .map_err(|e| format!("HMC add ktx2 {ktx_key}: {e}"))?;
+    }
+    if let Some((emf_key, emf_bytes)) = preserved_emf {
+        writer
+            .add_file(emf_key, "emf", emf_bytes.to_vec(), None)
+            .map_err(|e| format!("HMC add emf {emf_key}: {e}"))?;
     }
 
     // Embed compact ShEx/SHACL conformance entries: manifest.q42.yaml, ontology/provenance.q42,
@@ -519,9 +530,37 @@ fn build_enriched_hmc(
                 byte_length: entry.length,
                 sha256_hex: sha256_hex(final_10d),
             });
-        } else if let Some(hex_key) = entry.key.strip_prefix("textures/svt/").and_then(|s| s.strip_suffix(".ktx2")) {
-            if let Some(bytes) = svt_ktx2_blobs.get(hex_key) {
+        } else if let Some(hex_key) = entry
+            .key
+            .strip_prefix("textures/svt/")
+            .and_then(|s| s.strip_suffix(".ktx2"))
+        {
+            if let Some(bytes) = svt_ktx2_blobs.get(hex_key).or_else(|| svt_ktx2_blobs.get(&entry.key)) {
                 let tex_uri = format!("{canonical_uri}#svt:{hex_key}");
+                index.entities.push(OntologicalEntityRecord {
+                    uri: tex_uri.clone(),
+                    kind: "STEM-E".into(),
+                    scale_min_m: 0.001,
+                    scale_max_m: 100.0,
+                    cohort_ids: Vec::new(),
+                });
+                index.tier_chunk_table.push(TierChunkEntry {
+                    uri: tex_uri,
+                    tier: 0,
+                    entry_key: entry.key.clone(),
+                    byte_offset: entry.offset,
+                    byte_length: entry.length,
+                    sha256_hex: sha256_hex(bytes),
+                });
+            }
+        } else if entry.key.starts_with("textures/ktx2/") && entry.key.ends_with(".ktx2") {
+            if let Some(bytes) = svt_ktx2_blobs.get(&entry.key) {
+                let slot_hex = entry
+                    .key
+                    .strip_prefix("textures/ktx2/")
+                    .and_then(|s| s.split('/').next())
+                    .unwrap_or("ktx2");
+                let tex_uri = format!("{canonical_uri}#ktx2:{slot_hex}");
                 index.entities.push(OntologicalEntityRecord {
                     uri: tex_uri.clone(),
                     kind: "STEM-E".into(),
@@ -624,11 +663,15 @@ pub fn enrich_10d_file(opts: &AutoRealismOptions) -> Result<AutoRealismReport, S
             && (arch == RealismArchetype::FoliageBotanical
                 || mat.wind_animated
                 || mat.opacity_mode == OpacityMode::Mask);
+        let mut solid_stem_override = false;
         let apply_generic_mat5 = if let Some(ref bp) = biosphere_profile {
             if bp.guild == BiosphereGuild::AustralianSclerophyll {
                 for field in apply_foliage_cutout_and_sclerophyll_mat5(bp.sclerophyll_profile.as_ref(), is_foliar, mat) {
                     fields_auto_populated.push(format!("mat[{idx}].{field}"));
                 }
+                true
+            } else if bp.use_alpha_cutout && !is_foliar {
+                solid_stem_override = true;
                 true
             } else {
                 for field in apply_biosphere_guild_mat5(bp, mat) {
@@ -738,7 +781,13 @@ pub fn enrich_10d_file(opts: &AutoRealismOptions) -> Result<AutoRealismReport, S
             mat.normal_alpha_height = true;
             fields_auto_populated.push(format!("mat[{idx}].normal_alpha_height"));
         }
-        let pname = biosphere_profile.as_ref().map_or_else(|| wave_matter_preset_name(arch), |bp| bp.mm64_preset);
+        let pname = if solid_stem_override {
+            wave_matter_preset_name(arch)
+        } else {
+            biosphere_profile
+                .as_ref()
+                .map_or_else(|| wave_matter_preset_name(arch), |bp| bp.mm64_preset)
+        };
         let preset = WaveMatterPreset::by_name(pname).ok_or_else(|| format!("Unknown WaveMatterPreset '{pname}'"))?;
         mm64_bindings.push(Mat5MatterEmfBinding::from_preset(mat.id, &preset));
     }
@@ -766,6 +815,86 @@ pub fn enrich_10d_file(opts: &AutoRealismOptions) -> Result<AutoRealismReport, S
     write_create_only(&mm64_path, &mm64_bytes)?;
 
     let out_hmc_path = if let Some(ref hmc_path) = opts.out_hmc {
+        let mut preserved_emf: Option<(String, Vec<u8>)> = None;
+        let mut wanted_hexes: BTreeSet<String> = BTreeSet::new();
+        for mat in &mats {
+            for d in [
+                mat.base_color_texture,
+                mat.normal_texture,
+                mat.metallic_roughness_texture,
+                mat.occlusion_texture,
+                mat.emissive_texture,
+            ] {
+                if !is_zero_digest(&d) {
+                    let mut h = String::with_capacity(64);
+                    for b in d {
+                        use std::fmt::Write;
+                        let _ = write!(&mut h, "{b:02x}");
+                    }
+                    let already_present = svt_ktx2_blobs.contains_key(&h)
+                        || svt_ktx2_blobs.keys().any(|k| k.contains(&h));
+                    if !already_present {
+                        wanted_hexes.insert(h);
+                    }
+                }
+            }
+        }
+        if let Some(in_dir) = opts.input_path.parent().filter(|p| !p.as_os_str().is_empty()) {
+            // Check sibling unpacked textures first.
+            let mut still_missing = Vec::new();
+            for h in &wanted_hexes {
+                let candidates = [
+                    in_dir.join("textures").join("svt").join(format!("{h}.ktx2")),
+                    in_dir.join("textures").join("ktx2").join(h).join("zstd.ktx2"),
+                    in_dir.join("textures").join("ktx2").join(h).join("rgba8.ktx2"),
+                ];
+                let mut found = false;
+                for c in &candidates {
+                    if let Ok(bytes) = fs::read(c) {
+                        svt_ktx2_blobs.entry(h.clone()).or_insert(bytes);
+                        found = true;
+                        break;
+                    }
+                }
+                if !found {
+                    still_missing.push(h.clone());
+                }
+            }
+            // Fall back to sibling .hmc (stripping -pbr / .enriched suffix) for missing KTX2s and embedded .emf.
+            let base_stem = stem
+                .strip_suffix(".enriched")
+                .or_else(|| stem.strip_suffix("-pbr"))
+                .unwrap_or(stem);
+            let sibling_hmc = in_dir.join(format!("{base_stem}.hmc"));
+            if (!still_missing.is_empty() || preserved_emf.is_none()) && sibling_hmc.is_file() {
+                if let Ok(hmc_raw) = fs::read(&sibling_hmc) {
+                    use qualia_core_db::bundle::{BundleReadLimits, BundleReader};
+                    if let Ok(reader) = BundleReader::parse_with_limits(&hmc_raw, BundleReadLimits::default()) {
+                        for entry in reader.entries() {
+                            let lower = entry.key.to_ascii_lowercase();
+                            if preserved_emf.is_none() && (lower.ends_with(".emf") || entry.kind == "emf") {
+                                if let Some(b) = reader.get(&entry.key) {
+                                    preserved_emf = Some((entry.key.clone(), b.to_vec()));
+                                }
+                            }
+                            if !still_missing.is_empty() && (lower.ends_with(".ktx2") || entry.kind == "image/ktx2") {
+                                if let Some(b) = reader.get(&entry.key) {
+                                    let b_sha = sha256_hex(b);
+                                    if still_missing.iter().any(|h| entry.key.contains(h) || b_sha == *h) {
+                                        let key = if entry.key.starts_with("textures/") {
+                                            entry.key.clone()
+                                        } else {
+                                            b_sha.clone()
+                                        };
+                                        svt_ktx2_blobs.entry(key).or_insert_with(|| b.to_vec());
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
         let hmc_bytes = build_enriched_hmc(
             stem,
             &canonical_uri,
@@ -773,6 +902,7 @@ pub fn enrich_10d_file(opts: &AutoRealismOptions) -> Result<AutoRealismReport, S
             &final_10d,
             &mm64_bytes,
             &svt_ktx2_blobs,
+            preserved_emf.as_ref().map(|(k, v)| (k.as_str(), v.as_slice())),
         )?;
         write_create_only(hmc_path, &hmc_bytes)?;
         Some(hmc_path.clone())
